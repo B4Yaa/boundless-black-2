@@ -272,7 +272,7 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 </style>
 </head><body>
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a href="https://magickappy.github.io/boundless-black-2/download/">Téléchargement</a><a aria-current="page" href="../docs/index.html">Documentation</a><a href="../credits/index.html">Crédits</a><a href="https://magickappy.github.io/boundless-black-2/docs/" lang="en" hreflang="en">English</a></nav>
-<nav class="tabs" role="tablist"><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets importants<span>330</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT<span>24</span></button><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button></nav></header>
+<nav class="tabs" role="tablist"><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets importants<span>330</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT<span>24</span></button><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></nav></header>
 <div class="filters" data-for="wild trainers" hidden=""><div class="starter-bar" data-for="wild trainers"><span>Histoire</span><button aria-pressed="true" class="schip pchip" data-phase-pick="pre">Avant la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="post">Après la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="johto">Johto</button><button aria-pressed="false" class="schip pchip" data-phase-pick="all">Tout</button></div><div class="starter-bar" data-for="trainers"><span>Pokémon de départ</span><button aria-pressed="true" class="schip pchip" data-starter-pick="0">Vipélierre</button><button aria-pressed="false" class="schip pchip" data-starter-pick="1">Gruikui</button><button aria-pressed="false" class="schip pchip" data-starter-pick="2">Moustillon</button></div><div class="starter-bar" data-for="trainers"><span>Mode</span><button aria-pressed="false" class="schip pchip" data-mode-pick="easy">Facile</button><button aria-pressed="true" class="schip pchip" data-mode-pick="normal">Normal</button><button aria-pressed="false" class="schip pchip" data-mode-pick="challenge">Défi</button></div></div>
 <div class="dexbar doc-search" id="search-wild" data-for="wild" hidden><input type="search" id="search-q-wild" aria-label="Rechercher un Pokémon ou un lieu" placeholder="Rechercher un Pokémon ou une route" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button><button type="button" class="vchip" data-search-season="" hidden></button></div></div>
 <div class="dexbar doc-search" id="search-trainers" data-for="trainers" hidden><input type="search" id="search-q-trainers" aria-label="Rechercher un Dresseur" placeholder="Rechercher un Dresseur ou un lieu" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button></div></div>
@@ -706,6 +706,164 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
   rows.sort((a,b)=>{const x=val(a),y=val(b);return (x<y?-1:x>y?1:order.get(a)-order.get(b))*dir}).forEach(r=>tbody.appendChild(r))}));
  addEventListener('DOMContentLoaded',()=>{const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');open(h[1],true)}})}
 </script></div>
+</main>
+<main hidden="" id="natures" role="tabpanel">
+<style>
+#natures[hidden]{display:none!important}
+#natures:not([hidden]){
+ display:block;overflow:visible;scroll-snap-type:none
+}
+#natures .nat-wrap{max-width:1100px;margin:12px auto}
+#natures h1{font-size:26px;margin:0 0 8px}
+#natures p{color:var(--muted);line-height:1.6}
+#natures .nat-summary{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;margin:22px 0
+}
+#natures .nat-card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:18px
+}
+#natures .nat-summary .nat-card{text-align:center}
+#natures .nat-summary strong{
+ display:block;font-size:26px;margin-bottom:4px
+}
+#natures .nat-up{color:#a8e6bf}
+#natures .nat-down{color:#f5bdb3}
+#natures .nat-muted{color:var(--muted);font-size:13px}
+#natures .nat-scroll{overflow-x:auto;border-radius:10px}
+#natures table{
+ width:100%;min-width:630px;border-collapse:separate;
+ border-spacing:2px;table-layout:fixed
+}
+#natures th,#natures td{
+ padding:16px 6px;text-align:center;border-radius:6px
+}
+#natures th{background:var(--head);font-size:13px}
+#natures td{background:var(--soft)}
+#natures td.neutral{background:var(--pic);color:var(--muted);font-style:italic}
+#natures td button{
+ border:0;background:transparent;color:inherit;
+ font:inherit;cursor:pointer;width:100%;padding:5px 0
+}
+#natures td:hover{outline:1px solid var(--accent)}
+#natures td.selected{background:var(--fill);color:white}
+#natures td button:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px
+}
+#natures .nat-details{margin-top:16px}
+#natures .nat-details strong{font-size:20px}
+#natures .nat-effects{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+#natures .nat-note{margin-top:16px}
+@media(max-width:600px){
+ #natures .nat-card{padding:12px}
+ #natures .nat-summary{gap:6px}
+ #natures .nat-summary strong{font-size:20px}
+ #natures .nat-summary .nat-muted{font-size:11px}
+}
+</style>
+<div class="nat-wrap">
+<h1>Natures</h1>
+<p>La nature d'un Pokémon influence ses statistiques.
+Elle augmente généralement une statistique de 10 %
+et en diminue une autre de 10 %.</p>
+
+<div class="nat-summary">
+ <div class="nat-card">
+  <strong class="nat-up">+10 %</strong>
+  <span class="nat-muted">Stat. favorisée</span>
+ </div>
+ <div class="nat-card">
+  <strong class="nat-down">−10 %</strong>
+  <span class="nat-muted">Stat. réduite</span>
+ </div>
+ <div class="nat-card">
+  <strong>5</strong>
+  <span class="nat-muted">Natures neutres</span>
+ </div>
+</div>
+
+<div class="nat-card">
+<h2>Tableau des 25 natures</h2>
+<p class="nat-muted">Lignes : statistique augmentée.
+Colonnes : statistique diminuée.
+Sélectionnez une nature pour afficher ses effets.</p>
+<div class="nat-scroll" tabindex="0" role="region"
+ aria-label="Tableau des natures">
+<table aria-label="Effets des 25 natures">
+<thead id="nat-head"></thead>
+<tbody id="nat-body"></tbody>
+</table>
+</div>
+</div>
+
+<div class="nat-card nat-details" aria-live="polite">
+ <span class="nat-muted">Nature sélectionnée</span>
+ <div><strong id="nat-name">Rigide</strong></div>
+ <div class="nat-effects" id="nat-effects"></div>
+</div>
+
+<div class="nat-card nat-note">
+ <strong>À savoir</strong>
+ <p>Les PV ne sont jamais influencés par la nature.
+ Hardi, Docile, Pudique, Bizarre et Sérieux sont
+ les cinq natures neutres : elles ne modifient
+ aucune statistique.</p>
+</div>
+</div>
+
+<script>
+(function(){
+ const stats=['Attaque','Défense','Att. Spé.','Déf. Spé.','Vitesse'];
+ const full=['Attaque','Défense','Attaque Spéciale','Défense Spéciale','Vitesse'];
+ const names=[
+ ['Hardi','Solo','Rigide','Mauvais','Brave'],
+ ['Assuré','Docile','Malin','Lâche','Relax'],
+ ['Modeste','Doux','Pudique','Foufou','Discret'],
+ ['Calme','Gentil','Prudent','Bizarre','Malpoli'],
+ ['Timide','Pressé','Jovial','Naïf','Sérieux']
+ ];
+ const root=document.getElementById('natures');
+ const head=root.querySelector('#nat-head');
+ const body=root.querySelector('#nat-body');
+ head.innerHTML='<tr><th>+ / −</th>'+stats.map(s=>
+ '<th scope="col">'+s+'<br><span class="nat-down">−10 %</span></th>'
+ ).join('')+'</tr>';
+
+ names.forEach((row,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML='<th scope="row">'+stats[i]+
+  '<br><span class="nat-up">+10 %</span></th>';
+  row.forEach((name,j)=>{
+   const td=document.createElement('td');
+   if(i===j)td.className='neutral';
+   const b=document.createElement('button');
+   b.type='button';
+   b.textContent=name;
+   b.setAttribute('aria-pressed','false');
+   b.addEventListener('click',()=>select(i,j,td));
+   td.appendChild(b);
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
+
+ function select(i,j,td){
+  root.querySelectorAll('td').forEach(x=>{
+   x.classList.remove('selected');
+   x.querySelector('button').setAttribute('aria-pressed','false');
+  });
+  td.classList.add('selected');
+  td.querySelector('button').setAttribute('aria-pressed','true');
+  root.querySelector('#nat-name').textContent=names[i][j];
+  root.querySelector('#nat-effects').innerHTML=i===j
+   ? '<span class="nat-muted">Nature neutre : aucune modification.</span>'
+   : '<span class="nat-up">↑ '+full[i]+' +10 %</span>'+
+     '<span class="nat-down">↓ '+full[j]+' −10 %</span>';
+ }
+ select(0,2,body.rows[0].cells[3]);
+})();
+</script>
 </main>
 <div aria-hidden="true" class="hscroll" hidden=""><div></div></div>
 <script>
