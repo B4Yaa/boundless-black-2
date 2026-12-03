@@ -1,6 +1,6 @@
 # Boundless Black 2 — Documentation française
 
-Traduction et adaptation françaises communautaires v1.0 par B4Yaa, avec l’assistance de ChatGPT.
+Traduction et adaptation françaises communautaires v1.0 par B4Ya et Dowflamingow, , avec l’assistance de ChatGPT.
 
 Documentation originale : [magickappy et les contributeurs](https://magickappy.github.io/boundless-black-2/docs/). Tous les crédits originaux sont conservés dans la page Crédits.
 
