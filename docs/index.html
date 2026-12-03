@@ -273,7 +273,7 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 </head><body>
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a href="https://magickappy.github.io/boundless-black-2/download/">Téléchargement</a><a aria-current="page" href="../docs/index.html">Documentation</a><a href="../credits/index.html">Crédits</a><a href="https://magickappy.github.io/boundless-black-2/docs/" lang="en" hreflang="en">English</a></nav>
 <nav class="tabs" role="tablist"><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets importants<span>330</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT<span>24</span></button><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></nav></header>
-<div class="filters" data-for="wild trainers" hidden=""><div class="starter-bar" data-for="wild trainers"><span>Histoire</span><button aria-pressed="true" class="schip pchip" data-phase-pick="pre">Avant la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="post">Après la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="johto">Johto</button><button aria-pressed="false" class="schip pchip" data-phase-pick="all">Tout</button></div><div class="starter-bar" data-for="trainers"><span>Pokémon de départ</span><button aria-pressed="true" class="schip pchip" data-starter-pick="0">Vipélierre</button><button aria-pressed="false" class="schip pchip" data-starter-pick="1">Gruikui</button><button aria-pressed="false" class="schip pchip" data-starter-pick="2">Moustillon</button></div><div class="starter-bar" data-for="trainers"><span>Mode</span><button aria-pressed="false" class="schip pchip" data-mode-pick="easy">Facile</button><button aria-pressed="true" class="schip pchip" data-mode-pick="normal">Normal</button><button aria-pressed="false" class="schip pchip" data-mode-pick="challenge">Défi</button></div></div>
+<div class="filters" data-for="wild trainers" hidden=""><div class="starter-bar" data-for="wild trainers"><span>Histoire</span><button aria-pressed="true" class="schip pchip" data-phase-pick="pre">Avant la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="post">Après la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="johto">Johto</button><button aria-pressed="false" class="schip pchip" data-phase-pick="all">Tout</button><button type="button" id="boss-only" class="schip pchip" data-for="trainers" aria-pressed="false" title="Afficher uniquement les combats importants" hidden>Boss</button></div><div class="starter-bar" data-for="trainers"><span>Pokémon de départ</span><button aria-pressed="true" class="schip pchip" data-starter-pick="0">Vipélierre</button><button aria-pressed="false" class="schip pchip" data-starter-pick="1">Gruikui</button><button aria-pressed="false" class="schip pchip" data-starter-pick="2">Moustillon</button></div><div class="starter-bar" data-for="trainers"><span>Mode</span><button aria-pressed="false" class="schip pchip" data-mode-pick="easy">Facile</button><button aria-pressed="true" class="schip pchip" data-mode-pick="normal">Normal</button><button aria-pressed="false" class="schip pchip" data-mode-pick="challenge">Défi</button></div></div>
 <div class="dexbar doc-search" id="search-wild" data-for="wild" hidden><input type="search" id="search-q-wild" aria-label="Rechercher un Pokémon ou un lieu" placeholder="Rechercher un Pokémon ou une route" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button><button type="button" class="vchip" data-search-season="" hidden></button></div></div>
 <div class="dexbar doc-search" id="search-trainers" data-for="trainers" hidden><input type="search" id="search-q-trainers" aria-label="Rechercher un Dresseur" placeholder="Rechercher un Dresseur ou un lieu" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button></div></div>
 <div class="dexbar doc-search" id="search-key-items" data-for="key-items" hidden><input type="search" id="search-q-key-items" aria-label="Rechercher un objet" placeholder="Rechercher un objet" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span></div></div>
@@ -996,10 +996,29 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
   }
   return {count,outside,seasons:[...seasons],singular:'zone',plural:'zones',feminine:true};
  }
- function trainers(p,tokens){
+ function bossOnly(){
+ return document.getElementById('boss-only')
+  .getAttribute('aria-pressed')==='true';
+}
+function importantTrainer(el){
+ const c=(el.querySelector('.tclass')?.textContent||'').trim();
+ const n=(el.querySelector('.tname')?.textContent||'').trim();
+ const classes=[
+  'Champion','Conseil 4','Maître de la Ligue',
+  'Chef Métro','Major','GAME FREAK',
+  'Homme Mystérieux','Danseuse en Kimono',
+  'Mère Chimère','Dresseur Boss',
+  '⒆⒇ Dresseur','Dresseur Pokémon','Admin',
+  'Présidente de la Fondation Æther'
+ ];
+ return classes.includes(c)
+  || /^(Boss|Admin) de la Team/.test(c)
+  || (/^Team (Plasma|Flare)$/.test(c)&&n!=='Sbire');
+}
+function trainers(p,tokens){
   let count=0,outside=0;
   for(const place of p.places){let active=false;
-   for(const card of place.cards){const hit=matches(place.name+' '+card.name,tokens);showMatch(card.el,hit);
+   for(const card of place.cards){const hit=matches(place.name+' '+card.name,tokens)&&(!bossOnly()||importantTrainer(card.el));showMatch(card.el,hit);
     if(hit){if(!place.node.hidden&&!card.el.hidden){count++;active=true;}else outside++;}
    }
    showMatch(place.node,active);
@@ -1025,7 +1044,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
  const seasonNames=['printemps','été','automne','hiver'];
  function filter(p,resetScroll=false){
   const tokens=words(p.input.value);
-  if(!tokens.length){$$(p.main,'[data-doc-search-hidden]').forEach(x=>showMatch(x,true));p.meta.hidden=true;p.status.textContent='';}
+  if(!tokens.length&&!(p.id==='trainers'&&bossOnly())){$$(p.main,'[data-doc-search-hidden]').forEach(x=>showMatch(x,true));p.meta.hidden=true;p.status.textContent='';}
   else{
    const r=apply[p.id](p,tokens);
    let msg=r.count?`${r.count} ${r.count===1?r.singular:r.plural} ${(r.feminine?'trouvée':'trouvé')+(r.count===1?'':'s')}.`:'Aucun résultat.';
@@ -1043,9 +1062,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
   p.all?.addEventListener('click',()=>{$(document,'[data-phase-pick="all"]').click();p.input.focus();});
   p.season?.addEventListener('click',()=>{season(p.season.dataset.searchSeason);filter(p,true);p.input.focus();});
  }
+ const bossButton=document.getElementById('boss-only');
+ bossButton.addEventListener('click',()=>{
+  bossButton.setAttribute('aria-pressed',String(!bossOnly()));
+  filter(panels.trainers,true);
+ });
  // Les écouteurs d'origine ont déjà actualisé les attributs hidden.
  document.addEventListener('click',e=>{
-  if(e.target.closest('[data-phase-pick],[data-season-pick]'))for(const id of ['wild','trainers'])if(words(panels[id].input.value).length)filter(panels[id]);
+  if(e.target.closest('[data-phase-pick],[data-season-pick]'))for(const id of ['wild','trainers'])if(words(panels[id].input.value).length||(id==='trainers'&&bossOnly()))filter(panels[id]);
  });
 }
 </script>
