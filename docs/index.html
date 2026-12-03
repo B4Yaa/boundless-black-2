@@ -273,10 +273,23 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 .tabs{flex-wrap:wrap}
 .tabs button:focus-visible,.schip:focus-visible,.vchip:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 @media (max-width:640px){.topbar{position:static}}
+/* FR : onglets regroupés par thème ; sur mobile, un menu déroulant à la place. */
+.tabs{gap:4px 14px}
+.tabgroup{display:flex;align-items:center;gap:4px}
+.tabgroup>span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 8px;white-space:nowrap}
+@media (max-width:1600px){   /* portables : un trait entre les groupes à la place des intitulés, la barre tient sur une ligne en 1280 px */
+ .tabs{column-gap:8px}.tabs button{padding:7px 9px}
+ .tabgroup>span{display:none}.tabgroup+.tabgroup{border-left:1px solid var(--line);padding-left:8px}}
+.tabselect{display:none}
+@media (max-width:640px){.tabs{display:none}
+ .tabselect{display:block;width:100%;font:inherit;font-size:15px;font-weight:700;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}}
+/* FR : noms de Pokémon cliquables vers leur fiche du Pokédex. */
+.dexlink{color:inherit;text-decoration:underline dotted rgb(255 255 255/.3);text-underline-offset:3px}
+.dexlink:hover,.dexlink:focus-visible{color:var(--accent);text-decoration-color:currentColor}
 </style>
 </head><body>
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a href="https://magickappy.github.io/boundless-black-2/download/">Téléchargement</a><a aria-current="page" href="../docs/index.html">Documentation</a><a href="../credits/index.html">Crédits</a><a href="https://magickappy.github.io/boundless-black-2/docs/" lang="en" hreflang="en">English</a></nav>
-<nav class="tabs" role="tablist"><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets importants<span>330</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT<span>24</span></button><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></nav></header>
+<nav class="tabs" role="tablist"><div class="tabgroup"><span aria-hidden="true">Exploration</span><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button></div><div class="tabgroup"><span aria-hidden="true">Objets</span><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets importants<span>330</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT<span>24</span></button></div><div class="tabgroup"><span aria-hidden="true">Rencontres</span><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button></div><div class="tabgroup"><span aria-hidden="true">Référence</span><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></div></nav></header>
 <div class="filters" data-for="wild trainers" hidden=""><div class="starter-bar" data-for="wild trainers"><span>Histoire</span><button aria-pressed="true" class="schip pchip" data-phase-pick="pre">Avant la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="post">Après la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="johto">Johto</button><button aria-pressed="false" class="schip pchip" data-phase-pick="all">Tout</button><button type="button" id="boss-only" class="schip pchip" data-for="trainers" aria-pressed="false" title="Afficher uniquement les combats importants" hidden>Boss</button></div><div class="starter-bar" data-for="trainers"><span>Pokémon de départ</span><button aria-pressed="true" class="schip pchip" data-starter-pick="0">Vipélierre</button><button aria-pressed="false" class="schip pchip" data-starter-pick="1">Gruikui</button><button aria-pressed="false" class="schip pchip" data-starter-pick="2">Moustillon</button></div><div class="starter-bar" data-for="trainers"><span>Mode</span><button aria-pressed="false" class="schip pchip" data-mode-pick="easy">Facile</button><button aria-pressed="true" class="schip pchip" data-mode-pick="normal">Normal</button><button aria-pressed="false" class="schip pchip" data-mode-pick="challenge">Défi</button></div></div>
 <div class="dexbar doc-search" id="search-wild" data-for="wild" hidden><input type="search" id="search-q-wild" aria-label="Rechercher un Pokémon ou un lieu" placeholder="Rechercher un Pokémon ou une route" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button><button type="button" class="vchip" data-search-season="" hidden></button></div></div>
 <div class="dexbar doc-search" id="search-trainers" data-for="trainers" hidden><input type="search" id="search-q-trainers" aria-label="Rechercher un Dresseur" placeholder="Rechercher un Dresseur ou un lieu" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button></div></div>
@@ -1076,7 +1089,27 @@ function trainers(p,tokens){
   if(e.target.closest('[data-phase-pick],[data-season-pick]'))for(const id of ['wild','trainers'])if(words(panels[id].input.value).length||(id==='trainers'&&bossOnly()))filter(panels[id]);
  });
 }
-// Un lien #onglet (Précédent/Suivant, adresse tapée) change d'onglet sans recharger la page.
-addEventListener('hashchange',()=>{const id=location.hash.slice(1).split('/')[0];if(document.querySelector(`[data-tab="${CSS.escape(id)}"]`))show(id)});
+// Un lien #onglet ou #dex/fiche (Précédent/Suivant, adresse tapée, nom de Pokémon) change d'onglet sans recharger la page.
+addEventListener('hashchange',()=>{const [id,k]=location.hash.slice(1).split('/'),tab=document.querySelector(id?`[data-tab="${CSS.escape(id)}"]`:'[data-tab]');if(!tab)return;   // sans # : le premier onglet
+ tab.click();   // l'onglet et son défilement horizontal mémorisé
+ const r=id==='dex'&&k&&document.querySelector(`.dextable tr[data-k="${CSS.escape(k)}"]`);if(!r)return;
+ if(r.getAttribute('aria-expanded')!=='true')r.click();else history.replaceState(null,'','#dex/'+k);
+ const top=document.querySelector('.topbar'),off=getComputedStyle(top).position==='sticky'?top.offsetHeight:0;
+ scrollTo(0,r.getBoundingClientRect().top+scrollY-off-8)});
+// Noms de Pokémon (routes, Dresseurs, légendaires, Ultra-Exploration) : lien vers leur fiche.
+{const by=new Map(JSON.parse(document.getElementById('dexdata').textContent).mons.map(m=>[m.n,m.k]));
+ const find=n=>{const w=n.split(' ');while(w.length){const k=by.get(w.join(' '));if(k)return k;w.pop()}};   // « Vivaldaim Forme Été », « … chromatique » : fiche de l'espèce
+ for(const el of document.querySelectorAll('#wild .name,.pname,.lname,.wrmons li>span:last-child')){
+  const t=el.firstChild;if(!t||t.nodeType!==3)continue;
+  const n=t.textContent.trim(),k=n&&find(n);if(!k)continue;
+  const a=document.createElement('a');a.className='dexlink';a.href='#dex/'+k;a.textContent=n;
+  t.textContent=t.textContent.slice(t.textContent.indexOf(n)+n.length);el.insertBefore(a,t)}}
+// Mobile : menu déroulant des onglets, groupé comme la barre.
+{const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label','Rubrique du guide');
+ for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;
+  for(const b of g.querySelectorAll('[data-tab]'))og.append(new Option(b.firstChild.textContent,b.dataset.tab));sel.append(og)}
+ nav.after(sel);sel.addEventListener('change',()=>nav.querySelector(`[data-tab="${sel.value}"]`).click());
+ const sync=()=>{const b=nav.querySelector('[aria-selected="true"]');if(b)sel.value=b.dataset.tab};
+ const show0=show;show=(...a)=>{show0(...a);sync()};sync()}
 </script>
 </body></html>
