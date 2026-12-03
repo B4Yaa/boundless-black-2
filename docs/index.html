@@ -1108,7 +1108,9 @@ addEventListener('hashchange',()=>{const [id,k]=location.hash.slice(1).split('/'
 {const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label','Rubrique du guide');
  for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;
   for(const b of g.querySelectorAll('[data-tab]'))og.append(new Option(b.firstChild.textContent,b.dataset.tab));sel.append(og)}
- nav.after(sel);sel.addEventListener('change',()=>nav.querySelector(`[data-tab="${sel.value}"]`).click());
+ nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click();scrollTo(0,0)});
+ // Un onglet choisi à la main repart du haut ; les clics simulés (Précédent/Suivant, liens) gardent leur position.
+ nav.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('[data-tab]'))scrollTo(0,0)});
  const sync=()=>{const b=nav.querySelector('[aria-selected="true"]');if(b)sel.value=b.dataset.tab};
  const show0=show;show=(...a)=>{show0(...a);sync()};sync()}
 </script>
