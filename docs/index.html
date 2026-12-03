@@ -225,6 +225,14 @@ a.hack{color:inherit;text-decoration:none}
 .hscroll div{height:1px}
 body.has-hscroll main{scrollbar-width:none}
 body.has-hscroll main::-webkit-scrollbar{display:none}
+
+/* Recherches FR : mêmes champs que le Pokédex, hors du défilement horizontal. */
+.doc-search{margin:0 0 6px;min-width:0}
+.doc-search-meta{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.doc-search-meta .vchip{white-space:normal}
+[data-doc-search-hidden]{display:none!important}
+/* Les liens de navigation doivent aussi pouvoir revenir à la ligne sur mobile. */
+@media (max-width:640px){.topbar .site-links{flex-wrap:wrap;min-width:0;max-width:100%}}
 </style><style id="fr-layout-fix">
 
 /* FR : noms longs et affichage responsive, sans texte tronqué. */
@@ -266,6 +274,10 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a href="https://magickappy.github.io/boundless-black-2/download/">Téléchargement</a><a aria-current="page" href="../docs/index.html">Documentation</a><a href="../credits/index.html">Crédits</a><a href="https://magickappy.github.io/boundless-black-2/docs/" lang="en" hreflang="en">English</a></nav>
 <nav class="tabs" role="tablist"><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets importants<span>330</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT<span>24</span></button><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button></nav></header>
 <div class="filters" data-for="wild trainers" hidden=""><div class="starter-bar" data-for="wild trainers"><span>Histoire</span><button aria-pressed="true" class="schip pchip" data-phase-pick="pre">Avant la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="post">Après la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="johto">Johto</button><button aria-pressed="false" class="schip pchip" data-phase-pick="all">Tout</button></div><div class="starter-bar" data-for="trainers"><span>Pokémon de départ</span><button aria-pressed="true" class="schip pchip" data-starter-pick="0">Vipélierre</button><button aria-pressed="false" class="schip pchip" data-starter-pick="1">Gruikui</button><button aria-pressed="false" class="schip pchip" data-starter-pick="2">Moustillon</button></div><div class="starter-bar" data-for="trainers"><span>Mode</span><button aria-pressed="false" class="schip pchip" data-mode-pick="easy">Facile</button><button aria-pressed="true" class="schip pchip" data-mode-pick="normal">Normal</button><button aria-pressed="false" class="schip pchip" data-mode-pick="challenge">Défi</button></div></div>
+<div class="dexbar doc-search" id="search-wild" data-for="wild" hidden><input type="search" id="search-q-wild" aria-label="Rechercher un Pokémon ou un lieu" placeholder="Rechercher un Pokémon ou une route" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button><button type="button" class="vchip" data-search-season="" hidden></button></div></div>
+<div class="dexbar doc-search" id="search-trainers" data-for="trainers" hidden><input type="search" id="search-q-trainers" aria-label="Rechercher un Dresseur" placeholder="Rechercher un Dresseur ou un lieu" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button></div></div>
+<div class="dexbar doc-search" id="search-key-items" data-for="key-items" hidden><input type="search" id="search-q-key-items" aria-label="Rechercher un objet" placeholder="Rechercher un objet" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span></div></div>
+<div class="dexbar doc-search" id="search-legendaries" data-for="legendaries" hidden><input type="search" id="search-q-legendaries" aria-label="Rechercher un Pokémon légendaire" placeholder="Rechercher un légendaire ou un lieu" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span></div></div>
 <main id="wild" role="tabpanel">
 <section class="route" data-phase="pre"><header><h2>Pavonnay</h2></header><div class="methods"><div class="method"><h3>Surf</h3><ol><li class="common"><span class="odds">60%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/196e61a246d4d0da.png" width="36"/></span><span class="name">Bargantua</span><span class="lv"><small>Niv.</small> 36–41</span></li><li class="common"><span class="odds">30%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/e6a6212e80687e8d.png" width="46"/></span><span class="name">Tarenbulle</span><span class="lv"><small>Niv.</small> 36–41</span></li><li class="rare new-band"><span class="odds">5%</span><span class="icon"><img alt="" height="42" loading="lazy" src="img/697a13616356b03f.png" width="40"/></span><span class="name">Ampibidou</span><span class="lv"><small>Niv.</small> 36–41</span></li><li class="rare"><span class="odds">4%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/77586015edf299b2.png" width="36"/></span><span class="name">Bargantua Motif Bleu</span><span class="lv"><small>Niv.</small> 36–41</span></li><li class="very-rare new-band"><span class="odds">1%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/1fc8a8a456b729f1.png" width="46"/></span><span class="name">Draco</span><span class="lv"><small>Niv.</small> 36–41</span></li></ol></div><div class="method"><h3>Surf, remous</h3><p class="same">Identique au Surf</p></div><div class="method"><h3>Pêche</h3><ol><li class="common"><span class="odds">40%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/196e61a246d4d0da.png" width="36"/></span><span class="name">Bargantua</span><span class="lv"><small>Niv.</small> 40–55</span></li><li class="common"><span class="odds">40%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/fa2f0cb47b210fde.png" width="42"/></span><span class="name">Poissoroy</span><span class="lv"><small>Niv.</small> 40–55</span></li><li class="uncommon new-band"><span class="odds">15%</span><span class="icon"><img alt="" height="44" loading="lazy" src="img/dfb2b6a04ea1974c.png" width="42"/></span><span class="name">Barbicha</span><span class="lv"><small>Niv.</small> 40–55</span></li><li class="rare new-band"><span class="odds">4%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/77586015edf299b2.png" width="36"/></span><span class="name">Bargantua Motif Bleu</span><span class="lv"><small>Niv.</small> 40–55</span></li><li class="very-rare new-band"><span class="odds">1%</span><span class="icon"><img alt="" height="40" loading="lazy" src="img/1651c0873944c013.png" width="54"/></span><span class="name">Léviator</span><span class="lv"><small>Niv.</small> 40–55</span></li></ol></div><div class="method"><h3>Pêche, remous</h3><p class="same">Identique à la pêche</p></div></div></section>
 <section class="route" data-phase="pre"><header><h2>Route 19</h2></header><div class="methods"><div class="method"><h3>Hautes herbes</h3><ol><li class="common"><span class="odds">20%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/ccf98dcf41030bc2.png" width="40"/></span><span class="name">Ratentif</span><span class="lv"><small>Niv.</small> 2–3</span></li><li class="common"><span class="odds">20%</span><span class="icon"><img alt="" height="30" loading="lazy" src="img/aeb5d09ffa76e5d2.png" width="36"/></span><span class="name">Passerouge</span><span class="lv"><small>Niv.</small> 2–3</span></li><li class="uncommon new-band"><span class="odds">10%</span><span class="icon"><img alt="" height="40" loading="lazy" src="img/d5b1ce341330e9ff.png" width="44"/></span><span class="name">Rongourmand</span><span class="lv"><small>Niv.</small> 2–4</span></li><li class="uncommon"><span class="odds">10%</span><span class="icon"><img alt="" height="44" loading="lazy" src="img/91bf772386bbd7f6.png" width="42"/></span><span class="name">Chacripan</span><span class="lv"><small>Niv.</small> 2–4</span></li><li class="uncommon"><span class="odds">10%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/ab80df165a1b4179.png" width="26"/></span><span class="name">Olivini</span><span class="lv"><small>Niv.</small> 2–4</span></li><li class="uncommon"><span class="odds">10%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/1e57a75c15ba0d1d.png" width="44"/></span><span class="name">Zigzaton de Galar</span><span class="lv"><small>Niv.</small> 2–4</span></li><li class="rare new-band"><span class="odds">5%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/d7f33521c170a004.png" width="32"/></span><span class="name">Pohm</span><span class="lv"><small>Niv.</small> 3–4</span></li><li class="rare"><span class="odds">5%</span><span class="icon"><img alt="" height="40" loading="lazy" src="img/d1d040476614a480.png" width="38"/></span><span class="name">Bombydou</span><span class="lv"><small>Niv.</small> 3–4</span></li><li class="rare"><span class="odds">4%</span><span class="icon"><img alt="" height="44" loading="lazy" src="img/f23ff0dbbcb457e6.png" width="38"/></span><span class="name">Rocabot</span><span class="lv"><small>Niv.</small> 3–4</span></li><li class="rare"><span class="odds">4%</span><span class="icon"><img alt="" height="34" loading="lazy" src="img/de93bbb69616d466.png" width="36"/></span><span class="name">Axoloto de Paldea</span><span class="lv"><small>Niv.</small> 3–4</span></li><li class="very-rare new-band"><span class="odds">1%</span><span class="icon"><img alt="" height="38" loading="lazy" src="img/dd4410c65edc7f71.png" width="30"/></span><span class="name">Pandespiègle</span><span class="lv"><small>Niv.</small> 4</span></li><li class="very-rare"><span class="odds">1%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/2e2efde81c33914f.png" width="30"/></span><span class="name">Flabébé</span><span class="lv"><small>Niv.</small> 4</span></li></ol></div><div class="method"><h3>Herbes mouvantes, nuages de poussière, ombres</h3><p class="same">Identique aux hautes herbes</p></div><div class="method"><h3>Surf</h3><ol><li class="common"><span class="odds">60%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/196e61a246d4d0da.png" width="36"/></span><span class="name">Bargantua</span><span class="lv"><small>Niv.</small> 5–15</span></li><li class="common"><span class="odds">30%</span><span class="icon"><img alt="" height="36" loading="lazy" src="img/d5b54abfb2167c38.png" width="30"/></span><span class="name">Taupikeau</span><span class="lv"><small>Niv.</small> 5–15</span></li><li class="rare new-band"><span class="odds">5%</span><span class="icon"><img alt="" height="30" loading="lazy" src="img/7e08008861151620.png" width="48"/></span><span class="name">Embrochet</span><span class="lv"><small>Niv.</small> 5–15</span></li><li class="rare"><span class="odds">4%</span><span class="icon"><img alt="" height="40" loading="lazy" src="img/3cbc8a4eeb13c73d.png" width="28"/></span><span class="name">Araqua</span><span class="lv"><small>Niv.</small> 5–15</span></li><li class="very-rare new-band"><span class="odds">1%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/6e0933b7ad795189.png" width="22"/></span><span class="name">Têtampoule</span><span class="lv"><small>Niv.</small> 5–15</span></li></ol></div><div class="method"><h3>Surf, remous</h3><p class="same">Identique au Surf</p></div><div class="method"><h3>Pêche</h3><ol><li class="common"><span class="odds">40%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/f18b2e075a228c71.png" width="44"/></span><span class="name">Têtarte</span><span class="lv"><small>Niv.</small> 40–50</span></li><li class="common"><span class="odds">40%</span><span class="icon"><img alt="" height="32" loading="lazy" src="img/196e61a246d4d0da.png" width="36"/></span><span class="name">Bargantua</span><span class="lv"><small>Niv.</small> 40–50</span></li><li class="uncommon new-band"><span class="odds">15%</span><span class="icon"><img alt="" height="38" loading="lazy" src="img/7c2af1b5600f0785.png" width="54"/></span><span class="name">Hastacuda</span><span class="lv"><small>Niv.</small> 45–55</span></li><li class="rare new-band"><span class="odds">4%</span><span class="icon"><img alt="" height="46" loading="lazy" src="img/6bd781e20073479d.png" width="54"/></span><span class="name">Torgamord</span><span class="lv"><small>Niv.</small> 45–55</span></li><li class="very-rare new-band"><span class="odds">1%</span><span class="icon"><img alt="" height="50" loading="lazy" src="img/9dc9fd5ac0801f3b.png" width="38"/></span><span class="name">Sinistrail</span><span class="lv"><small>Niv.</small> 50</span></li></ol></div><div class="method"><h3>Pêche, remous</h3><p class="same">Identique à la pêche</p></div></div></section>
@@ -761,4 +773,122 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
  requestAnimationFrame(fit)}
 </script>
 <footer style="text-align:center;padding:18px 12px;color:inherit;font-size:13px;opacity:.85">Documentation originale : <a style="color:inherit" href="https://magickappy.github.io/boundless-black-2/">magickappy</a> et les contributeurs du projet. Traduction et adaptation françaises : B4Yaa, avec l’assistance de ChatGPT. Projet de fans non officiel, gratuit et à but non lucratif.</footer>
+<script>
+/* Recherches de la documentation FR : indépendantes des filtres d'origine. */
+{
+ const $=(root,sel)=>root.querySelector(sel), $$=(root,sel)=>Array.from(root.querySelectorAll(sel));
+ const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/♀/g,' femelle ').replace(/♂/g,' male ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const text=(node,sel)=>$(node,sel)?.textContent||'';
+ const words=value=>norm(value).split(/\s+/).filter(Boolean);
+ // Fragments de mots acceptés ; un numéro de route doit correspondre en entier.
+ const matches=(value,tokens)=>tokens.every(t=>/^\d+$/.test(t)?value.split(' ').includes(t):value.includes(t));
+ const showMatch=(node,on)=>node.toggleAttribute('data-doc-search-hidden',!on);
+ const panels={};
+ for(const id of ['wild','trainers','key-items','legendaries']){
+  const main=document.getElementById(id),bar=document.getElementById('search-'+id);
+  panels[id]={id,main,bar,input:$(bar,'input'),meta:$(bar,'.doc-search-meta'),status:$(bar,'[role="status"]'),all:$(bar,'[data-search-all]'),season:$(bar,'[data-search-season]')};
+ }
+ // Indexer les rencontres par route et par groupe (saison / événement), y compris
+ // les méthodes renvoyant à une autre table (« Identique au Surf », etc.).
+ panels.wild.routes=$$(panels.wild.main,'.route').map(node=>{
+  const name=norm(text(node,'header h2')),groups=[];
+  let group={head:null,methods:[]};groups.push(group);
+  for(const child of $(node,'.methods').children){
+   if(child.classList.contains('season')){group={head:child,methods:[]};groups.push(group);continue;}
+   if(!child.classList.contains('method'))continue;
+   const rows=$$(child,'ol > li').map(el=>({el,name:norm(text(el,'.name'))}));
+   const label=norm(text(child,'h3')),same=norm(text(child,'.same'));
+   let ref=null;
+   if(same){const target=same.includes('hautes herbes')?'hautes herbes':same.includes('surf')?'surf':same.includes('peche')?'peche':'';
+    ref=group.methods.slice().reverse().find(m=>m.label===target&&m.rows.length)||null;
+   }
+   group.methods.push({node:child,rows,label,ref});
+  }
+  return {node,name,groups};
+ });
+ panels.trainers.places=$$(panels.trainers.main,'.place').map(node=>({node,name:norm(text(node,'h2')),cards:$$(node,'.trainer').map(el=>({el,name:norm(text(el,'.tclass')+' '+text(el,'.tname'))}))}));
+ panels['key-items'].sections=$$(panels['key-items'].main,'.keyitems').map(node=>({node,groups:$$(node,'.kigrid').map(grid=>({grid,head:grid.previousElementSibling?.classList.contains('kigroup')?grid.previousElementSibling:null,rows:Array.from(grid.children).map(el=>({el,name:norm(text(el,'.kiwhere b')),items:$$(el,'.kiset li').map(li=>({li,name:norm(li.textContent)}))}))}))}));
+ panels.legendaries.cards=$$(panels.legendaries.main,'.legend').map(el=>({el,name:norm(text(el,'.lname')+' '+($$(el,'.lfacts dd')[0]?.textContent||''))}));
+ function wild(p,tokens){
+  let count=0,outside=0;const seasons=new Set();
+  for(const r of p.routes){
+   const whole=matches(r.name,tokens);let any=false,active=false;
+   for(const g of r.groups){
+    let groupActive=false;
+    for(const m of g.methods){
+     m.any=false;m.active=false;
+     for(const row of m.rows){
+      const hit=whole||matches(r.name+' '+row.name,tokens);
+      showMatch(row.el,hit);
+      if(hit){m.any=true;if(!row.el.hidden)m.active=true;
+       else if(!whole&&!r.node.hidden&&row.el.dataset.seasons)for(const k of row.el.dataset.seasons.split(' '))seasons.add(k);
+      }
+     }
+    }
+    for(const m of g.methods){
+     if(m.ref){m.any=m.ref.any;m.active=m.ref.active;}
+     if(whole){m.any=true;m.active=true;}
+     showMatch(m.node,m.active);groupActive||=m.active;any||=m.any;active||=m.active;
+    }
+    if(g.head)showMatch(g.head,groupActive);
+   }
+   showMatch(r.node,active);
+   if(any&&r.node.hidden)outside++;
+   if(active&&!r.node.hidden)count++;
+  }
+  return {count,outside,seasons:[...seasons],singular:'zone',plural:'zones',feminine:true};
+ }
+ function trainers(p,tokens){
+  let count=0,outside=0;
+  for(const place of p.places){let active=false;
+   for(const card of place.cards){const hit=matches(place.name+' '+card.name,tokens);showMatch(card.el,hit);
+    if(hit){if(!place.node.hidden&&!card.el.hidden){count++;active=true;}else outside++;}
+   }
+   showMatch(place.node,active);
+  }
+  return {count,outside,singular:'Dresseur',plural:'Dresseurs'};
+ }
+ function items(p,tokens){let count=0;
+  for(const s of p.sections){let sectionCount=0;
+   for(const g of s.groups){let groupCount=0;
+    for(const row of g.rows){let rowCount=0;
+     if(row.items.length){for(const it of row.items){const hit=matches(it.name,tokens);showMatch(it.li,hit);if(hit)rowCount++;}}
+     else if(matches(row.name,tokens))rowCount=1;
+     showMatch(row.el,rowCount>0);groupCount+=rowCount;
+    }
+    showMatch(g.grid,groupCount>0);if(g.head)showMatch(g.head,groupCount>0);sectionCount+=groupCount;
+   }
+   showMatch(s.node,sectionCount>0);count+=sectionCount;
+  }
+  return {count,singular:'objet',plural:'objets'};
+ }
+ function legends(p,tokens){let count=0;for(const c of p.cards){const hit=matches(c.name,tokens);showMatch(c.el,hit);if(hit)count++;}return {count,singular:'Pokémon',plural:'Pokémon'};}
+ const apply={wild,trainers,'key-items':items,legendaries:legends};
+ const seasonNames=['printemps','été','automne','hiver'];
+ function filter(p,resetScroll=false){
+  const tokens=words(p.input.value);
+  if(!tokens.length){$$(p.main,'[data-doc-search-hidden]').forEach(x=>showMatch(x,true));p.meta.hidden=true;p.status.textContent='';}
+  else{
+   const r=apply[p.id](p,tokens);
+   let msg=r.count?`${r.count} ${r.count===1?r.singular:r.plural} ${(r.feminine?'trouvée':'trouvé')+(r.count===1?'':'s')}.`:'Aucun résultat.';
+   if(r.outside)msg+=` ${r.count?'Autres résultats':'Des résultats existent'} dans une autre étape de l’histoire.`;
+   if(r.seasons?.length)msg+=' Des rencontres existent aussi à une autre saison.';
+   p.status.textContent=msg;p.meta.hidden=false;
+   if(p.all)p.all.hidden=!r.outside;
+   if(p.season){const k=r.seasons?.[0];p.season.hidden=k===undefined;p.season.dataset.searchSeason=k??'';if(k!==undefined)p.season.textContent='Afficher : '+seasonNames[+k];}
+  }
+  if(resetScroll&&!p.main.hidden)p.main.scrollLeft=0;
+ }
+ for(const p of Object.values(panels)){
+  p.input.addEventListener('input',()=>filter(p,true));
+  p.input.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.input.value){e.preventDefault();p.input.value='';filter(p,true);}});
+  p.all?.addEventListener('click',()=>{$(document,'[data-phase-pick="all"]').click();p.input.focus();});
+  p.season?.addEventListener('click',()=>{season(p.season.dataset.searchSeason);filter(p,true);p.input.focus();});
+ }
+ // Les écouteurs d'origine ont déjà actualisé les attributs hidden.
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-phase-pick],[data-season-pick]'))for(const id of ['wild','trainers'])if(words(panels[id].input.value).length)filter(panels[id]);
+ });
+}
+</script>
 </body></html>
