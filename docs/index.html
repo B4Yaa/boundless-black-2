@@ -349,6 +349,7 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 #key-items .item-source .kishot{width:min(100%,180px);margin-top:8px;aspect-ratio:auto;object-fit:contain}
 @media(max-width:640px){#key-items .item-section{padding:10px}.item-source-count{float:none;margin-left:6px}.item-filters .item-filter{font-size:12px}}
 </style>
+<link rel="stylesheet" href="explore-zones.css">
 </head><body>
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a href="https://magickappy.github.io/boundless-black-2/download/">Téléchargement</a><a aria-current="page" href="../docs/index.html">Documentation</a><a href="../credits/index.html">Crédits</a><a href="https://magickappy.github.io/boundless-black-2/docs/" lang="en" hreflang="en">English</a></nav>
 <nav class="tabs" role="tablist"><div class="tabgroup"><span aria-hidden="true">Exploration</span><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button></div><div class="tabgroup"><span aria-hidden="true">Objets</span><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets<span>439</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT/CS<span>126</span></button></div><div class="tabgroup"><span aria-hidden="true">Rencontres</span><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button></div><div class="tabgroup"><span aria-hidden="true">Référence</span><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></div></nav></header>
@@ -1749,4 +1750,6 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
  window.bb2EvoItems={render};
 })();
 </script>
+<script src="explore-zones-data.js"></script>
+<script src="explore-zones.js"></script>
 </body></html>
