@@ -751,7 +751,7 @@ update();
    (m.h?`<p><b>${e(ab(m.h)[0])} <small class="dtag">Caché</small></b><span>${e(ab(m.h)[1])}</span></p>`:'')+'</section>';
   h+=window.bb2Obtention?.render(m)||'';
   const f=family(m.k);
-  h+=`<section><h4>Évolution</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${e(how)}</span></li>`).join('')+'</ul>':'<p class="dsame">N’évolue pas.</p>')+'</section>';
+  h+=`<section><h4>Évolution</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}</span></li>`).join('')+'</ul>':'<p class="dsame">N’évolue pas.</p>')+'</section>';
   if(m.same){h+=`<section class="wide"><h4>Capacités</h4><p class="dsame">Identique à ${link(m.same,m.k)}.</p></section>`;return h}
   if(m.lv&&m.lv.length)h+=`<section class="wide"><h4>Capacités par niveau</h4>${moves(m.lv,'Niv.',x=>x||'Évo.')}</section>`;
   if(m.tm&&m.tm.length)h+=`<section class="wide"><h4>CT et CS</h4>${moves(m.tm,'CT/CS',x=>x)}</section>`;
@@ -1099,11 +1099,13 @@ function trainers(p,tokens){
   return {count,outside,singular:'Dresseur',plural:'Dresseurs'};
  }
  function items(p,tokens){let count=0;
+  const exact=p.input.dataset.evoItemExact;
+  const hitItem=name=>exact?name===exact:matches(name,tokens);
   for(const s of p.sections){let sectionCount=0;
    for(const g of s.groups){let groupCount=0;
     for(const row of g.rows){let rowCount=0;
-     if(row.items.length){for(const it of row.items){const hit=matches(it.name,tokens);showMatch(it.li,hit);if(hit)rowCount++;}}
-     else if(matches(row.name,tokens))rowCount=1;
+     if(row.items.length){for(const it of row.items){const hit=hitItem(it.name);showMatch(it.li,hit);if(hit)rowCount++;}}
+     else if(hitItem(row.name))rowCount=1;
      showMatch(row.el,rowCount>0);groupCount+=rowCount;
     }
     showMatch(g.grid,groupCount>0);if(g.head)showMatch(g.head,groupCount>0);sectionCount+=groupCount;
@@ -1116,6 +1118,11 @@ function trainers(p,tokens){
  const apply={wild,trainers,'key-items':items,legendaries:legends};
  const seasonNames=['printemps','été','automne','hiver'];
  function filter(p,resetScroll=false){
+  if(p.id==='key-items'&&p.input.dataset.evoItemExact
+      &&p.input.value!==p.input.dataset.evoItemQuery){
+    delete p.input.dataset.evoItemExact;
+    delete p.input.dataset.evoItemQuery;
+  }
   if(p.id==='wild'&&p.input.dataset.obtainKey
       &&p.input.value!==p.input.dataset.obtainQuery){
     delete p.input.dataset.obtainKey;
@@ -1136,11 +1143,26 @@ function trainers(p,tokens){
   if(resetScroll&&!p.main.hidden)p.main.scrollLeft=0;
  }
  for(const p of Object.values(panels)){
-  p.input.addEventListener('input',()=>filter(p,true));
+  p.input.addEventListener('input',e=>{
+   if(p.id==='key-items'&&e.isTrusted){
+     delete p.input.dataset.evoItemExact;
+     delete p.input.dataset.evoItemQuery;
+   }
+   filter(p,true);
+  });
   p.input.addEventListener('keydown',e=>{if(e.key==='Escape'&&p.input.value){e.preventDefault();p.input.value='';filter(p,true);}});
   p.all?.addEventListener('click',()=>{$(document,'[data-phase-pick="all"]').click();p.input.focus();});
   p.season?.addEventListener('click',()=>{season(p.season.dataset.searchSeason);filter(p,true);p.input.focus();});
  }
+ window.bb2OpenEvolutionItem=function(name){
+  const p=panels['key-items'];
+  show('key-items',true);
+  p.input.value=name;
+  p.input.dataset.evoItemQuery=name;
+  p.input.dataset.evoItemExact=norm(name);
+  filter(p,true);
+  scrollTo(0,0);
+ };
  const bossButton=document.getElementById('boss-only');
  bossButton.addEventListener('click',()=>{
   bossButton.setAttribute('aria-pressed',String(!bossOnly()));
@@ -1152,7 +1174,18 @@ function trainers(p,tokens){
  });
 }
 // Un lien #onglet ou #dex/fiche (Précédent/Suivant, adresse tapée, nom de Pokémon) change d'onglet sans recharger la page.
-addEventListener('hashchange',()=>{const [id,k]=location.hash.slice(1).split('/'),tab=document.querySelector(id?`[data-tab="${CSS.escape(id)}"]`:'[data-tab]');if(!tab)return;   // sans # : le premier onglet
+function openEvolutionItemHash(){
+ const prefix='#key-items/';
+ if(!location.hash.startsWith(prefix))return false;
+ try{
+  const name=decodeURIComponent(location.hash.slice(prefix.length));
+  if(!name)return false;
+  window.bb2OpenEvolutionItem(name);
+  return true;
+ }catch(e){return false;}
+}
+addEventListener('DOMContentLoaded',openEvolutionItemHash);
+addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k]=location.hash.slice(1).split('/'),tab=document.querySelector(id?`[data-tab="${CSS.escape(id)}"]`:'[data-tab]');if(!tab)return;   // sans # : le premier onglet
  tab.click();   // l'onglet et son défilement horizontal mémorisé
  const r=id==='dex'&&k&&document.querySelector(`.dextable tr[data-k="${CSS.escape(k)}"]`);if(!r)return;
  if(r.getAttribute('aria-expanded')!=='true')r.click();else history.replaceState(null,'','#dex/'+k);
@@ -1433,7 +1466,7 @@ addEventListener('hashchange',()=>{const [id,k]=location.hash.slice(1).split('/'
 
      for(const [a,b,how] of incoming){
        h+='<div class="obtain-card">'+dexLink(a)+
-         ' → '+esc(m.n)+'<p>'+esc(how)+'</p></div>';
+         ' → '+esc(m.n)+'<p>'+(window.bb2EvoItems?.render(how)??esc(how))+'</p></div>';
      }
    }
 
@@ -1584,6 +1617,29 @@ addEventListener('hashchange',()=>{const [id,k]=location.hash.slice(1).split('/'
    new Set([...index.keys()].map(k=>by.get(k)?.d)).size
  );
 
+})();
+</script>
+
+<style id="bb2-evo-items-style">
+.devo a.evo-item,.obtain-card a.evo-item{color:var(--accent);font-weight:650;text-decoration:none}
+.devo a.evo-item:hover,.obtain-card a.evo-item:hover{text-decoration:underline}
+.devo a.evo-item:focus-visible,.obtain-card a.evo-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script id="bb2-evo-items">
+(function(){
+ const lookup={"Armure de la Fortune":["Armure de la Fortune"],"Armure de la Rancune":["Armure de la Rancune"],"Bloc de Tourbe, de nuit":["Bloc de Tourbe"],"Bol Médiocre":["Bol Médiocre"],"Bracelet Galanoa":["Bracelet Galanoa"],"Couronne Galanoa":["Couronne Galanoa"],"Fraise en Sucre":["Fraise en Sucre"],"Monter de niveau en tenant Croc Rasoir, de nuit":["Croc Rasoir"],"Monter de niveau en tenant Griffe Rasoir, de jour":["Griffe Rasoir"],"Monter de niveau en tenant Griffe Rasoir, de nuit":["Griffe Rasoir"],"Monter de niveau en tenant Pierre Ovale, de jour":["Pierre Ovale"],"Métal Composite":["Métal Composite"],"Obsidienne":["Obsidienne"],"Pierre Aube":["Pierre Aube"],"Pierre Aube, femelle":["Pierre Aube"],"Pierre Aube, mâle":["Pierre Aube"],"Pierre Eau":["Pierre Eau"],"Pierre Feu":["Pierre Feu"],"Pierre Foudre":["Pierre Foudre"],"Pierre Glace":["Pierre Glace"],"Pierre Lune":["Pierre Lune"],"Pierre Nuit":["Pierre Nuit"],"Pierre Plante":["Pierre Plante"],"Pierre Soleil":["Pierre Soleil"],"Pierre Éclat":["Pierre Éclat"],"Pièce de Mordudor":["Pièce de Mordudor"],"Pomme Acidulée":["Pomme Acidulée"],"Pomme Nectar":["Pomme Nectar"],"Pomme Sucrée":["Pomme Sucrée"],"Tenir Absolite":["Absolite"],"Tenir Absolite Z":["Absolite Z"],"Tenir Airmurite":["Airmurite"],"Tenir Alakazamite":["Alakazamite"],"Tenir Aligatueurite":["Aligatueurite"],"Tenir Altarite":["Altarite"],"Tenir Amphinolite":["Amphinolite"],"Tenir Baggaïdite":["Baggaïdite"],"Tenir Blindépiquite":["Blindépiquite"],"Tenir Blizzarite":["Blizzarite"],"Tenir Bouclier Rouillé":["Bouclier Rouillé"],"Tenir Branettite":["Branettite"],"Tenir Braségalite":["Braségalite"],"Tenir Brutalibrite":["Brutalibrite"],"Tenir Brutapodite":["Brutapodite"],"Tenir Caméruptite":["Caméruptite"],"Tenir Carchacrokite":["Carchacrokite"],"Tenir Carchacrokite Z":["Carchacrokite Z"],"Tenir Charminite":["Charminite"],"Tenir Cizayoxite":["Cizayoxite"],"Tenir Crabominablite":["Crabominablite"],"Tenir Dardargnite":["Dardargnite"],"Tenir Darkraïte":["Darkraïte"],"Tenir Diancite":["Diancite"],"Tenir Dracaufite X":["Dracaufite X"],"Tenir Dracaufite Y":["Dracaufite Y"],"Tenir Dracolossite":["Dracolossite"],"Tenir Drattakite":["Drattakite"],"Tenir Draïeulite":["Draïeulite"],"Tenir Démolossite":["Démolossite"],"Tenir Ectoplasmite":["Ectoplasmite"],"Tenir Empiflorite":["Empiflorite"],"Tenir Flagadossite":["Flagadossite"],"Tenir Floettite":["Floettite"],"Tenir Florizarrite":["Florizarrite"],"Tenir Floréclatite":["Floréclatite"],"Tenir Galekingite":["Galekingite"],"Tenir Gallamite":["Gallamite"],"Tenir Gardevoirite":["Gardevoirite"],"Tenir Gemme Bleue":["Gemme Bleue"],"Tenir Gemme Rouge":["Gemme Rouge"],"Tenir Glaivodite":["Glaivodite"],"Tenir Golemastokite":["Golemastokite"],"Tenir Golgopathite":["Golgopathite"],"Tenir Goupelinite":["Goupelinite"],"Tenir Heatranite":["Heatranite"],"Tenir Hexadronite":["Hexadronite"],"Tenir Jungkite":["Jungkite"],"Tenir Kangourexite":["Kangourexite"],"Tenir Kravarekite":["Kravarekite"],"Tenir Laggronite":["Laggronite"],"Tenir Latiasite":["Latiasite"],"Tenir Latiosite":["Latiosite"],"Tenir Lockpinite":["Lockpinite"],"Tenir Lucarite":["Lucarite"],"Tenir Lucarite Z":["Lucarite Z"],"Tenir Lugulabrite":["Lugulabrite"],"Tenir Léviatorite":["Léviatorite"],"Tenir Magearnite":["Magearnite"],"Tenir Mewtwoïte X":["Mewtwoïte X"],"Tenir Mewtwoïte Y":["Mewtwoïte Y"],"Tenir Minotaupite":["Minotaupite"],"Tenir Mistigrixite":["Mistigrixite"],"Tenir Momartikite":["Momartikite"],"Tenir Mysdibulite":["Mysdibulite"],"Tenir Méga-Gemme G d'Angoliath":["Méga-Gemme G d'Angoliath"],"Tenir Méga-Gemme G d'Astronelle":["Méga-Gemme G d'Astronelle"],"Tenir Méga-Gemme G d'Ectoplasma":["Méga-Gemme G d'Ectoplasma"],"Tenir Méga-Gemme G d'Évoli":["Méga-Gemme G d'Évoli"],"Tenir Méga-Gemme G de Charmilly":["Méga-Gemme G de Charmilly"],"Tenir Méga-Gemme G de Corvaillus":["Méga-Gemme G de Corvaillus"],"Tenir Méga-Gemme G de Dracaufeu":["Méga-Gemme G de Dracaufeu"],"Tenir Méga-Gemme G de Dunaconda":["Méga-Gemme G de Dunaconda"],"Tenir Méga-Gemme G de Duralugon":["Méga-Gemme G de Duralugon"],"Tenir Méga-Gemme G de Florizarre":["Méga-Gemme G de Florizarre"],"Tenir Méga-Gemme G de Gorythmic":["Méga-Gemme G de Gorythmic"],"Tenir Méga-Gemme G de Krabboss":["Méga-Gemme G de Krabboss"],"Tenir Méga-Gemme G de Lokhlass":["Méga-Gemme G de Lokhlass"],"Tenir Méga-Gemme G de Lézargus":["Méga-Gemme G de Lézargus"],"Tenir Méga-Gemme G de Mackogneur":["Méga-Gemme G de Mackogneur"],"Tenir Méga-Gemme G de Melmetal":["Méga-Gemme G de Melmetal"],"Tenir Méga-Gemme G de Miaouss":["Méga-Gemme G de Miaouss"],"Tenir Méga-Gemme G de Miasmax":["Méga-Gemme G de Miasmax"],"Tenir Méga-Gemme G de Monthracite":["Méga-Gemme G de Monthracite"],"Tenir Méga-Gemme G de Pachyradjah":["Méga-Gemme G de Pachyradjah"],"Tenir Méga-Gemme G de Papilusion":["Méga-Gemme G de Papilusion"],"Tenir Méga-Gemme G de Pikachu":["Méga-Gemme G de Pikachu"],"Tenir Méga-Gemme G de Pyrobut":["Méga-Gemme G de Pyrobut"],"Tenir Méga-Gemme G de Ronflex":["Méga-Gemme G de Ronflex"],"Tenir Méga-Gemme G de Salarsen":["Méga-Gemme G de Salarsen"],"Tenir Méga-Gemme G de Scolocendre":["Méga-Gemme G de Scolocendre"],"Tenir Méga-Gemme G de Shifours":["Méga-Gemme G de Shifours"],"Tenir Méga-Gemme G de Sorcilence":["Méga-Gemme G de Sorcilence"],"Tenir Méga-Gemme G de Torgamord":["Méga-Gemme G de Torgamord"],"Tenir Méga-Gemme G de Tortank":["Méga-Gemme G de Tortank"],"Tenir Méga-Gemme de Terapagos":["Méga-Gemme de Terapagos"],"Tenir Méganiumite":["Méganiumite"],"Tenir Mélodelfite":["Mélodelfite"],"Tenir Métalossite":["Métalossite"],"Tenir Nanméouïte":["Nanméouïte"],"Tenir Nigirigonite":["Nigirigonite"],"Tenir Néméliosite":["Néméliosite"],"Tenir Ohmassacrite":["Ohmassacrite"],"Tenir Oniglalite":["Oniglalite"],"Tenir Pharampite":["Pharampite"],"Tenir Ptéraïte":["Ptéraïte"],"Tenir Raichuïte X":["Raichuïte X"],"Tenir Raichuïte Y":["Raichuïte Y"],"Tenir Roitiflamite":["Roitiflamite"],"Tenir Roucarnagite":["Roucarnagite"],"Tenir Sarmuraïte":["Sarmuraïte"],"Tenir Scarabruite":["Scarabruite"],"Tenir Scarhinoïte":["Scarhinoïte"],"Tenir Scovilainite":["Scovilainite"],"Tenir Sepiatrocite":["Sepiatrocite"],"Tenir Sharpedite":["Sharpedite"],"Tenir Starossite":["Starossite"],"Tenir Steelixite":["Steelixite"],"Tenir Tortankite":["Tortankite"],"Tenir Tyranocivite":["Tyranocivite"],"Tenir Ténéfixite":["Ténéfixite"],"Tenir Ultranécrozélite":["Ultranécrozélite"],"Tenir Zeraorite":["Zeraorite"],"Tenir Zygardite":["Zygardite"],"Tenir Élecsprintite":["Élecsprintite"],"Tenir Éokite":["Éokite"],"Tenir Épée Rouillée":["Épée Rouillée"],"Tenir Étouraptorite":["Étouraptorite"],"Théière Fêlée":["Théière Fêlée"],"Échange contre Carabing, ou Fil de Liaison":["Fil de Liaison"],"Échange contre Escargaume, ou Fil de Liaison":["Fil de Liaison"],"Échange ou Fil de Liaison":["Fil de Liaison"],"Échange ou Fil de Liaison, en tenant Améliorator":["Fil de Liaison","Améliorator"],"Échange ou Fil de Liaison, en tenant Bel'Écaille":["Fil de Liaison","Bel'Écaille"],"Échange ou Fil de Liaison, en tenant CD Douteux":["Fil de Liaison","CD Douteux"],"Échange ou Fil de Liaison, en tenant Chantibonbon":["Fil de Liaison","Chantibonbon"],"Échange ou Fil de Liaison, en tenant Dent Océan":["Fil de Liaison","Dent Océan"],"Échange ou Fil de Liaison, en tenant Magmariseur":["Fil de Liaison","Magmariseur"],"Échange ou Fil de Liaison, en tenant Peau Métal":["Fil de Liaison","Peau Métal"],"Échange ou Fil de Liaison, en tenant Protecteur":["Fil de Liaison","Protecteur"],"Échange ou Fil de Liaison, en tenant Roche Royale":["Fil de Liaison","Roche Royale"],"Échange ou Fil de Liaison, en tenant Sachet Senteur":["Fil de Liaison","Sachet Senteur"],"Échange ou Fil de Liaison, en tenant Tissu Fauche":["Fil de Liaison","Tissu Fauche"],"Échange ou Fil de Liaison, en tenant Écaille Draco":["Fil de Liaison","Écaille Draco"],"Échange ou Fil de Liaison, en tenant Écaille Océan":["Fil de Liaison","Écaille Océan"],"Échange ou Fil de Liaison, en tenant Électriseur":["Fil de Liaison","Électriseur"]};
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(how){
+   let pos=0,html='';
+   for(const name of lookup[how]||[]){
+     const at=how.indexOf(name,pos);
+     if(at<0)continue;
+     html+=esc(how.slice(pos,at))+'<a class="evo-item" href="#key-items/'+encodeURIComponent(name)+'" title="Voir où obtenir cet objet">'+esc(name)+'</a>';
+     pos=at+name.length;
+   }
+   return html+esc(how.slice(pos));
+ }
+ window.bb2EvoItems={render};
 })();
 </script>
 </body></html>
