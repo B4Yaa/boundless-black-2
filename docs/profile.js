@@ -346,7 +346,7 @@ function renderBadges(imported){
  badgeNote.hidden=!imported||(badgeAuto('u0',imported)&&badgeAuto('j0',imported));
  badgeNote.textContent=badgeNote.hidden?'':'Réimportez la sauvegarde pour synchroniser les badges manquants.';
 }
-const overall=el('section','pf-panel');overall.append(el('h2','','Progression du Pokédex national'));
+const overall=el('section','pf-panel pf-overall');overall.append(el('h2','','Progression du Pokédex national'));
 const overallNumber=el('strong','pf-overall-number'),overallBar=el('progress','pf-meter');overallBar.max=bases.length;overallBar.setAttribute('aria-label','Progression globale');overall.append(overallNumber,overallBar);
 const formNumber=el('strong','pf-overall-number'),formBar=el('progress','pf-meter');formBar.max=forms.length;formBar.setAttribute('aria-label','Progression des formes alternatives');
 overall.append(el('h2','pf-form-heading','Formes alternatives'),formNumber,formBar);root.append(overall);
@@ -354,7 +354,7 @@ function progressRow(label,total){
  const r=el('div','pf-progress-row'),p=el('progress','pf-meter');p.max=total||1;p.setAttribute('aria-label',label);
  const v=el('span','pf-progress-val');r.append(el('span','',label),p,v);return {r,p,v,total};
 }
-const generations=el('section','pf-panel');generations.append(el('h2','','Progression par génération'));
+const generations=el('section','pf-panel pf-gens');generations.append(el('h2','','Progression par génération'));
 const genRows=Array.from({length:9},(_,i)=>{
  const g=i+1,ids=bases.filter(m=>gen(m.d)===g).map(m=>sid(m.k));
  const row=progressRow('Gén. '+g,ids.length);
@@ -366,7 +366,7 @@ const genRows=Array.from({length:9},(_,i)=>{
  link.addEventListener('click',()=>openGeneration(g));
  generations.append(link);return {...row,r:link,ids};
 });root.append(generations);
-const formPanel=el('section','pf-panel');formPanel.append(el('h2','','Progression des formes alternatives'));
+const formPanel=el('section','pf-panel pf-forms');formPanel.append(el('h2','','Progression des formes alternatives'));
 const formRows=Object.entries(formLabels).filter(([k])=>k!=='base').map(([k,l])=>{
  const keys=forms.filter(m=>formKind(m)===k).map(m=>m.k),row=progressRow(l,keys.length);
  const link=button('','pf-progress-row pf-gen-link pf-form-link');
@@ -376,11 +376,11 @@ const formRows=Object.entries(formLabels).filter(([k])=>k!=='base').map(([k,l])=
 });
 formPanel.title='Seules les formes confirmées sont comptées.';
 root.append(formPanel);
-const special=el('section','pf-panel');special.append(el('h2','','Pokémon spéciaux'));
+const special=el('section','pf-panel pf-special');special.append(el('h2','','Pokémon spéciaux'));
 const specialRows=Object.entries({legendaire:'Légendaires',fabuleux:'Fabuleux',paradoxe:'Paradoxes',ultra:'Ultra-Chimères'}).map(([k,l])=>{
  const ids=[...specials[k]],row=progressRow(l,ids.length);special.append(row.r);return {...row,ids};
 });root.append(special);
-const note=el('section','pf-panel');note.append(el('h2','','Suivi manuel'));
+const note=el('section','pf-panel pf-note');note.append(el('h2','','Suivi manuel'));
 const reset=button('Effacer les ajustements manuels du Pokédex');reset.addEventListener('click',()=>{
  if(!confirm('Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés.'))return;
  state.manual={};state.legacySpecies={};persist();refresh(true);
