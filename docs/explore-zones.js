@@ -46,7 +46,10 @@ routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=
 for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.dataset.bb2Fr||legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
 window.bb2ExploreProgress={
  getStats:()=>({complete:keySets.filter(ks=>ks.length&&ks.every(done)).length,total:keySets.length}),
- getCaptured:()=>[...new Set([...zoneDex].filter(([key])=>manualDone(key)).map(([,k])=>k))]
+ getCaptured:()=>[...new Set([...zoneDex].filter(([key])=>manualDone(key)).map(([,k])=>k))],
+ // FR : utilisés par l'onglet Carte (carte.js).
+ zone:i=>({done:keySets[i].filter(done).length,total:keySets[i].length}),
+ open:i=>open(i,launchers[i])
 };
 const launchers=[];
 function refreshLaunchers(){
@@ -92,7 +95,8 @@ function sharedNote(r){
  return el('p','ex-shared', BB2_T("Secteur général · ")+r.place);
 }
 function addPanel(cat,body){
- const box=el('details','ex-panel');box.open=cat==='wild';
+ // FR : sur grand écran, les rubriques se rangent côte à côte (explore-zones.css) : toutes ouvertes, elles remplissent la largeur.
+ const box=el('details','ex-panel');box.dataset.cat=cat;box.open=cat==='wild'||matchMedia('(min-width:1280px)').matches;
  const head=el('summary','ex-panel-head');head.append(el('strong','',categoryNames[cat]));
  const count=el('span','ex-panel-count');head.append(count);box.append(head,body);main.append(box);
  panels[cat]={box,count,body};return box;
@@ -271,6 +275,7 @@ function close(restore){
   wild.scrollLeft=old.x;window.scrollTo(0,old.y);
   requestAnimationFrame(()=>{wild.scrollLeft=old.x;window.scrollTo(0,old.y);wild.style.scrollSnapType=snap;old.focus.focus({preventScroll:true});window.dispatchEvent(new Event('resize'));});
  }
+ window.dispatchEvent(new Event('bb2-zone-close'));
 }
 document.addEventListener('click',e=>{
  const tab=e.target.closest('[data-tab]');

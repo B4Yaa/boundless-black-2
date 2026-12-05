@@ -1,0 +1,83 @@
+/* FR : onglet « Carte » (carte.js). La carte du jeu fait 256 x 168 pixels, agrandie sans flou. */
+/* La carte est une page à part (lien de l'en-tête) : la barre d'onglets du guide s'efface. */
+body:has(#carte:not([hidden])) :is(.tabs,.tabselect){display:none}
+/* Arrivée par un lien …#carte : la marge empêche le navigateur de descendre jusqu'à la carte et de cacher l'en-tête. */
+#carte{scroll-margin-top:100vh;display:block;overflow:visible;scroll-snap-type:none;position:relative;padding:4px 0 16px;margin:0}
+.cx-wrap{display:grid;gap:14px 20px;align-items:start;justify-content:center;
+ grid-template-columns:minmax(0,calc((100vh - 100px)*256/168)) minmax(250px,320px);grid-template-rows:auto 1fr;grid-template-areas:"map search" "map side"}
+.cx-search{grid-area:search;padding:0}
+.cx-search input{max-width:none}
+.cx-mapbox{grid-area:map;min-width:0}
+.cx-side{grid-area:side;display:grid;gap:14px}
+@media (max-width:900px){.cx-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"search" "map" "side"}}
+.cx-scroll{overflow-x:auto;border-radius:14px}
+.cx-map{position:relative;aspect-ratio:256/168;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0d10}
+.cx-map img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:filter .2s}
+.cx-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:640px){.cx-map{min-width:600px}}   /* sur téléphone, la carte défile de côté plutôt que d'être minuscule */
+
+/* Lieux : la carte du jeu telle quelle au repos ; la progression entoure le tracé, le survol l'éclaire. */
+.cx-spot{cursor:pointer;outline:none}
+.cx-shape{fill:transparent;stroke:transparent;stroke-width:2px;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .15s,stroke .15s,opacity .15s}
+.cx-hit{fill:transparent;stroke:transparent;stroke-width:10px;vector-effect:non-scaling-stroke;pointer-events:all}
+.cx-halo{fill:none;stroke:transparent;stroke-width:6px;stroke-linejoin:round;vector-effect:non-scaling-stroke}   /* liseré sombre : la couleur reste lisible sur la forêt comme sur l'orange */
+.cx-spot:is([data-state="started"],[data-state="done"]) .cx-halo{stroke:rgb(0 0 0/.6)}
+.cx-inside{fill:transparent;transition:fill .15s}
+.cx-visited .cx-inside{fill:rgb(33 132 165)}   /* ville visitée : bleue, comme dans le jeu */
+.cx-spot[data-state="started"] .cx-shape{stroke:rgb(242 201 76);stroke-width:3px}
+.cx-spot[data-state="done"] .cx-shape{stroke:rgb(79 208 138);stroke-width:3px}
+.cx-spot:is(:hover,:focus-visible,.cx-on) .cx-shape{fill:rgb(255 255 255/.75);stroke:#fff;stroke-width:2.5px}
+.cx-spot.cx-empty:is(:hover,:focus-visible,.cx-on) .cx-shape{fill:rgb(255 255 255/.35)}
+.cx-searching img{filter:brightness(.55) saturate(.6)}
+.cx-searching .cx-spot:not(.cx-match){opacity:.3}
+.cx-searching .cx-match .cx-shape{fill:rgb(90 169 255);stroke:#fff;stroke-width:2px}
+.cx-searching .cx-match .cx-halo{stroke:rgb(90 169 255/.55);stroke-width:12px}   /* halo bleu : un résultat se repère même sur une route courte */
+
+/* Recherche et légende */
+.cx-status{margin:8px 2px 0;color:var(--muted);font-size:13px;font-weight:600}
+.cx-status:empty{display:none}
+.cx-results{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;max-height:min(52vh,520px);overflow:auto}
+.cx-result{width:100%;display:grid;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}
+.cx-result:is(:hover,:focus-visible){border-color:var(--accent)}
+.cx-rname{font-weight:700;font-size:14px}
+.cx-rname small,.cx-why{color:var(--muted);font-size:12px;font-weight:500}
+.cx-legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
+.cx-hint{margin:0;color:var(--muted);font-size:13px}
+.cx-keys{margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.cx-key::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cx-key-done::before{background:rgb(79 208 138)}
+.cx-key-started::before{background:rgb(242 201 76)}
+.cx-key-town::before{background:rgb(33 132 165);border:2px solid rgb(255 189 49);border-radius:50%;width:9px;height:9px}
+.cx-off{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cx-off h3{margin:0 4px 0 0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:100%}
+.cx-chip{font:inherit;font-size:13px;font-weight:650;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.cx-chip[data-state="started"]{border-color:rgb(242 201 76)}
+.cx-chip[data-state="done"]{border-color:rgb(79 208 138)}
+.cx-chip:is(:hover,:focus-visible,.cx-on){border-color:var(--accent)}
+
+/* Bulle */
+.cx-tip{position:absolute;z-index:20;width:min(320px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 14px 36px rgb(0 0 0/.5);display:grid;gap:9px}
+.cx-tip[hidden]{display:none}
+.cx-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cx-tip h3{margin:0;font-size:17px;line-height:1.2}
+.cx-tag{font-size:11px;font-weight:800;white-space:nowrap;color:var(--rare-ink);background:var(--rare);border-radius:999px;padding:2px 8px}
+.cx-muted{margin:0;color:var(--muted);font-size:13px}
+.cx-mons{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}
+.cx-mons img{height:32px;width:auto;max-width:44px;object-fit:contain;image-rendering:pixelated}
+.cx-more{color:var(--muted);font-size:13px;font-weight:700;margin-left:2px}
+.cx-counts{margin:0;font-size:13px;color:var(--ink)}
+.cx-prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cx-bar{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.cx-bar i{display:block;height:100%;background:var(--accent)}
+.cx-bar[data-state="started"] i{background:rgb(242 201 76)}
+.cx-bar[data-state="done"] i{background:rgb(79 208 138)}
+.cx-go{font:inherit;font-weight:700;font-size:14px;color:#fff;background:var(--fill);border:0;border-radius:10px;padding:9px 12px;cursor:pointer}
+.cx-go:is(:hover,:focus-visible){filter:brightness(1.15)}
+.cx-sectors{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:240px;overflow:auto}
+.cx-sector{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font:inherit;font-size:13px;font-weight:650;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:7px 10px;cursor:pointer}
+.cx-sector small{color:var(--muted);font-variant-numeric:tabular-nums}
+.cx-sector[data-state="started"]{border-left:3px solid rgb(242 201 76)}
+.cx-sector[data-state="done"]{border-left:3px solid rgb(79 208 138)}
+.cx-sector:is(:hover,:focus-visible){border-color:var(--accent)}
+@media (max-width:640px){   /* téléphone : la bulle se pose en bas de l'écran */
+ .cx-tip{position:fixed;left:8px;right:8px;bottom:8px;width:auto;max-height:65vh;overflow:auto}}
