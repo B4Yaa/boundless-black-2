@@ -1,0 +1,126 @@
+/* Profile navigation */
+.bb2-old-profile{display:none!important}
+.topbar .bb2-mini-profile{display:flex;align-items:center;gap:12px;margin-left:auto;min-width:174px;max-width:245px;padding:6px 9px 6px 13px;border:1px solid #495363;border-radius:10px;background:#242a34;color:#e4e9f1;font:inherit;text-align:left;cursor:pointer}
+.bb2-mini-profile:hover{filter:brightness(1.13)}
+.bb2-mini-profile:focus-visible{outline:2px solid #6aa9ff;outline-offset:3px}
+.topbar .bb2-mini-profile[data-gender="male"]{background:linear-gradient(125deg,#183c43,#22545b);border-color:#4b858b;color:#d5f3f4}
+.topbar .bb2-mini-profile[data-gender="female"]{background:linear-gradient(125deg,#3b294f,#553968);border-color:#9169a8;color:#efd9ff}
+.bb2-mini-profile[aria-current="page"]{box-shadow:0 0 0 1px currentColor}
+.bb2-mini-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.bb2-mini-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;padding-bottom:4px;border-bottom:1px solid currentColor}
+.bb2-mini-label{font-size:11px;opacity:.85}
+.bb2-mini-portrait{width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#10141d55}
+.bb2-mini-portrait img{width:auto;height:auto;max-width:44px;max-height:44px;object-fit:contain;image-rendering:pixelated}
+.bb2-mini-unknown{display:block;width:34px;height:40px;color:#687585}
+.bb2-mini-unknown svg{width:100%;height:100%}
+.bb2-mini-portrait [hidden]{display:none!important}
+.topbar .tabs{flex:0 1 auto}
+.bb2-tracker-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:1 1 auto}
+.bb2-tracker-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.bb2-tracker-filters[hidden]{display:none!important}
+.bb2-tracker-select{background:var(--card,#242933);border:1px solid var(--line,#414b59);color:inherit;border-radius:6px;padding:7px 10px;font:inherit}
+.bb2-tracker-count{color:#a7e8c0;font-size:12px}
+.bb2-trainer-stat{position:relative}
+.bb2-trainer-view{align-self:flex-start;margin-top:6px}
+.bb2-tracker-cell,.bb2-tracker-group-count{display:none!important}
+#trainers.bb2-compact:not([hidden]){display:block!important;overflow-x:hidden;width:100%;scroll-snap-type:none}
+#trainers.bb2-compact[hidden]{display:none!important}
+#trainers.bb2-compact .place{width:100%;max-width:none;min-width:0;box-sizing:border-box;margin-bottom:12px}
+#trainers.bb2-compact .place h2{font-size:20px;padding:10px 14px}
+#trainers.bb2-compact .trainer{margin:5px 8px;box-sizing:border-box}
+#trainers.bb2-compact .trainer > :not(.who){display:none!important}
+#trainers.bb2-compact .who{min-height:44px;flex-wrap:nowrap;gap:8px;padding:4px 10px}
+#trainers.bb2-compact .who .pic{width:36px;height:40px;flex-basis:36px}
+#trainers.bb2-compact .who .pic img{max-width:36px;max-height:40px}
+#trainers.bb2-compact .who .vchips{display:none!important}
+#trainers.bb2-compact .bb2-tracker-cell{display:flex!important;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto;flex-shrink:0;min-width:45px}
+.bb2-tracker-cell input{width:17px;height:17px;accent-color:#498ce3;cursor:pointer}
+.bb2-tracker-cell input:disabled{cursor:default}
+.bb2-tracker-hint{color:#a1b4c6;font-size:11px}
+#trainers.bb2-compact .bb2-tracker-done{border-color:#38684c}
+#trainers.bb2-compact .bb2-tracker-done .who{background:#203029}
+#trainers.bb2-compact .bb2-tracker-done .bb2-tracker-hint{color:#a5e8bc}
+#trainers.bb2-compact .bb2-tracker-status-hidden,#trainers.bb2-compact .bb2-tracker-group-empty{display:none!important}
+#trainers.bb2-compact .bb2-tracker-group-count{display:inline!important;float:right;color:#a7e8c0;font-size:12px;font-weight:600}
+@media(max-width:600px){
+ .topbar .bb2-mini-profile{min-width:125px;max-width:175px;gap:6px;padding:5px 7px}
+ .bb2-mini-name{font-size:12px}.bb2-mini-label{font-size:10px}
+ .bb2-mini-portrait{width:36px;height:36px;flex-basis:36px}
+ .bb2-mini-portrait img{max-width:32px;max-height:32px}
+ .bb2-mini-unknown{width:27px;height:32px}
+ #trainers.bb2-compact .who{flex-wrap:wrap;gap:4px 7px}
+ #trainers.bb2-compact .who .tclass{font-size:10px}
+ #trainers.bb2-compact .bb2-tracker-cell{gap:5px}
+}
+
+
+
+/* V2 fixes: keep top tabs layout, move mini profile to the right */
+.topbar .tabs{flex:1 1 auto;min-width:0}
+.topbar .bb2-mini-profile{
+  order:999;
+  margin-left:12px;
+  flex:0 0 auto;
+  align-self:center;
+}
+@media(max-width:900px){
+  .topbar .bb2-mini-profile{margin-left:8px}
+}
+
+/* V2 fixes: force consistent dark dropdown arrow on hover/focus */
+select,
+select:hover,
+select:focus,
+.topbar select,
+.topbar select:hover,
+.topbar select:focus{
+  -webkit-appearance:none !important;
+  -moz-appearance:none !important;
+  appearance:none !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2393a0b5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;
+  background-position:right 10px center !important;
+  background-size:14px 14px !important;
+  padding-right:30px !important;
+}
+select::-ms-expand{display:none}
+
+/* Keep the trainer search and its view switch on the same row. */
+#search-trainers:not([hidden]){
+ display:grid;
+ grid-template-columns:minmax(0,420px) max-content minmax(0,1fr);
+ align-items:center;
+ gap:8px;
+}
+#search-trainers[hidden]{display:none!important}
+#search-trainers > #search-q-trainers{
+ grid-column:1;grid-row:1;min-width:0;width:100%;box-sizing:border-box;
+}
+#search-trainers > .bb2-tracker-tools{display:contents}
+#search-trainers .bb2-tracker-toggle{
+ grid-column:2;grid-row:1;justify-self:start;white-space:nowrap;
+}
+#search-trainers .bb2-tracker-filters{
+ grid-column:3;grid-row:1;min-width:0;
+}
+#search-trainers > .doc-search-meta{
+ grid-column:1/-1;grid-row:2;margin-top:0;
+}
+#search-trainers > .doc-search-meta[hidden]{display:none!important}
+@media(max-width:850px){
+ #search-trainers:not([hidden]){
+  grid-template-columns:minmax(0,1fr) max-content;
+ }
+ #search-trainers .bb2-tracker-filters{grid-column:1/-1;grid-row:2}
+ #search-trainers > .doc-search-meta{grid-row:3}
+}
+
+/* Boss V3: allies remain in the full team reference, not the progress checklist. */
+#trainers.bb2-compact .bb2-tracker-ally{display:none!important}
+#profile .bb2-trainer-stat>.bb2-trainer-view{margin:0;align-self:auto}
+#profile .bb2-trainer-stat>.pf-icon{grid-column:1;grid-row:1}
+#profile .bb2-trainer-stat>span.pf-muted{grid-column:2;grid-row:1;justify-self:start}
+#profile .bb2-trainer-stat{grid-template-columns:auto minmax(0,1fr);column-gap:8px}
+#profile .bb2-trainer-stat>strong,#profile .bb2-trainer-stat>small{grid-column:1/-1}
+.bb2-tracker-stale{font-size:12px;color:#e5c46d}
+.bb2-tracker-stale[hidden]{display:none!important}
