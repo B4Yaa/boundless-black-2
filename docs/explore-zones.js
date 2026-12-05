@@ -37,6 +37,9 @@ const autoDone=k=>{
  if(k.startsWith('trainer:'))
   return !!window.bb2Profile?.isTrainerDefeated(k);
 
+ if(k.startsWith('item:')||k.startsWith('tm:'))
+  return !!window.bb2Profile?.isItemCollected(k);
+
  return false;
 };
 const done=k=>manualDone(k)||autoDone(k);
@@ -229,9 +232,9 @@ function refresh(){
  for(const [k,inputs] of controls)for(const input of inputs){
   input.checked=done(k);
   input.disabled=autoDone(k)&&!manualDone(k);
-  if(k.startsWith('trainer:')){
+  if(k.startsWith('trainer:')||k.startsWith('item:')||k.startsWith('tm:')){
     const automatic=autoDone(k);
-    const label=BB2_T("Dresseur battu");
+    const label=k.startsWith('trainer:')?BB2_T("Dresseur battu"):k.startsWith('tm:')?BB2_T("CT/CS récupérée"):BB2_T("Objet récupéré");
     const detail=BB2_LANG==='en'
      ?'Confirmed by the imported save'
      :'Confirmé par la sauvegarde importée';

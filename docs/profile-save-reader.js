@@ -37,14 +37,15 @@ function pokemon(v,o){
  const id=d.getUint16(0,true);
  // Gen V shiny test uses the Pokémon's own original trainer ID and PID.
  const shinyXor=d.getUint16(4,true)^d.getUint16(6,true)^(pid>>>16)^(pid&65535);
- return id?{id,form:plain[0x38]>>>3,shiny:shinyXor<8}:null;
+ return id?{id,form:plain[0x38]>>>3,shiny:shinyXor<8,heldItem:d.getUint16(2,true)}:null;
 }
 function readForms(a,v,b,known){
- const present=new Set(),shinySpecies=new Set(),shinyForms=new Set();let boxes=0,party=false,unrecognized=0;
+ const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();let boxes=0,party=false,unrecognized=0;
  const add=o=>{
   const mon=pokemon(v,o);
   if(!mon)return;
   if(!known.has(mon.id)){unrecognized++;return;}
+  if(mon.heldItem>0&&mon.heldItem<1536)heldItems.add(mon.heldItem);
   present.add(mon.id+'-'+mon.form);
   if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.id+'-'+mon.form);}
  };
@@ -63,7 +64,7 @@ function readForms(a,v,b,known){
  // Their location and per-block CRC were verified on the supplied 1.09 save.
  if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
   for(let i=0;i<16;i++)box(0xeaf00+i*0x1000);
- return {present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),boxesRead:boxes,partyRead:party,unrecognized};
+ return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),boxesRead:boxes,partyRead:party,unrecognized};
 }
 
 // BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
@@ -266,7 +267,24 @@ function readTrainerWins(a,v,slot){
   // The seasonal reward selector is already set after the FIRST battle.
   // Never use it as standalone proof of all three victories.
  }
- return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261205-boss12'};
+ // Zone-item evidence, read from the same validated event blocks.
+ // Only the catalog's actual pickup/reward flags are exposed.
+ const itemEventFlags=[],itemEventVars={},extraTmIds=[];
+ for(const id of [1028,1101,1102,1103,1104,1106,1107,1108,1110,1113,1114,1115,1116,1117,1118,1119,1120,1122,1131,1132,1133,1134,1135,1136,1137,1138,1140,1141,1142,1143,1144,1145,1146,1147,1149,1150,1151,1152,1153,1154,1155,1156,1157,1158,1159,1160,1161,1164,1167,1168,1169,1172,1173,1175,1177,1178,1179,1180,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1201,1203,1204,1205,1207,1208,1210,1211,1212,1213,1214,1216,1217,1218,1219,1221,1222,1223,1224,1225,1226,1227,1228,1229,1230,1232,1233,1234,1235,1237,1238,1243,1244,1246,1249,1250,1251,1252,1253,1256,1257,1258,1259,1260,1261,1262,1263,1264,1265,1266,1268,1269,1270,1271,1272,1273,1274,1275,1276,1277,1279,1280,1281,1282,1284,1285,1286,1294,1295,1297,1298,1299,1300,1301,1302,1305,1306,1307,1308,1309,1310,1311,1312,1313,1314,1315,1321,1322,1323,1324,1326,1327,1328,1329,1331,1332,1333,1334,1335,1336,1337,1338,1339,1340,1341,1343,1344,1347,1348,1349,1350,1352,1355,1356,1357,1358,1359,1360,1361,1363,1366,1367,1368,1369,1370,1372,1376,1380,1381,1382,1383,1385,1386,1388,1389,1390,1392,1393,1394,1396,1397,1398,1399,1400,1402,1403,1404,1405,1407,1408,1410,1411,1412,1413,1414,1417,1419,1420,1421,1422,1423,1424,1425,1426,1428,1429,1431,1432,1433,1434,1435,1436,1437,1444,1445,1472,1477,1480,1481,1482,1483,2820,2828,2832,2835,2841,2845,2848,2849,2850,2851,2852,2853,2854,2855,2856,2857,2858,2859,2860,2861,2862,2863,2864,2865,2866,2867,2868,2869,2870,2871,2872,2873,2874,2875,2876,2877,2878,2881,2882,2883,2884,2885,2886,2887,2888,2889,2890,2891,2892,2893,2894,2895,2896,2897,2898,2899,2900,2901,2902,2903,2904,2905,2906,2907,2908,2909,2910,2911,2912,2913,2914,2915,2916,2917,2918,2919,2920,2921,2922,2923,2924,2925,2926,2927,2928,2929,2930,2931,2932,2933,2934,2935,2936,2937,2938,2939,2940,2941,2942,2943,2944,2945,2946,2947,2948,2949,2950,2951,2952,2953,2954,2955,2956,2957,2958,2959,2960,2961,2962,2963,2964,2965,2966,2967,2969,2970,2971,2972,2973,2974,2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3021,3022,3023,3024,3025,3026,3027,3028,3029,3030,3031,12496,12497,12502,12503,12504,12505,12530,12536,12537,12542,12545,12552,12639,12640,12641,12644,12645,12646,12649,12652,12653,12654,12655,12656,12657,12658,12661,12662,12680,12682,12684,12699,12702,12705,12728,12730,12731,12733,12734,12735,12736,12737,12739,12741,12742,12743,12745,12746,12747,12748,12749,12750,12753,12754,12774,12775,12779,12781,14388,14422,14438,14585,14591,14600,16353,16373,16378,16380,16382]){
+  if(id<0xc00&&active!==undefined&&eventBit(active+0x2025e,id))itemEventFlags.push(id);
+  else if(id>=0x3000&&id<0x3400&&ev>=0&&eventBit(ev+8,id-0x3000))itemEventFlags.push(id);
+  else if(id>=0x3400&&id<0x4000&&rg>=0&&eventBit(rg+8,id-0x3400))itemEventFlags.push(id);
+ }
+ for(const id of [20483,20533,20546,20572,20888]){
+  if(id>=0x4000&&id<0x41af&&active!==undefined)itemEventVars[id]=u16(active+0x1ff00+2*(id-0x4000));
+  else if(id>=0x5000&&id<0x5080&&ev>=0)itemEventVars[id]=u16(ev+8+0x80+2*(id-0x5000));
+  else if(id>=0x5100&&id<0x5200&&regional.length===1)itemEventVars[id]=u16(regional[0]+2*(id-0x5100));
+ }
+ // BB2 extended permanent TMs CT96–119: bitmap starting at item ID 1024.
+ const tm=ev>=0?ev+0x188:-1;
+ if(match(tm,'TMHM',0x40))for(let id=1024;id<=1047;id++)
+  if(eventBit(tm+8,id-1024))extraTmIds.push(id);
+ return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261205-boss12',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
 }
 
 // Experimental Shadow Triad tracking, verified on five BB2 FR 1.09 saves.
@@ -323,6 +341,26 @@ function advanceShadowTracker(decoded,old){
  if(!shadowZone(current))chain=0;
  return {identity:identity||null,previous:current||null,sequence:seq,seconds,chain,candidates};
 }
+// Gen V inventory block, same CRC/counter selection as EventWork.
+// The first two pockets are general and key items; the third holds TMs/HMs.
+// Read only positive quantities; do not treat an occupied slot as a pickup flag.
+function readItemBag(a,v){
+ const u16=o=>v.getUint16(o,true);
+ const copies=[0,0x26000].filter(b=>crc(a,b+0x18400,0x9ec)===u16(b+0x18dee));
+ let b=copies[0];
+ for(const x of copies.slice(1))if(((u16(x+0x18dec)-u16(b+0x18dec))<<16>>16)>0)b=x;
+ if(b===undefined)return {itemBagIds:[],tmBagIds:[],itemBagRead:false};
+ const pocket=(start,end)=>{
+  const ids=new Set();
+  for(let o=b+start;o<b+end;o+=4){
+   const id=u16(o),qty=u16(o+2);
+   if(id>0&&id<1536&&qty>0&&qty<=999)ids.add(id);
+  }
+  return [...ids];
+ };
+ return {itemBagIds:pocket(0x18400,0x18a24),tmBagIds:pocket(0x18a24,0x18bd8),itemBagRead:true};
+}
+
 function read(input,known){
  const a=input instanceof Uint8Array?input:new Uint8Array(input);
  if(a.length!==RAW&&(a.length!==RAW+122||ascii(a,a.length-16,16)!==FOOTER))
@@ -350,7 +388,7 @@ function read(input,known){
  if(!slots.length)throw Error('Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1.');
  let slot=slots[0];for(const x of slots.slice(1)){if(((x.sequence-slot.sequence)|0)>0)slot=x;}
  const result={seen:slot.seen,caught:slot.caught,sequence:slot.sequence,slot:slot.offset,trainer:null,trainerId:null,gender:null,money:null,unysBadges:null,unysBadgeMask:null,playTime:null};
- Object.assign(result,readJohto(a,v,slot),readTrainerWins(a,v,slot));
+ Object.assign(result,readJohto(a,v,slot),readTrainerWins(a,v,slot),readItemBag(a,v));
  // Vanilla player block is read only after its local CRC passes.
  const bases=[0,0x26000].filter(b=>crc(a,b+0x19400,0xb0)===u16(b+0x194b2));
  let b=bases[0];for(const x of bases.slice(1)){if(((u16(x+0x194b0)-u16(b+0x194b0))<<16>>16)>0)b=x;}
@@ -384,5 +422,5 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-boss12'};
+root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-items1'};
 })(typeof window==='undefined'?globalThis:window);
