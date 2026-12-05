@@ -167,3 +167,38 @@
 #profile .pf-sync-actions .pf-btn{font-size:12px;padding:6px 10px}
 #profile .pf-sync-actions .pf-btn[hidden]{display:none!important}
 #profile .pf-sync-actions:has(>button:not([hidden])){margin-top:3px}
+
+/* FR : sur grand écran, le profil devient un tableau de bord qui occupe toute la largeur au lieu d'une longue colonne. */
+#profile .pf-panel{align-content:start}
+@media (min-width:980px){
+ #profile .pf-wrap{max-width:1800px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  grid-template-areas:"head head" "card stats" "card overall" "badges badges" "gens forms" "special note"}
+ #profile .pf-heading{grid-area:head}
+ #profile .pf-upload{grid-area:card;align-self:stretch;align-content:center}
+ #profile .pf-upload.pf-has-card{align-content:start}
+ #profile .pf-stats{grid-area:stats}
+ #profile .pf-overall{grid-area:overall}
+ #profile .pf-badge-panel{grid-area:badges}
+ #profile .pf-gens{grid-area:gens}
+ #profile .pf-forms{grid-area:forms}
+ #profile .pf-special{grid-area:special}
+ #profile .pf-note{grid-area:note}
+ #profile :is(.pf-gens,.pf-forms,.pf-special,.pf-note){align-self:stretch}
+ /* La progression globale remplit la hauteur de la carte de Dresseur, avec de gros chiffres. */
+ #profile .pf-overall{align-self:stretch;align-content:center;gap:10px}
+ #profile .pf-overall .pf-overall-number{font-size:clamp(24px,2.2vw,34px);font-variant-numeric:tabular-nums}
+ #profile .pf-overall .pf-meter{height:12px}
+ #profile .pf-tc-field dd{font-size:clamp(16px,1.8vw,23px)}   /* carte plus étroite en deux colonnes : les chiffres restent sur une ligne */
+ /* Tuiles de statistiques plus basses : l'icône à côté de l'intitulé. */
+ #profile .pf-stat{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;padding:13px 16px}
+ #profile .pf-stat>:not(.pf-icon,span.pf-muted,.pf-btn){grid-column:1/-1}
+ #profile .pf-stat>span.pf-muted{padding-right:44px}
+}
+@media (min-width:1500px){   /* en dessous, la carte de Dresseur serait trop étroite pour ses chiffres */
+ #profile .pf-wrap{grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr));
+  grid-template-areas:"head head head" "card stats stats" "card overall overall" "badges badges badges" "gens forms special" "gens forms note"}
+ #profile .pf-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ /* Unys et Johto côte à côte. */
+ #profile .pf-badge-panel{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+ #profile .pf-badge-panel>:not(.pf-badge-region){grid-column:1/-1}
+}
