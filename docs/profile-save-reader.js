@@ -202,7 +202,7 @@ function readTrainerWins(a,v,slot){
   }
  }
  const eventBit=(offset,index)=>!!(a[offset+(index>>>3)]&(1<<(index&7)));
- for(const id of [210, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310]){
+ for(const id of [210, 307, 308, 309, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310]){
   if(id<0xc00&&active!==undefined)trainerEventFlags[id]=eventBit(active+0x2025e,id);
   else if(id>=0x3000&&id<0x3400&&ev>=0)trainerEventFlags[id]=eventBit(ev+8,id-0x3000);
   else if(id>=0x3400&&id<0x4000&&rg>=0)trainerEventFlags[id]=eventBit(rg+8,id-0x3400);
@@ -266,7 +266,7 @@ function readTrainerWins(a,v,slot){
   // The seasonal reward selector is already set after the FIRST battle.
   // Never use it as standalone proof of all three victories.
  }
- return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261205-boss10'};
+ return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261205-boss12'};
 }
 
 // Experimental Shadow Triad tracking, verified on five BB2 FR 1.09 saves.
@@ -384,5 +384,5 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-boss10'};
+root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-boss12'};
 })(typeof window==='undefined'?globalThis:window);
