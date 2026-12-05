@@ -28,7 +28,15 @@ function save(){
  if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':BB2_T("Stockage indisponible : la progression reste disponible uniquement pendant cette visite.");}
 }
 const manualDone=k=>progress[k]===true;
-const autoDone=k=>k.startsWith('wild:')&&!!window.bb2Profile?.isWildCaught(zoneDex.get(k));
+const autoDone=k=>{
+ if(k.startsWith('wild:'))
+  return !!window.bb2Profile?.isWildCaught(zoneDex.get(k));
+
+ if(k.startsWith('trainer:'))
+  return !!window.bb2Profile?.isTrainerDefeated(k);
+
+ return false;
+};
 const done=k=>manualDone(k)||autoDone(k);
 function wildKey(d,row){
  const n=row.querySelector('.name');
@@ -46,6 +54,17 @@ routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=
 for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.dataset.bb2Fr||legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
 window.bb2ExploreProgress={
  getStats:()=>({complete:keySets.filter(ks=>ks.length&&ks.every(done)).length,total:keySets.length}),
+ getTrainerStats:()=>{
+  const keys=[...new Set(data.flatMap(d=>
+   d.trainers.filter(t=>!t.optional).map(t=>t.key)
+  ))];
+
+  return {
+   complete:keys.filter(done).length,
+   automatic:keys.filter(autoDone).length,
+   total:keys.length
+  };
+ },
  getCaptured:()=>[...new Set([...zoneDex].filter(([key])=>manualDone(key)).map(([,k])=>k))],
  // FR : utilisés par l'onglet Carte (carte.js).
  zone:i=>({done:keySets[i].filter(done).length,total:keySets[i].length}),
@@ -197,7 +216,24 @@ function refresh(){
  for(const [k,inputs] of controls)for(const input of inputs){
   input.checked=done(k);
   input.disabled=autoDone(k)&&!manualDone(k);
-  input.title=input.disabled?BB2_T("Capturé dans le Pokédex"):(autoDone(k)?BB2_T("Capture également confirmée dans le Pokédex"):'');
+  if(k.startsWith('trainer:')){
+    const automatic=autoDone(k);
+    const label=BB2_T("Dresseur battu");
+    const detail=BB2_LANG==='en'
+     ?'Confirmed by the imported save'
+     :'Confirmé par la sauvegarde importée';
+
+    input.title=automatic?detail:'';
+    input.setAttribute('aria-label',
+     automatic?label+' — '+detail:label);
+
+    if(input.nextElementSibling){
+     input.nextElementSibling.textContent=
+      label+(automatic?' · Auto':'');
+    }
+   }else{
+    input.title=input.disabled?BB2_T("Capturé dans le Pokédex"):(autoDone(k)?BB2_T("Capture également confirmée dans le Pokédex"):'');
+   }
  }
  for(const u of units){
   const k=zoneDex.get(u.key);
@@ -286,5 +322,6 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{if(active!==null&&e.key==='Escape'){e.preventDefault();close(true);}});
 window.addEventListener('bb2-profile-progress',()=>{refreshLaunchers();refresh();});
+ window.dispatchEvent(new Event('bb2-zone-progress'));
 window.addEventListener('storage',e=>{if(e.key===STORAGE){try{progress=JSON.parse(e.newValue||'{}')||{};}catch{}refreshLaunchers();refresh();window.dispatchEvent(new Event('bb2-zone-progress'));}});
 })();
