@@ -91,6 +91,70 @@ function readJohto(a,v,slot){
  return {johtoBadgeMask:null,johtoBadges:null};
 }
 
+/* Trainer victories — BB2 FR 1.09.
+   Read-only, independent from manually tracked progression. */
+function readTrainerWins(a,v,slot){
+ const u16=o=>v.getUint16(o,true);
+ const wins=(offset,length,delta)=>{
+  const result=[];
+  for(let id=1;id<=1271;id++){
+   const flag=id+delta;
+   const index=flag>>>3;
+   if(index>=length)continue;
+   if(a[offset+index]&(1<<(flag&7)))result.push(id);
+  }
+  return result;
+ };
+
+ // Select the latest valid standard EventWork block.
+ // The local CRC covers the payload, not the save counter.
+ const standard=[0,0x26000].filter(b=>
+  crc(a,b+0x1ff00,0x4e0)===u16(b+0x203e2)
+ );
+
+ let active=standard[0];
+
+ for(const b of standard.slice(1)){
+  if(((u16(b+0x203e0)-u16(active+0x203e0))<<16>>16)>0)
+   active=b;
+ }
+
+ let trainerWinsUnys=null;
+
+ if(active!==undefined){
+  trainerWinsUnys=wins(active+0x2025e,0x180,1520);
+ }
+
+ // Regional data must belong to the same active extension
+ // already selected by the existing extended Pokedex reader.
+ const start=slot.offset+0x80;
+ const end=start+slot.length;
+
+ const match=(o,tag,size)=>
+  o>=start&&o+8+size<=end&&
+  ascii(a,o,4)===tag&&
+  u16(o+4)===1&&u16(o+6)===size;
+
+ const regional=[];
+
+ for(let p=start;p+0x248<=end;p++){
+  if(a[p]!==0x52)continue;
+
+  if(match(p,'RGNV',0x240)&&
+     match(p-0x188,'RGNF',0x180)&&
+     match(p-0x188-0x48,'TMHM',0x40)&&
+     match(p-0x188-0x48-0x188,'EVNT',0x180)){
+   regional.push(p+8);
+  }
+ }
+
+ const trainerWinsJohto=regional.length===1
+  ?wins(regional[0],0x240,3096)
+  :null;
+
+ return {trainerWinsUnys,trainerWinsJohto};
+}
+
 function read(input,known){
  const a=input instanceof Uint8Array?input:new Uint8Array(input);
  if(a.length!==RAW&&(a.length!==RAW+122||ascii(a,a.length-16,16)!==FOOTER))
@@ -118,7 +182,7 @@ function read(input,known){
  if(!slots.length)throw Error('Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1.');
  let slot=slots[0];for(const x of slots.slice(1)){if(((x.sequence-slot.sequence)|0)>0)slot=x;}
  const result={seen:slot.seen,caught:slot.caught,sequence:slot.sequence,slot:slot.offset,trainer:null,trainerId:null,gender:null,money:null,unysBadges:null,unysBadgeMask:null,playTime:null};
- Object.assign(result,readJohto(a,v,slot));
+ Object.assign(result,readJohto(a,v,slot),readTrainerWins(a,v,slot));
  // Vanilla player block is read only after its local CRC passes.
  const bases=[0,0x26000].filter(b=>crc(a,b+0x19400,0xb0)===u16(b+0x194b2));
  let b=bases[0];for(const x of bases.slice(1)){if(((u16(x+0x194b0)-u16(b+0x194b0))<<16>>16)>0)b=x;}
@@ -139,5 +203,5 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,version:'20261205-sync2'};
+root.BB2SaveReader={read,version:'20261205-trainers1'};
 })(typeof window==='undefined'?globalThis:window);
