@@ -201,7 +201,7 @@ function isTrainerDefeated(key){
  return Array.isArray(ids)&&ids.includes(entry.id);
 }
 
-window.bb2Profile={isTrainerDefeated,matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)};
+window.bb2Profile={getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)};
 function openShiny(){
  filter='owned';generation='all';formFilter='all';shinyFilter=true;q.value='';
  document.querySelector('[data-tab="dex"]').click();
@@ -275,7 +275,14 @@ for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['see
   const view=button(BB2_T("Voir"),'pf-btn pf-forms-view');view.setAttribute('aria-label',BB2_T("Voir toutes les formes alternatives capturées dans le Pokédex"));
   view.addEventListener('click',()=>openForm('alternatives',true));card.append(view);
  }
- statGrid.append(card);stats[id]={n,sub};
+   if(id==='trainers'){
+   card.classList.add('bb2-trainer-stat');
+   const view=button(BB2_T("Voir"),'pf-btn bb2-trainer-view');
+   view.setAttribute('aria-label',BB2_LANG==='en'?'View trainer progress':'Voir la progression des dresseurs');
+   view.addEventListener('click',()=>window.bb2CompactTrainers?.open());
+   card.append(view);
+  }
+  statGrid.append(card);stats[id]={n,sub};
 }
 root.append(statGrid);
 const badgeDefs={

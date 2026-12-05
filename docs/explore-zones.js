@@ -52,7 +52,14 @@ routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=
  if(k)zoneDex.set(wildKey(data[i],row),k);
 }));
 for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.dataset.bb2Fr||legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
+const trackedTrainerKeys=new Set(data.flatMap(d=>d.trainers.filter(t=>!t.optional).map(t=>t.key)));
 window.bb2ExploreProgress={
+ getTrainerState:key=>trackedTrainerKeys.has(key)?{done:done(key),automatic:autoDone(key),manual:manualDone(key)}:null,
+ setTrainerManual:(key,value)=>{
+  if(!trackedTrainerKeys.has(key))return false;
+  if(value)progress[key]=true;else delete progress[key];
+  save();refresh();refreshLaunchers();return true;
+ },
  getStats:()=>({complete:keySets.filter(ks=>ks.length&&ks.every(done)).length,total:keySets.length}),
  getTrainerStats:()=>{
   const keys=[...new Set(data.flatMap(d=>
@@ -99,6 +106,8 @@ function cleanClone(source){
   n.removeAttribute('data-doc-search-hidden');n.removeAttribute('data-obtain-route');
   if(n.id)n.removeAttribute('id');
  }
+  c.querySelectorAll('.bb2-tracker-cell').forEach(n=>n.remove());
+ c.classList.remove('bb2-tracker-done','bb2-tracker-status-hidden');
  c.hidden=false;c.removeAttribute('data-phase');
  return c;
 }
