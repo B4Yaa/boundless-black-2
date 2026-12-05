@@ -68,6 +68,7 @@ window.bb2ExploreProgress={
  getCaptured:()=>[...new Set([...zoneDex].filter(([key])=>manualDone(key)).map(([,k])=>k))],
  // FR : utilisés par l'onglet Carte (carte.js).
  zone:i=>({done:keySets[i].filter(done).length,total:keySets[i].length}),
+ isDone:k=>done(k),
  open:i=>open(i,launchers[i])
 };
 const launchers=[];

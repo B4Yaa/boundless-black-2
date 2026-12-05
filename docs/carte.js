@@ -8,7 +8,7 @@ const EN=window.BB2_LANG==='en';
 const DICT={'Carte':'Map','Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT':'Search a place, Pokémon, Trainer, item or TM',
  'Recherche sur la carte':'Map search','Voir la zone':'View the area','← Retour à la carte':'← Back to the map','Secteur':'Sector',
  'Après la Ligue':'After the League','Pas de Pokémon sauvages ni de fiche pour ce lieu.':'No wild Pokémon or area sheet for this place.',
- 'Dresseur':'Trainer','Dresseurs':'Trainers','objet':'item','objets':'items','CT':'TM','Lieu':'Place','Objet':'Item',
+ 'Dresseur':'Trainer','Dresseurs':'Trainers','Dresseurs battus':'Trainers defeated','objet':'item','objets':'items','CT':'TM','Lieu':'Place','Objet':'Item',
  'Zone terminée':'Area complete','Zone commencée':'Area started','Ville visitée':'Town visited','Hors carte':'Off the map','Aucun résultat.':'No result.',
  'lieu':'place','lieux':'places','Johto · carte à venir':'Johto · map coming soon','objectifs':'objectives','secteurs terminés':'sectors complete',
  'Survolez un lieu pour voir ce qu’on y trouve, cliquez pour ouvrir sa fiche. Sur téléphone : touchez une fois pour l’aperçu.':
@@ -132,6 +132,9 @@ function fill(p){
   if(seen.size>12)row.append(el('span','cx-more','+'+(seen.size-12)));tip.append(row);}
  const count=c=>new Set(p.zi.flatMap(i=>data[i][c].map(x=>x.key))).size;
  const parts=[[count('trainers'),T('Dresseur'),T('Dresseurs')],[count('items'),T('objet'),T('objets')],[count('tms'),T('CT'),EN?'TMs':'CT']].filter(x=>x[0]).map(x=>pl(...x));
+ // Dresseurs battus : cochés à la main ou lus dans la sauvegarde importée (explore-zones.js).
+ const tk=[...new Set(p.zi.flatMap(i=>data[i].trainers.map(x=>x.key)))],beaten=tk.filter(k=>api.isDone?.(k)).length;
+ if(beaten&&parts.length&&count('trainers'))parts[0]=beaten+' / '+tk.length+' '+T('Dresseurs battus');
  if(parts.length)tip.append(el('p','cx-counts',parts.join(' · ')));
  const s=stats(p),bar=el('div','cx-bar'),fillbar=el('i');fillbar.style.width=Math.round(s.ratio*100)+'%';bar.append(fillbar);
  bar.dataset.state=s.complete?'done':s.started?'started':'';
