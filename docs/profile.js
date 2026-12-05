@@ -3,7 +3,7 @@
 'use strict';
 const data=JSON.parse(document.getElementById('dexdata').textContent).mons;
 const byKey=new Map(data.map(m=>[m.k,m]));
-const byName=new Map(data.map(m=>[m.n.normalize('NFC').toLowerCase(),m.k]));
+const byName=new Map(data.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[n.normalize('NFC').toLowerCase(),m.k])));
 const sid=k=>Number(k.split('-')[0]);
 const bases=data.filter(m=>m.k.endsWith('-0'));
 const known=new Set(bases.map(m=>sid(m.k)));
@@ -12,13 +12,14 @@ const KEY='bb2-fr-profile-v1';
 // Shiny assets have the same native dimensions as the existing dex sprites.
 const shinyAssetKeys=new Set(["1-0","10-0","100-0","100-1","1000-0","1001-0","1002-0","1003-0","1003-1","1004-0","1004-1","1005-0","1005-1","1006-0","1007-0","1008-0","1008-1","1008-2","1008-3","1008-4","1009-0","101-0","101-1","1010-0","1011-0","1011-1","1012-0","1013-0","1014-0","1015-0","1016-0","1017-0","1018-0","1019-0","102-0","1020-0","1021-0","1022-0","1023-0","1024-0","1025-0","1026-0","1027-0","1028-0","1029-0","103-0","103-1","1030-0","1030-1","1031-0","1032-0","1033-0","1034-0","1035-0","1036-0","1037-0","1038-0","1039-0","104-0","1040-0","1041-0","1042-0","1043-0","1044-0","1045-0","1046-0","1046-1","1047-0","1048-0","1048-1","1048-2","1049-0","105-0","105-1","1050-0","1051-0","1051-1","1051-2","1051-3","1052-0","1053-0","1054-0","1054-1","1054-2","1054-3","1055-0","1056-0","1057-0","1058-0","1059-0","106-0","1060-0","1061-0","1062-0","1063-0","1064-0","1065-0","1065-1","1066-0","1067-0","1068-0","1069-0","107-0","1070-0","1071-0","1072-0","1073-0","1074-0","1075-0","1076-0","1077-0","1078-0","1079-0","108-0","1080-0","1081-0","1082-0","1083-0","1084-0","1084-1","1084-2","1085-0","109-0","11-0","110-0","110-1","111-0","112-0","113-0","114-0","115-0","115-1","116-0","117-0","118-0","119-0","12-0","12-1","120-0","121-0","122-0","122-1","123-0","124-0","125-0","126-0","127-0","127-1","128-0","128-1","128-2","128-3","129-0","13-0","130-0","130-1","131-0","131-1","132-0","133-0","133-1","134-0","135-0","136-0","137-0","138-0","139-0","14-0","140-0","141-0","142-0","142-1","143-0","143-1","144-0","144-1","145-0","145-1","146-0","146-1","147-0","148-0","149-0","15-0","15-1","150-0","150-1","150-2","151-0","152-0","153-0","154-0","155-0","156-0","157-0","157-1","158-0","159-0","16-0","160-0","161-0","162-0","163-0","164-0","165-0","166-0","167-0","168-0","169-0","17-0","170-0","171-0","172-0","173-0","174-0","175-0","176-0","177-0","178-0","179-0","18-0","18-1","180-0","181-0","181-1","182-0","183-0","184-0","185-0","186-0","187-0","188-0","189-0","19-0","19-1","190-0","191-0","192-0","193-0","194-0","194-1","195-0","196-0","197-0","198-0","199-0","199-1","2-0","20-0","20-1","200-0","201-0","202-0","203-0","204-0","205-0","206-0","207-0","208-0","208-1","209-0","21-0","210-0","211-0","211-1","212-0","212-1","213-0","214-0","214-1","215-0","215-1","216-0","217-0","218-0","219-0","22-0","220-0","221-0","222-0","222-1","223-0","224-0","225-0","226-0","227-0","228-0","229-0","229-1","23-0","230-0","231-0","232-0","233-0","234-0","235-0","236-0","237-0","238-0","239-0","24-0","240-0","241-0","242-0","243-0","244-0","245-0","246-0","247-0","248-0","248-1","249-0","25-0","25-1","25-10","25-11","25-12","25-13","25-14","25-15","25-2","25-3","25-4","25-5","25-6","25-7","25-8","25-9","250-0","251-0","252-0","253-0","254-0","254-1","255-0","256-0","257-0","257-1","258-0","259-0","26-0","26-1","260-0","260-1","261-0","262-0","263-0","263-1","264-0","264-1","265-0","266-0","267-0","268-0","269-0","27-0","27-1","270-0","271-0","272-0","273-0","274-0","275-0","276-0","277-0","278-0","279-0","28-0","28-1","280-0","281-0","282-0","282-1","283-0","284-0","285-0","286-0","287-0","288-0","289-0","29-0","290-0","291-0","292-0","293-0","294-0","295-0","296-0","297-0","298-0","299-0","3-0","3-1","3-2","30-0","300-0","301-0","302-0","302-1","303-0","303-1","304-0","305-0","306-0","306-1","307-0","308-0","308-1","309-0","31-0","310-0","310-1","311-0","312-0","313-0","314-0","315-0","316-0","317-0","318-0","319-0","319-1","32-0","320-0","321-0","322-0","323-0","323-1","324-0","325-0","326-0","327-0","328-0","329-0","33-0","330-0","331-0","332-0","333-0","334-0","334-1","335-0","336-0","337-0","338-0","339-0","34-0","340-0","341-0","342-0","343-0","344-0","345-0","346-0","347-0","348-0","349-0","35-0","350-0","351-0","351-1","351-2","351-3","352-0","353-0","354-0","354-1","355-0","356-0","357-0","358-0","359-0","359-1","36-0","360-0","361-0","362-0","362-1","363-0","364-0","365-0","366-0","367-0","368-0","369-0","37-0","37-1","370-0","371-0","372-0","373-0","373-1","374-0","375-0","376-0","376-1","377-0","378-0","379-0","38-0","38-1","380-0","380-1","381-0","381-1","382-0","382-1","383-0","383-1","384-0","384-1","385-0","386-0","386-1","386-2","386-3","387-0","388-0","389-0","39-0","390-0","391-0","392-0","393-0","394-0","395-0","396-0","397-0","398-0","399-0","4-0","40-0","400-0","401-0","402-0","403-0","404-0","405-0","406-0","407-0","408-0","409-0","41-0","410-0","411-0","412-0","413-0","413-1","413-2","414-0","415-0","416-0","417-0","418-0","419-0","42-0","420-0","421-0","422-0","423-0","424-0","425-0","426-0","427-0","428-0","428-1","429-0","43-0","430-0","431-0","432-0","433-0","434-0","435-0","436-0","437-0","438-0","439-0","44-0","440-0","441-0","442-0","443-0","444-0","445-0","445-1","446-0","447-0","448-0","448-1","449-0","45-0","450-0","451-0","452-0","453-0","454-0","455-0","456-0","457-0","458-0","459-0","46-0","460-0","460-1","461-0","462-0","463-0","464-0","465-0","466-0","467-0","468-0","469-0","47-0","470-0","471-0","472-0","473-0","474-0","475-0","475-1","476-0","477-0","478-0","479-0","479-1","479-2","479-3","479-4","479-5","48-0","480-0","481-0","482-0","483-0","483-1","484-0","484-1","485-0","486-0","487-0","487-1","488-0","489-0","49-0","490-0","491-0","492-0","492-1","493-0","493-17","494-0","495-0","496-0","497-0","498-0","499-0","5-0","50-0","50-1","500-0","501-0","502-0","503-0","503-1","504-0","505-0","506-0","507-0","508-0","509-0","51-0","51-1","510-0","511-0","512-0","513-0","514-0","515-0","516-0","517-0","518-0","519-0","52-0","52-1","52-2","52-3","520-0","521-0","522-0","523-0","524-0","525-0","526-0","527-0","528-0","529-0","53-0","53-1","530-0","531-0","531-1","532-0","533-0","534-0","535-0","536-0","537-0","538-0","539-0","54-0","540-0","541-0","542-0","543-0","544-0","545-0","546-0","547-0","548-0","549-0","549-1","55-0","550-0","550-1","550-2","551-0","552-0","553-0","554-0","554-1","555-0","555-1","555-2","555-3","556-0","557-0","558-0","559-0","56-0","560-0","561-0","562-0","562-1","563-0","564-0","565-0","566-0","567-0","568-0","569-0","569-1","57-0","570-0","570-1","571-0","571-1","572-0","573-0","574-0","575-0","576-0","577-0","578-0","579-0","58-0","58-1","580-0","581-0","582-0","583-0","584-0","585-0","586-0","587-0","588-0","589-0","59-0","59-1","590-0","591-0","592-0","593-0","594-0","595-0","596-0","597-0","598-0","599-0","6-0","6-1","6-2","6-3","60-0","600-0","601-0","602-0","603-0","604-0","605-0","606-0","607-0","608-0","609-0","61-0","610-0","611-0","612-0","613-0","614-0","615-0","616-0","617-0","618-0","618-1","619-0","62-0","620-0","621-0","622-0","623-0","624-0","625-0","626-0","627-0","628-0","628-1","629-0","63-0","630-0","631-0","632-0","633-0","634-0","635-0","636-0","637-0","638-0","639-0","64-0","640-0","641-0","641-1","642-0","642-1","643-0","644-0","645-0","645-1","646-0","646-1","646-2","647-0","648-0","648-1","649-0","65-0","65-1","66-0","67-0","68-0","68-1","69-0","7-0","70-0","71-0","710-0","711-0","712-0","712-3","713-0","714-0","715-0","716-0","717-0","717-5","718-0","719-0","72-0","720-0","721-0","722-0","723-0","723-1","724-0","724-1","724-2","725-0","726-0","727-0","728-0","729-0","73-0","730-0","731-0","732-0","733-0","734-0","735-0","736-0","737-0","738-0","739-0","74-0","74-1","740-0","741-0","742-0","743-0","744-0","744-1","745-0","746-0","747-0","748-0","749-0","75-0","75-1","750-0","751-0","752-0","753-0","754-0","755-0","756-0","757-0","757-1","758-0","759-0","76-0","76-1","760-0","761-0","761-1","762-0","763-0","764-0","765-0","766-0","767-0","768-0","769-0","77-0","77-1","770-0","771-0","772-0","773-0","774-0","775-0","776-0","777-0","778-0","779-0","78-0","78-1","780-0","781-0","782-0","783-0","784-0","785-0","786-0","786-1","787-0","788-0","789-0","79-0","79-1","790-0","791-0","792-0","793-0","794-0","795-0","795-1","796-0","797-0","798-0","799-0","8-0","80-0","80-1","80-2","800-0","801-0","802-0","803-0","804-0","805-0","806-0","807-0","808-0","809-0","81-0","810-0","811-0","812-0","813-0","814-0","815-0","816-0","817-0","818-0","819-0","82-0","820-0","821-0","822-0","823-0","824-0","825-0","826-0","827-0","828-0","828-1","829-0","83-0","83-1","830-0","830-1","830-2","831-0","832-0","833-0","834-0","835-0","836-0","837-0","838-0","839-0","84-0","840-0","841-0","842-0","842-1","843-0","844-0","845-0","846-0","846-1","847-0","848-0","849-0","85-0","850-0","851-0","852-0","852-1","853-0","854-0","855-0","856-0","856-1","857-0","858-0","859-0","86-0","860-0","861-0","862-0","863-0","864-0","865-0","865-1","865-2","866-0","867-0","868-0","868-1","869-0","87-0","870-0","871-0","872-0","873-0","873-1","874-0","875-0","875-1","876-0","876-1","877-0","877-1","878-0","879-0","88-0","88-1","880-0","881-0","882-0","883-0","884-0","885-0","886-0","887-0","888-0","889-0","889-1","89-0","89-1","890-0","890-1","891-0","892-0","893-0","894-0","895-0","896-0","897-0","898-0","899-0","9-0","9-1","9-2","90-0","900-0","901-0","902-0","903-0","903-1","904-0","905-0","906-0","907-0","908-0","909-0","91-0","910-0","911-0","912-0","912-1","913-0","914-0","914-1","915-0","916-0","917-0","918-0","919-0","92-0","920-0","921-0","921-1","922-0","923-0","924-0","925-0","926-0","927-0","928-0","929-0","929-1","929-2","929-3","93-0","930-0","930-1","930-2","930-3","931-0","932-0","932-1","933-0","934-0","935-0","936-0","937-0","938-0","938-1","939-0","939-1","94-0","94-1","94-2","940-0","941-0","941-1","941-2","941-5","942-0","943-0","944-0","945-0","945-1","946-0","947-0","948-0","949-0","95-0","950-0","951-0","951-1","952-0","953-0","954-0","955-0","956-0","957-0","958-0","959-0","96-0","960-0","961-0","962-0","962-2","962-3","963-0","964-0","965-0","966-0","967-0","967-1","968-0","969-0","97-0","970-0","970-1","970-10","970-11","970-12","970-13","970-14","970-15","970-16","970-17","970-2","970-3","970-4","970-5","970-6","970-7","970-8","970-9","971-0","972-0","973-0","974-0","975-0","975-1","976-0","977-0","978-0","979-0","98-0","980-0","981-0","982-0","983-0","984-0","985-0","986-0","987-0","987-1","988-0","989-0","99-0","99-1","990-0","990-1","991-0","992-0","993-0","994-0","995-0","996-0","997-0","998-0","999-0"]);
 const empty=()=>({version:2,imported:null,manual:{},legacySpecies:{},badgeProfiles:{}});
-const formLabels={base:'Formes classiques',alola:'Formes d’Alola',galar:'Formes de Galar',hisui:'Formes de Hisui',paldea:'Formes de Paldea',mega:'Méga-Évolutions',gigamax:'Gigamax',other:'Autres formes'};
+const formLabels={base:BB2_T("Formes classiques"),alola:BB2_T("Formes d’Alola"),galar:BB2_T("Formes de Galar"),hisui:BB2_T("Formes de Hisui"),paldea:BB2_T("Formes de Paldea"),mega:BB2_T("Méga-Évolutions"),gigamax:BB2_T("Gigamax"),other:BB2_T("Autres formes")};
 const formKind=m=>{
+ const formName=m.frName||m.n;
  if(m.k.endsWith('-0'))return 'base';
- if(/^Méga[- ]/i.test(m.n))return 'mega';
- if(/Gigamax/i.test(m.n))return 'gigamax';
- if(!/Casquette/i.test(m.n)){
-  for(const [k,pattern] of [['alola',/d['’]Alola(?:$|[ (])/i],['galar',/de Galar(?:$|[ (])/i],['hisui',/de Hisui(?:$|[ (])/i],['paldea',/de Paldea(?:$|[ (])/i]])if(pattern.test(m.n))return k;
+ if(/^Méga[- ]/i.test(formName))return 'mega';
+ if(/Gigamax/i.test(formName))return 'gigamax';
+ if(!/Casquette/i.test(formName)){
+  for(const [k,pattern] of [['alola',/d['’]Alola(?:$|[ (])/i],['galar',/de Galar(?:$|[ (])/i],['hisui',/de Hisui(?:$|[ (])/i],['paldea',/de Paldea(?:$|[ (])/i]])if(pattern.test(formName))return k;
  }
  return 'other';
 };
@@ -82,17 +83,17 @@ function build(){
 function owned(k){return exactOwned.has(k);}
 function status(k){
  if(!byKey.has(k))return '';
- if(owned(k))return 'Déjà obtenu';
- if(speciesOwned.has(sid(k)))return 'Espèce obtenue · forme non confirmée';
+ if(owned(k))return BB2_T("Déjà obtenu");
+ if(speciesOwned.has(sid(k)))return BB2_T("Espèce obtenue · forme non confirmée");
  return '';
 }
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
 const button=(txt,cls='pf-btn')=>{const b=el('button',cls,txt);b.type='button';return b;};
-const fmt=n=>n.toLocaleString('fr-FR');
+const fmt=n=>n.toLocaleString(BB2_LANG==='en'?'en-GB':'fr-FR');
 const gen=id=>[151,251,386,493,649,721,809,905,1025].findIndex(x=>id<=x)+1;
 const specials={legendaire:new Set(),fabuleux:new Set(),paradoxe:new Set(),ultra:new Set()};
 document.querySelectorAll('#legendaries .legend').forEach(a=>{
- const k=byName.get(a.querySelector('.lname')?.textContent.trim().normalize('NFC').toLowerCase());
+ const k=byName.get((a.querySelector('.lname')?.dataset.bb2Fr||a.querySelector('.lname')?.textContent||'').trim().normalize('NFC').toLowerCase());
  if(k)for(const kind of (a.dataset.legendKind||'').split(' '))specials[kind]?.add(sid(k));
 });
 const allSpecials=new Set(Object.values(specials).flatMap(ids=>[...ids]));
@@ -109,32 +110,32 @@ function matches(r){
  (filter==='all'||(filter==='owned'&&captured)||(filter==='missing'&&!captured)||(filter==='seen'&&speciesSeen.has(sid(k))&&(!multi.has(sid(k))||owned(k)||confirmedKeys.has(k)||zoneKeys.has(k))));
 }
 const bar=el('div','pf-dex-tools'),line=el('div','pf-dex-line');
-const count=el('strong','pf-dex-count'),meter=el('progress','pf-meter');meter.max=bases.length;meter.setAttribute('aria-label','Progression du Pokédex national');
+const count=el('strong','pf-dex-count'),meter=el('progress','pf-meter');meter.max=bases.length;meter.setAttribute('aria-label',BB2_T("Progression du Pokédex national"));
 line.append(count,meter);
 const filters=el('div','pf-dex-filters');
 const buttons=new Map();
-for(const [k,l] of [['all','Tous'],['owned','Capturés'],['missing','Non capturés'],['seen','Espèces vues']]){
+for(const [k,l] of [['all',BB2_T("Tous")],['owned',BB2_T("Capturés")],['missing',BB2_T("Non capturés")],['seen',BB2_T("Espèces vues")]]){
  const b=button(l);b.addEventListener('click',()=>{filter=k;applyFilter();});buttons.set(k,b);filters.append(b);
 }
 const shinyButton=button('★ Shiny','pf-btn pf-shiny-filter');
 shinyButton.setAttribute('aria-pressed','false');
 shinyButton.addEventListener('click',()=>{shinyFilter=!shinyFilter;applyFilter();});
 filters.append(shinyButton);
-const genLabel=el('label','pf-gen-label','Génération');
+const genLabel=el('label','pf-gen-label',BB2_T("Génération"));
 const genSelect=el('select');genSelect.id='pf-dex-generation';genLabel.htmlFor=genSelect.id;
-for(const [v,l] of [['all','Toutes'],...Array.from({length:9},(_,i)=>[String(i+1),'Génération '+(i+1)])]){
+for(const [v,l] of [['all',BB2_T("Toutes")],...Array.from({length:9},(_,i)=>[String(i+1),BB2_T("Génération ")+(i+1)])]){
  const opt=el('option','',l);opt.value=v;genSelect.append(opt);
 }
 genSelect.addEventListener('change',()=>{generation=genSelect.value;applyFilter();});
 const genControl=el('div','pf-gen-control');genControl.append(genLabel,genSelect);filters.append(genControl);
-const formLabel=el('label','pf-gen-label','Forme'),formSelect=el('select');formSelect.id='pf-dex-form';formLabel.htmlFor=formSelect.id;
-for(const [v,l] of [['all','Toutes'],['alternatives','Toutes les formes alternatives'],...Object.entries(formLabels)]){
+const formLabel=el('label','pf-gen-label',BB2_T("Forme")),formSelect=el('select');formSelect.id='pf-dex-form';formLabel.htmlFor=formSelect.id;
+for(const [v,l] of [['all',BB2_T("Toutes")],['alternatives',BB2_T("Toutes les formes alternatives")],...Object.entries(formLabels)]){
  const opt=el('option','',l);opt.value=v;formSelect.append(opt);
 }
 formSelect.addEventListener('change',()=>{formFilter=formSelect.value;applyFilter();});
 const formControl=el('div','pf-gen-control');formControl.append(formLabel,formSelect);filters.append(formControl);
 const formCount=el('p','pf-muted');
-bar.append(line,filters,formCount);formCount.title='Une case par forme précise. Seules les formes identifiées sont confirmées.';
+bar.append(line,filters,formCount);formCount.title=BB2_T("Une case par forme précise. Seules les formes identifiées sont confirmées.");
 const shinyEmpty=el('div','pf-shiny-empty');shinyEmpty.hidden=true;
 shinyEmpty.setAttribute('role','status');shinyEmpty.setAttribute('aria-live','polite');
 const shinyEmptyTitle=el('strong'),shinyEmptyText=el('p','pf-muted');
@@ -142,13 +143,13 @@ shinyEmpty.append(el('span','pf-shiny-empty-icon','✦'),shinyEmptyTitle,shinyEm
 const shinyResults=el('p','pf-shiny-results');shinyResults.hidden=true;shinyResults.setAttribute('role','status');
 bar.append(shinyResults,shinyEmpty);
 dex.querySelector('.dexbar').append(bar);
-const th=el('th','pf-dex-col','Obtenu');table.tHead.rows[0].append(th);
+const th=el('th','pf-dex-col',BB2_T("Obtenu"));table.tHead.rows[0].append(th);
 for(const r of rows){
  const k=r.dataset.k,m=byKey.get(k),td=el('td','pf-dex-col'),label=el('label','pf-dex-check'),input=el('input');input.type='checkbox';
- input.setAttribute('aria-label','Forme obtenue : '+m.n);
+ input.setAttribute('aria-label',BB2_T("Forme obtenue : ")+m.n);
  const hint=el('small','pf-dex-hint');
  const mark=el('span','pf-dex-shiny-star','★');mark.hidden=true;
- mark.title='Espèce obtenue en shiny · forme exacte non précisée';mark.setAttribute('role','img');mark.setAttribute('aria-label','Espèce obtenue en shiny');
+ mark.title=BB2_T("Espèce obtenue en shiny · forme exacte non précisée");mark.setAttribute('role','img');mark.setAttribute('aria-label',BB2_T("Espèce obtenue en shiny"));
  mark.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});
  const checkLine=el('span','pf-dex-check-line');checkLine.append(input,mark);
  label.append(checkLine,hint);td.append(label);r.append(td);
@@ -165,18 +166,18 @@ function updateShinyEmpty(){
  const visible=shinyFilter?rows.filter(r=>!r.hidden).length:0;
  shinyResults.hidden=!shinyFilter||!visible;
  const visibleSpecies=new Set(rows.filter(r=>!r.hidden&&shinyRows.has(r.dataset.k)).map(r=>sid(r.dataset.k))).size;
- shinyResults.textContent=fmt(visibleSpecies)+' / '+fmt(shinyIds.size)+' espèces shiny affichées';
+ shinyResults.textContent=fmt(visibleSpecies)+' / '+fmt(shinyIds.size)+BB2_T(" espèces shiny affichées");
  shinyEmpty.hidden=!shinyFilter||visible>0;
  if(shinyEmpty.hidden)return;
  if(!Array.isArray(state.imported?.shinySpecies)){
-  shinyEmptyTitle.textContent='Aucun shiny importé pour le moment';
-  shinyEmptyText.textContent='Importez ou actualisez votre sauvegarde depuis le Profil pour découvrir vos Pokémon chromatiques.';
+  shinyEmptyTitle.textContent=BB2_T("Aucun shiny importé pour le moment");
+  shinyEmptyText.textContent=BB2_T("Importez ou actualisez votre sauvegarde depuis le Profil pour découvrir vos Pokémon chromatiques.");
  }else if(!shinyIds.size){
-  shinyEmptyTitle.textContent='Aucun shiny n’a été capturé pour le moment.';
-  shinyEmptyText.textContent='Courage, votre premier Pokémon chromatique vous attend ! ✨';
+  shinyEmptyTitle.textContent=BB2_T("Aucun shiny n’a été capturé pour le moment.");
+  shinyEmptyText.textContent=BB2_T("Courage, votre premier Pokémon chromatique vous attend ! ✨");
  }else{
-  shinyEmptyTitle.textContent='Aucun shiny ne correspond aux filtres actuels.';
-  shinyEmptyText.textContent='Essayez une autre recherche, génération ou forme.';
+  shinyEmptyTitle.textContent=BB2_T("Aucun shiny ne correspond aux filtres actuels.");
+  shinyEmptyText.textContent=BB2_T("Essayez une autre recherche, génération ou forme.");
  }
 }
 q.addEventListener('input',updateShinyEmpty);
@@ -222,43 +223,43 @@ const icons={
 };
 function icon(k){const wrap=el('span','pf-icon');wrap.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';return wrap;}
 const heading=el('div','pf-heading'),avatar=el('div','pf-avatar');avatar.append(icon('user'));
-const intro=el('div'),title=el('h1','','Mon profil');intro.append(title);heading.append(avatar,intro);root.append(heading);
+const intro=el('div'),title=el('h1','',BB2_T("Mon profil"));intro.append(title);heading.append(avatar,intro);root.append(heading);
 const upload=el('section','pf-upload');
-const uploadIntro=el('div','pf-upload-intro');uploadIntro.append(icon('upload'),el('h2','','Importer ma sauvegarde'),el('p','pf-muted','Formats acceptés : .sav et .dsv · Lecture seule'));uploadIntro.title='Le fichier est lu localement, sans être modifié ni envoyé à un serveur.';upload.append(uploadIntro);
-const trainerCard=el('section','pf-trainer-card');trainerCard.hidden=true;trainerCard.setAttribute('aria-label','Carte de dresseur');
-const tcHeader=el('div','pf-tc-header');tcHeader.append(el('span','pf-tc-label','CARTE DE DRESSEUR'),el('span','pf-tc-edition','BOUNDLESS BLACK 2'));
+const uploadIntro=el('div','pf-upload-intro');uploadIntro.append(icon('upload'),el('h2','',BB2_T("Importer ma sauvegarde")),el('p','pf-muted',BB2_T("Formats acceptés : .sav et .dsv · Lecture seule")));uploadIntro.title=BB2_T("Le fichier est lu localement, sans être modifié ni envoyé à un serveur.");upload.append(uploadIntro);
+const trainerCard=el('section','pf-trainer-card');trainerCard.hidden=true;trainerCard.setAttribute('aria-label',BB2_T("Carte de dresseur"));
+const tcHeader=el('div','pf-tc-header');tcHeader.append(el('span','pf-tc-label',BB2_T("CARTE DE DRESSEUR")),el('span','pf-tc-edition','BOUNDLESS BLACK 2'));
 const tcBody=el('div','pf-tc-body'),tcDetails=el('div','pf-tc-details');
-const tcName=el('strong','pf-tc-name');tcDetails.append(el('span','pf-tc-caption','DRESSEUR'),tcName);
+const tcName=el('strong','pf-tc-name');tcDetails.append(el('span','pf-tc-caption',BB2_T("DRESSEUR")),tcName);
 const tcFields=el('dl','pf-tc-fields'),tcValues={};
-for(const [id,label] of [['id','ID dresseur'],['money','Argent'],['time','Temps de jeu'],['dex','Pokédex capturé']]){
+for(const [id,label] of [['id',BB2_T("ID dresseur")],['money',BB2_T("Argent")],['time',BB2_T("Temps de jeu")],['dex',BB2_T("Pokédex capturé")]]){
  const cell=el('div','pf-tc-field'),v=el('dd');cell.append(el('dt','',label),v);tcFields.append(cell);tcValues[id]=v;
 }
 tcDetails.append(tcFields);
-const tcPortrait=el('div','pf-tc-portrait'),tcSprite=el('img');tcSprite.alt='';tcPortrait.append(tcSprite);const tcUnknown=el('span','pf-tc-unknown','Sprite non détecté');tcPortrait.append(tcUnknown);
+const tcPortrait=el('div','pf-tc-portrait'),tcSprite=el('img');tcSprite.alt='';tcPortrait.append(tcSprite);const tcUnknown=el('span','pf-tc-unknown',BB2_T("Sprite non détecté"));tcPortrait.append(tcUnknown);
 tcBody.append(tcDetails,tcPortrait);
 const tcBottom=el('div','pf-tc-bottom'),tcBadgeCount=el('strong'),tcSeen=el('span');tcBottom.append(tcBadgeCount,tcSeen);
 trainerCard.append(tcHeader,tcBody,tcBottom);upload.append(trainerCard);
 const file=el('input');file.type='file';file.accept='.sav,.dsv';file.id='pf-save-file';file.className='pf-file';
-const pick=button('Choisir une sauvegarde','pf-btn pf-primary');pick.addEventListener('click',()=>file.click());
+const pick=button(BB2_T("Choisir une sauvegarde"),'pf-btn pf-primary');pick.addEventListener('click',()=>file.click());
 const result=el('p','pf-import-info');result.setAttribute('role','status');
 const error=el('p','pf-error');error.setAttribute('role','alert');error.hidden=true;
-const clear=button('Retirer les données importées');clear.addEventListener('click',()=>{
- if(!confirm('Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.'))return;
+const clear=button(BB2_T("Retirer les données importées"));clear.addEventListener('click',()=>{
+ if(!confirm(BB2_T("Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.")))return;
  disconnectSync();state.imported=null;persist();refresh(true);
 });
 const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clear);
 upload.append(file,uploadActions,result,error);
 root.append(upload);
 const statGrid=el('section','pf-stats'),stats={};
-for(const [id,label,ic] of [['caught','Pokémon capturés','check'],['seen','Pokémon vus','eye'],['shiny','Pokémon shiny','sparkles'],['badges','Badges','badge'],['time','Temps de jeu','clock'],['zones','Zones complétées','compass'],['legend','Légendaires capturés','star'],['forms','Formes alternatives','layers']]){
+for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges','Badges','badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers']]){
  const card=el('div','pf-stat'),n=el('strong'),sub=el('small','pf-muted');card.append(icon(ic),el('span','pf-muted',label),n,sub);
  if(id==='shiny'){
   card.classList.add('pf-shiny-stat');
-  const view=button('Voir','pf-btn pf-shiny-view');view.setAttribute('aria-label','Voir les Pokémon shiny capturés dans le Pokédex');
+  const view=button(BB2_T("Voir"),'pf-btn pf-shiny-view');view.setAttribute('aria-label',BB2_T("Voir les Pokémon shiny capturés dans le Pokédex"));
   view.addEventListener('click',openShiny);card.append(view);
  }else if(id==='forms'){
   card.classList.add('pf-forms-stat');
-  const view=button('Voir','pf-btn pf-forms-view');view.setAttribute('aria-label','Voir toutes les formes alternatives capturées dans le Pokédex');
+  const view=button(BB2_T("Voir"),'pf-btn pf-forms-view');view.setAttribute('aria-label',BB2_T("Voir toutes les formes alternatives capturées dans le Pokédex"));
   view.addEventListener('click',()=>openForm('alternatives',true));card.append(view);
  }
  statGrid.append(card);stats[id]={n,sub};
@@ -266,24 +267,24 @@ for(const [id,label,ic] of [['caught','Pokémon capturés','check'],['seen','Pok
 root.append(statGrid);
 const badgeDefs={
  u:[
-  ['Basique','Tcheren','img/badges/unys/basique.png'],
-  ['Toxique','Strykna','img/badges/unys/toxique.png'],
-  ['Élytre','Artie','img/badges/unys/elytre.png'],
-  ['Volt','Inezia','img/badges/unys/volt.png'],
-  ['Sismique','Bardane','img/badges/unys/sismique.png'],
-  ['Jet','Carolina','img/badges/unys/jet.png'],
-  ['Mythe','Watson','img/badges/unys/mythe.png'],
-  ['Vague','Amana','img/badges/unys/vague.png']
+  [BB2_T("Basique"),BB2_T("Tcheren"),'img/badges/unys/basique.png'],
+  [BB2_T("Toxique"),BB2_T("Strykna"),'img/badges/unys/toxique.png'],
+  [BB2_T("Élytre"),BB2_T("Artie"),'img/badges/unys/elytre.png'],
+  [BB2_T("Volt"),BB2_T("Inezia"),'img/badges/unys/volt.png'],
+  [BB2_T("Sismique"),BB2_T("Bardane"),'img/badges/unys/sismique.png'],
+  ['Jet',BB2_T("Carolina"),'img/badges/unys/jet.png'],
+  [BB2_T("Mythe"),BB2_T("Watson"),'img/badges/unys/mythe.png'],
+  [BB2_T("Vague"),BB2_T("Amana"),'img/badges/unys/vague.png']
  ],
  j:[
-  ['Zéphyr','Albert','img/badges/johto/zephyr.png'],
-  ['Essaim','Hector','img/badges/johto/essaim.png'],
-  ['Plaine','Blanche','img/badges/johto/plaine.png'],
-  ['Brume','Mortimer','img/badges/johto/brume.png'],
-  ['Choc','Chuck','img/badges/johto/choc.png'],
-  ['Minéral','Jasmine','img/badges/johto/mineral.png'],
-  ['Glacier','Frédo','img/badges/johto/glacier.png'],
-  ['Lever','Sandra','img/badges/johto/lever.png']
+  [BB2_T("Zéphyr"),BB2_T("Albert"),'img/badges/johto/zephyr.png'],
+  [BB2_T("Essaim"),BB2_T("Hector"),'img/badges/johto/essaim.png'],
+  [BB2_T("Plaine"),BB2_T("Blanche"),'img/badges/johto/plaine.png'],
+  [BB2_T("Brume"),BB2_T("Mortimer"),'img/badges/johto/brume.png'],
+  [BB2_T("Choc"),'Chuck','img/badges/johto/choc.png'],
+  [BB2_T("Minéral"),'Jasmine','img/badges/johto/mineral.png'],
+  ['Glacier',BB2_T("Frédo"),'img/badges/johto/glacier.png'],
+  [BB2_T("Lever"),BB2_T("Sandra"),'img/badges/johto/lever.png']
  ]
 };
 // Two-state badge tracking; validated save masks override manual selections.
@@ -298,9 +299,9 @@ function badgeValue(id,imported){
 function badgeAuto(id,imported){
  return Number.isInteger(badgeMask(id[0],imported))||(id[0]==='u'&&(imported?.unysBadges===0||imported?.unysBadges===8));
 }
-const badgePanel=el('section','pf-panel pf-badge-panel');badgePanel.append(el('h2','','Badges des arènes'));
+const badgePanel=el('section','pf-panel pf-badge-panel');badgePanel.append(el('h2','',BB2_T("Badges des arènes")));
 const badgeRows=new Map(),badgeSummary=el('p','pf-muted');
-for(const [region,regionName] of [['u','Unys'],['j','Johto']]){
+for(const [region,regionName] of [['u',BB2_T("Unys")],['j','Johto']]){
  const group=el('div','pf-badge-region'),head=el('div','pf-badge-head'),total=el('span','pf-muted');
  head.append(el('h3','',regionName),total);group.append(head);
  const grid=el('div','pf-badge-grid');
@@ -333,56 +334,56 @@ function renderBadges(imported){
    const id=region+i,{b,statusEl,name,leader}=badgeRows.get(id),v=badgeValue(id,imported),auto=badgeAuto(id,imported);
    if(v)obtained++;
    b.dataset.state=v?'owned':'missing';b.disabled=auto;
-   statusEl.textContent=v?'Obtenu':'Non obtenu';
-   b.setAttribute('aria-label','Badge '+name+' · '+leader+' · '+statusEl.textContent+(auto?' · sauvegarde':' · suivi manuel'));
-   b.title=auto?'Lu depuis la sauvegarde':'Cliquer pour modifier le statut';
+   statusEl.textContent=v?BB2_T("Obtenu"):BB2_T("Non obtenu");
+   b.setAttribute('aria-label','Badge '+name+' · '+leader+' · '+statusEl.textContent+(auto?BB2_T(" · sauvegarde"):BB2_T(" · suivi manuel")));
+   b.title=auto?BB2_T("Lu depuis la sauvegarde"):BB2_T("Cliquer pour modifier le statut");
   });
   badgeRows.get(region).total.textContent=obtained+' / 8';
   count+=obtained;
  }
- stats.badges.n.textContent=count+' / 16';stats.badges.sub.textContent='Unys + Johto';
- badgeSummary.textContent=count+' / 16 badges obtenus';
- tcBadgeCount.textContent=count+' / 16 badges obtenus';
+ stats.badges.n.textContent=count+' / 16';stats.badges.sub.textContent=BB2_T("Unys + Johto");
+ badgeSummary.textContent=count+BB2_T(" / 16 badges obtenus");
+ tcBadgeCount.textContent=count+BB2_T(" / 16 badges obtenus");
  badgeNote.hidden=!imported||(badgeAuto('u0',imported)&&badgeAuto('j0',imported));
- badgeNote.textContent=badgeNote.hidden?'':'Réimportez la sauvegarde pour synchroniser les badges manquants.';
+ badgeNote.textContent=badgeNote.hidden?'':BB2_T("Réimportez la sauvegarde pour synchroniser les badges manquants.");
 }
-const overall=el('section','pf-panel pf-overall');overall.append(el('h2','','Progression du Pokédex national'));
-const overallNumber=el('strong','pf-overall-number'),overallBar=el('progress','pf-meter');overallBar.max=bases.length;overallBar.setAttribute('aria-label','Progression globale');overall.append(overallNumber,overallBar);
-const formNumber=el('strong','pf-overall-number'),formBar=el('progress','pf-meter');formBar.max=forms.length;formBar.setAttribute('aria-label','Progression des formes alternatives');
-overall.append(el('h2','pf-form-heading','Formes alternatives'),formNumber,formBar);root.append(overall);
+const overall=el('section','pf-panel pf-overall');overall.append(el('h2','',BB2_T("Progression du Pokédex national")));
+const overallNumber=el('strong','pf-overall-number'),overallBar=el('progress','pf-meter');overallBar.max=bases.length;overallBar.setAttribute('aria-label',BB2_T("Progression globale"));overall.append(overallNumber,overallBar);
+const formNumber=el('strong','pf-overall-number'),formBar=el('progress','pf-meter');formBar.max=forms.length;formBar.setAttribute('aria-label',BB2_T("Progression des formes alternatives"));
+overall.append(el('h2','pf-form-heading',BB2_T("Formes alternatives")),formNumber,formBar);root.append(overall);
 function progressRow(label,total){
  const r=el('div','pf-progress-row'),p=el('progress','pf-meter');p.max=total||1;p.setAttribute('aria-label',label);
  const v=el('span','pf-progress-val');r.append(el('span','',label),p,v);return {r,p,v,total};
 }
-const generations=el('section','pf-panel pf-gens');generations.append(el('h2','','Progression par génération'));
+const generations=el('section','pf-panel pf-gens');generations.append(el('h2','',BB2_T("Progression par génération")));
 const genRows=Array.from({length:9},(_,i)=>{
  const g=i+1,ids=bases.filter(m=>gen(m.d)===g).map(m=>sid(m.k));
- const row=progressRow('Gén. '+g,ids.length);
+ const row=progressRow(BB2_T("Gén. ")+g,ids.length);
  // A real button makes the entire progress row accessible by mouse and keyboard.
  const link=button('','pf-progress-row pf-gen-link');
- link.setAttribute('aria-label','Afficher la génération '+g+' dans le Pokédex');
- link.title='Afficher la génération '+g+' dans le Pokédex';
+ link.setAttribute('aria-label',BB2_T("Afficher la génération ")+g+BB2_T(" dans le Pokédex"));
+ link.title=BB2_T("Afficher la génération ")+g+BB2_T(" dans le Pokédex");
  link.append(...row.r.childNodes);
  link.addEventListener('click',()=>openGeneration(g));
  generations.append(link);return {...row,r:link,ids};
 });root.append(generations);
-const formPanel=el('section','pf-panel pf-forms');formPanel.append(el('h2','','Progression des formes alternatives'));
+const formPanel=el('section','pf-panel pf-forms');formPanel.append(el('h2','',BB2_T("Progression des formes alternatives")));
 const formRows=Object.entries(formLabels).filter(([k])=>k!=='base').map(([k,l])=>{
  const keys=forms.filter(m=>formKind(m)===k).map(m=>m.k),row=progressRow(l,keys.length);
  const link=button('','pf-progress-row pf-gen-link pf-form-link');
- link.setAttribute('aria-label','Afficher '+l+' dans le Pokédex');link.title='Afficher '+l+' dans le Pokédex';
+ link.setAttribute('aria-label',BB2_T("Afficher ")+l+BB2_T(" dans le Pokédex"));link.title=BB2_T("Afficher ")+l+BB2_T(" dans le Pokédex");
  link.append(...row.r.childNodes);link.addEventListener('click',()=>openForm(k));formPanel.append(link);
  return {...row,r:link,keys};
 });
-formPanel.title='Seules les formes confirmées sont comptées.';
+formPanel.title=BB2_T("Seules les formes confirmées sont comptées.");
 root.append(formPanel);
-const special=el('section','pf-panel pf-special');special.append(el('h2','','Pokémon spéciaux'));
-const specialRows=Object.entries({legendaire:'Légendaires',fabuleux:'Fabuleux',paradoxe:'Paradoxes',ultra:'Ultra-Chimères'}).map(([k,l])=>{
+const special=el('section','pf-panel pf-special');special.append(el('h2','',BB2_T("Pokémon spéciaux")));
+const specialRows=Object.entries({legendaire:BB2_T("Légendaires"),fabuleux:BB2_T("Fabuleux"),paradoxe:BB2_T("Paradoxes"),ultra:BB2_T("Ultra-Chimères")}).map(([k,l])=>{
  const ids=[...specials[k]],row=progressRow(l,ids.length);special.append(row.r);return {...row,ids};
 });root.append(special);
-const note=el('section','pf-panel pf-note');note.append(el('h2','','Suivi manuel'));
-const reset=button('Effacer les ajustements manuels du Pokédex');reset.addEventListener('click',()=>{
- if(!confirm('Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés.'))return;
+const note=el('section','pf-panel pf-note');note.append(el('h2','',BB2_T("Suivi manuel")));
+const reset=button(BB2_T("Effacer les ajustements manuels du Pokédex"));reset.addEventListener('click',()=>{
+ if(!confirm(BB2_T("Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés.")))return;
  state.manual={};state.legacySpecies={};persist();refresh(true);
 });note.append(reset);const storage=el('p','pf-muted');note.append(storage);root.append(note);
 function updateRow(x,ownedSpecies){const n=x.ids.filter(id=>ownedSpecies.has(id)).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';}
@@ -393,26 +394,26 @@ function refresh(announce=false){
  // The combined checklist remains separate and retains exact-form confirmations.
  const profileCaught=imported?importCaught:speciesOwned;
  const profileSeen=imported?importSeen:speciesSeen;
- title.textContent='Mon profil';
+ title.textContent=BB2_T("Mon profil");
  clear.hidden=!imported;uploadIntro.hidden=!!imported;trainerCard.hidden=!imported;upload.classList.toggle('pf-has-card',!!imported);
  trainerCard.classList.toggle('pf-tc-female',imported?.gender===1);
- pick.textContent=imported?'Actualiser la sauvegarde':'Choisir une sauvegarde';
+ pick.textContent=imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");
  if(imported){
-  tcName.textContent=imported.trainer||'Dresseur inconnu';
+  tcName.textContent=imported.trainer||BB2_T("Dresseur inconnu");
   tcValues.id.textContent=Number.isInteger(imported.trainerId)?String(imported.trainerId).padStart(5,'0'):'—';
   tcValues.money.textContent=Number.isInteger(imported.money)?fmt(imported.money)+' ₽':'—';
   tcValues.time.textContent=imported.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—';
   tcValues.dex.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length);
-  tcSeen.textContent=fmt(profileSeen.size)+' espèces vues';
+  tcSeen.textContent=fmt(profileSeen.size)+BB2_T(" espèces vues");
   const sprite=imported.gender===0?'img/8776ba3b37487c22.png':imported.gender===1?'img/56274f41b5e0b89a.png':null;
   tcSprite.hidden=!sprite;tcUnknown.hidden=!!sprite;
-  if(sprite){tcSprite.src=sprite;tcSprite.alt=imported.gender===0?'Mélis':'Écho';}else tcSprite.removeAttribute('src');
+  if(sprite){tcSprite.src=sprite;tcSprite.alt=imported.gender===0?BB2_T("Mélis"):BB2_T("Écho");}else tcSprite.removeAttribute('src');
  }
  result.hidden=!imported;
  const savedAt=imported?.fileModifiedAt;
  const dateKnown=Number.isFinite(savedAt)&&savedAt>0&&Number.isFinite(new Date(savedAt).getTime());
- result.textContent=imported?'Dernière sauvegarde : '+(dateKnown?new Intl.DateTimeFormat('fr-FR',{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):'date indisponible'):'';
- result.title=imported?(dateKnown?'Date et heure de dernière modification du fichier de sauvegarde.':'Actualisez la sauvegarde pour récupérer sa date de modification.'):'';
+ result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_LANG==='en'?'en-GB':'fr-FR',{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
+ result.title=imported?(dateKnown?BB2_T("Date et heure de dernière modification du fichier de sauvegarde."):BB2_T("Actualisez la sauvegarde pour récupérer sa date de modification.")):'';
 
  stats.caught.n.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length);
  stats.caught.sub.textContent='';
@@ -422,34 +423,34 @@ function refresh(announce=false){
  const shinyReady=Array.isArray(imported?.shinySpecies);
  const shinyCount=validSpecies(imported?.shinyConfirmed??imported?.shinySpecies).length;
  stats.shiny.n.textContent=shinyReady?fmt(shinyCount)+' / '+fmt(bases.length):'— / '+fmt(bases.length);
- stats.shiny.sub.textContent=shinyReady?(imported.boxesRead===40&&imported.partyRead?'':'Lecture partielle'):(imported?'Réimportez la sauvegarde':'');
- stats.shiny.n.parentElement.title='Espèces shiny distinctes confirmées dans l’équipe et les boîtes. Les captures déjà confirmées sont conservées lors des réimportations du même dresseur.';
+ stats.shiny.sub.textContent=shinyReady?(imported.boxesRead===40&&imported.partyRead?'':BB2_T("Lecture partielle")):(imported?BB2_T("Réimportez la sauvegarde"):'');
+ stats.shiny.n.parentElement.title=BB2_T("Espèces shiny distinctes confirmées dans l’équipe et les boîtes. Les captures déjà confirmées sont conservées lors des réimportations du même dresseur.");
  stats.time.n.textContent=imported?.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—';
  stats.time.sub.textContent='';
  const z=window.bb2ExploreProgress?.getStats()||{complete:0,total:161};
  stats.zones.n.textContent=z.complete+' / '+z.total;stats.zones.sub.textContent='';
  stats.legend.n.textContent=[...allSpecials].filter(id=>profileCaught.has(id)).length+' / '+allSpecials.size;
- stats.legend.sub.textContent='';stats.legend.n.parentElement.title='Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons';
+ stats.legend.sub.textContent='';stats.legend.n.parentElement.title=BB2_T("Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons");
  for(const stat of Object.values(stats))stat.sub.hidden=!stat.sub.textContent;
  overallNumber.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length)+' · '+(profileCaught.size/bases.length*100).toFixed(1).replace('.',',')+' %';
  overallBar.value=profileCaught.size;
  const formTotal=forms.filter(m=>owned(m.k)).length;
  stats.forms.n.textContent=fmt(formTotal)+' / '+fmt(forms.length);
- stats.forms.n.parentElement.title='Formes alternatives confirmées dans le Pokédex';
+ stats.forms.n.parentElement.title=BB2_T("Formes alternatives confirmées dans le Pokédex");
  formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
- formBar.value=formTotal;formCount.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' formes alternatives confirmées · '+fmt(exactOwned.size)+' / '+fmt(data.length)+' fiches confirmées.';
+ formBar.value=formTotal;formCount.textContent=fmt(formTotal)+' / '+fmt(forms.length)+BB2_T(" formes alternatives confirmées · ")+fmt(exactOwned.size)+' / '+fmt(data.length)+BB2_T(" fiches confirmées.");
  formRows.forEach(x=>{const n=x.keys.filter(owned).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
  if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms))){
-  result.textContent+=' · Actualisez la sauvegarde';
+  result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,profileCaught));
- count.textContent=fmt(speciesOwned.size)+' / '+fmt(bases.length)+' espèces capturées · suivi combiné';meter.value=speciesOwned.size;
+ count.textContent=fmt(speciesOwned.size)+' / '+fmt(bases.length)+BB2_T(" espèces capturées");meter.value=speciesOwned.size;
  for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
   input.checked=owned(k);r.classList.toggle('pf-obtained',input.checked);
-  hint.textContent=input.checked?(presentKeys.has(k)?'Possédé':confirmedKeys.has(k)?'Confirmé':''):'';
+  hint.textContent=input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
   hint.hidden=!hint.textContent;
   mark.hidden=!shinyRows.has(k);
-  mark.title=exactShiny.has(k)?'Forme obtenue en shiny':'Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)';
+  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
   mark.setAttribute('aria-label',mark.title);
   if(sprite&&normalSrc){
    const useShiny=exactShiny.has(k)&&shinyAssetKeys.has(k);
@@ -459,7 +460,7 @@ function refresh(announce=false){
  }
  // Only reapply search when an active capture filter could change the visible rows.
  if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter)applyFilter();else for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
- storage.hidden=storageOK;storage.textContent=storageOK?'':'Stockage local indisponible : la progression ne durera que cette visite.';
+ storage.hidden=storageOK;storage.textContent=storageOK?'':BB2_T("Stockage local indisponible : la progression ne durera que cette visite.");
  if(announce)window.dispatchEvent(new Event('bb2-profile-progress'));
 }
 
@@ -473,14 +474,14 @@ async function ensureSaveReader(){
  if(!readerLoading)readerLoading=new Promise((resolve,reject)=>{
   const script=document.createElement('script');
   script.src=readerURL;
-  script.onload=()=>window.BB2SaveReader?.version===readerVersion?resolve():reject(Error('Lecteur de sauvegarde obsolète (Ctrl + F5)'));
-  script.onerror=()=>reject(Error('Chargement du lecteur impossible (Ctrl + F5)'));
+  script.onload=()=>window.BB2SaveReader?.version===readerVersion?resolve():reject(Error(BB2_T("Lecteur de sauvegarde obsolète (Ctrl + F5)")));
+  script.onerror=()=>reject(Error(BB2_T("Chargement du lecteur impossible (Ctrl + F5)")));
   document.head.append(script);
  }).finally(()=>{readerLoading=null;});
  await readerLoading;
 }
 function decodeSave(f,bytes){
- if(!/\.(sav|dsv)$/i.test(f.name)||f.size>1048698)throw Error('Choisissez un fichier .sav ou .dsv de Boundless Black 2.');
+ if(!/\.(sav|dsv)$/i.test(f.name)||f.size>1048698)throw Error(BB2_T("Choisissez un fichier .sav ou .dsv de Boundless Black 2."));
  return window.BB2SaveReader.read(bytes,known);
 }
 function differentTrainer(decoded){
@@ -488,7 +489,7 @@ function differentTrainer(decoded){
  return !!(previous?.trainer&&decoded.trainer&&(previous.trainer!==decoded.trainer||(previous.trainerId!=null&&decoded.trainerId!=null&&previous.trainerId!==decoded.trainerId)));
 }
 function confirmTrainer(decoded){
- return !differentTrainer(decoded)||confirm('Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?');
+ return !differentTrainer(decoded)||confirm(BB2_T("Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?"));
 }
 function applySave(f,decoded){
   // Retain exact confirmations from earlier imports of this trainer, not other profiles.
@@ -506,13 +507,13 @@ function applySave(f,decoded){
 // Read-only file handle, stored separately from profile data.
 const syncSupported=window.isSecureContext&&typeof window.showOpenFilePicker==='function';
 const syncPanel=el('div','pf-sync-panel');
-const syncLabel=el('strong','','Synchronisation automatique');
+const syncLabel=el('strong','',BB2_T("Synchronisation automatique"));
 const syncStatus=el('span','pf-sync-status');
 syncStatus.setAttribute('role','status');
 const syncActions=el('div','pf-sync-actions');
-const syncChoose=button('Activer la synchronisation');
-const syncResume=button('Reconnecter');
-const syncStop=button('Désactiver');
+const syncChoose=button(BB2_T("Activer la synchronisation"));
+const syncResume=button(BB2_T("Reconnecter"));
+const syncStop=button(BB2_T("Désactiver"));
 syncActions.append(syncChoose,syncResume,syncStop);
 syncPanel.append(syncLabel,syncStatus,syncActions);
 upload.insertBefore(syncPanel,error);
@@ -524,7 +525,7 @@ function syncUI(mode,message){
  syncMode=mode;syncPanel.dataset.syncState=mode;
  const linked=!!handle;
  if(syncStatus.textContent!==message)syncStatus.textContent=message;
- syncChoose.textContent=linked?'Changer de sauvegarde':'Activer la synchronisation';
+ syncChoose.textContent=linked?BB2_T("Changer de sauvegarde"):BB2_T("Activer la synchronisation");
  syncChoose.hidden=!syncSupported;
  syncResume.hidden=!linked||mode!=='paused';
  syncStop.hidden=!linked;
@@ -533,7 +534,7 @@ function syncUI(mode,message){
  syncStop.disabled=manualBusy;
 }
 function activeMessage(){
- return 'Active · '+handle.name+(syncRemembered?'':' · cette visite uniquement');
+ return 'Active · '+handle.name+(syncRemembered?'':BB2_T(" · cette visite uniquement"));
 }
 function updateButtons(){
  syncChoose.disabled=choosing||manualBusy;
@@ -548,7 +549,7 @@ function syncDB(){
   req.onupgradeneeded=()=>req.result.createObjectStore('settings');
   req.onsuccess=()=>resolve(req.result);
   req.onerror=()=>reject(req.error);
-  req.onblocked=()=>reject(Error('Stockage indisponible'));
+  req.onblocked=()=>reject(Error(BB2_T("Stockage indisponible")));
  });
 }
 async function dbOp(action,value){
@@ -558,7 +559,7 @@ async function dbOp(action,value){
   const store=tx.objectStore('settings');
   const request=action==='get'?store.get('file'):action==='put'?store.put(value,'file'):store.delete('file');
   tx.oncomplete=()=>resolve(request.result);
-  tx.onerror=tx.onabort=()=>reject(tx.error||Error('Stockage indisponible'));
+  tx.onerror=tx.onabort=()=>reject(tx.error||Error(BB2_T("Stockage indisponible")));
  });}finally{db.close();}
 }
 let dbQueue=Promise.resolve();
@@ -576,7 +577,7 @@ function invalidateSync(){
 }
 function disconnectSync(forget=true){
  invalidateSync();handle=null;firstConsent=false;
- syncUI(syncSupported?'off':'unsupported',syncSupported?'Désactivée':'Navigateur non compatible · import manuel disponible');
+ syncUI(syncSupported?'off':'unsupported',syncSupported?BB2_T("Désactivée"):BB2_T("Navigateur non compatible · import manuel disponible"));
  if(forget){rememberFile(null).catch(()=>{});notifySyncChange();}
 }
 function pauseSync(message){
@@ -602,51 +603,51 @@ async function pollSave(){
  const revision=syncRevision,h=handle;
  const current=()=>revision===syncRevision&&h===handle&&!manualBusy&&!choosing;
  pendingRead=true;
- let stableRead=false, stage='Autorisation';
+ let stableRead=false, stage=BB2_T("Autorisation");
  try{
   if(await h.queryPermission({mode:'read'})!=='granted'){
-   if(current())pauseSync('Autorisation requise · reconnectez la sauvegarde');
+   if(current())pauseSync(BB2_T("Autorisation requise · reconnectez la sauvegarde"));
    return;
   }
   if(!current())return;
-  stage='Ouverture du fichier';
+  stage=BB2_T("Ouverture du fichier");
   const f=await h.getFile();
   if(!current())return;
   stage='Format';
-  if(!/\.(sav|dsv)$/i.test(f.name)||![1048576,1048698].includes(f.size))throw Error('Format ou taille incompatible ('+f.size+' octets)');
-  stage='Lecture du fichier';
+  if(!/\.(sav|dsv)$/i.test(f.name)||![1048576,1048698].includes(f.size))throw Error(BB2_T("Format ou taille incompatible (")+f.size+BB2_T(" octets)"));
+  stage=BB2_T("Lecture du fichier");
   const bytes=new Uint8Array(await f.arrayBuffer());
   if(!current())return;
   const snapshot={modified:f.lastModified,bytes};
   if(sameSnapshot(applied,snapshot)){candidate=null;syncUI('active',activeMessage());return;}
   if(!candidate||!sameBytes(candidate.bytes,snapshot.bytes)){
-   candidate=snapshot;syncUI('waiting','Modification détectée · vérification…');return;
+   candidate=snapshot;syncUI('waiting',BB2_T("Modification détectée · vérification…"));return;
   }
   // Two identical snapshots on separate polls, plus the existing reader validation.
   stableRead=true;
-  stage='Chargement du lecteur';
+  stage=BB2_T("Chargement du lecteur");
   await ensureSaveReader();
   if(!current())return;
   stage='Analyse';
   const decoded=decodeSave(f,bytes);
   if(!decoded.trainer||decoded.trainerId==null||decoded.unysBadgeMask==null)
-   throw Error('Données du dresseur incomplètes');
+   throw Error(BB2_T("Données du dresseur incomplètes"));
   if(decoded.boxesRead!==40||!decoded.partyRead||!Array.isArray(decoded.shinyForms))
-   throw Error('Équipe ou boîtes incomplètes ('+decoded.boxesRead+'/40)');
+   throw Error(BB2_T("Équipe ou boîtes incomplètes (")+decoded.boxesRead+'/40)');
   // Regional flags are optional in some valid saves. Keep their unknown status
   // instead of rejecting an otherwise valid snapshot or inventing badge values.
   if(differentTrainer(decoded)){
    // Never silently switch profiles in the background. Only an explicit link
    // selection/reconnection may permit a trainer switch, with confirmation.
    if(!firstConsent||document.hidden){
-    pauseSync('Autre dresseur détecté · reconnectez pour confirmer');return;
+    pauseSync(BB2_T("Autre dresseur détecté · reconnectez pour confirmer"));return;
    }
-   if(!confirmTrainer(decoded)){pauseSync('Changement de dresseur annulé');return;}
+   if(!confirmTrainer(decoded)){pauseSync(BB2_T("Changement de dresseur annulé"));return;}
   }
   if(!current())return;
   const first=firstConsent;
   firstConsent=false;
-  stage='Actualisation du profil';
+  stage=BB2_T("Actualisation du profil");
   applySave(f,decoded);
   applied=snapshot;candidate=null;
   error.hidden=true;
@@ -658,11 +659,11 @@ async function pollSave(){
  }catch(e){
   if(current()){
    if(!stableRead)candidate=null;
-   if(e.name==='NotAllowedError'||e.name==='SecurityError')pauseSync('Autorisation requise · reconnectez la sauvegarde');
-   else if(e.name==='NotFoundError')syncUI('waiting','Fichier introuvable · nouvelle tentative ou changez de fichier');
+   if(e.name==='NotAllowedError'||e.name==='SecurityError')pauseSync(BB2_T("Autorisation requise · reconnectez la sauvegarde"));
+   else if(e.name==='NotFoundError')syncUI('waiting',BB2_T("Fichier introuvable · nouvelle tentative ou changez de fichier"));
    else {
-    const detail=e.name==='NotReadableError'?'Fichier occupé ou inaccessible':(e.message||e.name||'Erreur inconnue');
-    syncUI('waiting','Sauvegarde temporairement illisible · '+stage+' : '+detail);
+    const detail=e.name==='NotReadableError'?BB2_T("Fichier occupé ou inaccessible"):(BB2_T(e.message)||e.name||BB2_T("Erreur inconnue"));
+    syncUI('waiting',BB2_T("Sauvegarde temporairement illisible · ")+stage+' : '+detail);
     console.warn('[BB2 Save Sync '+readerVersion+'] '+stage,e);
    }
   }
@@ -674,14 +675,14 @@ async function pollSave(){
 }
 function connectHandle(h,explicit){
  invalidateSync();handle=h;firstConsent=explicit;syncRemembered=true;
- syncUI('waiting','Vérification de la sauvegarde…');
+ syncUI('waiting',BB2_T("Vérification de la sauvegarde…"));
  scheduleSync(0);
 }
 syncChoose.addEventListener('click',async()=>{
  if(!syncSupported||choosing||manualBusy)return;
  choosing=true;error.hidden=true;updateButtons();
  try{
-  const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:'Sauvegardes Pokémon',accept:{'application/octet-stream':['.sav','.dsv']}}],excludeAcceptAllOption:true});
+  const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:BB2_T("Sauvegardes Pokémon"),accept:{'application/octet-stream':['.sav','.dsv']}}],excludeAcceptAllOption:true});
   if(!h)return;
   // Forget the previous link immediately, but retain its imported data until
   // a complete, validated new save has been accepted.
@@ -691,7 +692,7 @@ syncChoose.addEventListener('click',async()=>{
   connectHandle(h,true);
  }catch(e){
   if(e.name!=='AbortError'){
-   error.textContent='Impossible de sélectionner la sauvegarde pour la synchronisation. L’import manuel reste disponible.';
+   error.textContent=BB2_T("Impossible de sélectionner la sauvegarde pour la synchronisation. L’import manuel reste disponible.");
    error.hidden=false;
   }
  }finally{choosing=false;updateButtons();if(handle&&syncMode!=='paused')scheduleSync(0);}
@@ -705,14 +706,14 @@ syncResume.addEventListener('click',async()=>{
   const permission=await h.requestPermission({mode:'read'});
   if(revision!==syncRevision||h!==handle)return;
   if(permission==='granted')connectHandle(h,true);
-  else syncUI('paused','Autorisation refusée · import manuel disponible');
- }catch{if(revision===syncRevision)syncUI('paused','Impossible de reconnecter · sélectionnez à nouveau le fichier');}
+  else syncUI('paused',BB2_T("Autorisation refusée · import manuel disponible"));
+ }catch{if(revision===syncRevision)syncUI('paused',BB2_T("Impossible de reconnecter · sélectionnez à nouveau le fichier"));}
  finally{choosing=false;updateButtons();if(handle&&syncMode!=='paused')scheduleSync(0);}
 });
 syncStop.addEventListener('click',()=>disconnectSync());
 async function restoreSync(){
- if(!syncSupported){syncUI('unsupported','Navigateur non compatible · import manuel disponible');return;}
- syncUI('off','Désactivée');
+ if(!syncSupported){syncUI('unsupported',BB2_T("Navigateur non compatible · import manuel disponible"));return;}
+ syncUI('off',BB2_T("Désactivée"));
  const revision=syncRevision;
  try{
   const h=await dbOp('get');
@@ -720,7 +721,7 @@ async function restoreSync(){
   const permission=await h.queryPermission({mode:'read'});
   if(revision!==syncRevision||choosing||manualBusy)return;
   if(permission==='granted')connectHandle(h,false);
-  else{handle=h;syncUI('paused','Autorisation requise · reconnectez la sauvegarde');}
+  else{handle=h;syncUI('paused',BB2_T("Autorisation requise · reconnectez la sauvegarde"));}
  }catch{/* manual import remains available */}
 }
 document.addEventListener('visibilitychange',()=>{
@@ -731,7 +732,7 @@ window.addEventListener('focus',()=>{
 });
 file.addEventListener('change',async()=>{
  const f=file.files[0];file.value='';if(!f||manualBusy||choosing)return;
- manualBusy=true;error.hidden=true;updateButtons();pick.textContent='Analyse…';
+ manualBusy=true;error.hidden=true;updateButtons();pick.textContent=BB2_T("Analyse…");
  try{
   await ensureSaveReader();
   const decoded=decodeSave(f,await f.arrayBuffer());
@@ -739,8 +740,8 @@ file.addEventListener('change',async()=>{
   // An explicit manual import ends the previous automatic connection.
   disconnectSync();
   applySave(f,decoded);
- }catch(e){error.textContent=e.message||'Impossible de lire la sauvegarde.';error.hidden=false;}
- finally{manualBusy=false;updateButtons();pick.textContent=state.imported?'Actualiser la sauvegarde':'Choisir une sauvegarde';}
+ }catch(e){error.textContent=BB2_T(e.message)||BB2_T("Impossible de lire la sauvegarde.");error.hidden=false;}
+ finally{manualBusy=false;updateButtons();pick.textContent=state.imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");}
 });
 window.addEventListener('storage',e=>{
  if(e.key===SYNC_SIGNAL){disconnectSync(false);}

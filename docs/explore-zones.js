@@ -1,7 +1,7 @@
 
 (() => {
 'use strict';
-const data=window.BB2_EXPLORE_ZONES;
+const data=BB2_LANG==='en'&&window.BB2_EN?.zones?window.BB2_EN.zones:window.BB2_EXPLORE_ZONES;
 const wild=document.getElementById('wild');
 if(!wild||!data)return;
 const routes=[...wild.querySelectorAll(':scope > .route')];
@@ -16,16 +16,16 @@ const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className
 const btn=(text,cls='ex-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
 const norm=x=>String(x||'').normalize('NFC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 const dex=JSON.parse(document.getElementById('dexdata').textContent).mons;
-const dexNames=new Map(dex.map(m=>[norm(m.n),m.k]));
+const dexNames=new Map(dex.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[norm(n),m.k])));
 const keyForName=n=>dexNames.get(norm(n))||null;
-const phases={pre:'Unys · Avant la Ligue',post:'Unys · Après la Ligue',johto:'Johto'};
-const categoryNames={wild:'Pokémon sauvages',trainers:'Dresseurs',items:'Objets',tms:'CT/CS',legends:'Légendaires'};
+const phases={pre:BB2_T("Unys · Avant la Ligue"),post:BB2_T("Unys · Après la Ligue"),johto:'Johto'};
+const categoryNames={wild:BB2_T("Pokémon sauvages"),trainers:BB2_T("Dresseurs"),items:BB2_T("Objets"),tms:BB2_T("CT/CS"),legends:BB2_T("Légendaires")};
 const main=el('main','ex-main');main.id='explore-zone';main.hidden=true;wild.after(main);
 let active=null, saved=null, onlyMissing=false, controls=new Map(), units=[], panels={}, summary=null, pageScroll=0;
 function save(){
  try{localStorage.setItem(STORAGE,JSON.stringify(progress));persistent=true;}catch(e){persistent=false;}
  window.dispatchEvent(new Event('bb2-zone-progress'));
- if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':'Stockage indisponible : la progression reste disponible uniquement pendant cette visite.';}
+ if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':BB2_T("Stockage indisponible : la progression reste disponible uniquement pendant cette visite.");}
 }
 const manualDone=k=>progress[k]===true;
 const autoDone=k=>k.startsWith('wild:')&&!!window.bb2Profile?.isWildCaught(zoneDex.get(k));
@@ -33,17 +33,17 @@ const done=k=>manualDone(k)||autoDone(k);
 function wildKey(d,row){
  const n=row.querySelector('.name');
  // A form explicitly named by the guide is distinct, even where the dex key points to the base species.
- return 'wild:'+d.id+':'+norm(n?.textContent);
+ return 'wild:'+d.id+':'+norm(n?.dataset.bb2Fr||n?.textContent);
 }
 function wildKeys(i){return [...new Set([...routes[i].querySelectorAll('.method ol > li')].map(r=>wildKey(data[i],r)))];}
 const keySets=data.map((d,i)=>[...new Set([...wildKeys(i),...['trainers','items','tms','legends'].flatMap(c=>d[c].filter(x=>!x.optional).map(x=>x.key))])]);
 // Existing storage keys and objective counters remain unchanged.
 const zoneDex=new Map();
 routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=>{
- const n=row.querySelector('.name'),k=keyForName(n?.textContent)||n?.dataset.obtainKey;
+ const n=row.querySelector('.name'),k=keyForName(n?.dataset.bb2Fr||n?.textContent)||n?.dataset.obtainKey;
  if(k)zoneDex.set(wildKey(data[i],row),k);
 }));
-for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
+for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.dataset.bb2Fr||legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
 window.bb2ExploreProgress={
  getStats:()=>({complete:keySets.filter(ks=>ks.length&&ks.every(done)).length,total:keySets.length}),
  getCaptured:()=>[...new Set([...zoneDex].filter(([key])=>manualDone(key)).map(([,k])=>k))]
@@ -52,13 +52,13 @@ const launchers=[];
 function refreshLaunchers(){
  launchers.forEach((b,i)=>{
   const ks=keySets[i],n=ks.filter(done).length;
-  b.textContent=(ks.length>0&&n===ks.length?'✓ Zone complétée':'Explorer la zone')+' · '+n+'/'+ks.length;
+  b.textContent=(ks.length>0&&n===ks.length?BB2_T("✓ Zone complétée"):BB2_T("Explorer la zone"))+' · '+n+'/'+ks.length;
   b.classList.toggle('ex-complete',ks.length>0&&n===ks.length);
-  b.setAttribute('aria-label','Explorer '+data[i].name+(data[i].parts>1?' – secteur '+data[i].part:'')+' : '+n+' objectifs sur '+ks.length);
+  b.setAttribute('aria-label',BB2_T("Explorer ")+data[i].name+(data[i].parts>1?BB2_T(" – secteur ")+data[i].part:'')+' : '+n+BB2_T(" objectifs sur ")+ks.length);
  });
 }
 routes.forEach((r,i)=>{
- const b=btn('Explorer la zone','ex-launch');r.querySelector('header').append(b);
+ const b=btn(BB2_T("Explorer la zone"),'ex-launch');r.querySelector('header').append(b);
  launchers.push(b);b.addEventListener('click',()=>open(i,b));
 });
 refreshLaunchers();
@@ -84,12 +84,12 @@ function cleanClone(source){
  return c;
 }
 function headerNote(d){
- const p=el('p','ex-note','Les objectifs indiqués « secteur général » sont communs aux fiches du même lieu : le guide ne précise pas toujours l’étage ou la salle. Ils sont synchronisés entre ces fiches.');
+ const p=el('p','ex-note',BB2_T("Les objectifs indiqués « secteur général » sont communs aux fiches du même lieu : le guide ne précise pas toujours l’étage ou la salle. Ils sont synchronisés entre ces fiches."));
  if(!['trainers','items','tms','legends'].some(c=>d[c].some(x=>x.shared)))p.hidden=true;
  return p;
 }
 function sharedNote(r){
- return el('p','ex-shared', 'Secteur général · '+r.place);
+ return el('p','ex-shared', BB2_T("Secteur général · ")+r.place);
 }
 function addPanel(cat,body){
  const box=el('details','ex-panel');box.open=cat==='wild';
@@ -101,7 +101,7 @@ function wildPanel(i,d){
  const grid=el('div','ex-wild-grid');
  const clone=cleanClone(routes[i].querySelector('.methods'));
  // Preserve season headings and show all season variants in the detailed view.
- const seasons=['Printemps','Été','Automne','Hiver'];
+ const seasons=[BB2_T("Printemps"),BB2_T("Été"),BB2_T("Automne"),BB2_T("Hiver")];
  for(const n of clone.querySelectorAll('[data-seasons]')){
   const labels=n.dataset.seasons.split(' ').map(x=>seasons[+x]).filter(Boolean);
   n.removeAttribute('data-seasons');n.hidden=false;
@@ -113,7 +113,7 @@ function wildPanel(i,d){
  const clonedRows=[...clone.querySelectorAll('.method ol > li')];
  clonedRows.forEach((row,j)=>{
   const key=wildKey(d,originalRows[j]);const name=originalRows[j].querySelector('.name')?.textContent.trim()||'Pokémon';
-  row.append(bindCheck(key,'Marquer '+name+' comme capturé',row,'wild'));
+  row.append(bindCheck(key,BB2_T("Marquer ")+name+BB2_T(" comme capturé"),row,'wild'));
  });
  grid.append(clone);addPanel('wild',grid);
 }
@@ -126,7 +126,7 @@ function trainerPanel(d){
   if(r.shared)card.append(sharedNote(r));
   const clone=cleanClone(trainers[r.ref]);
   card.append(clone);
-  card.append(bindCheck(r.key,'Dresseur battu',card,'trainers'));grid.append(card);
+  card.append(bindCheck(r.key,BB2_T("Dresseur battu"),card,'trainers'));grid.append(card);
  }
  addPanel('trainers',grid);
 }
@@ -148,15 +148,15 @@ function itemPanel(d){
    const detail=el('div','ex-item-source');
    if(g.condition)detail.append(el('strong','ex-condition',g.condition));
    detail.append(el('p','',g.text));
-   if(g.image){const img=el('img','ex-shot');img.src=g.image;img.alt='Emplacement : '+r.title;img.loading='lazy';detail.append(img);}
+   if(g.image){const img=el('img','ex-shot');img.src=g.image;img.alt=BB2_T("Emplacement : ")+r.title;img.loading='lazy';detail.append(img);}
    card.append(detail);
   }
-  if(r.optional){card.append(el('small','ex-muted','Source facultative · hors progression'));optional.append(card);}
-  else{card.append(bindCheck(r.key,'Objet récupéré',card,'items'));grid.append(card);}
+  if(r.optional){card.append(el('small','ex-muted',BB2_T("Source facultative · hors progression")));optional.append(card);}
+  else{card.append(bindCheck(r.key,BB2_T("Objet récupéré"),card,'items'));grid.append(card);}
  }
  const body=el('div','ex-panel-body');body.append(grid);
  if(optional.childElementCount){
-  const extra=el('details','ex-optional');extra.append(el('summary','', 'Achats et objets renouvelables ('+optional.childElementCount+')'),optional);
+  const extra=el('details','ex-optional');extra.append(el('summary','', BB2_T("Achats et objets renouvelables (")+optional.childElementCount+')'),optional);
   body.append(extra);
  }
  addPanel('items',body);
@@ -172,7 +172,7 @@ function tmPanel(d){
   const title=el('div');title.append(el('strong','',r.title),el('small','ex-muted',r.method));
   head.append(icon,title);card.append(head);
   if(r.shared)card.append(sharedNote(r));
-  card.append(el('p','',r.detail),bindCheck(r.key,'CT/CS récupérée',card,'tms'));
+  card.append(el('p','',r.detail),bindCheck(r.key,BB2_T("CT/CS récupérée"),card,'tms'));
   grid.append(card);
  }
  addPanel('tms',grid);
@@ -184,7 +184,7 @@ function legendPanel(d){
   const source=legends[r.ref];if(!source)continue;
   const card=cleanClone(source);card.classList.add('ex-objective');
   if(r.shared)card.append(sharedNote(r));
-  card.append(bindCheck(r.key,'Pokémon capturé',card,'legends'));grid.append(card);
+  card.append(bindCheck(r.key,BB2_T("Pokémon capturé"),card,'legends'));grid.append(card);
  }
  addPanel('legends',grid);
 }
@@ -193,7 +193,7 @@ function refresh(){
  for(const [k,inputs] of controls)for(const input of inputs){
   input.checked=done(k);
   input.disabled=autoDone(k)&&!manualDone(k);
-  input.title=input.disabled?'Capturé dans le Pokédex':(autoDone(k)?'Capture également confirmée dans le Pokédex':'');
+  input.title=input.disabled?BB2_T("Capturé dans le Pokédex"):(autoDone(k)?BB2_T("Capture également confirmée dans le Pokédex"):'');
  }
  for(const u of units){
   const k=zoneDex.get(u.key);
@@ -225,8 +225,8 @@ function refresh(){
  }
  const keys=keySets[active],n=keys.filter(done).length,percent=keys.length?Math.round(n/keys.length*100):0;
  summary.pct.textContent=percent+' %';summary.bar.value=percent;
- summary.bar.setAttribute('aria-label','Progression de la zone : '+percent+' %');
- summary.number.textContent=n+' / '+keys.length+' objectifs terminés'+(keys.length&&n===keys.length?' · Zone complétée !':'');
+ summary.bar.setAttribute('aria-label',BB2_T("Progression de la zone : ")+percent+' %');
+ summary.number.textContent=n+' / '+keys.length+BB2_T(" objectifs terminés")+(keys.length&&n===keys.length?BB2_T(" · Zone complétée !"):'');
  refreshLaunchers();
 }
 function open(i,button){
@@ -236,20 +236,20 @@ function open(i,button){
  // Keep source elements untouched (including search and story filters).
  wild.hidden=true;for(const [a] of saved.bars)a.hidden=true;
  main.replaceChildren();main.hidden=false;
- const top=el('div','ex-top'),back=btn('← Retour aux rencontres sauvages');back.addEventListener('click',()=>close(true));top.append(back);
- const heading=el('h1','',d.name+(d.parts>1?' · Secteur '+d.part+'/'+d.parts:''));
+ const top=el('div','ex-top'),back=btn(BB2_T("← Retour aux rencontres sauvages"));back.addEventListener('click',()=>close(true));top.append(back);
+ const heading=el('h1','',d.name+(d.parts>1?BB2_T(" · Secteur ")+d.part+'/'+d.parts:''));
  top.append(heading,el('p','ex-muted',phases[routes[i].dataset.phase]||''));main.append(top);
  const dashboard=el('section','ex-dashboard');
- const line=el('div','ex-progress-head');const pct=el('strong','ex-pct');line.append(el('strong','','Progression de la zone'),pct);
+ const line=el('div','ex-progress-head');const pct=el('strong','ex-pct');line.append(el('strong','',BB2_T("Progression de la zone")),pct);
  const bar=el('progress','ex-progress');bar.max=100;
  const number=el('p','ex-muted'),stats=el('div','ex-stats');
  dashboard.append(line,bar,number,stats);main.append(dashboard);
  const actions=el('div','ex-actions'),label=el('label','ex-toggle'),missing=el('input');missing.type='checkbox';
- label.append(missing,el('span','','Masquer les objectifs terminés'));
+ label.append(missing,el('span','',BB2_T("Masquer les objectifs terminés")));
  missing.addEventListener('change',()=>{onlyMissing=missing.checked;refresh();});
- const reset=btn('Réinitialiser la zone','ex-btn ex-reset');
+ const reset=btn(BB2_T("Réinitialiser la zone"),'ex-btn ex-reset');
  reset.addEventListener('click',()=>{
-  if(!confirm('Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.'))return;
+  if(!confirm(BB2_T("Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.")))return;
   for(const k of keySets[i])delete progress[k];save();refresh();
  });
  actions.append(label,reset);main.append(actions,headerNote(d));
