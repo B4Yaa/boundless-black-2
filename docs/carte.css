@@ -7,14 +7,12 @@ body:has(:is(#carte,#profile):not([hidden])) :is(.tabs,.tabselect){display:none}
 .cx-wrap{display:grid;gap:14px 20px;align-items:start;justify-content:center;
  grid-template-columns:minmax(0,calc((100vh - 160px)*256/168)) minmax(250px,320px);grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "map search" "map side"}
 .cx-search{grid-area:search;padding:0}
-/* Titre de la carte : nom de la région et choix Unys / Johto */
-.cx-top{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+/* Titre de la carte : le nom de la région est une liste déroulante (Unys / Johto) */
+.cx-top{grid-area:top}
 .cx-top h1{margin:0;font-size:28px;line-height:1.1}
-.cx-regions{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.cx-region{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;display:flex;align-items:baseline;gap:8px}
-.cx-region[aria-pressed="true"]{color:#fff;background:var(--fill)}
-.cx-region:disabled{cursor:not-allowed;opacity:.75}
-.cx-soon{font-size:11px;font-weight:800;color:var(--rare-ink);background:var(--rare);border-radius:999px;padding:2px 8px}
+.cx-region{font:inherit;color:inherit;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23aab' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;appearance:none;field-sizing:content;border:1px solid transparent;border-radius:10px;padding:2px 36px 4px 8px;margin-left:-9px;cursor:pointer}
+.cx-region:hover{background-color:var(--card);border-color:var(--line)}
+.cx-region option{font-size:15px;font-weight:600;background:var(--card)}
 .cx-search input{max-width:none}
 .cx-mapbox{grid-area:map;min-width:0}
 .cx-side{grid-area:side;display:grid;gap:14px}

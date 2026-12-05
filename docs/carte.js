@@ -102,11 +102,10 @@ if(off.length){const box=el('div','cx-off');box.append(el('h3','',T('Hors carte'
  for(const p of off){const b=btn(p.name,'cx-chip');p.chip=b;bind(b,p);box.append(b);}legend.append(box);}
 side.append(legend);
 const tip=el('div','cx-tip');tip.hidden=true;tip.setAttribute('role','group');
-// Titre : la région affichée, et le choix de région (Johto viendra avec sa carte).
-const top=el('div','cx-top'),regions=el('div','cx-regions');regions.setAttribute('role','group');regions.setAttribute('aria-label',T('Région'));
-const unys=btn(T('Unys'),'cx-region');unys.setAttribute('aria-pressed','true');
-const johtoBtn=btn('Johto','cx-region');johtoBtn.disabled=true;johtoBtn.title=T('En cours de développement');johtoBtn.append(el('small','cx-soon',T('En cours de développement')));
-regions.append(unys,johtoBtn);top.append(el('h1','',T('Unys')),regions);
+// Titre : la région affichée, en liste déroulante (Johto viendra avec sa carte).
+const top=el('div','cx-top'),title=el('h1'),region=el('select','cx-region');region.setAttribute('aria-label',T('Région'));
+region.append(new Option(T('Unys'),'unys',true,true),Object.assign(new Option('Johto · '+T('En cours de développement'),'johto'),{disabled:true}));
+title.append(region);top.append(title);
 wrap.append(top,search,mapbox,side);panel.append(wrap,tip);
 
 // --- Couleurs de progression ---
