@@ -114,3 +114,13 @@ select::-ms-expand{display:none}
  #search-trainers .bb2-tracker-filters{grid-column:1/-1;grid-row:2}
  #search-trainers > .doc-search-meta{grid-row:3}
 }
+
+/* Boss V3: allies remain in the full team reference, not the progress checklist. */
+#trainers.bb2-compact .bb2-tracker-ally{display:none!important}
+#profile .bb2-trainer-stat>.bb2-trainer-view{margin:0;align-self:auto}
+#profile .bb2-trainer-stat>.pf-icon{grid-column:1;grid-row:1}
+#profile .bb2-trainer-stat>span.pf-muted{grid-column:2;grid-row:1;justify-self:start}
+#profile .bb2-trainer-stat{grid-template-columns:auto minmax(0,1fr);column-gap:8px}
+#profile .bb2-trainer-stat>strong,#profile .bb2-trainer-stat>small{grid-column:1/-1}
+.bb2-tracker-stale{font-size:12px;color:#e5c46d}
+.bb2-tracker-stale[hidden]{display:none!important}

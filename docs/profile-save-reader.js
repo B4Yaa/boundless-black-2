@@ -74,21 +74,34 @@ function readJohto(a,v,slot){
  const start=slot.offset+0x80,end=start+slot.length;
  const match=(o,tag,size)=>o>=start&&o+8+size<=end&&ascii(a,o,4)===tag&&v.getUint16(o+4,true)===1&&v.getUint16(o+6,true)===size;
  const evSize=0x188,tmSize=0x48,rgSize=0x188,rvSize=0x248,hvSize=0x88;
- const r=end-rgSize-rvSize-hvSize;
- if(match(r-evSize-tmSize,'EVNT',0x180)&&match(r-tmSize,'TMHM',0x40)&&
-    match(r,'RGNF',0x180)&&match(r+rgSize,'RGNV',0x240)&&match(r+rgSize+rvSize,'HVAR',0x80)){
+ // Regional section can end immediately after RGNV, or include HVAR.
+ // Validate the entire contiguous section in either layout.
+ const layouts=[];
+ for(const suffix of [0,hvSize]){
+  const r=end-suffix-rgSize-rvSize;
+  if(match(r-evSize-tmSize,'EVNT',0x180)&&match(r-tmSize,'TMHM',0x40)&&
+     match(r,'RGNF',0x180)&&match(r+rgSize,'RGNV',0x240)&&
+     (!suffix||match(r+rgSize+rvSize,'HVAR',0x80))){
+   layouts.push(r);
+  }
+ }
+ const schoolAt=e=>!!(a[e+8+(0x90>>>3)]&(1<<(0x90&7)));
+ if(layouts.length===1){
+  const r=layouts[0];
   let mask=0;
   for(let i=0;i<8;i++){
    const bit=0x3f62+i-0x3400;
    if(a[r+8+(bit>>>3)]&(1<<(bit&7)))mask|=1<<i;
   }
-  return {johtoBadgeMask:mask,johtoBadges:pop(mask)};
+  return {johtoBadgeMask:mask,johtoBadges:pop(mask),schoolBattlesComplete:schoolAt(r-evSize-tmSize)};
  }
- // Early BB2 v1 saves may end with EVNT alone, before TMHM is serialized.
- if(match(end-evSize,'EVNT',0x180)||
-    (match(end-evSize-tmSize,'EVNT',0x180)&&match(end-tmSize,'TMHM',0x40)))
-  return {johtoBadgeMask:0,johtoBadges:0};
- return {johtoBadgeMask:null,johtoBadges:null};
+ // Before the regional blocks are serialized, badges are absent.
+ for(const suffix of [0,tmSize]){
+  const e=end-evSize-suffix;
+  if(match(e,'EVNT',0x180)&&(!suffix||match(e+evSize,'TMHM',0x40)))
+   return {johtoBadgeMask:0,johtoBadges:0,schoolBattlesComplete:schoolAt(e)};
+ }
+ return {johtoBadgeMask:null,johtoBadges:null,schoolBattlesComplete:null};
 }
 
 /* Trainer victories — BB2 FR 1.09.
@@ -152,9 +165,164 @@ function readTrainerWins(a,v,slot){
   ?wins(regional[0],0x240,3096)
   :null;
 
- return {trainerWinsUnys,trainerWinsJohto};
+ // Story flags and variables belong to the same checked EventWork block.
+ // 0x4000..0x41AE: 431 words, followed by 3064 packed flags.
+ let storyEvents=null;
+ if(active!==undefined){
+  const flag=id=>!!(a[active+0x2025e+(id>>>3)]&(1<<(id&7)));
+  const variable=id=>u16(active+0x1ff00+2*(id-0x4000));
+  const ghetsis=flag(0x375), firstLeague=flag(0x960);
+  storyEvents={
+   rivalPavonnay:flag(0x2e9),
+   rivalRanch:variable(0x40a7)>=1&&variable(0x40a7)<=5,
+   rivalVaguelone:variable(0x40cd)===1,
+   rivalVictoryRoad:variable(0x4124)===1,
+   ghetsis,firstLeague,
+   // Flocombe PP Plus pickup: flag 0x052B matches the item pickup in all five test saves.
+   // By design, this proxy credits all three Shadow Triad fights.
+   shadowItemCollected:flag(0x052b),
+   plasmaFinal:ghetsis,
+   colressFinal:variable(0x40f3)===3||ghetsis
+  };
+ }
+ 
+ // Read only the explicit event indicators used by the trainer-rule catalog.
+ // Standard EventWork is CRC checked; extension sections are matched by tag,
+ // version, size and active-slot boundaries (not by a global byte search).
+ const trainerEventFlags={},trainerEventVars={};
+ let ev=-1,rg=-1;
+ if(regional.length===1){
+  const r=regional[0]-8;
+  rg=r-0x188;
+  ev=rg-0x48-0x188;
+ }else{
+  for(const suffix of [0,0x48]){
+   const x=end-0x188-suffix;
+   if(match(x,'EVNT',0x180)&&(!suffix||match(x+0x188,'TMHM',0x40))){ev=x;break;}
+  }
+ }
+ const eventBit=(offset,index)=>!!(a[offset+(index>>>3)]&(1<<(index&7)));
+ for(const id of [210, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310]){
+  if(id<0xc00&&active!==undefined)trainerEventFlags[id]=eventBit(active+0x2025e,id);
+  else if(id>=0x3000&&id<0x3400&&ev>=0)trainerEventFlags[id]=eventBit(ev+8,id-0x3000);
+  else if(id>=0x3400&&id<0x4000&&rg>=0)trainerEventFlags[id]=eventBit(rg+8,id-0x3400);
+ }
+ // EVNT: 128-byte extended flag bitmap, then 128 little-endian event words.
+ // RGNV: regional event words precede the trainer-win bitmap.
+ // Only read variables explicitly referenced by our rule catalog.
+ for(const id of [16535, 16541, 16550, 16556, 16569, 16570, 16571, 16572, 16573, 16574, 16575, 16576, 16624, 16637, 16660, 16694, 16780, 20529, 20543, 20552, 20555, 20572, 20745, 20747, 20749, 20832, 20847, 20855, 20856, 20861, 20866, 20873, 20877]){
+  if(id>=0x4000&&id<0x41af&&active!==undefined)
+   trainerEventVars[id]=u16(active+0x1ff00+2*(id-0x4000));
+  else if(id>=0x5000&&id<0x5080&&ev>=0)
+   trainerEventVars[id]=u16(ev+8+0x80+2*(id-0x5000));
+  else if(id>=0x5100&&id<0x5200&&regional.length===1)
+   trainerEventVars[id]=u16(regional[0]+2*(id-0x5100));
+ }
+ // Hall of Fame is shared by Unova and Johto. The persistent Johto
+ // victory flag is set by the post-Peter Hall of Fame exit script (1693).
+ // Read the CRC-protected count and the latest valid position block.
+ let hallCount=null,map=null;
+ const hallCopies=[0x74000,0x75800].filter(o=>
+  crc(a,o,0x155c)===u16(o+0x155e)
+ );
+ if(hallCopies.length){
+  let o=hallCopies[0];
+  for(const x of hallCopies.slice(1))
+   if(((u16(x+0x155c)-u16(o+0x155c))<<16>>16)>0)o=x;
+  const count=v.getUint32(o+0x1558,true);
+  if(count<=65535)hallCount=count;
+ }
+ const positionCopies=[0,0x26000].filter(o=>
+  crc(a,o+0x19500,0xa8)===u16(o+0x195aa)
+ );
+ if(positionCopies.length){
+  let o=positionCopies[0];
+  for(const x of positionCopies.slice(1))
+   if(((u16(x+0x195a8)-u16(o+0x195a8))<<16>>16)>0)o=x;
+  map=u16(o+0x19504);
+ }
+ if(storyEvents){
+  const flags=trainerEventFlags;
+  const peter=flags[0x352b]===true;
+  const rooms=[0x967,0x968,0x969,0x96a];
+  const allFour=rooms.every(id=>flags[id]===true);
+  const insideUnova=map!==null&&map>=0x88&&map<=0x91;
+  const firstClear=storyEvents.firstLeague===true;
+  // Before any Johto clear, two Hall of Fame records prove an Unova rematch.
+  // Once Peter has been defeated, the shared counter alone is ambiguous.
+  // Require the four Unova room flags and an out-of-League save as
+  // additional evidence; repeated Johto-only clears remain a limitation.
+  const unovaOnly=flags[0x352b]===false||rg<0;
+  const rematchComplete=firstClear&&hallCount!==null&&(
+   (unovaOnly&&hallCount>=2)||
+   (peter&&hallCount>=3&&allFour&&map!==null&&!insideUnova)
+  );
+  const inRematch=firstClear&&insideUnova&&hallCount!==null&&hallCount>=1;
+  storyEvents.rematchAnis=rematchComplete||(inRematch&&flags[0x967]===true);
+  storyEvents.rematchPieris=rematchComplete||(inRematch&&flags[0x968]===true);
+  storyEvents.rematchKunz=rematchComplete||(inRematch&&flags[0x969]===true);
+  storyEvents.rematchPercila=rematchComplete||(inRematch&&flags[0x96a]===true);
+  storyEvents.rematchIris=rematchComplete;
+  // The seasonal reward selector is already set after the FIRST battle.
+  // Never use it as standalone proof of all three victories.
+ }
+ return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261205-boss10'};
 }
 
+// Experimental Shadow Triad tracking, verified on five BB2 FR 1.09 saves.
+// A single save cannot distinguish all three victories. Use consecutive
+// observations, five matching record deltas and a prior observation at the event area.
+// The destination may be outside Icirrus; stop the active chain after departure.
+function readShadowSnapshot(a,v){
+ const u16=o=>v.getUint16(o,true);
+ const latest=(o,n)=>{
+  const copies=[0,0x26000].filter(b=>crc(a,b+o,n)===u16(b+o+n+2));
+  if(!copies.length)return null;
+  let b=copies[0];
+  for(const x of copies.slice(1))if(((u16(x+o+n)-u16(b+o+n))<<16>>16)>0)b=x;
+  return b+o;
+ };
+ const pos=latest(0x19500,0xa8), rec=latest(0x1da00,0x1e0), ev=latest(0x1ff00,0x4e0);
+ if(pos===null||rec===null||ev===null)return null;
+ // Copy rather than decrypt in place (including when input is a Node Buffer).
+ const raw=Uint8Array.from(a.subarray(rec,rec+0x1e0)),d=new DataView(raw.buffer);
+ let seed=d.getUint32(0x1dc,true);
+ for(let i=4;i<0x1dc;i+=2){
+  seed=(Math.imul(seed,0x41c64e6d)+0x6073)>>>0;
+  d.setUint16(i,d.getUint16(i,true)^(seed>>>16),true);
+ }
+ const record=i=>i<68?d.getUint32(4+i*4,true):d.getUint16(4+68*4+(i-68)*2,true);
+ return {map:u16(pos+4),x:u16(pos+0x86),z:u16(pos+0x8e),work:u16(ev+0x318),
+  flag196:!!(a[ev+0x390]&0x40),records:[3,5,24,83,87].map(record)};
+}
+const shadowZone=s=>s?.map===113&&s.x>=215&&s.x<=222&&s.z===195;
+function advanceShadowTracker(decoded,old){
+ const identity=decoded.shadowIdentity;
+ // The full in-game trainer ID and name prevent mixing unrelated saves.
+ const same=typeof identity==='string'&&old?.identity===identity;
+ const bounded=n=>Number.isInteger(n)&&n>=0&&n<=3?n:0;
+ let candidates=same?bounded(old.candidates):0;
+ // A collected Flocombe item validates all three even on a fresh import.
+ if(decoded.storyEvents?.shadowItemCollected===true)candidates=3;
+ let chain=same?bounded(old.chain):0;
+ const current=decoded.shadowSnapshot,prev=same?old.previous:null;
+ const t=decoded.playTime,seconds=t?t.hours*3600+t.minutes*60+t.seconds:null;
+ const seq=decoded.sequence;
+ const forward=prev&&Number.isInteger(seq)&&Number.isInteger(old.sequence)&&
+  ((seq-old.sequence)|0)>=0&&Number.isFinite(seconds)&&Number.isFinite(old.seconds)&&seconds>=old.seconds;
+ if(!current||!identity||!forward||current.work===0)chain=0;
+ if(current&&forward&&shadowZone(prev)&&current.work===4&&current.flag196&&
+    Array.isArray(prev.records)&&prev.records.length===5){
+  const d=current.records.map((n,i)=>n-prev.records[i]);
+  const n=d[0],pattern=Number.isInteger(n)&&n>=1&&n<=3&&d[1]===n&&d[2]===6*n&&d[3]===6*n&&d[4]===n;
+  if(prev.work===0&&!prev.flag196&&pattern){chain=n;candidates=Math.max(candidates,chain);}
+  else if(prev.work===4&&prev.flag196&&chain>0&&pattern&&chain+n<=3){chain+=n;candidates=Math.max(candidates,chain);}
+  else if(d.some(n=>n!==0))chain=0;
+ }else if(current?.work!==0)chain=0;
+ // Keep proven progress, but never extend the chain from an unrelated location.
+ if(!shadowZone(current))chain=0;
+ return {identity:identity||null,previous:current||null,sequence:seq,seconds,chain,candidates};
+}
 function read(input,known){
  const a=input instanceof Uint8Array?input:new Uint8Array(input);
  if(a.length!==RAW&&(a.length!==RAW+122||ascii(a,a.length-16,16)!==FOOTER))
@@ -191,6 +359,7 @@ function read(input,known){
   for(let i=4;i<20;i+=2){const n=u16(o+i);if(n===0||n===65535)break;name+=String.fromCharCode(n);}
   if(name&&!/[\u0000-\u001f\u007f\ufffd]/.test(name))result.trainer=name;
   result.trainerId=u16(o+0x14);
+  result.shadowIdentity=result.trainer?JSON.stringify([result.trainer,u32(o+0x14),a[o+0x21]]):null;
   if(a[o+0x21]<=1)result.gender=a[o+0x21];
   if(a[o+0x26]<60&&a[o+0x27]<60)result.playTime={hours:u16(o+0x24),minutes:a[o+0x26],seconds:a[o+0x27]};
   if(crc(a,b+0x21100,0xf0)===u16(b+0x211f2)){
@@ -199,9 +368,21 @@ function read(input,known){
    const money=u32(b+0x21100);if(money<=9999999)result.money=money;
   }
  }
+ result.shadowSnapshot=result.shadowIdentity?readShadowSnapshot(a,v):null;
+ // Mandatory story prerequisites, not optional extra ROM-hack battles.
+ if(result.storyEvents){
+  const badge=i=>Number.isInteger(result.unysBadgeMask)&&!!(result.unysBadgeMask&(1<<i));
+  const league=result.storyEvents.firstLeague;
+  Object.assign(result.storyEvents,{
+   sewers:badge(2)||league,
+   driftveilFrigate:badge(5)||league,
+   lacunos:badge(6)||league,
+   opelucid:badge(7)||league
+  });
+ }
  if(b!==undefined)Object.assign(result,readForms(a,v,b,known));
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,version:'20261205-trainers1'};
+root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-boss10'};
 })(typeof window==='undefined'?globalThis:window);

@@ -51,13 +51,16 @@ function compactTrainers(){
  const root=document.getElementById('trainers'), search=document.getElementById('search-trainers'), api=window.bb2ExploreProgress;
  const zones=en&&window.BB2_EN?.zones?window.BB2_EN.zones:window.BB2_EXPLORE_ZONES;
  if(!root||!search||!api?.getTrainerState||!zones)throw Error('Trainer tracking data not found');
- const cards=[...root.querySelectorAll('.trainer')], refs=new Map();
+ const cards=[...root.querySelectorAll('.trainer')], refs=new Map(),allyRefs=new Set(api.getAllyTrainerRefs());
  for(const zone of zones)for(const t of zone.trainers||[]){
-  if(t.optional)continue;
+  if(t.optional||allyRefs.has(t.ref))continue;
   if(!refs.has(t.ref))refs.set(t.ref,new Set());refs.get(t.ref).add(t.key);
  }
+ for(const [ref,key] of Object.entries(api.getExtraTrainerRefs())){
+  const i=Number(ref);if(!refs.has(i))refs.set(i,new Set());refs.get(i).add(key);
+ }
  const allKeys=new Set([...refs.values()].flatMap(s=>[...s]));
- if(cards.length!==771||allKeys.size!==589)throw Error('Unexpected trainer mapping '+cards.length+'/'+allKeys.size);
+ if(cards.length!==771||allKeys.size!==758)throw Error('Unexpected trainer mapping '+cards.length+'/'+allKeys.size);
  const tools=el('div','bb2-tracker-tools'),toggle=btn(tr('Masquer les équipes','Hide teams'),'pf-btn bb2-tracker-toggle'),controls=el('div','bb2-tracker-filters');
  toggle.setAttribute('aria-pressed','false');
  const select=el('select','bb2-tracker-select');
@@ -65,10 +68,17 @@ function compactTrainers(){
  for(const [value,label] of [['all',tr('Tous','All')],['done',tr('Battus','Defeated')],['missing',tr('Non battus','Not defeated')],['auto',tr('Automatiques','Automatic')],['manual',tr('Cochés manuellement','Manually checked')]]){
   const option=el('option','',label);option.value=value;select.append(option);
  }
- const count=el('strong','bb2-tracker-count');controls.append(select,count);tools.append(toggle,controls);search.append(tools);
+ const count=el('strong','bb2-tracker-count'),stale=el('span','bb2-tracker-stale',tr('Réimportez la sauvegarde','Reimport the save'));stale.hidden=true;controls.append(select,count,stale);tools.append(toggle,controls);search.append(tools);
  controls.hidden=true;
  const entries=[],groups=new Map();
+ 
  for(const [ref,card] of cards.entries()){
+  const group=card.closest('.place');
+  if(!groups.has(group)){
+   const badge=el('small','bb2-tracker-group-count');
+   group.querySelector(':scope > h2').append(badge);groups.set(group,{badge,entries:[]});
+  }
+  if(allyRefs.has(ref)){card.classList.add('bb2-tracker-ally');continue;}
   const keys=[...(refs.get(ref)||[])], key=keys.length===1?keys[0]:null;
   const who=card.querySelector(':scope > .who');if(!who)throw Error('Trainer header missing '+ref);
   const cell=el('label','bb2-tracker-cell'),hint=el('small','bb2-tracker-hint'),input=el('input');input.type='checkbox';
@@ -77,11 +87,6 @@ function compactTrainers(){
   else {hint.textContent='—';hint.title=tr('Combat ou variante hors du suivi actuel','Battle or variant outside current tracking');cell.append(hint);}
   who.append(cell);
   const entry={card,key,input,hint};entries.push(entry);
-  const group=card.closest('.place');
-  if(!groups.has(group)){
-   const badge=el('small','bb2-tracker-group-count');
-   group.querySelector(':scope > h2').append(badge);groups.set(group,{badge,entries:[]});
-  }
   groups.get(group).entries.push(entry);
  }
  let compact=false, pending=false;
@@ -92,7 +97,8 @@ function compactTrainers(){
    const status=e.key?api.getTrainerState(e.key):null;
    if(status){
     e.input.checked=status.done;e.input.disabled=status.automatic&&!status.manual;
-    e.hint.textContent=status.automatic?'Auto':status.manual?tr('Manuel','Manual'):'';
+    const source=status.automatic?'Auto':status.manual?tr('Manuel','Manual'):'';
+    e.hint.textContent=source;
     e.input.title=status.automatic?tr('Confirmé par la sauvegarde','Confirmed by the save'):'';
    }
    e.card.classList.toggle('bb2-tracker-done',!!status?.done);
@@ -106,6 +112,7 @@ function compactTrainers(){
    group.classList.toggle('bb2-tracker-group-empty',compact&&!g.entries.some(e=>nativeVisible(e)&&!e.card.classList.contains('bb2-tracker-status-hidden')));
   }
   const s=api.getTrainerStats();count.textContent=s.complete+' / '+s.total+tr(' dresseurs battus',' trainers defeated');
+  stale.hidden=window.bb2Profile?.trainerDataStatus?.()!=='stale';
  }
  function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh();});}}
  function setCompact(value){
