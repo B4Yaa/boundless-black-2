@@ -1,7 +1,8 @@
 /* FR : onglet « Carte » (carte.js). La carte du jeu fait 256 x 168 pixels, agrandie sans flou. */
 /* La carte est une page à part (lien de l'en-tête) : la barre d'onglets du guide s'efface. */
-body:has(#carte:not([hidden])) :is(.tabs,.tabselect){display:none}
+body:has(:is(#carte,#profile):not([hidden])) :is(.tabs,.tabselect){display:none}
 /* Arrivée par un lien …#carte : la marge empêche le navigateur de descendre jusqu'à la carte et de cacher l'en-tête. */
+#profile{scroll-margin-top:100vh}
 #carte{scroll-margin-top:100vh;display:block;overflow:visible;scroll-snap-type:none;position:relative;padding:4px 0 16px;margin:0}
 .cx-wrap{display:grid;gap:14px 20px;align-items:start;justify-content:center;
  grid-template-columns:minmax(0,calc((100vh - 100px)*256/168)) minmax(250px,320px);grid-template-rows:auto 1fr;grid-template-areas:"map search" "map side"}

@@ -5,7 +5,7 @@
 const panel=document.getElementById('carte'),wild=document.getElementById('wild'),api=window.bb2ExploreProgress,base=window.BB2_EXPLORE_ZONES;
 if(!panel||!wild||!api?.open||!base)return;
 const EN=window.BB2_LANG==='en';
-const DICT={'Carte':'Map','Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT':'Search a place, Pokémon, Trainer, item or TM',
+const DICT={'Carte':'Map','Profil':'Profile','Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT':'Search a place, Pokémon, Trainer, item or TM',
  'Recherche sur la carte':'Map search','Voir la zone':'View the area','← Retour à la carte':'← Back to the map','Secteur':'Sector',
  'Après la Ligue':'After the League','Pas de Pokémon sauvages ni de fiche pour ce lieu.':'No wild Pokémon or area sheet for this place.',
  'Dresseur':'Trainer','Dresseurs':'Trainers','Dresseurs battus':'Trainers defeated','objet':'item','objets':'items','CT':'TM','Lieu':'Place','Objet':'Item',
@@ -15,7 +15,7 @@ const DICT={'Carte':'Map','Rechercher un lieu, un Pokémon, un Dresseur, un obje
  'Hover a place to see what it holds, click to open its sheet. On a phone: tap once for the preview.'};
 const T=s=>EN&&Object.hasOwn(DICT,s)?DICT[s]:s;
 // Libellé du lien « Carte » de l'en-tête.
-if(EN){const b=document.querySelector('[data-tab="carte"]');if(b?.firstChild)b.firstChild.nodeValue=T('Carte');}
+if(EN){const b=document.querySelector('[data-tab="carte"]');if(b?.firstChild)b.firstChild.nodeValue=T('Carte');const p=document.querySelector('.site-links [data-page="profile"]');if(p)p.textContent=T('Profil');}
 
 const data=EN&&window.BB2_EN?.zones?.length===base.length?window.BB2_EN.zones:base;
 const routes=[...wild.querySelectorAll(':scope > .route')];
@@ -200,13 +200,16 @@ addEventListener('bb2-zone-close',()=>{
  if(!fromMap)return;fromMap=false;show('carte');paint();
  const a=back;back=null;requestAnimationFrame(()=>requestAnimationFrame(()=>a?.focus?.({preventScroll:true})));
 });
-// L'entrée « Carte » est dans l'en-tête du site (un [data-tab] hors de la barre d'onglets) : elle y devient la page courante à la place de « Documentation ».
+// « Carte » et « Profil » sont dans l'en-tête du site, à part du guide : la page ouverte y devient la page courante à la place de « Documentation ».
+// Le Profil reste l'onglet caché [data-tab="profile"] de la barre ; son lien d'en-tête n'est pas un [data-tab] (bb2-ui-extras.js cherche le premier).
 const link=document.querySelector('.site-links [data-tab="carte"]'),doc=document.querySelector('.site-links a[href$="docs/index.html"]');
+const prof=document.querySelector('.site-links [data-page="profile"]'),profPanel=document.getElementById('profile');
 const plain=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;
 const current=(a,on)=>{if(on)a?.setAttribute('aria-current','page');else a?.removeAttribute('aria-current');};
-function head(){const on=!panel.hidden;link?.removeAttribute('aria-selected');current(link,on);current(doc,!on);}
+function head(){const on=!panel.hidden,p=!!profPanel&&!profPanel.hidden;link?.removeAttribute('aria-selected');current(link,on);current(prof,p);current(doc,!on&&!p);}
 const show0=show;show=(...a)=>{show0(...a);head();};head();
 link?.addEventListener('click',e=>{if(plain(e)){e.preventDefault();scrollTo(0,0);}});
+prof?.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();document.querySelector('.tabs [data-tab="profile"]')?.click();scrollTo(0,0);});
 // « Documentation » sur sa propre page : premier onglet du guide, sans recharger la page.
 doc?.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();document.querySelector('.tabs [data-tab]')?.click();scrollTo(0,0);});
 addEventListener('bb2-zone-progress',paint);
