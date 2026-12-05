@@ -200,7 +200,16 @@ const storyBadgeFallback=new Map([
  ['trainer:route-4:dresseur-pokemon-nikolai:1',3], // Colress: before Elesa
  ['trainer:route-5:fan-de-moto-raphael:1',4] // Charles: before Clay
 ]);
+// Virbank's three scripted Worker battles set quest flags, not regular trainer bits.
+// IDs and flags from the original field script virbank_complex_2.s; confirmed on BB2 saves.
+const workerQuestFlags=new Map([
+ ['trainer:z-i-d-ondes-sur-mer:ouvrier-mathias:1',0x0133],
+ ['trainer:z-i-d-ondes-sur-mer:ouvrier-javier:1',0x0134],
+ ['trainer:z-i-d-ondes-sur-mer:ouvrier-norbert:1',0x0135]
+]);
 function isTrainerDefeated(key){
+ const workerFlag=workerQuestFlags.get(key);
+ if(workerFlag!==undefined&&state.imported?.trainerEventFlags?.[workerFlag]===true)return true;
  const requiredBadge=storyBadgeFallback.get(key);
  const unysMask=state.imported?.unysBadgeMask;
  if(requiredBadge!==undefined&&Number.isInteger(unysMask)&&!!(unysMask&(1<<requiredBadge)))return true;
@@ -238,7 +247,7 @@ function isTrainerDefeated(key){
  return Array.isArray(ids)&&ids.includes(entry.id);
 }
 
-window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261205-boss10'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)};
+window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261205-boss12'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)};
 function openShiny(){
  filter='owned';generation='all';formFilter='all';shinyFilter=true;q.value='';
  document.querySelector('[data-tab="dex"]').click();
@@ -498,7 +507,7 @@ function refresh(announce=false){
   ?fmt(tr.complete)+' / '+fmt(tr.total)
   :'— / 758';
 
- stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261205-boss10'?(BB2_LANG==='en'?'Reimport the save':'Réimportez la sauvegarde'):'';
+ stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261205-boss12'?(BB2_LANG==='en'?'Reimport the save':'Réimportez la sauvegarde'):'';
  stats.trainers.n.parentElement.title=BB2_LANG==='en'
   ?'Trainer objectives completed manually or confirmed by the imported save.'
   :'Objectifs de dresseurs terminés manuellement ou confirmés par la sauvegarde importée.';
@@ -513,7 +522,7 @@ function refresh(announce=false){
  formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
  formBar.value=formTotal;formCount.textContent=fmt(formTotal)+' / '+fmt(forms.length)+BB2_T(" formes alternatives confirmées · ")+fmt(exactOwned.size)+' / '+fmt(data.length)+BB2_T(" fiches confirmées.");
  formRows.forEach(x=>{const n=x.keys.filter(owned).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261205-boss10')){
+ if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261205-boss12')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,profileCaught));
@@ -539,7 +548,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261205-boss10';
+const readerVersion='20261205-boss12';
 const readerURL=new URL('profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
