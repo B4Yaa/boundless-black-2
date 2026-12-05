@@ -5,7 +5,7 @@
 const panel=document.getElementById('carte'),wild=document.getElementById('wild'),api=window.bb2ExploreProgress,base=window.BB2_EXPLORE_ZONES;
 if(!panel||!wild||!api?.open||!base)return;
 const EN=window.BB2_LANG==='en';
-const DICT={'Carte':'Map','Profil':'Profile','Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT':'Search a place, Pokémon, Trainer, item or TM',
+const DICT={'Carte':'Map','Profil':'Profile','Unys':'Unova','Région':'Region','En cours de développement':'In development','Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT':'Search a place, Pokémon, Trainer, item or TM',
  'Recherche sur la carte':'Map search','Voir la zone':'View the area','← Retour à la carte':'← Back to the map','Secteur':'Sector',
  'Après la Ligue':'After the League','Pas de Pokémon sauvages ni de fiche pour ce lieu.':'No wild Pokémon or area sheet for this place.',
  'Dresseur':'Trainer','Dresseurs':'Trainers','Dresseurs battus':'Trainers defeated','objet':'item','objets':'items','CT':'TM','Lieu':'Place','Objet':'Item',
@@ -102,7 +102,12 @@ if(off.length){const box=el('div','cx-off');box.append(el('h3','',T('Hors carte'
  for(const p of off){const b=btn(p.name,'cx-chip');p.chip=b;bind(b,p);box.append(b);}legend.append(box);}
 side.append(legend);
 const tip=el('div','cx-tip');tip.hidden=true;tip.setAttribute('role','group');
-wrap.append(search,mapbox,side);panel.append(wrap,tip);
+// Titre : la région affichée, et le choix de région (Johto viendra avec sa carte).
+const top=el('div','cx-top'),regions=el('div','cx-regions');regions.setAttribute('role','group');regions.setAttribute('aria-label',T('Région'));
+const unys=btn(T('Unys'),'cx-region');unys.setAttribute('aria-pressed','true');
+const johtoBtn=btn('Johto','cx-region');johtoBtn.disabled=true;johtoBtn.title=T('En cours de développement');johtoBtn.append(el('small','cx-soon',T('En cours de développement')));
+regions.append(unys,johtoBtn);top.append(el('h1','',T('Unys')),regions);
+wrap.append(top,search,mapbox,side);panel.append(wrap,tip);
 
 // --- Couleurs de progression ---
 function paint(){
