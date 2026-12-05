@@ -84,7 +84,9 @@ function readJohto(a,v,slot){
   }
   return {johtoBadgeMask:mask,johtoBadges:pop(mask)};
  }
- if(match(end-evSize-tmSize,'EVNT',0x180)&&match(end-tmSize,'TMHM',0x40))
+ // Early BB2 v1 saves may end with EVNT alone, before TMHM is serialized.
+ if(match(end-evSize,'EVNT',0x180)||
+    (match(end-evSize-tmSize,'EVNT',0x180)&&match(end-tmSize,'TMHM',0x40)))
   return {johtoBadgeMask:0,johtoBadges:0};
  return {johtoBadgeMask:null,johtoBadges:null};
 }

@@ -587,6 +587,7 @@ async function pollSave(){
  const revision=syncRevision,h=handle;
  const current=()=>revision===syncRevision&&h===handle&&!manualBusy&&!choosing;
  pendingRead=true;
+ let stableRead=false;
  try{
   if(await h.queryPermission({mode:'read'})!=='granted'){
    if(current())pauseSync('Autorisation requise · reconnectez la sauvegarde');
@@ -604,6 +605,7 @@ async function pollSave(){
    candidate=snapshot;syncUI('waiting','Modification détectée · vérification…');return;
   }
   // Two identical snapshots on separate polls, plus the existing reader validation.
+  stableRead=true;
   const decoded=decodeSave(f,bytes);
   if(!decoded.trainer||decoded.trainerId==null||decoded.unysBadgeMask==null||
      decoded.johtoBadgeMask==null||decoded.boxesRead!==40||!decoded.partyRead||
@@ -631,7 +633,7 @@ async function pollSave(){
   }
  }catch(e){
   if(current()){
-   candidate=null;
+   if(!stableRead)candidate=null;
    if(e.name==='NotAllowedError'||e.name==='SecurityError')pauseSync('Autorisation requise · reconnectez la sauvegarde');
    else if(e.name==='NotFoundError')syncUI('waiting','Fichier introuvable · nouvelle tentative ou changez de fichier');
    else syncUI('waiting','Sauvegarde temporairement illisible · nouvelle tentative automatique');
