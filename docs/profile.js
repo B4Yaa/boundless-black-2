@@ -244,7 +244,7 @@ const result=el('p','pf-import-info');result.setAttribute('role','status');
 const error=el('p','pf-error');error.setAttribute('role','alert');error.hidden=true;
 const clear=button('Retirer les données importées');clear.addEventListener('click',()=>{
  if(!confirm('Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.'))return;
- state.imported=null;persist();refresh(true);
+ disconnectSync();state.imported=null;persist();refresh(true);
 });
 const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clear);
 upload.append(file,uploadActions,result,error);
@@ -462,13 +462,20 @@ function refresh(announce=false){
  storage.hidden=storageOK;storage.textContent=storageOK?'':'Stockage local indisponible : la progression ne durera que cette visite.';
  if(announce)window.dispatchEvent(new Event('bb2-profile-progress'));
 }
-file.addEventListener('change',async()=>{
- const f=file.files[0];file.value='';if(!f)return;
- error.hidden=true;pick.disabled=true;pick.textContent='Analyse…';
- try{
-  if(!/\.(sav|dsv)$/i.test(f.name)||f.size>1048698)throw Error('Choisissez un fichier .sav ou .dsv de Boundless Black 2.');
-  const decoded=window.BB2SaveReader.read(await f.arrayBuffer(),known);
-  if(state.imported?.trainer&&decoded.trainer&&(state.imported.trainer!==decoded.trainer||(state.imported.trainerId!=null&&decoded.trainerId!=null&&state.imported.trainerId!==decoded.trainerId))&&!confirm('Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?'))return;
+
+// One shared import path for manual and automatic reads.
+function decodeSave(f,bytes){
+ if(!/\.(sav|dsv)$/i.test(f.name)||f.size>1048698)throw Error('Choisissez un fichier .sav ou .dsv de Boundless Black 2.');
+ return window.BB2SaveReader.read(bytes,known);
+}
+function differentTrainer(decoded){
+ const previous=state.imported;
+ return !!(previous?.trainer&&decoded.trainer&&(previous.trainer!==decoded.trainer||(previous.trainerId!=null&&decoded.trainerId!=null&&previous.trainerId!==decoded.trainerId)));
+}
+function confirmTrainer(decoded){
+ return !differentTrainer(decoded)||confirm('Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?');
+}
+function applySave(f,decoded){
   // Retain exact confirmations from earlier imports of this trainer, not other profiles.
   const same=state.imported?.trainer&&decoded.trainer&&state.imported.trainer===decoded.trainer&&(state.imported.trainerId==null||decoded.trainerId==null||state.imported.trainerId===decoded.trainerId);
   if(same){const oldKey=badgeProfileKey(state.imported),newKey=badgeProfileKey(decoded);if(oldKey!==newKey&&state.badgeProfiles[oldKey]){state.badgeProfiles[newKey]={...state.badgeProfiles[oldKey],...state.badgeProfiles[newKey]};delete state.badgeProfiles[oldKey];}}
@@ -479,10 +486,236 @@ file.addEventListener('change',async()=>{
   const oldShinyForms=same?validKeys(state.imported.shinyFormsConfirmed??state.imported.shinyForms):[];
   const shinyFormsConfirmed=validKeys([...oldShinyForms,...validKeys(decoded.shinyForms)]);
   state.imported={...decoded,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};persist();refresh(true);
+
+}
+// Read-only file handle, stored separately from profile data.
+const syncSupported=window.isSecureContext&&typeof window.showOpenFilePicker==='function';
+const syncPanel=el('div','pf-sync-panel');
+const syncLabel=el('strong','','Synchronisation automatique');
+const syncStatus=el('span','pf-sync-status');
+syncStatus.setAttribute('role','status');
+const syncActions=el('div','pf-sync-actions');
+const syncChoose=button('Activer la synchronisation');
+const syncResume=button('Reconnecter');
+const syncStop=button('Désactiver');
+syncActions.append(syncChoose,syncResume,syncStop);
+syncPanel.append(syncLabel,syncStatus,syncActions);
+upload.insertBefore(syncPanel,error);
+const SYNC_SIGNAL='bb2-fr-save-sync-change';
+let handle=null, syncMode='off', syncRevision=0, syncTimer=null, candidate=null, applied=null;
+let manualBusy=false, choosing=false, pendingRead=false, syncRemembered=true, firstConsent=false;
+const POLL=2000;
+function syncUI(mode,message){
+ syncMode=mode;syncPanel.dataset.syncState=mode;
+ const linked=!!handle;
+ if(syncStatus.textContent!==message)syncStatus.textContent=message;
+ syncChoose.textContent=linked?'Changer de sauvegarde':'Activer la synchronisation';
+ syncChoose.hidden=!syncSupported;
+ syncResume.hidden=!linked||mode!=='paused';
+ syncStop.hidden=!linked;
+ syncChoose.disabled=choosing||manualBusy;
+ syncResume.disabled=choosing||manualBusy;
+ syncStop.disabled=manualBusy;
+}
+function activeMessage(){
+ return 'Active · '+handle.name+(syncRemembered?'':' · cette visite uniquement');
+}
+function updateButtons(){
+ syncChoose.disabled=choosing||manualBusy;
+ syncResume.disabled=choosing||manualBusy;
+ syncStop.disabled=manualBusy;
+ pick.disabled=manualBusy||choosing;
+ clear.disabled=manualBusy||choosing;
+}
+function syncDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('bb2-fr-save-sync',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('settings');
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+  req.onblocked=()=>reject(Error('Stockage indisponible'));
+ });
+}
+async function dbOp(action,value){
+ const db=await syncDB();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction('settings',action==='get'?'readonly':'readwrite');
+  const store=tx.objectStore('settings');
+  const request=action==='get'?store.get('file'):action==='put'?store.put(value,'file'):store.delete('file');
+  tx.oncomplete=()=>resolve(request.result);
+  tx.onerror=tx.onabort=()=>reject(tx.error||Error('Stockage indisponible'));
+ });}finally{db.close();}
+}
+let dbQueue=Promise.resolve();
+function rememberFile(value){
+ const task=dbQueue.then(()=>dbOp(value?'put':'delete',value));
+ dbQueue=task.catch(()=>{});
+ return task;
+}
+function notifySyncChange(){
+ try{localStorage.setItem(SYNC_SIGNAL,Date.now()+':'+Math.random());}catch{}
+}
+function invalidateSync(){
+ syncRevision++;
+ clearTimeout(syncTimer);syncTimer=null;candidate=null;applied=null;
+}
+function disconnectSync(forget=true){
+ invalidateSync();handle=null;firstConsent=false;
+ syncUI(syncSupported?'off':'unsupported',syncSupported?'Désactivée':'Navigateur non compatible · import manuel disponible');
+ if(forget){rememberFile(null).catch(()=>{});notifySyncChange();}
+}
+function pauseSync(message){
+ invalidateSync();firstConsent=false;
+ syncUI('paused',message);
+}
+function sameBytes(a,b){
+ if(!a||!b||a.length!==b.length)return false;
+ for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;
+ return true;
+}
+function sameSnapshot(a,b){
+ return !!(a&&b&&a.modified===b.modified&&sameBytes(a.bytes,b.bytes));
+}
+function scheduleSync(delay=POLL){
+ clearTimeout(syncTimer);
+ if(handle&&syncMode!=='paused')syncTimer=setTimeout(pollSave,delay);
+}
+async function pollSave(){
+ syncTimer=null;
+ if(!handle||syncMode==='paused')return;
+ if(manualBusy||choosing||pendingRead){scheduleSync();return;}
+ const revision=syncRevision,h=handle;
+ const current=()=>revision===syncRevision&&h===handle&&!manualBusy&&!choosing;
+ pendingRead=true;
+ try{
+  if(await h.queryPermission({mode:'read'})!=='granted'){
+   if(current())pauseSync('Autorisation requise · reconnectez la sauvegarde');
+   return;
+  }
+  if(!current())return;
+  const f=await h.getFile();
+  if(!current())return;
+  if(!/\.(sav|dsv)$/i.test(f.name)||![1048576,1048698].includes(f.size))throw Error('Fichier en cours d’écriture ou format incompatible');
+  const bytes=new Uint8Array(await f.arrayBuffer());
+  if(!current())return;
+  const snapshot={modified:f.lastModified,bytes};
+  if(sameSnapshot(applied,snapshot)){candidate=null;syncUI('active',activeMessage());return;}
+  if(!sameSnapshot(candidate,snapshot)){
+   candidate=snapshot;syncUI('waiting','Modification détectée · vérification…');return;
+  }
+  // Two identical snapshots on separate polls, plus the existing reader validation.
+  const decoded=decodeSave(f,bytes);
+  if(!decoded.trainer||decoded.trainerId==null||decoded.unysBadgeMask==null||
+     decoded.johtoBadgeMask==null||decoded.boxesRead!==40||!decoded.partyRead||
+     !Array.isArray(decoded.shinyForms)){
+   throw Error('Lecture incomplète · nouvelle tentative automatique');
+  }
+  if(differentTrainer(decoded)){
+   // Never silently switch profiles in the background. Only an explicit link
+   // selection/reconnection may permit a trainer switch, with confirmation.
+   if(!firstConsent||document.hidden){
+    pauseSync('Autre dresseur détecté · reconnectez pour confirmer');return;
+   }
+   if(!confirmTrainer(decoded)){pauseSync('Changement de dresseur annulé');return;}
+  }
+  if(!current())return;
+  const first=firstConsent;
+  firstConsent=false;
+  applySave(f,decoded);
+  applied=snapshot;candidate=null;
+  error.hidden=true;
+  syncUI('active',activeMessage());
+  if(first){
+   try{await rememberFile(h);}
+   catch{if(current()){syncRemembered=false;syncUI('active',activeMessage());}}
+  }
+ }catch(e){
+  if(current()){
+   candidate=null;
+   if(e.name==='NotAllowedError'||e.name==='SecurityError')pauseSync('Autorisation requise · reconnectez la sauvegarde');
+   else if(e.name==='NotFoundError')syncUI('waiting','Fichier introuvable · nouvelle tentative ou changez de fichier');
+   else syncUI('waiting','Sauvegarde temporairement illisible · nouvelle tentative automatique');
+  }
+ }finally{
+  pendingRead=false;
+  if(revision===syncRevision)scheduleSync();
+  else if(handle&&syncMode!=='paused'&&!syncTimer)scheduleSync();
+ }
+}
+function connectHandle(h,explicit){
+ invalidateSync();handle=h;firstConsent=explicit;syncRemembered=true;
+ syncUI('waiting','Vérification de la sauvegarde…');
+ scheduleSync(0);
+}
+syncChoose.addEventListener('click',async()=>{
+ if(!syncSupported||choosing||manualBusy)return;
+ choosing=true;error.hidden=true;updateButtons();
+ try{
+  const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:'Sauvegardes Pokémon',accept:{'application/octet-stream':['.sav','.dsv']}}],excludeAcceptAllOption:true});
+  if(!h)return;
+  // Forget the previous link immediately, but retain its imported data until
+  // a complete, validated new save has been accepted.
+  invalidateSync();
+  rememberFile(null).catch(()=>{});
+  notifySyncChange();
+  connectHandle(h,true);
+ }catch(e){
+  if(e.name!=='AbortError'){
+   error.textContent='Impossible de sélectionner la sauvegarde pour la synchronisation. L’import manuel reste disponible.';
+   error.hidden=false;
+  }
+ }finally{choosing=false;updateButtons();if(handle&&syncMode!=='paused')scheduleSync(0);}
+});
+syncResume.addEventListener('click',async()=>{
+ if(!handle||choosing||manualBusy)return;
+ const h=handle,revision=syncRevision;
+ choosing=true;updateButtons();
+ try{
+  // Permission prompts must originate from a real click.
+  const permission=await h.requestPermission({mode:'read'});
+  if(revision!==syncRevision||h!==handle)return;
+  if(permission==='granted')connectHandle(h,true);
+  else syncUI('paused','Autorisation refusée · import manuel disponible');
+ }catch{if(revision===syncRevision)syncUI('paused','Impossible de reconnecter · sélectionnez à nouveau le fichier');}
+ finally{choosing=false;updateButtons();if(handle&&syncMode!=='paused')scheduleSync(0);}
+});
+syncStop.addEventListener('click',()=>disconnectSync());
+async function restoreSync(){
+ if(!syncSupported){syncUI('unsupported','Navigateur non compatible · import manuel disponible');return;}
+ syncUI('off','Désactivée');
+ const revision=syncRevision;
+ try{
+  const h=await dbOp('get');
+  if(revision!==syncRevision||choosing||manualBusy||!h||h.kind!=='file')return;
+  const permission=await h.queryPermission({mode:'read'});
+  if(revision!==syncRevision||choosing||manualBusy)return;
+  if(permission==='granted')connectHandle(h,false);
+  else{handle=h;syncUI('paused','Autorisation requise · reconnectez la sauvegarde');}
+ }catch{/* manual import remains available */}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&handle&&syncMode!=='paused'&&!pendingRead)scheduleSync(0);
+});
+window.addEventListener('focus',()=>{
+ if(handle&&syncMode!=='paused'&&!pendingRead)scheduleSync(0);
+});
+file.addEventListener('change',async()=>{
+ const f=file.files[0];file.value='';if(!f||manualBusy||choosing)return;
+ manualBusy=true;error.hidden=true;updateButtons();pick.textContent='Analyse…';
+ try{
+  const decoded=decodeSave(f,await f.arrayBuffer());
+  if(!confirmTrainer(decoded))return;
+  // An explicit manual import ends the previous automatic connection.
+  disconnectSync();
+  applySave(f,decoded);
  }catch(e){error.textContent=e.message||'Impossible de lire la sauvegarde.';error.hidden=false;}
- finally{pick.disabled=false;pick.textContent=state.imported?'Actualiser la sauvegarde':'Choisir une sauvegarde';}
+ finally{manualBusy=false;updateButtons();pick.textContent=state.imported?'Actualiser la sauvegarde':'Choisir une sauvegarde';}
+});
+window.addEventListener('storage',e=>{
+ if(e.key===SYNC_SIGNAL){disconnectSync(false);}
 });
 window.addEventListener('bb2-zone-progress',()=>refresh(true));
 window.addEventListener('storage',e=>{if(e.key===KEY){state=load();refresh(true);}});
 refresh(true);
+restoreSync();
 })();

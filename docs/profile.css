@@ -156,3 +156,14 @@
 #profile .pf-forms-view{position:absolute;top:12px;right:12px;padding:5px 10px;font-size:12px}
 #profile .pf-forms-view:hover{border-color:var(--accent)}
 @media(max-width:550px){#profile .pf-forms-view{top:8px;right:8px}}
+
+/* Automatic local save synchronization, read-only. */
+#profile .pf-sync-panel{width:calc(100% - 30px);max-width:560px;display:grid;justify-items:center;gap:6px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);text-align:center}
+#profile .pf-sync-panel>strong{font-size:13px;color:var(--ink)}
+#profile .pf-sync-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere;max-width:100%}
+#profile .pf-sync-panel[data-sync-state=active] .pf-sync-status{color:var(--common-ink)}
+#profile .pf-sync-panel[data-sync-state=waiting] .pf-sync-status,#profile .pf-sync-panel[data-sync-state=paused] .pf-sync-status{color:#e6c477}
+#profile .pf-sync-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+#profile .pf-sync-actions .pf-btn{font-size:12px;padding:6px 10px}
+#profile .pf-sync-actions .pf-btn[hidden]{display:none!important}
+#profile .pf-sync-actions:has(>button:not([hidden])){margin-top:3px}
