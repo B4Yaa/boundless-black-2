@@ -439,7 +439,7 @@ function refresh(announce=false){
  formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
  formBar.value=formTotal;formCount.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' formes alternatives confirmées · '+fmt(exactOwned.size)+' / '+fmt(data.length)+' fiches confirmées.';
  formRows.forEach(x=>{const n=x.keys.filter(owned).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||imported.johtoBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms))){
+ if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms))){
   result.textContent+=' · Actualisez la sauvegarde';
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,profileCaught));
@@ -464,6 +464,21 @@ function refresh(announce=false){
 }
 
 // One shared import path for manual and automatic reads.
+// The profile and reader can be cached independently by the browser.
+const readerVersion='20261205-sync2';
+const readerURL=new URL('profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
+let readerLoading=null;
+async function ensureSaveReader(){
+ if(window.BB2SaveReader?.version===readerVersion)return;
+ if(!readerLoading)readerLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=readerURL;
+  script.onload=()=>window.BB2SaveReader?.version===readerVersion?resolve():reject(Error('Lecteur de sauvegarde obsolète (Ctrl + F5)'));
+  script.onerror=()=>reject(Error('Chargement du lecteur impossible (Ctrl + F5)'));
+  document.head.append(script);
+ }).finally(()=>{readerLoading=null;});
+ await readerLoading;
+}
 function decodeSave(f,bytes){
  if(!/\.(sav|dsv)$/i.test(f.name)||f.size>1048698)throw Error('Choisissez un fichier .sav ou .dsv de Boundless Black 2.');
  return window.BB2SaveReader.read(bytes,known);
@@ -587,31 +602,39 @@ async function pollSave(){
  const revision=syncRevision,h=handle;
  const current=()=>revision===syncRevision&&h===handle&&!manualBusy&&!choosing;
  pendingRead=true;
- let stableRead=false;
+ let stableRead=false, stage='Autorisation';
  try{
   if(await h.queryPermission({mode:'read'})!=='granted'){
    if(current())pauseSync('Autorisation requise · reconnectez la sauvegarde');
    return;
   }
   if(!current())return;
+  stage='Ouverture du fichier';
   const f=await h.getFile();
   if(!current())return;
-  if(!/\.(sav|dsv)$/i.test(f.name)||![1048576,1048698].includes(f.size))throw Error('Fichier en cours d’écriture ou format incompatible');
+  stage='Format';
+  if(!/\.(sav|dsv)$/i.test(f.name)||![1048576,1048698].includes(f.size))throw Error('Format ou taille incompatible ('+f.size+' octets)');
+  stage='Lecture du fichier';
   const bytes=new Uint8Array(await f.arrayBuffer());
   if(!current())return;
   const snapshot={modified:f.lastModified,bytes};
   if(sameSnapshot(applied,snapshot)){candidate=null;syncUI('active',activeMessage());return;}
-  if(!sameSnapshot(candidate,snapshot)){
+  if(!candidate||!sameBytes(candidate.bytes,snapshot.bytes)){
    candidate=snapshot;syncUI('waiting','Modification détectée · vérification…');return;
   }
   // Two identical snapshots on separate polls, plus the existing reader validation.
   stableRead=true;
+  stage='Chargement du lecteur';
+  await ensureSaveReader();
+  if(!current())return;
+  stage='Analyse';
   const decoded=decodeSave(f,bytes);
-  if(!decoded.trainer||decoded.trainerId==null||decoded.unysBadgeMask==null||
-     decoded.johtoBadgeMask==null||decoded.boxesRead!==40||!decoded.partyRead||
-     !Array.isArray(decoded.shinyForms)){
-   throw Error('Lecture incomplète · nouvelle tentative automatique');
-  }
+  if(!decoded.trainer||decoded.trainerId==null||decoded.unysBadgeMask==null)
+   throw Error('Données du dresseur incomplètes');
+  if(decoded.boxesRead!==40||!decoded.partyRead||!Array.isArray(decoded.shinyForms))
+   throw Error('Équipe ou boîtes incomplètes ('+decoded.boxesRead+'/40)');
+  // Regional flags are optional in some valid saves. Keep their unknown status
+  // instead of rejecting an otherwise valid snapshot or inventing badge values.
   if(differentTrainer(decoded)){
    // Never silently switch profiles in the background. Only an explicit link
    // selection/reconnection may permit a trainer switch, with confirmation.
@@ -623,6 +646,7 @@ async function pollSave(){
   if(!current())return;
   const first=firstConsent;
   firstConsent=false;
+  stage='Actualisation du profil';
   applySave(f,decoded);
   applied=snapshot;candidate=null;
   error.hidden=true;
@@ -636,7 +660,11 @@ async function pollSave(){
    if(!stableRead)candidate=null;
    if(e.name==='NotAllowedError'||e.name==='SecurityError')pauseSync('Autorisation requise · reconnectez la sauvegarde');
    else if(e.name==='NotFoundError')syncUI('waiting','Fichier introuvable · nouvelle tentative ou changez de fichier');
-   else syncUI('waiting','Sauvegarde temporairement illisible · nouvelle tentative automatique');
+   else {
+    const detail=e.name==='NotReadableError'?'Fichier occupé ou inaccessible':(e.message||e.name||'Erreur inconnue');
+    syncUI('waiting','Sauvegarde temporairement illisible · '+stage+' : '+detail);
+    console.warn('[BB2 Save Sync '+readerVersion+'] '+stage,e);
+   }
   }
  }finally{
   pendingRead=false;
@@ -705,6 +733,7 @@ file.addEventListener('change',async()=>{
  const f=file.files[0];file.value='';if(!f||manualBusy||choosing)return;
  manualBusy=true;error.hidden=true;updateButtons();pick.textContent='Analyse…';
  try{
+  await ensureSaveReader();
   const decoded=decodeSave(f,await f.arrayBuffer());
   if(!confirmTrainer(decoded))return;
   // An explicit manual import ends the previous automatic connection.

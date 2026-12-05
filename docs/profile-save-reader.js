@@ -139,5 +139,5 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read};
+root.BB2SaveReader={read,version:'20261205-sync2'};
 })(typeof window==='undefined'?globalThis:window);
