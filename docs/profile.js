@@ -311,7 +311,7 @@ const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clea
 upload.append(file,uploadActions,result,shadowInfo,error);
 root.append(upload);
 const statGrid=el('section','pf-stats'),stats={};
-for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges','Badges','badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers'],['trainers',BB2_LANG==='en'?'Trainer progress':'Suivi des dresseurs','check']]){
+for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges','Badges','badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers'],['trainers',BB2_LANG==='en'?'Trainer progress':'Suivi des dresseurs','check'],['items',BB2_LANG==='en'?'Items collected':'Objets récupérés','check']]){
  const card=el('div','pf-stat'),n=el('strong'),sub=el('small','pf-muted');card.append(icon(ic),el('span','pf-muted',label),n,sub);
  if(id==='shiny'){
   card.classList.add('pf-shiny-stat');
@@ -511,6 +511,9 @@ function refresh(announce=false){
  stats.trainers.n.parentElement.title=BB2_LANG==='en'
   ?'Trainer objectives completed manually or confirmed by the imported save.'
   :'Objectifs de dresseurs terminés manuellement ou confirmés par la sauvegarde importée.';
+ const it=window.bb2ExploreProgress?.getItemStats();
+ stats.items.n.textContent=it?fmt(it.complete)+' / '+fmt(it.total):'—';
+ stats.items.sub.textContent='';
  stats.legend.n.textContent=[...allSpecials].filter(id=>profileCaught.has(id)).length+' / '+allSpecials.size;
  stats.legend.sub.textContent='';stats.legend.n.parentElement.title=BB2_T("Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons");
  for(const stat of Object.values(stats))stat.sub.hidden=!stat.sub.textContent;
