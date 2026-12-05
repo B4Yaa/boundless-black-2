@@ -350,9 +350,10 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 @media(max-width:640px){#key-items .item-section{padding:10px}.item-source-count{float:none;margin-left:6px}.item-filters .item-filter{font-size:12px}}
 </style>
 <link rel="stylesheet" href="explore-zones.css">
+<link rel="stylesheet" href="profile.css">
 </head><body>
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a href="https://magickappy.github.io/boundless-black-2/download/">Téléchargement</a><a aria-current="page" href="../docs/index.html">Documentation</a><a href="../credits/index.html">Crédits</a><a href="https://magickappy.github.io/boundless-black-2/docs/" lang="en" hreflang="en">English</a></nav>
-<nav class="tabs" role="tablist"><div class="tabgroup"><span aria-hidden="true">Exploration</span><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button></div><div class="tabgroup"><span aria-hidden="true">Objets</span><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets<span>439</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT/CS<span>126</span></button></div><div class="tabgroup"><span aria-hidden="true">Rencontres</span><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button></div><div class="tabgroup"><span aria-hidden="true">Référence</span><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></div></nav></header>
+<nav class="tabs" role="tablist"><div class="tabgroup"><span aria-hidden="true">Exploration</span><button aria-controls="wild" aria-selected="true" data-tab="wild" role="tab">Pokémon sauvages<span>161</span></button><button aria-controls="trainers" aria-selected="false" data-tab="trainers" role="tab">Dresseurs<span>771</span></button><button aria-controls="venues" aria-selected="false" data-tab="venues" role="tab">Lieux et activités<span>7</span></button></div><div class="tabgroup"><span aria-hidden="true">Objets</span><button aria-controls="key-items" aria-selected="false" data-tab="key-items" role="tab">Objets<span>439</span></button><button aria-controls="tms" aria-selected="false" data-tab="tms" role="tab">CT/CS<span>126</span></button></div><div class="tabgroup"><span aria-hidden="true">Rencontres</span><button aria-controls="legendaries" aria-selected="false" data-tab="legendaries" role="tab">Légendaires<span>108</span></button><button aria-controls="warp-ride" aria-selected="false" data-tab="warp-ride" role="tab">Ultra-Exploration<span>120</span></button><button aria-controls="secrets" aria-selected="false" data-tab="secrets" role="tab">Secrets<span>5</span></button></div><div class="tabgroup"><span aria-hidden="true">Référence</span><button aria-controls="level-caps" aria-selected="false" data-tab="level-caps" role="tab">Limites de niveau</button><button aria-controls="dex" aria-selected="false" data-tab="dex" role="tab">Pokédex<span>1317</span></button><button aria-controls="natures" aria-selected="false" data-tab="natures" role="tab">Natures<span>25</span></button></div><div class="tabgroup"><span aria-hidden="true">Suivi</span><button aria-controls="profile" aria-selected="false" data-tab="profile" role="tab">Profil</button></div></nav></header>
 <div class="filters" data-for="wild trainers" hidden=""><div class="starter-bar" data-for="wild trainers"><span>Histoire</span><button aria-pressed="true" class="schip pchip" data-phase-pick="pre">Avant la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="post">Après la Ligue</button><button aria-pressed="false" class="schip pchip" data-phase-pick="johto">Johto</button><button aria-pressed="false" class="schip pchip" data-phase-pick="all">Tout</button><button type="button" id="boss-only" class="schip pchip" data-for="trainers" aria-pressed="false" title="Afficher uniquement les combats importants" hidden>Boss</button></div><div class="starter-bar" data-for="trainers"><span>Pokémon de départ</span><button aria-pressed="true" class="schip pchip" data-starter-pick="0">Vipélierre</button><button aria-pressed="false" class="schip pchip" data-starter-pick="1">Gruikui</button><button aria-pressed="false" class="schip pchip" data-starter-pick="2">Moustillon</button></div><div class="starter-bar" data-for="trainers"><span>Mode</span><button aria-pressed="false" class="schip pchip" data-mode-pick="easy">Facile</button><button aria-pressed="true" class="schip pchip" data-mode-pick="normal">Normal</button><button aria-pressed="false" class="schip pchip" data-mode-pick="challenge">Défi</button></div></div>
 <div class="dexbar doc-search" id="search-wild" data-for="wild" hidden><input type="search" id="search-q-wild" aria-label="Rechercher un Pokémon ou un lieu" placeholder="Rechercher un Pokémon ou une route" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button><button type="button" class="vchip" data-search-season="" hidden></button></div></div>
 <div class="dexbar doc-search" id="search-trainers" data-for="trainers" hidden><input type="search" id="search-q-trainers" aria-label="Rechercher un Dresseur" placeholder="Rechercher un Dresseur ou un lieu" autocomplete="off"/><div class="doc-search-meta" hidden><span role="status" aria-live="polite"></span><button type="button" class="vchip" data-search-all hidden>Rechercher partout</button></div></div>
@@ -795,7 +796,7 @@ update();
  /* search: name or type from the row, abilities from the data */
  tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).map(a=>ab(a)[0].toLowerCase()).join(' ')});
  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");close();
-  tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=!!w&&!r.dataset.q.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(w))});
+  tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!r.dataset.q.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(w))||!(window.bb2Profile?.matches(r)??true))});
  function moves(list,head,cell){
   return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>Capacité</th><th>Type</th><th>Cat.</th><th class="n">Puis.</th><th class="n">Préc.</th><th class="n">PP</th></tr>`+
    list.map(([x,id])=>{const v=D.moves[id];if(!v)return'';return `<tr><td>${cell(x)}</td><td>${e(v[0])}</td><td>${chip(v[1])}</td><td>${D.cats[v[2]]||''}</td>`+
@@ -819,12 +820,12 @@ update();
   if(m.egg&&m.egg.length)h+=`<section class="wide"><h4>Capacités Œuf</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
   return h}
  function close(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
- function open(k,scroll){const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;
+ function open(k,scroll){if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;
   r.hidden=false;r.setAttribute('aria-expanded','true');const d=document.createElement('tr');d.className='dexd';
   d.innerHTML=`<td colspan="12"><div class="dbox">${details(by[k])}</div></td>`;r.after(d);
   history.replaceState(null,'','#dex/'+k);if(scroll){const top=document.querySelector('.topbar');   /* the row just under the sticky bar */
   scrollTo(0,r.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8)}}
- tbody.addEventListener('click',ev=>{const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return open(a.dataset.dex,true)}
+ tbody.addEventListener('click',ev=>{if(ev.target.closest('.pf-dex-check'))return;const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return open(a.dataset.dex,true)}
   const r=ev.target.closest('tr[data-k]');if(r)open(r.dataset.k,false)});
  /* sorting by a column; No. again restores the Dex order */
  let key='d',dir=1;
@@ -994,6 +995,7 @@ Sélectionnez une nature pour afficher ses effets.</p>
 })();
 </script>
 </main>
+<main id="profile" role="tabpanel" hidden><div class="pf-wrap" id="pf-root"></div></main>
 <div aria-hidden="true" class="hscroll" hidden=""><div></div></div>
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')];
@@ -1752,4 +1754,6 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
 </script>
 <script src="explore-zones-data.js"></script>
 <script src="explore-zones.js"></script>
+<script src="profile-save-reader.js"></script>
+<script src="profile.js"></script>
 </body></html>

@@ -1,0 +1,2 @@
+Sprites chromatiques : archives 1G–7G fournies par le contributeur du projet (auteur/licence des archives non identifiés) et PokéSprite v2, https://github.com/darknesspwnsu/pokesprite-v2, dérivé de https://github.com/msikma/pokesprite.
+Les droits sur les personnages Pokémon appartiennent à leurs ayants droit. Les conditions du dépôt PokéSprite v2 sont jointes. Les sprites ont été redimensionnés sans étirement à la taille native de chaque fiche de la documentation BB2 FR. Les 47 formes sans fichier correspondant fiable restent normales.

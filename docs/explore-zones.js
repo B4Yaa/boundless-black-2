@@ -15,15 +15,21 @@ try{const raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(raw&&typeof raw
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const btn=(text,cls='ex-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
 const norm=x=>String(x||'').normalize('NFC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+const dex=JSON.parse(document.getElementById('dexdata').textContent).mons;
+const dexNames=new Map(dex.map(m=>[norm(m.n),m.k]));
+const keyForName=n=>dexNames.get(norm(n))||null;
 const phases={pre:'Unys · Avant la Ligue',post:'Unys · Après la Ligue',johto:'Johto'};
 const categoryNames={wild:'Pokémon sauvages',trainers:'Dresseurs',items:'Objets',tms:'CT/CS',legends:'Légendaires'};
 const main=el('main','ex-main');main.id='explore-zone';main.hidden=true;wild.after(main);
 let active=null, saved=null, onlyMissing=false, controls=new Map(), units=[], panels={}, summary=null, pageScroll=0;
 function save(){
  try{localStorage.setItem(STORAGE,JSON.stringify(progress));persistent=true;}catch(e){persistent=false;}
- if(summary)summary.status.textContent=persistent?'Progression sauvegardée automatiquement dans ce navigateur.':'Stockage indisponible : la progression reste disponible uniquement pendant cette visite.';
+ window.dispatchEvent(new Event('bb2-zone-progress'));
+ if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':'Stockage indisponible : la progression reste disponible uniquement pendant cette visite.';}
 }
-const done=k=>progress[k]===true;
+const manualDone=k=>progress[k]===true;
+const autoDone=k=>k.startsWith('wild:')&&!!window.bb2Profile?.isWildCaught(zoneDex.get(k));
+const done=k=>manualDone(k)||autoDone(k);
 function wildKey(d,row){
  const n=row.querySelector('.name');
  // A form explicitly named by the guide is distinct, even where the dex key points to the base species.
@@ -31,11 +37,22 @@ function wildKey(d,row){
 }
 function wildKeys(i){return [...new Set([...routes[i].querySelectorAll('.method ol > li')].map(r=>wildKey(data[i],r)))];}
 const keySets=data.map((d,i)=>[...new Set([...wildKeys(i),...['trainers','items','tms','legends'].flatMap(c=>d[c].filter(x=>!x.optional).map(x=>x.key))])]);
+// Existing storage keys and objective counters remain unchanged.
+const zoneDex=new Map();
+routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=>{
+ const n=row.querySelector('.name'),k=keyForName(n?.textContent)||n?.dataset.obtainKey;
+ if(k)zoneDex.set(wildKey(data[i],row),k);
+}));
+for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
+window.bb2ExploreProgress={
+ getStats:()=>({complete:keySets.filter(ks=>ks.length&&ks.every(done)).length,total:keySets.length}),
+ getCaptured:()=>[...new Set([...zoneDex].filter(([key])=>manualDone(key)).map(([,k])=>k))]
+};
 const launchers=[];
 function refreshLaunchers(){
  launchers.forEach((b,i)=>{
   const ks=keySets[i],n=ks.filter(done).length;
-  b.textContent='Explorer la zone · '+n+'/'+ks.length;
+  b.textContent=(ks.length>0&&n===ks.length?'✓ Zone complétée':'Explorer la zone')+' · '+n+'/'+ks.length;
   b.classList.toggle('ex-complete',ks.length>0&&n===ks.length);
   b.setAttribute('aria-label','Explorer '+data[i].name+(data[i].parts>1?' – secteur '+data[i].part:'')+' : '+n+' objectifs sur '+ks.length);
  });
@@ -173,8 +190,22 @@ function legendPanel(d){
 }
 function refresh(){
  if(active===null)return;
- for(const [k,inputs] of controls)for(const input of inputs)input.checked=done(k);
+ for(const [k,inputs] of controls)for(const input of inputs){
+  input.checked=done(k);
+  input.disabled=autoDone(k)&&!manualDone(k);
+  input.title=input.disabled?'Capturé dans le Pokédex':(autoDone(k)?'Capture également confirmée dans le Pokédex':'');
+ }
  for(const u of units){
+  const k=zoneDex.get(u.key);
+  if(k&&(u.cat==='wild'||u.cat==='legends')){
+   const target=u.cat==='wild'?u.unit.querySelector('.name'):u.unit.querySelector('.lname');
+   if(target){
+    let badge=target.querySelector('.pf-zone-owned');
+    if(!badge){badge=el('small','pf-zone-owned');target.append(badge);}
+    const status=(u.cat==='wild'&&done(u.key))?'':(window.bb2Profile?.zoneStatus(k)||'');
+    badge.textContent=status;badge.hidden=!status;
+   }
+  }
   u.unit.classList.toggle('ex-done',done(u.key));
   u.unit.hidden=onlyMissing&&done(u.key);
  }
@@ -218,7 +249,7 @@ function open(i,button){
  missing.addEventListener('change',()=>{onlyMissing=missing.checked;refresh();});
  const reset=btn('Réinitialiser la zone','ex-btn ex-reset');
  reset.addEventListener('click',()=>{
-  if(!confirm('Réinitialiser la progression de cette fiche ? Les objectifs partagés avec d’autres secteurs seront également décochés.'))return;
+  if(!confirm('Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.'))return;
   for(const k of keySets[i])delete progress[k];save();refresh();
  });
  actions.append(label,reset);main.append(actions,headerNote(d));
@@ -249,5 +280,6 @@ document.addEventListener('click',e=>{
  }
 },true);
 document.addEventListener('keydown',e=>{if(active!==null&&e.key==='Escape'){e.preventDefault();close(true);}});
-window.addEventListener('storage',e=>{if(e.key===STORAGE){try{progress=JSON.parse(e.newValue||'{}')||{};}catch{}refreshLaunchers();refresh();}});
+window.addEventListener('bb2-profile-progress',()=>{refreshLaunchers();refresh();});
+window.addEventListener('storage',e=>{if(e.key===STORAGE){try{progress=JSON.parse(e.newValue||'{}')||{};}catch{}refreshLaunchers();refresh();window.dispatchEvent(new Event('bb2-zone-progress'));}});
 })();

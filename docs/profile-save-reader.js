@@ -1,0 +1,141 @@
+/* Read-only BB2 v1 extended Pokédex reader. Offsets verified on BB2 FR 1.09.
+   Original Black 2 trainer fields: PKHeX PlayerData5 / Misc5 (format reference).
+   Extension layout inferred from the user's raw SAV and matching DeSmuME DSV.
+   Species flags are not evidence of a particular alternate form.
+   PK5 record layout: standard Gen V 136-byte encrypted core; BB2 FR 1.09
+   storage blocks checked against the supplied SAV/DSV (including 16 extra boxes). */
+(function(root){
+'use strict';
+const RAW=0x100000, MAGIC='B2DEXEXT', FOOTER='|-DESMUME SAVE-|';
+const ascii=(a,o,n)=>String.fromCharCode(...a.subarray(o,o+n));
+const pop=x=>{let n=0;while(x){x&=x-1;n++;}return n;};
+function crc(a,start,size){let c=0xffff;for(let i=start;i<start+size;i++){c^=a[i]<<8;for(let j=0;j<8;j++)c=((c<<1)^((c&0x8000)?0x1021:0))&65535;}return c;}
+
+// PK5: four encrypted 32-byte blocks, arranged by the personality value.
+const permutations=[];
+(function perm(prefix,rest){
+ if(!rest.length){permutations.push(prefix);return;}
+ for(let i=0;i<rest.length;i++)perm([...prefix,rest[i]],rest.filter((_,j)=>j!==i));
+})([],[0,1,2,3]);
+function pokemon(v,o){
+ const pid=v.getUint32(o,true),checksum=v.getUint16(o+6,true);
+ if(!pid&&!checksum)return null;
+ if(v.getUint16(o+4,true)!==0)return null;
+ let seed=checksum,sum=0;
+ const raw=new Uint8Array(128),r=new DataView(raw.buffer);
+ for(let i=0;i<128;i+=2){
+  seed=(Math.imul(seed,0x41c64e6d)+0x6073)>>>0;
+  const word=v.getUint16(o+8+i,true)^(seed>>>16);
+  sum=(sum+word)&65535;r.setUint16(i,word,true);
+ }
+ if(sum!==checksum)return null;
+ const order=permutations[((pid>>>13)&31)%24];
+ const plain=new Uint8Array(128);
+ order.forEach((block,i)=>plain.set(raw.subarray(i*32,i*32+32),block*32));
+ const d=new DataView(plain.buffer);
+ if(d.getUint32(0x30,true)&0x40000000)return null; // unhatched egg
+ const id=d.getUint16(0,true);
+ // Gen V shiny test uses the Pokémon's own original trainer ID and PID.
+ const shinyXor=d.getUint16(4,true)^d.getUint16(6,true)^(pid>>>16)^(pid&65535);
+ return id?{id,form:plain[0x38]>>>3,shiny:shinyXor<8}:null;
+}
+function readForms(a,v,b,known){
+ const present=new Set(),shinySpecies=new Set(),shinyForms=new Set();let boxes=0,party=false,unrecognized=0;
+ const add=o=>{
+  const mon=pokemon(v,o);
+  if(!mon)return;
+  if(!known.has(mon.id)){unrecognized++;return;}
+  present.add(mon.id+'-'+mon.form);
+  if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.id+'-'+mon.form);}
+ };
+ const u16=o=>v.getUint16(o,true);
+ if(crc(a,b+0x18e00,0x534)===u16(b+0x19336)&&a[b+0x18e04]<=6){
+  party=true;
+  for(let i=0;i<a[b+0x18e04];i++)add(b+0x18e08+i*220);
+ }
+ const box=o=>{
+  if(crc(a,o,0xff0)!==u16(o+0xff2))return;
+  boxes++;
+  for(let j=0;j<30;j++)add(o+j*136);
+ };
+ for(let i=0;i<24;i++)box(b+0x400+i*0x1000);
+ // BB2 extended navigation/storage signature and additional 16 PC blocks.
+ // Their location and per-block CRC were verified on the supplied 1.09 save.
+ if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
+  for(let i=0;i<16;i++)box(0xeaf00+i*0x1000);
+ return {present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),boxesRead:boxes,partyRead:party,unrecognized};
+}
+
+// BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
+// RGNF v1 is a 0x180-byte regional bitmap for 0x3400..0x3FFF.
+// It follows EVNT v1 + TMHM v1 and precedes RGNV v1 + HVAR v1.
+// In early saves the regional section is not serialized yet.
+function readJohto(a,v,slot){
+ const start=slot.offset+0x80,end=start+slot.length;
+ const match=(o,tag,size)=>o>=start&&o+8+size<=end&&ascii(a,o,4)===tag&&v.getUint16(o+4,true)===1&&v.getUint16(o+6,true)===size;
+ const evSize=0x188,tmSize=0x48,rgSize=0x188,rvSize=0x248,hvSize=0x88;
+ const r=end-rgSize-rvSize-hvSize;
+ if(match(r-evSize-tmSize,'EVNT',0x180)&&match(r-tmSize,'TMHM',0x40)&&
+    match(r,'RGNF',0x180)&&match(r+rgSize,'RGNV',0x240)&&match(r+rgSize+rvSize,'HVAR',0x80)){
+  let mask=0;
+  for(let i=0;i<8;i++){
+   const bit=0x3f62+i-0x3400;
+   if(a[r+8+(bit>>>3)]&(1<<(bit&7)))mask|=1<<i;
+  }
+  return {johtoBadgeMask:mask,johtoBadges:pop(mask)};
+ }
+ if(match(end-evSize-tmSize,'EVNT',0x180)&&match(end-tmSize,'TMHM',0x40))
+  return {johtoBadgeMask:0,johtoBadges:0};
+ return {johtoBadgeMask:null,johtoBadges:null};
+}
+
+function read(input,known){
+ const a=input instanceof Uint8Array?input:new Uint8Array(input);
+ if(a.length!==RAW&&(a.length!==RAW+122||ascii(a,a.length-16,16)!==FOOTER))
+  throw Error('Format non reconnu : utilisez une sauvegarde BB2 (.sav de 1 Mio ou .dsv DeSmuME).');
+ const v=new DataView(a.buffer,a.byteOffset,a.byteLength),u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true);
+ const slots=[];
+ for(const o of [0x80000,0xa0000]){
+  // The serialized extension has a variable length, even within version 1.
+  // Never compare it with the length of a particular player's save.
+  if(ascii(a,o,8)!==MAGIC||u16(o+8)!==1||u16(o+10)!==0x80||u32(o+16)!==4096)continue;
+  const length=u32(o+12),header=u16(o+10),slotCapacity=0x20000;
+  // Five 4096-bit species bitsets are read below; the rest of the payload
+  // is variable. Reject undersized and out-of-slot declarations.
+  if(length<5*(4096/8)||length>slotCapacity-header)continue;
+  const seen=[],caught=[];
+  let invalid=false;
+  for(let id=0;id<4096;id++){
+   const off=o+0x80+(id>>>3),mask=1<<(id&7);
+   const c=!!(a[off]&mask),s=!!((a[off+0x200]|a[off+0x400]|a[off+0x600]|a[off+0x800])&mask);
+   if(c&&!s||((s||c)&&!known.has(id))){invalid=true;break;}
+   if(s)seen.push(id);if(c)caught.push(id);
+  }
+  if(!invalid)slots.push({offset:o,length,sequence:u32(o+20),seen,caught});
+ }
+ if(!slots.length)throw Error('Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1.');
+ let slot=slots[0];for(const x of slots.slice(1)){if(((x.sequence-slot.sequence)|0)>0)slot=x;}
+ const result={seen:slot.seen,caught:slot.caught,sequence:slot.sequence,slot:slot.offset,trainer:null,trainerId:null,gender:null,money:null,unysBadges:null,unysBadgeMask:null,playTime:null};
+ Object.assign(result,readJohto(a,v,slot));
+ // Vanilla player block is read only after its local CRC passes.
+ const bases=[0,0x26000].filter(b=>crc(a,b+0x19400,0xb0)===u16(b+0x194b2));
+ let b=bases[0];for(const x of bases.slice(1)){if(((u16(x+0x194b0)-u16(b+0x194b0))<<16>>16)>0)b=x;}
+ if(b!==undefined){
+  const o=b+0x19400;let name='';
+  for(let i=4;i<20;i+=2){const n=u16(o+i);if(n===0||n===65535)break;name+=String.fromCharCode(n);}
+  if(name&&!/[\u0000-\u001f\u007f\ufffd]/.test(name))result.trainer=name;
+  result.trainerId=u16(o+0x14);
+  if(a[o+0x21]<=1)result.gender=a[o+0x21];
+  if(a[o+0x26]<60&&a[o+0x27]<60)result.playTime={hours:u16(o+0x24),minutes:a[o+0x26],seconds:a[o+0x27]};
+  if(crc(a,b+0x21100,0xf0)===u16(b+0x211f2)){
+   result.unysBadgeMask=a[b+0x21104];
+   result.unysBadges=pop(result.unysBadgeMask);
+   const money=u32(b+0x21100);if(money<=9999999)result.money=money;
+  }
+ }
+ if(b!==undefined)Object.assign(result,readForms(a,v,b,known));
+ else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
+ return result;
+}
+root.BB2SaveReader={read};
+})(typeof window==='undefined'?globalThis:window);
