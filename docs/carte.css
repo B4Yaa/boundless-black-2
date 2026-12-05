@@ -5,12 +5,18 @@ body:has(:is(#carte,#profile):not([hidden])) :is(.tabs,.tabselect){display:none}
 #profile{scroll-margin-top:100vh}
 #carte{scroll-margin-top:100vh;display:block;overflow:visible;scroll-snap-type:none;position:relative;padding:4px 0 16px;margin:0}
 .cx-wrap{display:grid;gap:14px 20px;align-items:start;justify-content:center;
- grid-template-columns:minmax(0,calc((100vh - 100px)*256/168)) minmax(250px,320px);grid-template-rows:auto 1fr;grid-template-areas:"map search" "map side"}
+ grid-template-columns:minmax(0,calc((100vh - 160px)*256/168)) minmax(250px,320px);grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "map search" "map side"}
 .cx-search{grid-area:search;padding:0}
+/* Titre de la carte : le nom de la région est une liste déroulante (Unys / Johto) */
+.cx-top{grid-area:top}
+.cx-top h1{margin:0;font-size:28px;line-height:1.1}
+.cx-region{font:inherit;color:inherit;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23aab' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;appearance:none;field-sizing:content;border:1px solid transparent;border-radius:10px;padding:2px 36px 4px 8px;margin-left:-9px;cursor:pointer}
+.cx-region:hover{background-color:var(--card);border-color:var(--line)}
+.cx-region option{font-size:15px;font-weight:600;background:var(--card)}
 .cx-search input{max-width:none}
 .cx-mapbox{grid-area:map;min-width:0}
 .cx-side{grid-area:side;display:grid;gap:14px}
-@media (max-width:900px){.cx-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"search" "map" "side"}}
+@media (max-width:900px){.cx-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"top" "search" "map" "side"}}
 .cx-scroll{overflow-x:auto;border-radius:14px}
 .cx-map{position:relative;aspect-ratio:256/168;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0d10}
 .cx-map img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:filter .2s}
