@@ -3,8 +3,14 @@
  'use strict';
  const KEY='bb2-language-v1';
  const url=new URL(location.href);
- let lang='fr';
- try { lang=localStorage.getItem(KEY)||'fr'; } catch {}
+ // First visit: French for French-language browsers, English otherwise.
+ const browserLanguage=(navigator.language||navigator.languages?.[0]||'').trim();
+ let lang=/^fr(?:-|$)/i.test(browserLanguage)?'fr':'en';
+ // An explicit choice always takes priority over browser detection.
+ try {
+  const saved=localStorage.getItem(KEY);
+  if(saved==='fr'||saved==='en')lang=saved;
+ } catch {}
  const explicit=url.searchParams.get('lang');
  if(explicit==='fr'||explicit==='en'){lang=explicit;try{localStorage.setItem(KEY,lang);}catch{}}
  window.BB2_LANG=lang==='en'?'en':'fr';
