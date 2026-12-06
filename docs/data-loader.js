@@ -1,8 +1,8 @@
-/* V4 startup: hydrate the required catalogues, mount secondary sections on demand. */
+/* V5.2 startup: hydrate the required catalogues, mount secondary sections on demand. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const revision = 'refactor4';
+  const revision = 'refactor52';
   const status = document.getElementById('bb2-data-status');
   let en = false;
   // The manifest is always refreshed; immutable resource URLs use its hashes.
@@ -100,12 +100,16 @@
     await BB2_I18N.load(store,manifest.data.languages);
     en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
-    const [fragments, dex, zones, english] = await Promise.all([
+    const [fragments, game, frLabels, enLabels, overlay, zones, english] = await Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
-      store.entry(manifest.data.pokedex),
+      store.entry(manifest.data.dexGame),
+      store.entry(manifest.data.dexFr),
+      en ? store.entry(manifest.data.dexEn) : Promise.resolve(null),
+      BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : Promise.resolve(null),
       store.entry(manifest.data.exploreZones),
-      en ? store.entry(manifest.data.englishCore) : Promise.resolve(null)
+      en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null)
     ]);
+    const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
     await domReady();
     for (const [id, html] of fragments) {
       const target = document.getElementById(id);
@@ -118,6 +122,7 @@
     window.BB2_EXPLORE_ZONES = zones;
     if (english) {
       english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
+      english.dex=dex;
       window.BB2_EN = english;
     }
     const template = document.getElementById('bb2-boot-scripts');

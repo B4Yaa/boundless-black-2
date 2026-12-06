@@ -111,6 +111,7 @@
   document.documentElement.lang=current.id;
   const dex=document.getElementById('dexdata');
   if(current.base==='en'&&dex&&window.BB2_EN?.dex)dex.textContent=JSON.stringify(window.BB2_EN.dex);
+  if(dex&&window.BB2DexCatalogue)window.BB2DexCatalogue.syncRows(document,JSON.parse(dex.textContent));
   const select=document.getElementById('bb2-language');
   if(select){
    select.replaceChildren(...registry.languages.filter(l=>l.enabled).map(l=>{
@@ -121,6 +122,7 @@
  }
  window.BB2_I18N=Object.freeze({
   load,t,domain,mapText,sectionPatches,
+  get catalogueEntry(){return current.catalogue??null;},
   get locale(){return current.locale;},get usesEnglishData(){return current.base==='en';},
   get missing(){return [...missing];}
  });

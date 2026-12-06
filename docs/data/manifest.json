@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "refactor4",
+  "revision": "refactor52",
   "sections": {
     "wild": {
       "path": "fragments/wild.html",
@@ -67,6 +67,22 @@
     "languages": {
       "path": "i18n/languages.json",
       "sha256": "9c84cbe239371860152d5fd14ff6a303f241a4dc12dffe4c76f32a2dcda0401a"
+    },
+    "dexGame": {
+      "path": "data/dex-game.json",
+      "sha256": "1613ad3272ea218d0f536c65046efc65c238889eea20ae17f15b4815987d69b9"
+    },
+    "dexFr": {
+      "path": "i18n/fr/dex.json",
+      "sha256": "c37fcfbf7bea830d64b696c2ea5bf7f3734c51d1e7cd68cdf372d85f45dda060"
+    },
+    "dexEn": {
+      "path": "i18n/en/dex.json",
+      "sha256": "9cedda84610c7a2b41420964dcd2280e8e4eda017184e68d0c492fefc6261021"
+    },
+    "englishRuntime": {
+      "path": "i18n/en-runtime.json",
+      "sha256": "38d04a8c07ecf3101e4d263fc45e43246b62a918f2910d0e5190c4dfceb90c02"
     }
   },
   "lazySections": [
