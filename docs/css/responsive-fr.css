@@ -1,0 +1,53 @@
+
+
+/* FR : noms longs et affichage responsive, sans texte tronqué. */
+.legend h2{display:grid;grid-template-columns:clamp(40px,20%,64px) minmax(0,1fr) auto;gap:5px;align-items:center}
+.legend .licon{min-width:0;width:100%}
+.legend .licon img{max-width:100%;height:auto;max-height:64px;object-fit:contain}
+.legend .lname{min-width:0;overflow-wrap:anywhere}
+.legend .llv{margin-left:0;justify-self:end}
+.legend .lfacts{grid-template-columns:auto minmax(0,1fr)}
+.legend .lfacts dd{min-width:0;overflow-wrap:anywhere}
+.kitable .kiwhere{min-width:0;overflow-wrap:anywhere}
+.kitable .kibadge{min-width:0}
+.kitable .kibadge strong{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere;padding-inline:6px}
+/* Les colonnes restent horizontales sur ordinateur, les textes respirent sur mobile. */
+@media (max-width:640px){
+ .method ol>li{grid-template-columns:48px 56px minmax(0,1fr) auto}
+ .grotto ol>li{grid-template-columns:14px 56px minmax(0,1fr) auto}
+ .method .name{min-width:0;overflow-wrap:anywhere}
+ .method .lv{padding-inline:7px}
+ 
+ .poke .top .info{overflow-wrap:anywhere}
+ .who{flex-wrap:wrap;gap:6px 8px}
+ .who .tname,.who .tclass,.who .cap,.who .tag{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .who .vchips{min-width:0;max-width:100%;margin-left:0;justify-content:flex-start}
+ .who .vchip{max-width:100%;overflow-wrap:anywhere}
+ .pmoves{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pmoves li{white-space:normal;overflow-wrap:anywhere;min-width:0}
+ .week{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .day{min-width:0;overflow-wrap:anywhere}
+ .keyitems.levelcaps li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ .keyitems.levelcaps .lcuntil{grid-column:1/-1}
+ .kitable .kirow{grid-template-columns:44px minmax(0,1fr) 96px;gap:8px}
+ .kitable.bygroup .kirow{grid-template-columns:44px minmax(0,1fr)}
+ .kitable .kibadge strong{padding-inline:4px}
+}
+@media (max-width:520px){.party-grid{grid-template-columns:minmax(0,1fr)}}
+/* FR : tous les onglets visibles sans défilement caché, focus clavier visible, barre non collante sur mobile. */
+.tabs{flex-wrap:wrap}
+.tabs button:focus-visible,.schip:focus-visible,.vchip:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media (max-width:640px){.topbar{position:static}}
+/* FR : onglets regroupés par thème ; sur mobile, un menu déroulant à la place. */
+.tabs{gap:4px 14px}
+.tabgroup{display:flex;align-items:center;gap:4px}
+.tabgroup>span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 8px;white-space:nowrap}
+@media (max-width:1999px){   /* sous 2000 px : un trait entre les groupes à la place des intitulés, la barre tient sur une ligne */
+ .tabs{column-gap:8px}.tabs button{padding:7px 9px}
+ .tabgroup>span{display:none}.tabgroup+.tabgroup{border-left:1px solid var(--line);padding-left:8px}}
+.tabselect{display:none}
+@media (max-width:640px){.tabs{display:none}
+ .tabselect{display:block;width:100%;font:inherit;font-size:15px;font-weight:700;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}}
+/* FR : noms de Pokémon cliquables vers leur fiche du Pokédex. */
+.dexlink{color:inherit;text-decoration:underline dotted rgb(255 255 255/.3);text-underline-offset:3px}
+.dexlink:hover,.dexlink:focus-visible{color:var(--accent);text-decoration-color:currentColor}

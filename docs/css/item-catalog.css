@@ -1,0 +1,27 @@
+
+#key-items .item-catalog{gap:16px;min-width:0}
+.item-controls{grid-column:1/-1;min-width:0;padding:4px 2px}
+.item-note{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:90ch}
+.item-filters{display:flex;flex-wrap:wrap;gap:7px}
+.item-filters .item-filter{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.item-filters .item-filter span{font-size:11px;opacity:.72;font-variant-numeric:tabular-nums}
+.item-filters .item-filter[aria-pressed="true"]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.item-filters .item-filter:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#key-items .item-section{padding:16px}
+.item-section h2{display:flex;align-items:center;gap:9px}
+.item-section-count{color:var(--muted);font-size:13px;font-weight:600}
+#key-items .item-section .kigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:10px;align-items:start}
+#key-items .item-card.kirow{display:block;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.item-card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.item-card-head .kicon{flex:none;color:var(--muted)}
+.item-sources{display:grid;gap:7px;min-width:0}
+.item-source{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:13px;overflow-wrap:anywhere}
+.item-source summary{cursor:pointer;list-style-position:inside;color:var(--muted)}
+.item-source-label{color:var(--accent);font-weight:700;font-size:12px}
+.item-source-count{float:right;color:var(--muted);font-size:11px}
+.item-source-text{display:block;margin-top:4px}
+#key-items .item-locations{padding:5px 0 0 0}
+#key-items .item-locations li{display:block;padding:4px 0;font-size:13px;line-height:1.35;border-top:1px solid var(--line)}
+#key-items .item-locations li:first-child{border-top:0}
+#key-items .item-source .kishot{width:min(100%,180px);margin-top:8px;aspect-ratio:auto;object-fit:contain}
+@media(max-width:640px){#key-items .item-section{padding:10px}.item-source-count{float:none;margin-left:6px}.item-filters .item-filter{font-size:12px}}

@@ -17,7 +17,7 @@
  window.BB2_T=function(text){
   if(window.BB2_LANG!=='en'||typeof text!=='string')return text;
   const dict=window.BB2_EN?.ui;
-  return dict&&Object.prototype.hasOwnProperty.call(dict,text)?dict[text]:text;
+  return window.BB2Core.lookup(dict,text);
  };
  function changeLanguage(value){
   if(value!=='en'&&value!=='fr')return;

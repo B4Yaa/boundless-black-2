@@ -1,4 +1,4 @@
-/* V1 data separation: hydrate the existing DOM before running its original scripts. */
+/* V2 startup: hydrate the existing DOM, then run ordered classic scripts. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
@@ -6,16 +6,10 @@
   const status = document.getElementById('bb2-data-status');
   const en = window.BB2_LANG === 'en';
   const message = (fr, eng) => en ? eng : fr;
-  const url = path => {
-    const target = new URL(path, base);
-    target.searchParams.set('v', revision);
-    return target;
-  };
-  async function get(path, type) {
-    const response = await fetch(url(path));
-    if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-    return type === 'json' ? response.json() : response.text();
-  }
+  // The manifest is always refreshed; immutable resource URLs use its hashes.
+  // Concurrent requests for the same resource share one promise.
+  const store = window.BB2Core.createDataStore(base);
+  window.BB2_DATA = store;
   function domReady() {
     return document.readyState === 'loading'
       ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}))
@@ -45,14 +39,14 @@
       ));
     }
     status.textContent = message('Chargement de la documentation…', 'Loading documentation…');
-    const manifest = await get('data/manifest.json', 'json');
+    const manifest = await store.load('data/manifest.json', 'json', {fresh:true});
     if (manifest.schema !== 1 || manifest.revision !== revision) throw new Error('Incompatible data manifest');
     const sections = Object.entries(manifest.sections);
     const [fragments, dex, zones, english] = await Promise.all([
-      Promise.all(sections.map(async ([id, entry]) => [id, await get(entry.path, 'text')])),
-      get(manifest.data.pokedex.path, 'json'),
-      get(manifest.data.exploreZones.path, 'json'),
-      en ? get(manifest.data.english.path, 'json') : Promise.resolve(null)
+      Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
+      store.entry(manifest.data.pokedex),
+      store.entry(manifest.data.exploreZones),
+      en ? store.entry(manifest.data.english) : Promise.resolve(null)
     ]);
     await domReady();
     for (const [id, html] of fragments) {
