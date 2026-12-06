@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "refactor52",
+  "revision": "refactor53",
   "sections": {
     "wild": {
       "path": "fragments/wild.html",
@@ -83,6 +83,10 @@
     "englishRuntime": {
       "path": "i18n/en-runtime.json",
       "sha256": "38d04a8c07ecf3101e4d263fc45e43246b62a918f2910d0e5190c4dfceb90c02"
+    },
+    "trainersGame": {
+      "path": "data/trainers-game.json",
+      "sha256": "2fc81a4d03afca8c15bd30fbf84efc9b1e20451e16c4f19c5ad61208f901acad"
     }
   },
   "lazySections": [

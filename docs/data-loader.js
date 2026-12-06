@@ -1,8 +1,8 @@
-/* V5.2 startup: hydrate the required catalogues, mount secondary sections on demand. */
+/* V5.3 startup: hydrate the required catalogues, mount secondary sections on demand. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const revision = 'refactor52';
+  const revision = 'refactor53';
   const status = document.getElementById('bb2-data-status');
   let en = false;
   // The manifest is always refreshed; immutable resource URLs use its hashes.
@@ -42,15 +42,19 @@
     let mounting=false;
     const task=booted.then(async()=>{
       showState(id,false);
-      const [html,patches]=await Promise.all([
+      const usesTrainerCatalogue=id==='trainers'||id==='venues';
+      const [html,patches,trainerCatalogue]=await Promise.all([
         store.entry(manifest.sections[id],'text'),
-        en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null
+        en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
+        usesTrainerCatalogue ? store.entry(manifest.data.trainersGame) : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
       if(patches)Object.assign(window.BB2_EN.patches,patches);
       target.innerHTML=html;
+      const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id]):null;
       window.BB2_translateScope(target);
+      if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,JSON.parse(document.getElementById('dexdata').textContent));
       for(const fn of hooks.get(id)||[]) await fn(target);
       loaded.add(id);
       target.removeAttribute('aria-busy');

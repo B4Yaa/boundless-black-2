@@ -25,7 +25,7 @@ const expected = [
   'js/language-init.js','js/tms.js','js/pokedex.js','js/natures.js',
   'js/navigation.js','js/search-and-layout.js','js/pokemon-locations.js','js/evolution-items.js',
   'item-auto.js','explore-zones.js','carte.js','profile-save-reader.js',
-  'profile.js','bb2-ui-extras.js','shiny-hunt.js','js/core.js','bb2-i18n.js','js/dex-catalogue.js','data-loader.js'
+  'profile.js','bb2-ui-extras.js','shiny-hunt.js','js/core.js','bb2-i18n.js','js/dex-catalogue.js','js/trainer-catalogue.js','data-loader.js'
 ];
 assert.deepEqual(order,expected,'Unexpected boot order');
 console.log('OK: external scripts, CSS, boot order, JavaScript syntax');
@@ -63,3 +63,5 @@ execFileSync(process.execPath,[path.join(root,'tools/validate-data.mjs')],{stdio
 execFileSync(process.execPath,[path.join(root,'tools/validate-i18n.mjs')],{stdio:'inherit'});
 
 execFileSync(process.execPath,[path.join(root,'tools/validate-pokedex-v52.mjs')],{stdio:'inherit'});
+
+execFileSync(process.execPath,[path.join(root,'tools/validate-trainers-v53.mjs')],{stdio:'inherit'});
