@@ -247,7 +247,70 @@ function isTrainerDefeated(key){
  return Array.isArray(ids)&&ids.includes(entry.id);
 }
 
-window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261205-boss12'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)};
+window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261205-boss12'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),getRunSummary};
+const overallRunFallbackTotals=Object.freeze({
+ caught:1025,trainers:758,items:591,badges:16,zones:161,legend:103,forms:292,leagues:2
+});
+function runBadgeCount(imported=state.imported){
+ let count=0;
+ for(const region of ['u','j'])for(let i=0;i<8;i++)if(badgeValue(region+i,imported))count++;
+ return count;
+}
+function getRunSummary(){
+ const imported=state.imported;
+ const profileCaught=imported?importCaught:speciesOwned;
+ const trainerStats=window.bb2ExploreProgress?.getTrainerStats?.()||{complete:0,total:overallRunFallbackTotals.trainers};
+ const itemStats=window.bb2ExploreProgress?.getItemStats?.()||{complete:0,total:overallRunFallbackTotals.items};
+ const zoneStats=window.bb2ExploreProgress?.getStats?.()||{complete:0,total:overallRunFallbackTotals.zones};
+ const badgeCount=runBadgeCount(imported);
+ const legendaryCount=[...allSpecials].filter(id=>profileCaught.has(id)).length;
+ const formCount=forms.filter(m=>owned(m.k)).length;
+ const leagues={
+  unova:imported?.storyEvents?.firstLeague===true,
+  johto:imported?.trainerEventFlags?.[0x352b]===true
+ };
+ const overallTotal=
+  bases.length+
+  trainerStats.total+
+  itemStats.total+
+  overallRunFallbackTotals.badges+
+  zoneStats.total+
+  allSpecials.size+
+  forms.length+
+  overallRunFallbackTotals.leagues;
+ const overallComplete=
+  profileCaught.size+
+  trainerStats.complete+
+  itemStats.complete+
+  badgeCount+
+  zoneStats.complete+
+  legendaryCount+
+  formCount+
+  (leagues.unova?1:0)+
+  (leagues.johto?1:0);
+ return {
+  money:Number.isInteger(imported?.money)?imported.money:null,
+  playTime:imported?.playTime??null,
+  badges:badgeCount,
+  caught:profileCaught.size,
+  caughtTotal:bases.length,
+  trainers:trainerStats.complete,
+  trainerTotal:trainerStats.total,
+  items:itemStats.complete,
+  itemTotal:itemStats.total,
+  zones:zoneStats.complete,
+  zoneTotal:zoneStats.total,
+  legendary:legendaryCount,
+  legendTotal:allSpecials.size,
+  forms:formCount,
+  formTotal:forms.length,
+  leagues,
+  overallComplete,
+  overallTotal,
+  overallPercent:overallTotal?overallComplete/overallTotal*100:0
+ };
+}
+
 function openShiny(){
  filter='owned';generation='all';formFilter='all';shinyFilter=true;q.value='';
  document.querySelector('[data-tab="dex"]').click();
@@ -385,7 +448,7 @@ for(const [region,regionName] of [['u',BB2_T("Unys")],['j','Johto']]){
    if(badgeAuto(id,state.imported))return;
    const key=badgeProfileKey(state.imported),values=state.badgeProfiles[key]||(state.badgeProfiles[key]={}),value=badgeValue(id,state.imported);
    values[id]=!value;
-   persist();refresh(false);
+   persist();refresh(true);
   });
   badgeRows.set(id,{b,statusEl,name,leader,img});
  });

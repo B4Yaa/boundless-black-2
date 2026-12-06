@@ -124,3 +124,128 @@ select::-ms-expand{display:none}
 #profile .bb2-trainer-stat>strong,#profile .bb2-trainer-stat>small{grid-column:1/-1}
 .bb2-tracker-stale{font-size:12px;color:#e5c46d}
 .bb2-tracker-stale[hidden]{display:none!important}
+
+
+
+/* Mini profile — compact total run progress */
+.topbar .bb2-mini-profile{
+ min-width:200px;
+ max-width:240px;
+ padding:6px 10px 6px 12px;
+ gap:10px;
+ border-radius:12px;
+}
+.bb2-mini-info{
+ display:flex;
+ flex:1;
+ min-width:0;
+ flex-direction:column;
+ gap:3px;
+}
+.bb2-mini-head{
+ display:flex;
+ align-items:flex-start;
+ justify-content:space-between;
+ gap:8px;
+}
+.bb2-mini-name{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-weight:800;
+ font-size:15px;
+ line-height:1.05;
+ padding-bottom:3px;
+ border-bottom:1px solid currentColor;
+}
+.bb2-mini-leagues{
+ display:flex;
+ align-items:center;
+ gap:4px;
+ flex:0 0 auto;
+ padding-top:1px;
+}
+.bb2-league-badge{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:26px;
+ padding:1px 5px;
+ border-radius:999px;
+ border:1px solid currentColor;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:.04em;
+ opacity:.45;
+}
+.bb2-league-badge.is-on{opacity:1}
+.bb2-league-unova.is-on{color:#ffd770;background:rgba(255,215,112,.12)}
+.bb2-league-johto.is-on{color:#7ec9ff;background:rgba(126,201,255,.14)}
+.bb2-mini-money,
+.bb2-mini-dex,
+.bb2-mini-progress,
+.bb2-mini-time{
+ display:block;
+ font-size:11px;
+ line-height:1.15;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.bb2-mini-money{font-weight:700}
+.bb2-mini-progress{opacity:.96}
+/* V4: aligned two-column metrics; national Dex sits directly above play time. */
+.bb2-mini-metrics{
+ display:grid;
+ grid-template-columns:max-content minmax(max-content,1fr);
+ align-items:baseline;
+ column-gap:8px;
+ row-gap:3px;
+ padding-right:2px;
+}
+.bb2-mini-dex,.bb2-mini-time{
+ text-align:right;
+ font-variant-numeric:tabular-nums;
+}
+.bb2-mini-dex{font-weight:700}
+.bb2-mini-time{opacity:.85}
+.topbar .bb2-mini-profile{
+ width:max-content;
+ box-sizing:border-box;
+}
+
+
+.bb2-mini-portrait{
+ width:46px;
+ height:46px;
+ flex:0 0 46px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:8px;
+ background:#10141d55;
+}
+.bb2-mini-portrait img{
+ width:auto;
+ height:auto;
+ max-width:42px;
+ max-height:42px;
+ object-fit:contain;
+ image-rendering:pixelated;
+}
+.bb2-mini-unknown{
+ display:block;
+ width:30px;
+ height:36px;
+ color:#687585;
+}
+.bb2-mini-unknown svg{width:100%;height:100%}
+
+@media(max-width:600px){
+ .topbar .bb2-mini-profile{min-width:190px;max-width:230px;gap:6px;padding:5px 7px}
+ .bb2-mini-name{font-size:12px}
+ .bb2-mini-portrait{width:36px;height:36px;flex-basis:36px}
+ .bb2-mini-portrait img{max-width:32px;max-height:32px}
+ .bb2-mini-metrics{column-gap:5px}
+ .bb2-mini-metrics>span{font-size:10px}
+}
