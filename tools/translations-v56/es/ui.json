@@ -1,0 +1,8262 @@
+[
+  {
+    "id": "[\"messages\",\"hunt.press_a_controller_button_to_detect_it\"]",
+    "english": "Press a controller button to detect it.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.press_a_controller_button_to_detect_it"
+      ]
+    ],
+    "french": "Appuyez sur une touche de la manette pour la détecter.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.controller_detected\"]",
+    "english": "Controller detected",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.controller_detected"
+      ]
+    ],
+    "french": "Manette détectée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.ii_pause_shortcuts\"]",
+    "english": "Ⅱ Pause shortcuts",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.ii_pause_shortcuts"
+      ]
+    ],
+    "french": "Ⅱ Mettre les raccourcis en pause",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.resume_shortcuts\"]",
+    "english": "▶ Resume shortcuts",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.resume_shortcuts"
+      ]
+    ],
+    "french": "▶ Reprendre les raccourcis",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.bind\"]",
+    "english": "Bind",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.bind"
+      ]
+    ],
+    "french": "Définir",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.button\"]",
+    "english": "Button ",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.button"
+      ]
+    ],
+    "french": "Bouton ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.press_a_button\"]",
+    "english": "Press a button…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.press_a_button"
+      ]
+    ],
+    "french": "Appuyez…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.press_a_key\"]",
+    "english": "Press a key…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.press_a_key"
+      ]
+    ],
+    "french": "Appuyez…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the\"]",
+    "english": "Profile module is outdated. Refresh the page before confirming the catch.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the"
+      ]
+    ],
+    "french": "Le module Profil n’est pas à jour. Actualisez la page avant de valider la capture.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.no_pokemon_found\"]",
+    "english": "No Pokémon found",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.no_pokemon_found"
+      ]
+    ],
+    "french": "Aucun Pokémon trouvé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.shiny_sprite_unavailable_for_this_form\"]",
+    "english": "Shiny sprite unavailable for this form.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.shiny_sprite_unavailable_for_this_form"
+      ]
+    ],
+    "french": "Sprite shiny indisponible pour cette forme.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.choose_a_pokemon\"]",
+    "english": "Choose a Pokémon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.choose_a_pokemon"
+      ]
+    ],
+    "french": "Choisissez un Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.local_storage_unavailable_this_hunt_will_not_be_saved\"]",
+    "english": "Local storage unavailable: this hunt will not be saved.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.local_storage_unavailable_this_hunt_will_not_be_saved"
+      ]
+    ],
+    "french": "Stockage local indisponible : la chasse ne sera pas conservée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.hunt_history\"]",
+    "english": "Hunt history",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.hunt_history"
+      ]
+    ],
+    "french": "Historique des chasses",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.how_to_set_up\"]",
+    "english": "How to set up?",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.how_to_set_up"
+      ]
+    ],
+    "french": "Comment faire ?",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.resume\"]",
+    "english": "Resume",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.resume"
+      ]
+    ],
+    "french": "Continuer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.encounters\"]",
+    "english": "encounters",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.encounters"
+      ]
+    ],
+    "french": "rencontres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.unverified\"]",
+    "english": "Unverified",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.unverified"
+      ]
+    ],
+    "french": "Non vérifié",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.not_found_in_save\"]",
+    "english": "Not found in save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.not_found_in_save"
+      ]
+    ],
+    "french": "Non confirmé par la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.save_verified\"]",
+    "english": "Save verified",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.save_verified"
+      ]
+    ],
+    "french": "Confirmé par la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.awaiting_save\"]",
+    "english": "Awaiting save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.awaiting_save"
+      ]
+    ],
+    "french": "En attente de sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.on_hold\"]",
+    "english": "On hold",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.on_hold"
+      ]
+    ],
+    "french": "En pause",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.no_saved_hunts\"]",
+    "english": "No saved hunts.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.no_saved_hunts"
+      ]
+    ],
+    "french": "Aucune chasse enregistrée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.confirm_the_catch_using_got_it_then_save_in_game_the_next_complet\"]",
+    "english": "Confirm the catch using “Got it!”, then save in-game. The next complete read of a recent save will verify or remove the provisional declaration from your profile.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.confirm_the_catch_using_got_it_then_save_in_game_the_next_complet"
+      ]
+    ],
+    "french": "Confirmez la capture avec « Shiny capturé ! », puis sauvegardez en jeu. La prochaine lecture complète d’une sauvegarde récente confirmera ou retirera la déclaration provisoire dans le Profil.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.shiny_caught\"]",
+    "english": "Shiny caught",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.shiny_caught"
+      ]
+    ],
+    "french": "Shiny capturé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t\"]",
+    "english": "For chain hunting, preferably disable Background Input and pause tracker shortcuts. Set encounters per press to 1 and count each encounter manually (+1). Keep Always On Top if you do not have a second screen for the counter.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t"
+      ]
+    ],
+    "french": "Pour une chaîne, désactivez de préférence Background Input et mettez les raccourcis du compteur en pause. Réglez les rencontres par appui sur 1 et comptez chaque rencontre manuellement (+1). Gardez Always On Top si vous n’avez pas de deuxième écran pour le compteur.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.chain_hunting\"]",
+    "english": "Chain hunting",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.chain_hunting"
+      ]
+    ],
+    "french": "Chasse par chaîne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.assign_the_same_reset_key_or_controller_button_in_your_emulator_a\"]",
+    "english": "Assign the same reset key or controller button in your emulator and this tracker. Keep the documentation focused and the emulator visible above it. Set encounters per press to match the number of games running.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.assign_the_same_reset_key_or_controller_button_in_your_emulator_a"
+      ]
+    ],
+    "french": "Attribuez la même touche de reset dans l’émulateur et dans le compteur, au clavier ou à la manette. Gardez la documentation active au premier plan et l’émulateur visible par-dessus. Réglez le nombre de rencontres par appui selon le nombre de jeux lancés.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.set_up_the_shortcut\"]",
+    "english": "Set up the shortcut",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.set_up_the_shortcut"
+      ]
+    ],
+    "french": "Configurer le raccourci",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.in_desmume_enable_config_background_input_disable_background_paus\"]",
+    "english": "In DeSmuME, enable Config → Background Input. Disable Background Pause if necessary. Enable View → Window Size → Always On Top.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.in_desmume_enable_config_background_input_disable_background_paus"
+      ]
+    ],
+    "french": "Dans DeSmuME, activez Config → Background Input. Désactivez Background Pause si nécessaire. Activez View → Window Size → Always On Top (Afficher → Taille de la fenêtre → Toujours au premier plan).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.reset_hunting\"]",
+    "english": "Reset hunting",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.reset_hunting"
+      ]
+    ],
+    "french": "Chasse par reset",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.back_to_counter\"]",
+    "english": "← Back to counter",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.back_to_counter"
+      ]
+    ],
+    "french": "← Retour au compteur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.clear_controller_binding\"]",
+    "english": "Clear controller binding",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.clear_controller_binding"
+      ]
+    ],
+    "french": "Supprimer le bind manette",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.controller\"]",
+    "english": "Controller",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.controller"
+      ]
+    ],
+    "french": "Manette",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.clear_keyboard_binding\"]",
+    "english": "Clear keyboard binding",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.clear_keyboard_binding"
+      ]
+    ],
+    "french": "Supprimer le bind clavier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.keyboard\"]",
+    "english": "Keyboard",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.keyboard"
+      ]
+    ],
+    "french": "Clavier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.encounters_per_press\"]",
+    "english": "Encounters per press",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.encounters_per_press"
+      ]
+    ],
+    "french": "Rencontres par appui",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.decrease\"]",
+    "english": "Decrease",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.decrease"
+      ]
+    ],
+    "french": "Diminuer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.increase\"]",
+    "english": "Increase",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.increase"
+      ]
+    ],
+    "french": "Augmenter",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.got_it\"]",
+    "english": "✦ Got it!",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.got_it"
+      ]
+    ],
+    "french": "✦ Shiny capturé !",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.later\"]",
+    "english": "Later",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.later"
+      ]
+    ],
+    "french": "Plus tard",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.encounters_ee9316\"]",
+    "english": "Encounters",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.encounters_ee9316"
+      ]
+    ],
+    "french": "Rencontres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.search_for_a_pokemon\"]",
+    "english": "Search for a Pokémon…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.search_for_a_pokemon"
+      ]
+    ],
+    "french": "Rechercher un Pokémon…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.history\"]",
+    "english": "History",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.history"
+      ]
+    ],
+    "french": "Historique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.close\"]",
+    "english": "Close",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.close"
+      ]
+    ],
+    "french": "Fermer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.hide_teams\"]",
+    "english": "Hide teams",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.hide_teams"
+      ]
+    ],
+    "french": "Masquer les équipes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.show_teams\"]",
+    "english": "Show teams",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.show_teams"
+      ]
+    ],
+    "french": "Afficher les équipes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.trainers_defeated\"]",
+    "english": " trainers defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.trainers_defeated"
+      ]
+    ],
+    "french": " dresseurs battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.confirmed_by_the_save\"]",
+    "english": "Confirmed by the save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.confirmed_by_the_save"
+      ]
+    ],
+    "french": "Confirmé par la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.manual\"]",
+    "english": "Manual",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.manual"
+      ]
+    ],
+    "french": "Manuel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.battle_or_variant_outside_current_tracking\"]",
+    "english": "Battle or variant outside current tracking",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.battle_or_variant_outside_current_tracking"
+      ]
+    ],
+    "french": "Combat ou variante hors du suivi actuel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.trainer_defeated\"]",
+    "english": "Trainer defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.trainer_defeated"
+      ]
+    ],
+    "french": "Dresseur battu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.reimport_the_save\"]",
+    "english": "Reimport the save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.reimport_the_save"
+      ]
+    ],
+    "french": "Réimportez la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.manually_checked\"]",
+    "english": "Manually checked",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.manually_checked"
+      ]
+    ],
+    "french": "Cochés manuellement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.automatic\"]",
+    "english": "Automatic",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.automatic"
+      ]
+    ],
+    "french": "Automatiques",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.not_defeated\"]",
+    "english": "Not defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.not_defeated"
+      ]
+    ],
+    "french": "Non battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.defeated\"]",
+    "english": "Defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.defeated"
+      ]
+    ],
+    "french": "Battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.all\"]",
+    "english": "All",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.all"
+      ]
+    ],
+    "french": "Tous",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.battle_status\"]",
+    "english": "Battle status",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.battle_status"
+      ]
+    ],
+    "french": "Statut du combat",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.shards\"]",
+    "english": "Shards",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.shards"
+      ]
+    ],
+    "french": "Tessons",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.open_my_profile\"]",
+    "english": "Open my profile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.open_my_profile"
+      ]
+    ],
+    "french": "Ouvrir mon profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.rosa\"]",
+    "english": "Rosa",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.rosa"
+      ]
+    ],
+    "french": "Écho",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.nate\"]",
+    "english": "Nate",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.nate"
+      ]
+    ],
+    "french": "Mélis",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.johto_league\"]",
+    "english": "Johto League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.johto_league"
+      ]
+    ],
+    "french": "Ligue de Johto",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.unova_league\"]",
+    "english": "Unova League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.unova_league"
+      ]
+    ],
+    "french": "Ligue d'Unys",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.profile\"]",
+    "english": "Profile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.profile"
+      ]
+    ],
+    "french": "Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.trainer\"]",
+    "english": "Trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.trainer"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.not_cleared\"]",
+    "english": " not cleared",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.not_cleared"
+      ]
+    ],
+    "french": " non battue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.cleared\"]",
+    "english": " cleared",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.cleared"
+      ]
+    ],
+    "french": " battue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.play_time\"]",
+    "english": "Play time",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.play_time"
+      ]
+    ],
+    "french": "Temps de jeu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.total_completion\"]",
+    "english": "Total completion",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.total_completion"
+      ]
+    ],
+    "french": "Progression totale",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.national_pokedex_pokemon_caught\"]",
+    "english": "National Pokédex — Pokémon caught",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.national_pokedex_pokemon_caught"
+      ]
+    ],
+    "french": "Pokédex national — Pokémon capturés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.pokedollars\"]",
+    "english": "Pokédollars",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.pokedollars"
+      ]
+    ],
+    "french": "Pokédollars",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"loading.retry\"]",
+    "english": "Retry",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "loading.retry"
+      ]
+    ],
+    "french": "Réessayer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"loading.unable_to_load_the_documentation\"]",
+    "english": "Unable to load the documentation. ",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "loading.unable_to_load_the_documentation"
+      ]
+    ],
+    "french": "Impossible de charger la documentation. ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"loading.loading_documentation\"]",
+    "english": "Loading documentation…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "loading.loading_documentation"
+      ]
+    ],
+    "french": "Chargement de la documentation…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t\"]",
+    "english": "Open the documentation via HTTP: node tools/serve-local.mjs from the repository.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t"
+      ]
+    ],
+    "french": "Ouvrez la documentation via HTTP : node tools/serve-local.mjs depuis le dépôt.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"loading.loading\"]",
+    "english": "Loading…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "loading.loading"
+      ]
+    ],
+    "french": "Chargement…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"loading.unable_to_load_this_section\"]",
+    "english": "Unable to load this section.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "loading.unable_to_load_this_section"
+      ]
+    ],
+    "french": "Impossible de charger cette rubrique.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.shiny_declared_pending_save_verification\"]",
+    "english": "Shiny declared · pending save verification",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.shiny_declared_pending_save_verification"
+      ]
+    ],
+    "french": "Shiny déclaré · en attente de vérification",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe\"]",
+    "english": "Trainer objectives completed manually or confirmed by the imported save.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe"
+      ]
+    ],
+    "french": "Objectifs de dresseurs terminés manuellement ou confirmés par la sauvegarde importée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.reimport_the_save\"]",
+    "english": "Reimport the save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.reimport_the_save"
+      ]
+    ],
+    "french": "Réimportez la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.distinct_shiny_species_including_provisional_hunt_declarations_on\"]",
+    "english": "Distinct shiny species, including provisional hunt declarations. Only a save can confirm a declaration.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.distinct_shiny_species_including_provisional_hunt_declarations_on"
+      ]
+    ],
+    "french": "Espèces shiny distinctes, déclarations de chasse provisoires comprises. Seule une sauvegarde peut confirmer une déclaration.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.pending_save_verification\"]",
+    "english": " pending save verification",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.pending_save_verification"
+      ]
+    ],
+    "french": " en attente de vérification",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.view_trainer_progress\"]",
+    "english": "View trainer progress",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.view_trainer_progress"
+      ]
+    ],
+    "french": "Voir la progression des dresseurs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.items_collected\"]",
+    "english": "Items collected",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.items_collected"
+      ]
+    ],
+    "french": "Objets récupérés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.trainer_progress\"]",
+    "english": "Trainer progress",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.trainer_progress"
+      ]
+    ],
+    "french": "Suivi des dresseurs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"zones.unable_to_load_trainers_please_try_again\"]",
+    "english": "Unable to load trainers. Please try again.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "zones.unable_to_load_trainers_please_try_again"
+      ]
+    ],
+    "french": "Impossible de charger les dresseurs. Réessayez.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"zones.confirmed_by_the_imported_save\"]",
+    "english": "Confirmed by the imported save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "zones.confirmed_by_the_imported_save"
+      ]
+    ],
+    "french": "Confirmé par la sauvegarde importée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"navigation.area\"]",
+    "english": "Area ",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "navigation.area"
+      ]
+    ],
+    "french": "Zone ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.tms\"]",
+    "english": "TMs",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.tms"
+      ]
+    ],
+    "french": "CT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.map_of_unova\"]",
+    "english": "Map of Unova",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.map_of_unova"
+      ]
+    ],
+    "french": "Carte d’Unys",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.map\"]",
+    "english": "Map",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.map"
+      ]
+    ],
+    "french": "Carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.profile\"]",
+    "english": "Profile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.profile"
+      ]
+    ],
+    "french": "Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.unova\"]",
+    "english": "Unova",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.unova"
+      ]
+    ],
+    "french": "Unys",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.region\"]",
+    "english": "Region",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.region"
+      ]
+    ],
+    "french": "Région",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.in_development\"]",
+    "english": "In development",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.in_development"
+      ]
+    ],
+    "french": "En cours de développement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.search_a_place_pokemon_trainer_item_or_tm\"]",
+    "english": "Search a place, Pokémon, Trainer, item or TM",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.search_a_place_pokemon_trainer_item_or_tm"
+      ]
+    ],
+    "french": "Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.map_search\"]",
+    "english": "Map search",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.map_search"
+      ]
+    ],
+    "french": "Recherche sur la carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.view_the_area\"]",
+    "english": "View the area",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.view_the_area"
+      ]
+    ],
+    "french": "Voir la zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.back_to_the_map\"]",
+    "english": "← Back to the map",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.back_to_the_map"
+      ]
+    ],
+    "french": "← Retour à la carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.sector\"]",
+    "english": "Sector",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.sector"
+      ]
+    ],
+    "french": "Secteur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.after_the_league\"]",
+    "english": "After the League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.after_the_league"
+      ]
+    ],
+    "french": "Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.no_wild_pokemon_or_area_sheet_for_this_place\"]",
+    "english": "No wild Pokémon or area sheet for this place.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.no_wild_pokemon_or_area_sheet_for_this_place"
+      ]
+    ],
+    "french": "Pas de Pokémon sauvages ni de fiche pour ce lieu.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.trainer\"]",
+    "english": "Trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.trainer"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.trainers\"]",
+    "english": "Trainers",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.trainers"
+      ]
+    ],
+    "french": "Dresseurs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.trainers_defeated\"]",
+    "english": "Trainers defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.trainers_defeated"
+      ]
+    ],
+    "french": "Dresseurs battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.item\"]",
+    "english": "item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.item"
+      ]
+    ],
+    "french": "objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.items\"]",
+    "english": "items",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.items"
+      ]
+    ],
+    "french": "objets",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.tm\"]",
+    "english": "TM",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.tm"
+      ]
+    ],
+    "french": "CT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.place\"]",
+    "english": "Place",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.place"
+      ]
+    ],
+    "french": "Lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.item_b01189\"]",
+    "english": "Item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.item_b01189"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.area_complete\"]",
+    "english": "Area complete",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.area_complete"
+      ]
+    ],
+    "french": "Zone terminée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.area_started\"]",
+    "english": "Area started",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.area_started"
+      ]
+    ],
+    "french": "Zone commencée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.town_visited\"]",
+    "english": "Town visited",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.town_visited"
+      ]
+    ],
+    "french": "Ville visitée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.off_the_map\"]",
+    "english": "Off the map",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.off_the_map"
+      ]
+    ],
+    "french": "Hors carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.no_result\"]",
+    "english": "No result.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.no_result"
+      ]
+    ],
+    "french": "Aucun résultat.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.place_064768\"]",
+    "english": "place",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.place_064768"
+      ]
+    ],
+    "french": "lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.places\"]",
+    "english": "places",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.places"
+      ]
+    ],
+    "french": "lieux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.johto_map_coming_soon\"]",
+    "english": "Johto · map coming soon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.johto_map_coming_soon"
+      ]
+    ],
+    "french": "Johto · carte à venir",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.objectives\"]",
+    "english": "objectives",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.objectives"
+      ]
+    ],
+    "french": "objectifs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.sectors_complete\"]",
+    "english": "sectors complete",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.sectors_complete"
+      ]
+    ],
+    "french": "secteurs terminés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"map.hover_a_place_to_see_what_it_holds_click_to_open_its_sheet_on_a_p\"]",
+    "english": "Hover a place to see what it holds, click to open its sheet. On a phone: tap once for the preview.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "map.hover_a_place_to_see_what_it_holds_click_to_open_its_sheet_on_a_p"
+      ]
+    ],
+    "french": "Survolez un lieu pour voir ce qu’on y trouve, cliquez pour ouvrir sa fiche. Sur téléphone : touchez une fois pour l’aperçu.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"hunt.confirm\"]",
+    "english": "Did you catch shiny {name}?",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "hunt.confirm"
+      ]
+    ],
+    "french": "Avez-vous réellement capturé le shiny {name} ?",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.shadowTriad\"]",
+    "english": "Shadow Triad: {count}/3 detected. Collect the PP Up behind the trio in Icirrus City to validate all three fights.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.shadowTriad"
+      ]
+    ],
+    "french": "Trio des Ombres : {count}/3 détectés. Récupérez le PP Plus derrière le trio à Flocombe pour valider les trois combats.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"extras.shardTutor\"]",
+    "english": " — Move Tutor — {cost} {color} shards.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "extras.shardTutor"
+      ]
+    ],
+    "french": " — Maître des capacités — {cost} tessons {color}.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"search.none\"]",
+    "english": "No results.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "search.none"
+      ]
+    ],
+    "french": "Aucun résultat.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"search.found\"]",
+    "english": "{count} {noun} found.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "search.found"
+      ]
+    ],
+    "french": "{count} {noun} {agreement}.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"search.outsideMore\"]",
+    "english": " Results are also available in another story phase.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "search.outsideMore"
+      ]
+    ],
+    "french": " Autres résultats dans une autre étape de l’histoire.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"search.outsideOnly\"]",
+    "english": " Results are also available in another story phase.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "search.outsideOnly"
+      ]
+    ],
+    "french": " Des résultats existent dans une autre étape de l’histoire.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.title\"]",
+    "english": "Move Tutors",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.title"
+      ]
+    ],
+    "french": "Maîtres des capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.note\"]",
+    "english": "Compatibility and shard costs from ROM tables. Locations from Low Priority’s guide. Special tutors not included.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.note"
+      ]
+    ],
+    "french": "Compatibilités et coûts en tessons issus des tables de la ROM. Lieux d’après le guide de Low Priority. Maîtres spéciaux non inclus.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.search\"]",
+    "english": "Search for a move, Pokémon or location",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.search"
+      ]
+    ],
+    "french": "Rechercher une capacité, un Pokémon ou un lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.all\"]",
+    "english": "All shards",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.all"
+      ]
+    ],
+    "french": "Tous les tessons",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.red\"]",
+    "english": "Red Shards",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.red"
+      ]
+    ],
+    "french": "Tessons rouges",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.blue\"]",
+    "english": "Blue Shards",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.blue"
+      ]
+    ],
+    "french": "Tessons bleus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.yellow\"]",
+    "english": "Yellow Shards",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.yellow"
+      ]
+    ],
+    "french": "Tessons jaunes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.green\"]",
+    "english": "Green Shards",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.green"
+      ]
+    ],
+    "french": "Tessons verts",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.compatible\"]",
+    "english": "Compatible Pokémon ({count})",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.compatible"
+      ]
+    ],
+    "french": "Pokémon compatibles ({count})",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.cost\"]",
+    "english": "Cost",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.cost"
+      ]
+    ],
+    "french": "Coût",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.empty\"]",
+    "english": "No matching move.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.empty"
+      ]
+    ],
+    "french": "Aucune capacité correspondante.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.location.red\"]",
+    "english": "Driftveil City",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.location.red"
+      ]
+    ],
+    "french": "Port Yoneuve",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.location.blue\"]",
+    "english": "Lentimas Town",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.location.blue"
+      ]
+    ],
+    "french": "Arpentières",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.location.yellow\"]",
+    "english": "Humilau City",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.location.yellow"
+      ]
+    ],
+    "french": "Papeloa",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.location.green\"]",
+    "english": "Nacrene City",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.location.green"
+      ]
+    ],
+    "french": "Maillard",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.count\"]",
+    "english": "{count} / {total} moves",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.count"
+      ]
+    ],
+    "french": "{count} / {total} capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Carte\"]",
+    "english": "Map",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Carte"
+      ]
+    ],
+    "french": "Carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Profil\"]",
+    "english": "Profile",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Profil"
+      ]
+    ],
+    "french": "Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Unys\"]",
+    "english": "Unova",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Unys"
+      ]
+    ],
+    "french": "Unys",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Région\"]",
+    "english": "Region",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Région"
+      ]
+    ],
+    "french": "Région",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"En cours de développement\"]",
+    "english": "In development",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "En cours de développement"
+      ]
+    ],
+    "french": "En cours de développement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT\"]",
+    "english": "Search a place, Pokémon, Trainer, item or TM",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT"
+      ]
+    ],
+    "french": "Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Recherche sur la carte\"]",
+    "english": "Map search",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Recherche sur la carte"
+      ]
+    ],
+    "french": "Recherche sur la carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Voir la zone\"]",
+    "english": "View the area",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Voir la zone"
+      ]
+    ],
+    "french": "Voir la zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"← Retour à la carte\"]",
+    "english": "← Back to the map",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "← Retour à la carte"
+      ]
+    ],
+    "french": "← Retour à la carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Secteur\"]",
+    "english": "Sector",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Secteur"
+      ]
+    ],
+    "french": "Secteur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Après la Ligue\"]",
+    "english": "After the League",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Après la Ligue"
+      ]
+    ],
+    "french": "Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Pas de Pokémon sauvages ni de fiche pour ce lieu.\"]",
+    "english": "No wild Pokémon or area sheet for this place.",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Pas de Pokémon sauvages ni de fiche pour ce lieu."
+      ]
+    ],
+    "french": "Pas de Pokémon sauvages ni de fiche pour ce lieu.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Dresseur\"]",
+    "english": "Trainer",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Dresseur"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Dresseurs\"]",
+    "english": "Trainers",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Dresseurs"
+      ]
+    ],
+    "french": "Dresseurs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Dresseurs battus\"]",
+    "english": "Trainers defeated",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Dresseurs battus"
+      ]
+    ],
+    "french": "Dresseurs battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"objet\"]",
+    "english": "item",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "objet"
+      ]
+    ],
+    "french": "objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"objets\"]",
+    "english": "items",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "objets"
+      ]
+    ],
+    "french": "objets",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"CT\"]",
+    "english": "TM",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "CT"
+      ]
+    ],
+    "french": "CT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Lieu\"]",
+    "english": "Place",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Lieu"
+      ]
+    ],
+    "french": "Lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Objet\"]",
+    "english": "Item",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Objet"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Zone terminée\"]",
+    "english": "Area complete",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Zone terminée"
+      ]
+    ],
+    "french": "Zone terminée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Zone commencée\"]",
+    "english": "Area started",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Zone commencée"
+      ]
+    ],
+    "french": "Zone commencée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Ville visitée\"]",
+    "english": "Town visited",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Ville visitée"
+      ]
+    ],
+    "french": "Ville visitée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Hors carte\"]",
+    "english": "Off the map",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Hors carte"
+      ]
+    ],
+    "french": "Hors carte",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Aucun résultat.\"]",
+    "english": "No result.",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Aucun résultat."
+      ]
+    ],
+    "french": "Aucun résultat.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"lieu\"]",
+    "english": "place",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "lieu"
+      ]
+    ],
+    "french": "lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"lieux\"]",
+    "english": "places",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "lieux"
+      ]
+    ],
+    "french": "lieux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Johto · carte à venir\"]",
+    "english": "Johto · map coming soon",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Johto · carte à venir"
+      ]
+    ],
+    "french": "Johto · carte à venir",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"objectifs\"]",
+    "english": "objectives",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "objectifs"
+      ]
+    ],
+    "french": "objectifs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"secteurs terminés\"]",
+    "english": "sectors complete",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "secteurs terminés"
+      ]
+    ],
+    "french": "secteurs terminés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"map\",\"Survolez un lieu pour voir ce qu’on y trouve, cliquez pour ouvrir sa fiche. Sur téléphone : touchez une fois pour l’aperçu.\"]",
+    "english": "Hover a place to see what it holds, click to open its sheet. On a phone: tap once for the preview.",
+    "kind": "map",
+    "targets": [
+      [
+        "map",
+        "Survolez un lieu pour voir ce qu’on y trouve, cliquez pour ouvrir sa fiche. Sur téléphone : touchez une fois pour l’aperçu."
+      ]
+    ],
+    "french": "Survolez un lieu pour voir ce qu’on y trouve, cliquez pour ouvrir sa fiche. Sur téléphone : touchez une fois pour l’aperçu.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Téléchargement\"]",
+    "english": "Download",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Téléchargement"
+      ]
+    ],
+    "french": "Téléchargement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Crédits\"]",
+    "english": "Credits",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Crédits"
+      ]
+    ],
+    "french": "Crédits",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon sauvages\"]",
+    "english": "Wild Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon sauvages"
+      ]
+    ],
+    "french": "Pokémon sauvages",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Dresseurs\"]",
+    "english": "Trainers",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Dresseurs"
+      ]
+    ],
+    "french": "Dresseurs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Dresseur\"]",
+    "english": "Trainer",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Dresseur"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lieux et activités\"]",
+    "english": "Venues",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lieux et activités"
+      ]
+    ],
+    "french": "Lieux et activités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objets\"]",
+    "english": "Items",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objets"
+      ]
+    ],
+    "french": "Objets",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objet\"]",
+    "english": "Item",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objet"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CT/CS\"]",
+    "english": "TM/HM",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CT/CS"
+      ]
+    ],
+    "french": "CT/CS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CT et CS\"]",
+    "english": "TMs and HMs",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CT et CS"
+      ]
+    ],
+    "french": "CT et CS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Légendaires\"]",
+    "english": "Legendaries",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Légendaires"
+      ]
+    ],
+    "french": "Légendaires",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Ultra-Exploration\"]",
+    "english": "Warp Ride",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Ultra-Exploration"
+      ]
+    ],
+    "french": "Ultra-Exploration",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Limites de niveau\"]",
+    "english": "Level Caps",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Limites de niveau"
+      ]
+    ],
+    "french": "Limites de niveau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Référence\"]",
+    "english": "Reference",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Référence"
+      ]
+    ],
+    "french": "Référence",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Suivi\"]",
+    "english": "Progress",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Suivi"
+      ]
+    ],
+    "french": "Suivi",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rencontres\"]",
+    "english": "Encounters",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rencontres"
+      ]
+    ],
+    "french": "Rencontres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Profil\"]",
+    "english": "Profile",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Profil"
+      ]
+    ],
+    "french": "Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Histoire\"]",
+    "english": "Story",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Histoire"
+      ]
+    ],
+    "french": "Histoire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Avant la Ligue\"]",
+    "english": "Before the League",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Avant la Ligue"
+      ]
+    ],
+    "french": "Avant la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Après la Ligue\"]",
+    "english": "After the League",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Après la Ligue"
+      ]
+    ],
+    "french": "Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Tout\"]",
+    "english": "All",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Tout"
+      ]
+    ],
+    "french": "Tout",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Tous\"]",
+    "english": "All",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Tous"
+      ]
+    ],
+    "french": "Tous",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Toutes\"]",
+    "english": "All",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Toutes"
+      ]
+    ],
+    "french": "Toutes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher partout\"]",
+    "english": "Search all phases",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher partout"
+      ]
+    ],
+    "french": "Rechercher partout",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher un Pokémon ou une route\"]",
+    "english": "Search Pokémon or locations",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher un Pokémon ou une route"
+      ]
+    ],
+    "french": "Rechercher un Pokémon ou une route",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher un Dresseur ou un lieu\"]",
+    "english": "Search trainers or locations",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher un Dresseur ou un lieu"
+      ]
+    ],
+    "french": "Rechercher un Dresseur ou un lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher un objet ou un lieu\"]",
+    "english": "Search items or locations",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher un objet ou un lieu"
+      ]
+    ],
+    "french": "Rechercher un objet ou un lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher un légendaire ou un lieu\"]",
+    "english": "Search legendary Pokémon or locations",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher un légendaire ou un lieu"
+      ]
+    ],
+    "french": "Rechercher un légendaire ou un lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Catégorie\"]",
+    "english": "Category",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Catégorie"
+      ]
+    ],
+    "french": "Catégorie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Fabuleux\"]",
+    "english": "Mythical",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Fabuleux"
+      ]
+    ],
+    "french": "Fabuleux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Fabuleux Pokémon\"]",
+    "english": "Mythical Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Fabuleux Pokémon"
+      ]
+    ],
+    "french": "Fabuleux Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Légendaire\"]",
+    "english": "Legendary",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Légendaire"
+      ]
+    ],
+    "french": "Légendaire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Paradoxe\"]",
+    "english": "Paradox",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Paradoxe"
+      ]
+    ],
+    "french": "Paradoxe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Paradoxes\"]",
+    "english": "Paradox Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Paradoxes"
+      ]
+    ],
+    "french": "Paradoxes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Ultra-Chimères\"]",
+    "english": "Ultra Beasts",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Ultra-Chimères"
+      ]
+    ],
+    "french": "Ultra-Chimères",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autres\"]",
+    "english": "Other",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autres"
+      ]
+    ],
+    "french": "Autres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Région\"]",
+    "english": "Region",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Région"
+      ]
+    ],
+    "french": "Région",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Unys\"]",
+    "english": "Unova",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Unys"
+      ]
+    ],
+    "french": "Unys",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Ultra-Abysses\"]",
+    "english": "Ultra Space",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Ultra-Abysses"
+      ]
+    ],
+    "french": "Ultra-Abysses",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Génération\"]",
+    "english": "Generation",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Génération"
+      ]
+    ],
+    "french": "Génération",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Réinitialiser\"]",
+    "english": "Reset",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Réinitialiser"
+      ]
+    ],
+    "french": "Réinitialiser",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Documentation originale :\"]",
+    "english": "Original documentation:",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Documentation originale :"
+      ]
+    ],
+    "french": "Documentation originale :",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon de départ\"]",
+    "english": "Starter Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon de départ"
+      ]
+    ],
+    "french": "Pokémon de départ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Facile\"]",
+    "english": "Easy",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Facile"
+      ]
+    ],
+    "french": "Facile",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Défi\"]",
+    "english": "Challenge",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Défi"
+      ]
+    ],
+    "french": "Défi",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes classiques\"]",
+    "english": "Base forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes classiques"
+      ]
+    ],
+    "french": "Formes classiques",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes d’Alola\"]",
+    "english": "Alolan forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes d’Alola"
+      ]
+    ],
+    "french": "Formes d’Alola",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes de Galar\"]",
+    "english": "Galarian forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes de Galar"
+      ]
+    ],
+    "french": "Formes de Galar",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes de Hisui\"]",
+    "english": "Hisuian forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes de Hisui"
+      ]
+    ],
+    "french": "Formes de Hisui",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes de Paldea\"]",
+    "english": "Paldean forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes de Paldea"
+      ]
+    ],
+    "french": "Formes de Paldea",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Méga-Évolutions\"]",
+    "english": "Mega Evolutions",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Méga-Évolutions"
+      ]
+    ],
+    "french": "Méga-Évolutions",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autres formes\"]",
+    "english": "Other forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autres formes"
+      ]
+    ],
+    "french": "Autres formes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Gigamax\"]",
+    "english": "Gigantamax",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Gigamax"
+      ]
+    ],
+    "french": "Gigamax",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes alternatives\"]",
+    "english": "Alternate forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes alternatives"
+      ]
+    ],
+    "french": "Formes alternatives",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Toutes les formes alternatives\"]",
+    "english": "All alternate forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Toutes les formes alternatives"
+      ]
+    ],
+    "french": "Toutes les formes alternatives",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Déjà obtenu\"]",
+    "english": "Already caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Déjà obtenu"
+      ]
+    ],
+    "french": "Déjà obtenu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Espèce obtenue · forme non confirmée\"]",
+    "english": "Species caught · form unconfirmed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Espèce obtenue · forme non confirmée"
+      ]
+    ],
+    "french": "Espèce obtenue · forme non confirmée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Progression du Pokédex national\"]",
+    "english": "National Pokédex progress",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Progression du Pokédex national"
+      ]
+    ],
+    "french": "Progression du Pokédex national",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capturés\"]",
+    "english": "Caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capturés"
+      ]
+    ],
+    "french": "Capturés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Non capturés\"]",
+    "english": "Not caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Non capturés"
+      ]
+    ],
+    "french": "Non capturés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Espèces vues\"]",
+    "english": "Species seen",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Espèces vues"
+      ]
+    ],
+    "french": "Espèces vues",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Forme\"]",
+    "english": "Form",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Forme"
+      ]
+    ],
+    "french": "Forme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Obtenu\"]",
+    "english": "Obtained",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Obtenu"
+      ]
+    ],
+    "french": "Obtenu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Non obtenu\"]",
+    "english": "Not obtained",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Non obtenu"
+      ]
+    ],
+    "french": "Non obtenu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Une case par forme précise. Seules les formes identifiées sont confirmées.\"]",
+    "english": "Only confirmed forms are checked.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Une case par forme précise. Seules les formes identifiées sont confirmées."
+      ]
+    ],
+    "french": "Une case par forme précise. Seules les formes identifiées sont confirmées.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Forme obtenue :\"]",
+    "english": "Form caught:",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Forme obtenue :"
+      ]
+    ],
+    "french": "Forme obtenue :",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Espèce obtenue en shiny · forme exacte non précisée\"]",
+    "english": "Shiny species caught · exact form unknown",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Espèce obtenue en shiny · forme exacte non précisée"
+      ]
+    ],
+    "french": "Espèce obtenue en shiny · forme exacte non précisée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Espèce obtenue en shiny\"]",
+    "english": "Shiny species caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Espèce obtenue en shiny"
+      ]
+    ],
+    "french": "Espèce obtenue en shiny",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucun shiny importé pour le moment\"]",
+    "english": "No shiny data imported",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucun shiny importé pour le moment"
+      ]
+    ],
+    "french": "Aucun shiny importé pour le moment",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Importez ou actualisez votre sauvegarde depuis le Profil pour découvrir vos Pokémon chromatiques.\"]",
+    "english": "Import or refresh your save in Profile.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Importez ou actualisez votre sauvegarde depuis le Profil pour découvrir vos Pokémon chromatiques."
+      ]
+    ],
+    "french": "Importez ou actualisez votre sauvegarde depuis le Profil pour découvrir vos Pokémon chromatiques.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucun shiny n’a été capturé pour le moment.\"]",
+    "english": "No shiny Pokémon caught yet.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucun shiny n’a été capturé pour le moment."
+      ]
+    ],
+    "french": "Aucun shiny n’a été capturé pour le moment.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Courage, votre premier Pokémon chromatique vous attend ! ✨\"]",
+    "english": "Good luck on your first shiny hunt! ✨",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Courage, votre premier Pokémon chromatique vous attend ! ✨"
+      ]
+    ],
+    "french": "Courage, votre premier Pokémon chromatique vous attend ! ✨",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucun shiny ne correspond aux filtres actuels.\"]",
+    "english": "No shiny Pokémon match these filters.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucun shiny ne correspond aux filtres actuels."
+      ]
+    ],
+    "french": "Aucun shiny ne correspond aux filtres actuels.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Essayez une autre recherche, génération ou forme.\"]",
+    "english": "Try changing the filters.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Essayez une autre recherche, génération ou forme."
+      ]
+    ],
+    "french": "Essayez une autre recherche, génération ou forme.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Mon profil\"]",
+    "english": "My profile",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Mon profil"
+      ]
+    ],
+    "french": "Mon profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Importer ma sauvegarde\"]",
+    "english": "Import save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Importer ma sauvegarde"
+      ]
+    ],
+    "french": "Importer ma sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formats acceptés : .sav et .dsv · Lecture seule\"]",
+    "english": "Supported formats: .sav and .dsv · Read only",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formats acceptés : .sav et .dsv · Lecture seule"
+      ]
+    ],
+    "french": "Formats acceptés : .sav et .dsv · Lecture seule",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Le fichier est lu localement, sans être modifié ni envoyé à un serveur.\"]",
+    "english": "Your save is read locally, never modified or uploaded.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Le fichier est lu localement, sans être modifié ni envoyé à un serveur."
+      ]
+    ],
+    "french": "Le fichier est lu localement, sans être modifié ni envoyé à un serveur.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Carte de dresseur\"]",
+    "english": "Trainer card",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Carte de dresseur"
+      ]
+    ],
+    "french": "Carte de dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CARTE DE DRESSEUR\"]",
+    "english": "TRAINER CARD",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CARTE DE DRESSEUR"
+      ]
+    ],
+    "french": "CARTE DE DRESSEUR",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"DRESSEUR\"]",
+    "english": "TRAINER",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "DRESSEUR"
+      ]
+    ],
+    "french": "DRESSEUR",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"ID dresseur\"]",
+    "english": "Trainer ID",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "ID dresseur"
+      ]
+    ],
+    "french": "ID dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Argent\"]",
+    "english": "Money",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Argent"
+      ]
+    ],
+    "french": "Argent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Temps de jeu\"]",
+    "english": "Play time",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Temps de jeu"
+      ]
+    ],
+    "french": "Temps de jeu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokédex capturé\"]",
+    "english": "Pokédex caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokédex capturé"
+      ]
+    ],
+    "french": "Pokédex capturé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sprite non détecté\"]",
+    "english": "Unknown sprite",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sprite non détecté"
+      ]
+    ],
+    "french": "Sprite non détecté",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Choisir une sauvegarde\"]",
+    "english": "Choose a save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Choisir une sauvegarde"
+      ]
+    ],
+    "french": "Choisir une sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Retirer les données importées\"]",
+    "english": "Remove imported data",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Retirer les données importées"
+      ]
+    ],
+    "french": "Retirer les données importées",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.\"]",
+    "english": "Remove the imported save data? Manual checks and zone progress will be kept.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées."
+      ]
+    ],
+    "french": "Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon capturés\"]",
+    "english": "Pokémon caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon capturés"
+      ]
+    ],
+    "french": "Pokémon capturés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon vus\"]",
+    "english": "Pokémon seen",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon vus"
+      ]
+    ],
+    "french": "Pokémon vus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon shiny\"]",
+    "english": "Shiny Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon shiny"
+      ]
+    ],
+    "french": "Pokémon shiny",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Zones complétées\"]",
+    "english": "Zones completed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Zones complétées"
+      ]
+    ],
+    "french": "Zones complétées",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Légendaires capturés\"]",
+    "english": "Legendaries caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Légendaires capturés"
+      ]
+    ],
+    "french": "Légendaires capturés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Voir\"]",
+    "english": "View",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Voir"
+      ]
+    ],
+    "french": "Voir",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Voir les Pokémon shiny capturés dans le Pokédex\"]",
+    "english": "View caught shiny Pokémon in the Pokédex",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Voir les Pokémon shiny capturés dans le Pokédex"
+      ]
+    ],
+    "french": "Voir les Pokémon shiny capturés dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Voir toutes les formes alternatives capturées dans le Pokédex\"]",
+    "english": "View all caught alternate forms in the Pokédex",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Voir toutes les formes alternatives capturées dans le Pokédex"
+      ]
+    ],
+    "french": "Voir toutes les formes alternatives capturées dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Basique\"]",
+    "english": "Basic",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Basique"
+      ]
+    ],
+    "french": "Basique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Tcheren\"]",
+    "english": "Cheren",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Tcheren"
+      ]
+    ],
+    "french": "Tcheren",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Toxique\"]",
+    "english": "Toxic",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Toxique"
+      ]
+    ],
+    "french": "Toxique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Strykna\"]",
+    "english": "Roxie",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Strykna"
+      ]
+    ],
+    "french": "Strykna",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Élytre\"]",
+    "english": "Insect",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Élytre"
+      ]
+    ],
+    "french": "Élytre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Artie\"]",
+    "english": "Burgh",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Artie"
+      ]
+    ],
+    "french": "Artie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Volt\"]",
+    "english": "Bolt",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Volt"
+      ]
+    ],
+    "french": "Volt",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Inezia\"]",
+    "english": "Elesa",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Inezia"
+      ]
+    ],
+    "french": "Inezia",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sismique\"]",
+    "english": "Quake",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sismique"
+      ]
+    ],
+    "french": "Sismique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Bardane\"]",
+    "english": "Clay",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Bardane"
+      ]
+    ],
+    "french": "Bardane",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Jet\"]",
+    "english": "Jet",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Jet"
+      ]
+    ],
+    "french": "Jet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Carolina\"]",
+    "english": "Skyla",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Carolina"
+      ]
+    ],
+    "french": "Carolina",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Mythe\"]",
+    "english": "Legend",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Mythe"
+      ]
+    ],
+    "french": "Mythe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Watson\"]",
+    "english": "Drayden",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Watson"
+      ]
+    ],
+    "french": "Watson",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Vague\"]",
+    "english": "Wave",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Vague"
+      ]
+    ],
+    "french": "Vague",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Amana\"]",
+    "english": "Marlon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Amana"
+      ]
+    ],
+    "french": "Amana",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Zéphyr\"]",
+    "english": "Zephyr",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Zéphyr"
+      ]
+    ],
+    "french": "Zéphyr",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Albert\"]",
+    "english": "Falkner",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Albert"
+      ]
+    ],
+    "french": "Albert",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Essaim\"]",
+    "english": "Hive",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Essaim"
+      ]
+    ],
+    "french": "Essaim",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Hector\"]",
+    "english": "Bugsy",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Hector"
+      ]
+    ],
+    "french": "Hector",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Plaine\"]",
+    "english": "Plain",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Plaine"
+      ]
+    ],
+    "french": "Plaine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Blanche\"]",
+    "english": "Whitney",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Blanche"
+      ]
+    ],
+    "french": "Blanche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Brume\"]",
+    "english": "Fog",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Brume"
+      ]
+    ],
+    "french": "Brume",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Mortimer\"]",
+    "english": "Morty",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Mortimer"
+      ]
+    ],
+    "french": "Mortimer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Choc\"]",
+    "english": "Storm",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Choc"
+      ]
+    ],
+    "french": "Choc",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Chuck\"]",
+    "english": "Chuck",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Chuck"
+      ]
+    ],
+    "french": "Chuck",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Minéral\"]",
+    "english": "Mineral",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Minéral"
+      ]
+    ],
+    "french": "Minéral",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Jasmine\"]",
+    "english": "Jasmine",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Jasmine"
+      ]
+    ],
+    "french": "Jasmine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Glacier\"]",
+    "english": "Glacier",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Glacier"
+      ]
+    ],
+    "french": "Glacier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Frédo\"]",
+    "english": "Pryce",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Frédo"
+      ]
+    ],
+    "french": "Frédo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lever\"]",
+    "english": "Rising",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lever"
+      ]
+    ],
+    "french": "Lever",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sandra\"]",
+    "english": "Clair",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sandra"
+      ]
+    ],
+    "french": "Sandra",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Badges des arènes\"]",
+    "english": "Gym badges",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Badges des arènes"
+      ]
+    ],
+    "french": "Badges des arènes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lu depuis la sauvegarde\"]",
+    "english": "Read from save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lu depuis la sauvegarde"
+      ]
+    ],
+    "french": "Lu depuis la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Cliquer pour modifier le statut\"]",
+    "english": "Click to change status",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Cliquer pour modifier le statut"
+      ]
+    ],
+    "french": "Cliquer pour modifier le statut",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Unys + Johto\"]",
+    "english": "Unova + Johto",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Unys + Johto"
+      ]
+    ],
+    "french": "Unys + Johto",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Réimportez la sauvegarde pour synchroniser les badges manquants.\"]",
+    "english": "Reimport the save to sync missing badges.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Réimportez la sauvegarde pour synchroniser les badges manquants."
+      ]
+    ],
+    "french": "Réimportez la sauvegarde pour synchroniser les badges manquants.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Progression globale\"]",
+    "english": "Overall progress",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Progression globale"
+      ]
+    ],
+    "french": "Progression globale",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Progression des formes alternatives\"]",
+    "english": "Alternate form progress",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Progression des formes alternatives"
+      ]
+    ],
+    "french": "Progression des formes alternatives",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Progression par génération\"]",
+    "english": "Progress by generation",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Progression par génération"
+      ]
+    ],
+    "french": "Progression par génération",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Seules les formes confirmées sont comptées.\"]",
+    "english": "Only confirmed forms are counted.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Seules les formes confirmées sont comptées."
+      ]
+    ],
+    "french": "Seules les formes confirmées sont comptées.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon spéciaux\"]",
+    "english": "Special Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon spéciaux"
+      ]
+    ],
+    "french": "Pokémon spéciaux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Suivi manuel\"]",
+    "english": "Manual tracking",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Suivi manuel"
+      ]
+    ],
+    "french": "Suivi manuel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Effacer les ajustements manuels du Pokédex\"]",
+    "english": "Reset manual Pokédex checks",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Effacer les ajustements manuels du Pokédex"
+      ]
+    ],
+    "french": "Effacer les ajustements manuels du Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés.\"]",
+    "english": "Reset manual Pokédex checks? Imported data and zone progress will be kept.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés."
+      ]
+    ],
+    "french": "Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Actualiser la sauvegarde\"]",
+    "english": "Refresh save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Actualiser la sauvegarde"
+      ]
+    ],
+    "french": "Actualiser la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Dresseur inconnu\"]",
+    "english": "Unknown trainer",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Dresseur inconnu"
+      ]
+    ],
+    "french": "Dresseur inconnu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Mélis\"]",
+    "english": "Nate",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Mélis"
+      ]
+    ],
+    "french": "Mélis",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Écho\"]",
+    "english": "Rosa",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Écho"
+      ]
+    ],
+    "french": "Écho",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"date indisponible\"]",
+    "english": "date unavailable",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "date indisponible"
+      ]
+    ],
+    "french": "date indisponible",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Date et heure de dernière modification du fichier de sauvegarde.\"]",
+    "english": "Last modification date and time of the save file.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Date et heure de dernière modification du fichier de sauvegarde."
+      ]
+    ],
+    "french": "Date et heure de dernière modification du fichier de sauvegarde.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Actualisez la sauvegarde pour récupérer sa date de modification.\"]",
+    "english": "Refresh the save to retrieve its modification date.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Actualisez la sauvegarde pour récupérer sa date de modification."
+      ]
+    ],
+    "french": "Actualisez la sauvegarde pour récupérer sa date de modification.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lecture partielle\"]",
+    "english": "Partial read",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lecture partielle"
+      ]
+    ],
+    "french": "Lecture partielle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Réimportez la sauvegarde\"]",
+    "english": "Reimport save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Réimportez la sauvegarde"
+      ]
+    ],
+    "french": "Réimportez la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Espèces shiny distinctes confirmées dans l’équipe et les boîtes. Les captures déjà confirmées sont conservées lors des réimportations du même dresseur.\"]",
+    "english": "Unique shiny species confirmed in the party and PC. Confirmed catches are retained on reimport for the same trainer.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Espèces shiny distinctes confirmées dans l’équipe et les boîtes. Les captures déjà confirmées sont conservées lors des réimportations du même dresseur."
+      ]
+    ],
+    "french": "Espèces shiny distinctes confirmées dans l’équipe et les boîtes. Les captures déjà confirmées sont conservées lors des réimportations du même dresseur.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons\"]",
+    "english": "Legendary, Mythical, Paradox Pokémon and Ultra Beasts",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons"
+      ]
+    ],
+    "french": "Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Formes alternatives confirmées dans le Pokédex\"]",
+    "english": "Confirmed alternate forms",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Formes alternatives confirmées dans le Pokédex"
+      ]
+    ],
+    "french": "Formes alternatives confirmées dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Possédé\"]",
+    "english": "Owned",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Possédé"
+      ]
+    ],
+    "french": "Possédé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Confirmé\"]",
+    "english": "Confirmed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Confirmé"
+      ]
+    ],
+    "french": "Confirmé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Forme obtenue en shiny\"]",
+    "english": "Shiny form caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Forme obtenue en shiny"
+      ]
+    ],
+    "french": "Forme obtenue en shiny",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)\"]",
+    "english": "Shiny species caught · exact form unknown (refresh save)",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)"
+      ]
+    ],
+    "french": "Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Stockage local indisponible : la progression ne durera que cette visite.\"]",
+    "english": "Local storage unavailable. Progress lasts only for this visit.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Stockage local indisponible : la progression ne durera que cette visite."
+      ]
+    ],
+    "french": "Stockage local indisponible : la progression ne durera que cette visite.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lecteur de sauvegarde obsolète (Ctrl + F5)\"]",
+    "english": "Outdated save reader (Ctrl + F5)",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lecteur de sauvegarde obsolète (Ctrl + F5)"
+      ]
+    ],
+    "french": "Lecteur de sauvegarde obsolète (Ctrl + F5)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Chargement du lecteur impossible (Ctrl + F5)\"]",
+    "english": "Could not load save reader (Ctrl + F5)",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Chargement du lecteur impossible (Ctrl + F5)"
+      ]
+    ],
+    "french": "Chargement du lecteur impossible (Ctrl + F5)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Choisissez un fichier .sav ou .dsv de Boundless Black 2.\"]",
+    "english": "Choose a Boundless Black 2 .sav or .dsv file.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Choisissez un fichier .sav ou .dsv de Boundless Black 2."
+      ]
+    ],
+    "french": "Choisissez un fichier .sav ou .dsv de Boundless Black 2.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?\"]",
+    "english": "This save belongs to another trainer. Replace imported data while keeping manual checks and zone progress?",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?"
+      ]
+    ],
+    "french": "Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Synchronisation automatique\"]",
+    "english": "Automatic save sync",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Synchronisation automatique"
+      ]
+    ],
+    "french": "Synchronisation automatique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Activer la synchronisation\"]",
+    "english": "Enable sync",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Activer la synchronisation"
+      ]
+    ],
+    "french": "Activer la synchronisation",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Désactiver\"]",
+    "english": "Disable",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Désactiver"
+      ]
+    ],
+    "french": "Désactiver",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Désactivée\"]",
+    "english": "Disabled",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Désactivée"
+      ]
+    ],
+    "french": "Désactivée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Reconnecter\"]",
+    "english": "Reconnect",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Reconnecter"
+      ]
+    ],
+    "french": "Reconnecter",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Changer de sauvegarde\"]",
+    "english": "Change save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Changer de sauvegarde"
+      ]
+    ],
+    "french": "Changer de sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Stockage indisponible\"]",
+    "english": "Storage unavailable",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Stockage indisponible"
+      ]
+    ],
+    "french": "Stockage indisponible",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Navigateur non compatible · import manuel disponible\"]",
+    "english": "Browser not supported · manual import available",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Navigateur non compatible · import manuel disponible"
+      ]
+    ],
+    "french": "Navigateur non compatible · import manuel disponible",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autorisation requise · reconnectez la sauvegarde\"]",
+    "english": "Permission required · reconnect save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autorisation requise · reconnectez la sauvegarde"
+      ]
+    ],
+    "french": "Autorisation requise · reconnectez la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Ouverture du fichier\"]",
+    "english": "Opening file",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Ouverture du fichier"
+      ]
+    ],
+    "french": "Ouverture du fichier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lecture du fichier\"]",
+    "english": "Reading file",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lecture du fichier"
+      ]
+    ],
+    "french": "Lecture du fichier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Modification détectée · vérification…\"]",
+    "english": "Save changed · checking…",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Modification détectée · vérification…"
+      ]
+    ],
+    "french": "Modification détectée · vérification…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Chargement du lecteur\"]",
+    "english": "Loading save reader",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Chargement du lecteur"
+      ]
+    ],
+    "french": "Chargement du lecteur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Données du dresseur incomplètes\"]",
+    "english": "Incomplete trainer data",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Données du dresseur incomplètes"
+      ]
+    ],
+    "french": "Données du dresseur incomplètes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autre dresseur détecté · reconnectez pour confirmer\"]",
+    "english": "Different trainer detected · reconnect to confirm",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autre dresseur détecté · reconnectez pour confirmer"
+      ]
+    ],
+    "french": "Autre dresseur détecté · reconnectez pour confirmer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Changement de dresseur annulé\"]",
+    "english": "Trainer change cancelled",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Changement de dresseur annulé"
+      ]
+    ],
+    "french": "Changement de dresseur annulé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Actualisation du profil\"]",
+    "english": "Updating profile",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Actualisation du profil"
+      ]
+    ],
+    "french": "Actualisation du profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Fichier introuvable · nouvelle tentative ou changez de fichier\"]",
+    "english": "File not found · retrying or choose another file",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Fichier introuvable · nouvelle tentative ou changez de fichier"
+      ]
+    ],
+    "french": "Fichier introuvable · nouvelle tentative ou changez de fichier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Fichier occupé ou inaccessible\"]",
+    "english": "File busy or inaccessible",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Fichier occupé ou inaccessible"
+      ]
+    ],
+    "french": "Fichier occupé ou inaccessible",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Erreur inconnue\"]",
+    "english": "Unknown error",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Erreur inconnue"
+      ]
+    ],
+    "french": "Erreur inconnue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Vérification de la sauvegarde…\"]",
+    "english": "Checking save…",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Vérification de la sauvegarde…"
+      ]
+    ],
+    "french": "Vérification de la sauvegarde…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sauvegardes Pokémon\"]",
+    "english": "Pokémon saves",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sauvegardes Pokémon"
+      ]
+    ],
+    "french": "Sauvegardes Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Impossible de sélectionner la sauvegarde pour la synchronisation. L’import manuel reste disponible.\"]",
+    "english": "Could not select save for automatic sync. Manual import remains available.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Impossible de sélectionner la sauvegarde pour la synchronisation. L’import manuel reste disponible."
+      ]
+    ],
+    "french": "Impossible de sélectionner la sauvegarde pour la synchronisation. L’import manuel reste disponible.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autorisation refusée · import manuel disponible\"]",
+    "english": "Permission denied · manual import available",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autorisation refusée · import manuel disponible"
+      ]
+    ],
+    "french": "Autorisation refusée · import manuel disponible",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Impossible de reconnecter · sélectionnez à nouveau le fichier\"]",
+    "english": "Could not reconnect · select the file again",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Impossible de reconnecter · sélectionnez à nouveau le fichier"
+      ]
+    ],
+    "french": "Impossible de reconnecter · sélectionnez à nouveau le fichier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Impossible de lire la sauvegarde.\"]",
+    "english": "Could not read the save.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Impossible de lire la sauvegarde."
+      ]
+    ],
+    "french": "Impossible de lire la sauvegarde.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Analyse…\"]",
+    "english": "Reading…",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Analyse…"
+      ]
+    ],
+    "french": "Analyse…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autorisation\"]",
+    "english": "Permission",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autorisation"
+      ]
+    ],
+    "french": "Autorisation",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Format\"]",
+    "english": "Format",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Format"
+      ]
+    ],
+    "french": "Format",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Analyse\"]",
+    "english": "Parsing",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Analyse"
+      ]
+    ],
+    "french": "Analyse",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Unys · Avant la Ligue\"]",
+    "english": "Unova · Before the League",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Unys · Avant la Ligue"
+      ]
+    ],
+    "french": "Unys · Avant la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Unys · Après la Ligue\"]",
+    "english": "Unova · After the League",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Unys · Après la Ligue"
+      ]
+    ],
+    "french": "Unys · Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Stockage indisponible : la progression reste disponible uniquement pendant cette visite.\"]",
+    "english": "Storage unavailable. Progress lasts only for this visit.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Stockage indisponible : la progression reste disponible uniquement pendant cette visite."
+      ]
+    ],
+    "french": "Stockage indisponible : la progression reste disponible uniquement pendant cette visite.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"✓ Zone complétée\"]",
+    "english": "✓ Zone completed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "✓ Zone complétée"
+      ]
+    ],
+    "french": "✓ Zone complétée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Explorer la zone\"]",
+    "english": "Explore zone",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Explorer la zone"
+      ]
+    ],
+    "french": "Explorer la zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Les objectifs indiqués « secteur général » sont communs aux fiches du même lieu : le guide ne précise pas toujours l’étage ou la salle. Ils sont synchronisés entre ces fiches.\"]",
+    "english": "General area objectives are shared between sections of the same location.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Les objectifs indiqués « secteur général » sont communs aux fiches du même lieu : le guide ne précise pas toujours l’étage ou la salle. Ils sont synchronisés entre ces fiches."
+      ]
+    ],
+    "french": "Les objectifs indiqués « secteur général » sont communs aux fiches du même lieu : le guide ne précise pas toujours l’étage ou la salle. Ils sont synchronisés entre ces fiches.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Printemps\"]",
+    "english": "Spring",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Printemps"
+      ]
+    ],
+    "french": "Printemps",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Été\"]",
+    "english": "Summer",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Été"
+      ]
+    ],
+    "french": "Été",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Automne\"]",
+    "english": "Autumn",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Automne"
+      ]
+    ],
+    "french": "Automne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Hiver\"]",
+    "english": "Winter",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Hiver"
+      ]
+    ],
+    "french": "Hiver",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"printemps\"]",
+    "english": "spring",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "printemps"
+      ]
+    ],
+    "french": "printemps",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"été\"]",
+    "english": "summer",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "été"
+      ]
+    ],
+    "french": "été",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"automne\"]",
+    "english": "autumn",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "automne"
+      ]
+    ],
+    "french": "automne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"hiver\"]",
+    "english": "winter",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "hiver"
+      ]
+    ],
+    "french": "hiver",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Dresseur battu\"]",
+    "english": "Trainer defeated",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Dresseur battu"
+      ]
+    ],
+    "french": "Dresseur battu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Source facultative · hors progression\"]",
+    "english": "Optional source · not counted",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Source facultative · hors progression"
+      ]
+    ],
+    "french": "Source facultative · hors progression",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objet récupéré\"]",
+    "english": "Item obtained",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objet récupéré"
+      ]
+    ],
+    "french": "Objet récupéré",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CT/CS récupérée\"]",
+    "english": "TM/HM obtained",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CT/CS récupérée"
+      ]
+    ],
+    "french": "CT/CS récupérée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon capturé\"]",
+    "english": "Pokémon caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon capturé"
+      ]
+    ],
+    "french": "Pokémon capturé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capturé dans le Pokédex\"]",
+    "english": "Caught in the Pokédex",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capturé dans le Pokédex"
+      ]
+    ],
+    "french": "Capturé dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capture également confirmée dans le Pokédex\"]",
+    "english": "Also confirmed in the Pokédex",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capture également confirmée dans le Pokédex"
+      ]
+    ],
+    "french": "Capture également confirmée dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"← Retour aux rencontres sauvages\"]",
+    "english": "← Back to wild encounters",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "← Retour aux rencontres sauvages"
+      ]
+    ],
+    "french": "← Retour aux rencontres sauvages",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Progression de la zone\"]",
+    "english": "Zone progress",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Progression de la zone"
+      ]
+    ],
+    "french": "Progression de la zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Masquer les objectifs terminés\"]",
+    "english": "Hide completed objectives",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Masquer les objectifs terminés"
+      ]
+    ],
+    "french": "Masquer les objectifs terminés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Réinitialiser la zone\"]",
+    "english": "Reset zone",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Réinitialiser la zone"
+      ]
+    ],
+    "french": "Réinitialiser la zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.\"]",
+    "english": "Reset manual checks for this zone? Pokédex captures remain checked. Shared objectives will also reset.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés."
+      ]
+    ],
+    "french": "Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Méga-Gemmes\"]",
+    "english": "Mega Stones",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Méga-Gemmes"
+      ]
+    ],
+    "french": "Méga-Gemmes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Changement de forme\"]",
+    "english": "Form items",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Changement de forme"
+      ]
+    ],
+    "french": "Changement de forme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Statistiques\"]",
+    "english": "Stats",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Statistiques"
+      ]
+    ],
+    "french": "Statistiques",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Évolution\"]",
+    "english": "Evolution",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Évolution"
+      ]
+    ],
+    "french": "Évolution",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Trésors\"]",
+    "english": "Treasures",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Trésors"
+      ]
+    ],
+    "french": "Trésors",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Soin\"]",
+    "english": "Medicine",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Soin"
+      ]
+    ],
+    "french": "Soin",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Balls\"]",
+    "english": "Poké Balls",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Balls"
+      ]
+    ],
+    "french": "Balls",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Baies\"]",
+    "english": "Berries",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Baies"
+      ]
+    ],
+    "french": "Baies",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objets clés\"]",
+    "english": "Key items",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objets clés"
+      ]
+    ],
+    "french": "Objets clés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Codes de triche\"]",
+    "english": "Cheat codes",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Codes de triche"
+      ]
+    ],
+    "french": "Codes de triche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Ramassage au sol\"]",
+    "english": "Ground item",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Ramassage au sol"
+      ]
+    ],
+    "french": "Ramassage au sol",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objet au sol\"]",
+    "english": "Ground item",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objet au sol"
+      ]
+    ],
+    "french": "Objet au sol",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objet caché\"]",
+    "english": "Hidden item",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objet caché"
+      ]
+    ],
+    "french": "Objet caché",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Trouées cachées · Renouvelable\"]",
+    "english": "Hidden Grotto · Repeatable",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Trouées cachées · Renouvelable"
+      ]
+    ],
+    "french": "Trouées cachées · Renouvelable",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Trouée cachée · Renouvelable\"]",
+    "english": "Hidden Grotto · Repeatable",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Trouée cachée · Renouvelable"
+      ]
+    ],
+    "french": "Trouée cachée · Renouvelable",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Obtention selon le guide\"]",
+    "english": "Guide location",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Obtention selon le guide"
+      ]
+    ],
+    "french": "Obtention selon le guide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Achat / renouvelable\"]",
+    "english": "Purchase / repeatable",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Achat / renouvelable"
+      ]
+    ],
+    "french": "Achat / renouvelable",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Cadeau / événement\"]",
+    "english": "Gift / event",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Cadeau / événement"
+      ]
+    ],
+    "french": "Cadeau / événement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Boutique\"]",
+    "english": "Shop",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Boutique"
+      ]
+    ],
+    "french": "Boutique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"PCo\"]",
+    "english": "BP",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "PCo"
+      ]
+    ],
+    "french": "PCo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Casino\"]",
+    "english": "Game Corner",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Casino"
+      ]
+    ],
+    "french": "Casino",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Loterie\"]",
+    "english": "Lottery",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Loterie"
+      ]
+    ],
+    "french": "Loterie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"À tout moment\"]",
+    "english": "Any time",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "À tout moment"
+      ]
+    ],
+    "french": "À tout moment",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CT et CS — Localisations\"]",
+    "english": "TM and HM locations",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CT et CS — Localisations"
+      ]
+    ],
+    "french": "CT et CS — Localisations",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher une CT ou CS\"]",
+    "english": "Search TMs and HMs",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher une CT ou CS"
+      ]
+    ],
+    "french": "Rechercher une CT ou CS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rechercher par numéro, capacité ou lieu…\"]",
+    "english": "Search by number, move or location…",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rechercher par numéro, capacité ou lieu…"
+      ]
+    ],
+    "french": "Rechercher par numéro, capacité ou lieu…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Type de machine\"]",
+    "english": "Machine type",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Type de machine"
+      ]
+    ],
+    "french": "Type de machine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Toutes les CT/CS\"]",
+    "english": "All TMs/HMs",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Toutes les CT/CS"
+      ]
+    ],
+    "french": "Toutes les CT/CS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CT uniquement\"]",
+    "english": "TMs only",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CT uniquement"
+      ]
+    ],
+    "french": "CT uniquement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"CS uniquement\"]",
+    "english": "HMs only",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "CS uniquement"
+      ]
+    ],
+    "french": "CS uniquement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Méthode d'obtention\"]",
+    "english": "Acquisition method",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Méthode d'obtention"
+      ]
+    ],
+    "french": "Méthode d'obtention",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Toutes les méthodes\"]",
+    "english": "All methods",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Toutes les méthodes"
+      ]
+    ],
+    "french": "Toutes les méthodes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capacité\"]",
+    "english": "Move",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capacité"
+      ]
+    ],
+    "french": "Capacité",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capacités\"]",
+    "english": "Moves",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capacités"
+      ]
+    ],
+    "french": "Capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Talents\"]",
+    "english": "Abilities",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Talents"
+      ]
+    ],
+    "french": "Talents",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Caché\"]",
+    "english": "Hidden",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Caché"
+      ]
+    ],
+    "french": "Caché",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Niv.\"]",
+    "english": "Lv.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Niv."
+      ]
+    ],
+    "french": "Niv.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"PV\"]",
+    "english": "HP",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "PV"
+      ]
+    ],
+    "french": "PV",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Att.\"]",
+    "english": "Atk",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Att."
+      ]
+    ],
+    "french": "Att.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Déf.\"]",
+    "english": "Def",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Déf."
+      ]
+    ],
+    "french": "Déf.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Att. Spé.\"]",
+    "english": "Sp. Atk",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Att. Spé."
+      ]
+    ],
+    "french": "Att. Spé.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Déf. Spé.\"]",
+    "english": "Sp. Def",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Déf. Spé."
+      ]
+    ],
+    "french": "Déf. Spé.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Vit.\"]",
+    "english": "Spe",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Vit."
+      ]
+    ],
+    "french": "Vit.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Puis.\"]",
+    "english": "Power",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Puis."
+      ]
+    ],
+    "french": "Puis.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Préc.\"]",
+    "english": "Acc.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Préc."
+      ]
+    ],
+    "french": "Préc.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Évo.\"]",
+    "english": "Evo.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Évo."
+      ]
+    ],
+    "french": "Évo.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Attaque\"]",
+    "english": "Attack",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Attaque"
+      ]
+    ],
+    "french": "Attaque",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Défense\"]",
+    "english": "Defense",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Défense"
+      ]
+    ],
+    "french": "Défense",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Attaque Spéciale\"]",
+    "english": "Special Attack",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Attaque Spéciale"
+      ]
+    ],
+    "french": "Attaque Spéciale",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Défense Spéciale\"]",
+    "english": "Special Defense",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Défense Spéciale"
+      ]
+    ],
+    "french": "Défense Spéciale",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Vitesse\"]",
+    "english": "Speed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Vitesse"
+      ]
+    ],
+    "french": "Vitesse",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Nature sélectionnée\"]",
+    "english": "Selected nature",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Nature sélectionnée"
+      ]
+    ],
+    "french": "Nature sélectionnée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Natures neutres\"]",
+    "english": "Neutral natures",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Natures neutres"
+      ]
+    ],
+    "french": "Natures neutres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Stat. favorisée\"]",
+    "english": "Increased stat",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Stat. favorisée"
+      ]
+    ],
+    "french": "Stat. favorisée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Stat. réduite\"]",
+    "english": "Decreased stat",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Stat. réduite"
+      ]
+    ],
+    "french": "Stat. réduite",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Tableau des 25 natures\"]",
+    "english": "All 25 natures",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Tableau des 25 natures"
+      ]
+    ],
+    "french": "Tableau des 25 natures",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lignes : statistique augmentée.\"]",
+    "english": "Rows: increased stat.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lignes : statistique augmentée."
+      ]
+    ],
+    "french": "Lignes : statistique augmentée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Colonnes : statistique diminuée.\"]",
+    "english": "Columns: decreased stat.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Colonnes : statistique diminuée."
+      ]
+    ],
+    "french": "Colonnes : statistique diminuée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sélectionnez une nature pour afficher ses effets.\"]",
+    "english": "Select a nature to see its effects.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sélectionnez une nature pour afficher ses effets."
+      ]
+    ],
+    "french": "Sélectionnez une nature pour afficher ses effets.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"À savoir\"]",
+    "english": "Notes",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "À savoir"
+      ]
+    ],
+    "french": "À savoir",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Nature neutre : aucune modification.\"]",
+    "english": "Neutral nature: no stat changes.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Nature neutre : aucune modification."
+      ]
+    ],
+    "french": "Nature neutre : aucune modification.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucun résultat.\"]",
+    "english": "No results.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucun résultat."
+      ]
+    ],
+    "french": "Aucun résultat.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rencontres spéciales\"]",
+    "english": "Special encounters",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rencontres spéciales"
+      ]
+    ],
+    "french": "Rencontres spéciales",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Voir toutes les rencontres sauvages\"]",
+    "english": "View all wild encounters",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Voir toutes les rencontres sauvages"
+      ]
+    ],
+    "french": "Voir toutes les rencontres sauvages",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"zone\"]",
+    "english": "zone",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "zone"
+      ]
+    ],
+    "french": "zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"zones\"]",
+    "english": "zones",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "zones"
+      ]
+    ],
+    "french": "zones",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"objet\"]",
+    "english": "item",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "objet"
+      ]
+    ],
+    "french": "objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"objets\"]",
+    "english": "items",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "objets"
+      ]
+    ],
+    "french": "objets",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Reproduction\"]",
+    "english": "Breeding",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Reproduction"
+      ]
+    ],
+    "french": "Reproduction",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokémon\"]",
+    "english": "Pokémon",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokémon"
+      ]
+    ],
+    "french": "Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Hardi\"]",
+    "english": "Hardy",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Hardi"
+      ]
+    ],
+    "french": "Hardi",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Solo\"]",
+    "english": "Lonely",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Solo"
+      ]
+    ],
+    "french": "Solo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rigide\"]",
+    "english": "Adamant",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rigide"
+      ]
+    ],
+    "french": "Rigide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Mauvais\"]",
+    "english": "Naughty",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Mauvais"
+      ]
+    ],
+    "french": "Mauvais",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Brave\"]",
+    "english": "Brave",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Brave"
+      ]
+    ],
+    "french": "Brave",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Assuré\"]",
+    "english": "Bold",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Assuré"
+      ]
+    ],
+    "french": "Assuré",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Docile\"]",
+    "english": "Docile",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Docile"
+      ]
+    ],
+    "french": "Docile",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Malin\"]",
+    "english": "Impish",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Malin"
+      ]
+    ],
+    "french": "Malin",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lâche\"]",
+    "english": "Lax",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lâche"
+      ]
+    ],
+    "french": "Lâche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Relax\"]",
+    "english": "Relaxed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Relax"
+      ]
+    ],
+    "french": "Relax",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Modeste\"]",
+    "english": "Modest",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Modeste"
+      ]
+    ],
+    "french": "Modeste",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Doux\"]",
+    "english": "Mild",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Doux"
+      ]
+    ],
+    "french": "Doux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pudique\"]",
+    "english": "Bashful",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pudique"
+      ]
+    ],
+    "french": "Pudique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Foufou\"]",
+    "english": "Rash",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Foufou"
+      ]
+    ],
+    "french": "Foufou",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Discret\"]",
+    "english": "Quiet",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Discret"
+      ]
+    ],
+    "french": "Discret",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Calme\"]",
+    "english": "Calm",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Calme"
+      ]
+    ],
+    "french": "Calme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Gentil\"]",
+    "english": "Gentle",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Gentil"
+      ]
+    ],
+    "french": "Gentil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Prudent\"]",
+    "english": "Careful",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Prudent"
+      ]
+    ],
+    "french": "Prudent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Bizarre\"]",
+    "english": "Quirky",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Bizarre"
+      ]
+    ],
+    "french": "Bizarre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Malpoli\"]",
+    "english": "Sassy",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Malpoli"
+      ]
+    ],
+    "french": "Malpoli",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Timide\"]",
+    "english": "Timid",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Timide"
+      ]
+    ],
+    "french": "Timide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pressé\"]",
+    "english": "Hasty",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pressé"
+      ]
+    ],
+    "french": "Pressé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Jovial\"]",
+    "english": "Jolly",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Jovial"
+      ]
+    ],
+    "french": "Jovial",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Naïf\"]",
+    "english": "Naive",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Naïf"
+      ]
+    ],
+    "french": "Naïf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sérieux\"]",
+    "english": "Serious",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sérieux"
+      ]
+    ],
+    "french": "Sérieux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Objets recensés dans le guide et dans les scripts de ramassage de la ROM. Les conditions d’accès des nouveaux ramassages ne sont pas encore toutes vérifiées. Les CT et CS sont disponibles dans leur rubrique dédiée.\"]",
+    "english": "Some newly listed item locations and access requirements have not been verified in-game.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Objets recensés dans le guide et dans les scripts de ramassage de la ROM. Les conditions d’accès des nouveaux ramassages ne sont pas encore toutes vérifiées. Les CT et CS sont disponibles dans leur rubrique dédiée."
+      ]
+    ],
+    "french": "Objets recensés dans le guide et dans les scripts de ramassage de la ROM. Les conditions d’accès des nouveaux ramassages ne sont pas encore toutes vérifiées. Les CT et CS sont disponibles dans leur rubrique dédiée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Toutes les 119 CT et 7 CS, classées par numéro. Plusieurs méthodes sont affichées lorsqu’elles sont connues. Les localisations proviennent des données de la ROM et du guide ; certains déclencheurs ou emplacements précis restent à confirmer en jeu.\"]",
+    "english": "119 TMs and 7 HMs. Some locations or event requirements still need in-game verification.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Toutes les 119 CT et 7 CS, classées par numéro. Plusieurs méthodes sont affichées lorsqu’elles sont connues. Les localisations proviennent des données de la ROM et du guide ; certains déclencheurs ou emplacements précis restent à confirmer en jeu."
+      ]
+    ],
+    "french": "Toutes les 119 CT et 7 CS, classées par numéro. Plusieurs méthodes sont affichées lorsqu’elles sont connues. Les localisations proviennent des données de la ROM et du guide ; certains déclencheurs ou emplacements précis restent à confirmer en jeu.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"La nature d'un Pokémon influence ses statistiques. Elle augmente généralement une statistique de 10 % et en diminue une autre de 10 %.\"]",
+    "english": "A Pokémon's nature usually raises one stat by 10% and lowers another by 10%.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "La nature d'un Pokémon influence ses statistiques. Elle augmente généralement une statistique de 10 % et en diminue une autre de 10 %."
+      ]
+    ],
+    "french": "La nature d'un Pokémon influence ses statistiques. Elle augmente généralement une statistique de 10 % et en diminue une autre de 10 %.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Les PV ne sont jamais influencés par la nature. Hardi, Docile, Pudique, Bizarre et Sérieux sont les cinq natures neutres : elles ne modifient aucune statistique.\"]",
+    "english": "Natures never affect HP. Hardy, Docile, Bashful, Quirky and Serious are neutral natures and do not change any stats.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Les PV ne sont jamais influencés par la nature. Hardi, Docile, Pudique, Bizarre et Sérieux sont les cinq natures neutres : elles ne modifient aucune statistique."
+      ]
+    ],
+    "french": "Les PV ne sont jamais influencés par la nature. Hardi, Docile, Pudique, Bizarre et Sérieux sont les cinq natures neutres : elles ne modifient aucune statistique.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucune CT ou CS ne correspond à la recherche.\"]",
+    "english": "No TMs or HMs match your search.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucune CT ou CS ne correspond à la recherche."
+      ]
+    ],
+    "french": "Aucune CT ou CS ne correspond à la recherche.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Tous les objets\"]",
+    "english": "All items",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Tous les objets"
+      ]
+    ],
+    "french": "Tous les objets",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Réinitialiser les filtres\"]",
+    "english": "Reset filters",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Réinitialiser les filtres"
+      ]
+    ],
+    "french": "Réinitialiser les filtres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Type\"]",
+    "english": "Type",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Type"
+      ]
+    ],
+    "french": "Type",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"N°\"]",
+    "english": "No.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "N°"
+      ]
+    ],
+    "french": "N°",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"MÉGA\"]",
+    "english": "MEGA",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "MÉGA"
+      ]
+    ],
+    "french": "MÉGA",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Localisation\"]",
+    "english": "Location",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Localisation"
+      ]
+    ],
+    "french": "Localisation",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Lieu\"]",
+    "english": "Location",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Lieu"
+      ]
+    ],
+    "french": "Lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Condition\"]",
+    "english": "Requirement",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Condition"
+      ]
+    ],
+    "french": "Condition",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Génération \"]",
+    "english": "Generation ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Génération "
+      ]
+    ],
+    "french": "Génération ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Forme obtenue : \"]",
+    "english": "Form caught: ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Forme obtenue : "
+      ]
+    ],
+    "french": "Forme obtenue : ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" espèces shiny affichées\"]",
+    "english": " shiny species shown",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " espèces shiny affichées"
+      ]
+    ],
+    "french": " espèces shiny affichées",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Badge \"]",
+    "english": "Badge ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Badge "
+      ]
+    ],
+    "french": "Badge ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · sauvegarde\"]",
+    "english": " · save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · sauvegarde"
+      ]
+    ],
+    "french": " · sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · suivi manuel\"]",
+    "english": " · manual",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · suivi manuel"
+      ]
+    ],
+    "french": " · suivi manuel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" / 16 badges obtenus\"]",
+    "english": " / 16 badges obtained",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " / 16 badges obtenus"
+      ]
+    ],
+    "french": " / 16 badges obtenus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Gén. \"]",
+    "english": "Gen. ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Gén. "
+      ]
+    ],
+    "french": "Gén. ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Afficher la génération \"]",
+    "english": "View generation ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Afficher la génération "
+      ]
+    ],
+    "french": "Afficher la génération ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" dans le Pokédex\"]",
+    "english": " in the Pokédex",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " dans le Pokédex"
+      ]
+    ],
+    "french": " dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Afficher \"]",
+    "english": "Show ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Afficher "
+      ]
+    ],
+    "french": "Afficher ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" espèces vues\"]",
+    "english": " species seen",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " espèces vues"
+      ]
+    ],
+    "french": " espèces vues",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Dernière sauvegarde : \"]",
+    "english": "Last save: ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Dernière sauvegarde : "
+      ]
+    ],
+    "french": "Dernière sauvegarde : ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" formes alternatives confirmées · \"]",
+    "english": " confirmed alternate forms · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " formes alternatives confirmées · "
+      ]
+    ],
+    "french": " formes alternatives confirmées · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" fiches confirmées.\"]",
+    "english": " confirmed entries.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " fiches confirmées."
+      ]
+    ],
+    "french": " fiches confirmées.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · Actualisez la sauvegarde\"]",
+    "english": " · Refresh save",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · Actualisez la sauvegarde"
+      ]
+    ],
+    "french": " · Actualisez la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" espèces capturées · suivi combiné\"]",
+    "english": " species caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " espèces capturées · suivi combiné"
+      ]
+    ],
+    "french": " espèces capturées · suivi combiné",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" espèces capturées\"]",
+    "english": " species caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " espèces capturées"
+      ]
+    ],
+    "french": " espèces capturées",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Active · \"]",
+    "english": "Active · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Active · "
+      ]
+    ],
+    "french": "Active · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · cette visite uniquement\"]",
+    "english": " · this visit only",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · cette visite uniquement"
+      ]
+    ],
+    "french": " · cette visite uniquement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Format ou taille incompatible (\"]",
+    "english": "Unsupported format or size (",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Format ou taille incompatible ("
+      ]
+    ],
+    "french": "Format ou taille incompatible (",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" octets)\"]",
+    "english": " bytes)",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " octets)"
+      ]
+    ],
+    "french": " octets)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Équipe ou boîtes incomplètes (\"]",
+    "english": "Incomplete party or boxes (",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Équipe ou boîtes incomplètes ("
+      ]
+    ],
+    "french": "Équipe ou boîtes incomplètes (",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Sauvegarde temporairement illisible · \"]",
+    "english": "Save temporarily unreadable · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Sauvegarde temporairement illisible · "
+      ]
+    ],
+    "french": "Sauvegarde temporairement illisible · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Explorer \"]",
+    "english": "Explore ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Explorer "
+      ]
+    ],
+    "french": "Explorer ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" – secteur \"]",
+    "english": " – section ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " – secteur "
+      ]
+    ],
+    "french": " – secteur ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" objectifs sur \"]",
+    "english": " objectives out of ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " objectifs sur "
+      ]
+    ],
+    "french": " objectifs sur ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Secteur général · \"]",
+    "english": "General area · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Secteur général · "
+      ]
+    ],
+    "french": "Secteur général · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Marquer \"]",
+    "english": "Mark ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Marquer "
+      ]
+    ],
+    "french": "Marquer ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" comme capturé\"]",
+    "english": " as caught",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " comme capturé"
+      ]
+    ],
+    "french": " comme capturé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Emplacement : \"]",
+    "english": "Location: ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Emplacement : "
+      ]
+    ],
+    "french": "Emplacement : ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Achats et objets renouvelables (\"]",
+    "english": "Purchases and repeatable items (",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Achats et objets renouvelables ("
+      ]
+    ],
+    "french": "Achats et objets renouvelables (",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Progression de la zone : \"]",
+    "english": "Zone progress: ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Progression de la zone : "
+      ]
+    ],
+    "french": "Progression de la zone : ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" objectifs terminés\"]",
+    "english": " objectives completed",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " objectifs terminés"
+      ]
+    ],
+    "french": " objectifs terminés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · Zone complétée !\"]",
+    "english": " · Zone completed!",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · Zone complétée !"
+      ]
+    ],
+    "french": " · Zone complétée !",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · Secteur \"]",
+    "english": " · Section ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · Secteur "
+      ]
+    ],
+    "french": " · Secteur ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" / \"]",
+    "english": " / ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " / "
+      ]
+    ],
+    "french": " / ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Niv. \"]",
+    "english": "Lv. ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Niv. "
+      ]
+    ],
+    "french": "Niv. ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" CT/CS\"]",
+    "english": " TMs/HMs",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " CT/CS"
+      ]
+    ],
+    "french": " CT/CS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" zone\"]",
+    "english": " zone",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " zone"
+      ]
+    ],
+    "french": " zone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" zones\"]",
+    "english": " zones",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " zones"
+      ]
+    ],
+    "french": " zones",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Ultra-Brèche · \"]",
+    "english": "Ultra Wormhole · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Ultra-Brèche · "
+      ]
+    ],
+    "french": "Ultra-Brèche · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Afficher : \"]",
+    "english": "Show: ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Afficher : "
+      ]
+    ],
+    "french": "Afficher : ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Format non reconnu : utilisez une sauvegarde BB2 (.sav de 1 Mio ou .dsv DeSmuME).\"]",
+    "english": "Unrecognized format: choose a BB2 save (1 MiB .sav or DeSmuME .dsv).",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Format non reconnu : utilisez une sauvegarde BB2 (.sav de 1 Mio ou .dsv DeSmuME)."
+      ]
+    ],
+    "french": "Format non reconnu : utilisez une sauvegarde BB2 (.sav de 1 Mio ou .dsv DeSmuME).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1.\"]",
+    "english": "Extended Pokédex missing or incompatible. This reader supports BB2 B2DEXEXT v1.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1."
+      ]
+    ],
+    "french": "Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Statistiques de base · \"]",
+    "english": "Base stats · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Statistiques de base · "
+      ]
+    ],
+    "french": "Statistiques de base · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"N’évolue pas.\"]",
+    "english": "Does not evolve.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "N’évolue pas."
+      ]
+    ],
+    "french": "N’évolue pas.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Identique à \"]",
+    "english": "Same as ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Identique à "
+      ]
+    ],
+    "french": "Identique à ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capacités par niveau\"]",
+    "english": "Level-up moves",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capacités par niveau"
+      ]
+    ],
+    "french": "Capacités par niveau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Capacités Œuf\"]",
+    "english": "Egg moves",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Capacités Œuf"
+      ]
+    ],
+    "french": "Capacités Œuf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Comment l’obtenir ?\"]",
+    "english": "How to obtain",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Comment l’obtenir ?"
+      ]
+    ],
+    "french": "Comment l’obtenir ?",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Rencontres sauvages · \"]",
+    "english": "Wild encounters · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Rencontres sauvages · "
+      ]
+    ],
+    "french": "Rencontres sauvages · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.\"]",
+    "english": "The link includes all story phases. Season filters remain available.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles."
+      ]
+    ],
+    "french": "Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Choix du Pokémon de départ à Pavonnay.\"]",
+    "english": "Starter choice in Aspertia City.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Choix du Pokémon de départ à Pavonnay."
+      ]
+    ],
+    "french": "Choix du Pokémon de départ à Pavonnay.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Évolution ou transformation\"]",
+    "english": "Evolution or transformation",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Évolution ou transformation"
+      ]
+    ],
+    "french": "Évolution ou transformation",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucune rencontre directe répertoriée.\"]",
+    "english": "No direct encounters listed.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucune rencontre directe répertoriée."
+      ]
+    ],
+    "french": "Aucune rencontre directe répertoriée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Obtenir \"]",
+    "english": "Obtain ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Obtenir "
+      ]
+    ],
+    "french": "Obtenir ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" puis le faire se reproduire avec un Pokémon compatible à la Pension.\"]",
+    "english": " and breed it with a compatible Pokémon at the Day Care.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " puis le faire se reproduire avec un Pokémon compatible à la Pension."
+      ]
+    ],
+    "french": " puis le faire se reproduire avec un Pokémon compatible à la Pension.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple \"]",
+    "english": "Possible method: breed a Pokémon in this family, such as ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple "
+      ]
+    ],
+    "french": "Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Méthode spécifique à cette forme non répertoriée. Voir aussi \"]",
+    "english": "No method listed for this form. See also ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Méthode spécifique à cette forme non répertoriée. Voir aussi "
+      ]
+    ],
+    "french": "Méthode spécifique à cette forme non répertoriée. Voir aussi ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.\"]",
+    "english": "No acquisition method listed for this entry.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle."
+      ]
+    ],
+    "french": "Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Voir où obtenir cet objet\"]",
+    "english": "See where to obtain this item",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Voir où obtenir cet objet"
+      ]
+    ],
+    "french": "Voir où obtenir cet objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Autres résultats\"]",
+    "english": "Other results",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Autres résultats"
+      ]
+    ],
+    "french": "Autres résultats",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Des résultats existent\"]",
+    "english": "Results are available",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Des résultats existent"
+      ]
+    ],
+    "french": "Des résultats existent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" dans une autre étape de l’histoire.\"]",
+    "english": " in another story phase.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " dans une autre étape de l’histoire."
+      ]
+    ],
+    "french": " dans une autre étape de l’histoire.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" Des rencontres existent aussi à une autre saison.\"]",
+    "english": " Encounters are also available in another season.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " Des rencontres existent aussi à une autre saison."
+      ]
+    ],
+    "french": " Des rencontres existent aussi à une autre saison.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" · secteur \"]",
+    "english": " · section ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " · secteur "
+      ]
+    ],
+    "french": " · secteur ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" badges obtenus\"]",
+    "english": " badges obtained",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " badges obtenus"
+      ]
+    ],
+    "french": " badges obtenus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"En cours…\"]",
+    "english": "Working…",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "En cours…"
+      ]
+    ],
+    "french": "En cours…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"Total\"]",
+    "english": "Total",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "Total"
+      ]
+    ],
+    "french": "Total",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"dsame\\\">N’évolue pas.</p>\"]",
+    "english": "<p class=\"dsame\">Does not evolve.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"dsame\">N’évolue pas.</p>"
+      ]
+    ],
+    "french": "<p class=\"dsame\">N’évolue pas.</p>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<span class=\\\"nat-muted\\\">Nature neutre : aucune modification.</span>\"]",
+    "english": "<span class=\"nat-muted\">Neutral nature: no stat changes.</span>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<span class=\"nat-muted\">Nature neutre : aucune modification.</span>"
+      ]
+    ],
+    "french": "<span class=\"nat-muted\">Nature neutre : aucune modification.</span>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<section class=\\\"wide obtain-panel\\\"><h4>Comment l’obtenir ?</h4>\"]",
+    "english": "<section class=\"wide obtain-panel\"><h4>How to obtain</h4>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<section class=\"wide obtain-panel\"><h4>Comment l’obtenir ?</h4>"
+      ]
+    ],
+    "french": "<section class=\"wide obtain-panel\"><h4>Comment l’obtenir ?</h4>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Rencontres sauvages · \"]",
+    "english": "<div class=\"ob-group\">Wild encounters · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Rencontres sauvages · "
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Rencontres sauvages · ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"ob-note\\\">Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.</p>\"]",
+    "english": "<p class=\"ob-note\">The link includes all story phases. Season filters remain available.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"ob-note\">Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.</p>"
+      ]
+    ],
+    "french": "<p class=\"ob-note\">Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.</p>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Rencontres spéciales</div>\"]",
+    "english": "<div class=\"ob-group\">Special encounters</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Rencontres spéciales</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Rencontres spéciales</div>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Pokémon de départ</div>\"]",
+    "english": "<div class=\"ob-group\">Starter Pokémon</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Pokémon de départ</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Pokémon de départ</div>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"obtain-card\\\">Choix du Pokémon de départ à Pavonnay.</div>\"]",
+    "english": "<div class=\"obtain-card\">Starter choice in Aspertia City.</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"obtain-card\">Choix du Pokémon de départ à Pavonnay.</div>"
+      ]
+    ],
+    "french": "<div class=\"obtain-card\">Choix du Pokémon de départ à Pavonnay.</div>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Évolution ou transformation</div>\"]",
+    "english": "<div class=\"ob-group\">Evolution or transformation</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Évolution ou transformation</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Évolution ou transformation</div>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Reproduction</div>\"]",
+    "english": "<div class=\"ob-group\">Breeding</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Reproduction</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Reproduction</div>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"obtain-card\\\">Aucune rencontre directe répertoriée.\"]",
+    "english": "<div class=\"obtain-card\">No direct encounters listed.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"obtain-card\">Aucune rencontre directe répertoriée."
+      ]
+    ],
+    "french": "<div class=\"obtain-card\">Aucune rencontre directe répertoriée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<p>Obtenir \"]",
+    "english": "<p>Obtain ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p>Obtenir "
+      ]
+    ],
+    "french": "<p>Obtenir ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\" puis le faire se reproduire avec un Pokémon compatible à la Pension.</p>\"]",
+    "english": " and breed it with a compatible Pokémon at the Day Care.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " puis le faire se reproduire avec un Pokémon compatible à la Pension.</p>"
+      ]
+    ],
+    "french": " puis le faire se reproduire avec un Pokémon compatible à la Pension.</p>",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<p>Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple \"]",
+    "english": "<p>Possible method: breed a Pokémon in this family, such as ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p>Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple "
+      ]
+    ],
+    "french": "<p>Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"ob-note\\\">Méthode spécifique à cette forme non répertoriée. Voir aussi \"]",
+    "english": "<p class=\"ob-note\">No method listed for this form. See also ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"ob-note\">Méthode spécifique à cette forme non répertoriée. Voir aussi "
+      ]
+    ],
+    "french": "<p class=\"ob-note\">Méthode spécifique à cette forme non répertoriée. Voir aussi ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"ob-note\\\">Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.</p>\"]",
+    "english": "<p class=\"ob-note\">No acquisition method listed for this entry.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"ob-note\">Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.</p>"
+      ]
+    ],
+    "french": "<p class=\"ob-note\">Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.</p>",
+    "translation": null,
+    "status": "missing"
+  }
+]

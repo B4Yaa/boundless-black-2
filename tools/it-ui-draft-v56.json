@@ -1,0 +1,586 @@
+{
+  "hunt.press_a_controller_button_to_detect_it": {
+    "en": "Press a controller button to detect it.",
+    "it": "Premi un pulsante del controller per rilevarlo."
+  },
+  "hunt.controller_detected": {
+    "en": "Controller detected",
+    "it": "Controller rilevato"
+  },
+  "hunt.ii_pause_shortcuts": {
+    "en": "Ⅱ Pause shortcuts",
+    "it": "Ⅱ Sospendi le scorciatoie"
+  },
+  "hunt.resume_shortcuts": {
+    "en": "▶ Resume shortcuts",
+    "it": "▶ Riattiva le scorciatoie"
+  },
+  "hunt.bind": {
+    "en": "Bind",
+    "it": "Associa"
+  },
+  "hunt.button": {
+    "en": "Button ",
+    "it": "Pulsante "
+  },
+  "hunt.press_a_button": {
+    "en": "Press a button…",
+    "it": "Premi un pulsante…"
+  },
+  "hunt.press_a_key": {
+    "en": "Press a key…",
+    "it": "Premi un tasto…"
+  },
+  "hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the": {
+    "en": "Profile module is outdated. Refresh the page before confirming the catch.",
+    "it": "Il modulo del profilo non è aggiornato. Ricarica la pagina prima di confermare la cattura."
+  },
+  "hunt.no_pokemon_found": {
+    "en": "No Pokémon found",
+    "it": "Nessun Pokémon trovato"
+  },
+  "hunt.shiny_sprite_unavailable_for_this_form": {
+    "en": "Shiny sprite unavailable for this form.",
+    "it": "Sprite cromatico non disponibile per questa forma."
+  },
+  "hunt.choose_a_pokemon": {
+    "en": "Choose a Pokémon",
+    "it": "Scegli un Pokémon"
+  },
+  "hunt.local_storage_unavailable_this_hunt_will_not_be_saved": {
+    "en": "Local storage unavailable: this hunt will not be saved.",
+    "it": "Memoria locale non disponibile: questa caccia non verrà salvata."
+  },
+  "hunt.hunt_history": {
+    "en": "Hunt history",
+    "it": "Cronologia delle cacce"
+  },
+  "hunt.how_to_set_up": {
+    "en": "How to set up?",
+    "it": "Come configurare?"
+  },
+  "hunt.resume": {
+    "en": "Resume",
+    "it": "Riprendi"
+  },
+  "hunt.encounters": {
+    "en": "encounters",
+    "it": "incontri"
+  },
+  "hunt.unverified": {
+    "en": "Unverified",
+    "it": "Non verificato"
+  },
+  "hunt.not_found_in_save": {
+    "en": "Not found in save",
+    "it": "Non trovato nel salvataggio"
+  },
+  "hunt.save_verified": {
+    "en": "Save verified",
+    "it": "Salvataggio verificato"
+  },
+  "hunt.awaiting_save": {
+    "en": "Awaiting save",
+    "it": "In attesa del salvataggio"
+  },
+  "hunt.on_hold": {
+    "en": "On hold",
+    "it": "In sospeso"
+  },
+  "hunt.no_saved_hunts": {
+    "en": "No saved hunts.",
+    "it": "Nessuna caccia salvata."
+  },
+  "hunt.confirm_the_catch_using_got_it_then_save_in_game_the_next_complet": {
+    "en": "Confirm the catch using “Got it!”, then save in-game. The next complete read of a recent save will verify or remove the provisional declaration from your profile.",
+    "it": "Conferma la cattura con «Preso!», poi salva nel gioco. La successiva lettura completa di un salvataggio recente confermerà o rimuoverà la dichiarazione provvisoria dal profilo."
+  },
+  "hunt.shiny_caught": {
+    "en": "Shiny caught",
+    "it": "Cromatico catturato"
+  },
+  "hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t": {
+    "en": "For chain hunting, preferably disable Background Input and pause tracker shortcuts. Set encounters per press to 1 and count each encounter manually (+1). Keep Always On Top if you do not have a second screen for the counter.",
+    "it": "Per la caccia a catena, disattiva preferibilmente Background Input e sospendi le scorciatoie del contatore. Imposta gli incontri per pressione a 1 e conta ogni incontro manualmente (+1). Mantieni Always On Top se non hai un secondo schermo per il contatore."
+  },
+  "hunt.chain_hunting": {
+    "en": "Chain hunting",
+    "it": "Caccia a catena"
+  },
+  "hunt.assign_the_same_reset_key_or_controller_button_in_your_emulator_a": {
+    "en": "Assign the same reset key or controller button in your emulator and this tracker. Keep the documentation focused and the emulator visible above it. Set encounters per press to match the number of games running.",
+    "it": "Associa lo stesso tasto o pulsante di reset nell’emulatore e nel contatore. Mantieni attiva la finestra della documentazione e l’emulatore visibile sopra di essa. Imposta gli incontri per pressione in base al numero di giochi in esecuzione."
+  },
+  "hunt.set_up_the_shortcut": {
+    "en": "Set up the shortcut",
+    "it": "Configura la scorciatoia"
+  },
+  "hunt.in_desmume_enable_config_background_input_disable_background_paus": {
+    "en": "In DeSmuME, enable Config → Background Input. Disable Background Pause if necessary. Enable View → Window Size → Always On Top.",
+    "it": "In DeSmuME, attiva Config → Background Input. Disattiva Background Pause se necessario. Attiva View → Window Size → Always On Top."
+  },
+  "hunt.reset_hunting": {
+    "en": "Reset hunting",
+    "it": "Caccia tramite reset"
+  },
+  "hunt.back_to_counter": {
+    "en": "← Back to counter",
+    "it": "← Torna al contatore"
+  },
+  "hunt.clear_controller_binding": {
+    "en": "Clear controller binding",
+    "it": "Rimuovi l’associazione del controller"
+  },
+  "hunt.controller": {
+    "en": "Controller",
+    "it": "Controller"
+  },
+  "hunt.clear_keyboard_binding": {
+    "en": "Clear keyboard binding",
+    "it": "Rimuovi l’associazione della tastiera"
+  },
+  "hunt.keyboard": {
+    "en": "Keyboard",
+    "it": "Tastiera"
+  },
+  "hunt.encounters_per_press": {
+    "en": "Encounters per press",
+    "it": "Incontri per pressione"
+  },
+  "hunt.decrease": {
+    "en": "Decrease",
+    "it": "Diminuisci"
+  },
+  "hunt.increase": {
+    "en": "Increase",
+    "it": "Aumenta"
+  },
+  "hunt.got_it": {
+    "en": "✦ Got it!",
+    "it": "✦ Preso!"
+  },
+  "hunt.later": {
+    "en": "Later",
+    "it": "Più tardi"
+  },
+  "hunt.encounters_ee9316": {
+    "en": "Encounters",
+    "it": "Incontri"
+  },
+  "hunt.search_for_a_pokemon": {
+    "en": "Search for a Pokémon…",
+    "it": "Cerca un Pokémon…"
+  },
+  "hunt.history": {
+    "en": "History",
+    "it": "Cronologia"
+  },
+  "hunt.close": {
+    "en": "Close",
+    "it": "Chiudi"
+  },
+  "extras.hide_teams": {
+    "en": "Hide teams",
+    "it": "Nascondi le squadre"
+  },
+  "extras.show_teams": {
+    "en": "Show teams",
+    "it": "Mostra le squadre"
+  },
+  "extras.trainers_defeated": {
+    "en": " trainers defeated",
+    "it": " allenatori sconfitti"
+  },
+  "extras.confirmed_by_the_save": {
+    "en": "Confirmed by the save",
+    "it": "Confermato dal salvataggio"
+  },
+  "extras.manual": {
+    "en": "Manual",
+    "it": "Manuale"
+  },
+  "extras.battle_or_variant_outside_current_tracking": {
+    "en": "Battle or variant outside current tracking",
+    "it": "Lotta o variante non inclusa nel monitoraggio attuale"
+  },
+  "extras.trainer_defeated": {
+    "en": "Trainer defeated",
+    "it": "Allenatore sconfitto"
+  },
+  "extras.reimport_the_save": {
+    "en": "Reimport the save",
+    "it": "Importa di nuovo il salvataggio"
+  },
+  "extras.manually_checked": {
+    "en": "Manually checked",
+    "it": "Selezionato manualmente"
+  },
+  "extras.automatic": {
+    "en": "Automatic",
+    "it": "Automatico"
+  },
+  "extras.not_defeated": {
+    "en": "Not defeated",
+    "it": "Non sconfitto"
+  },
+  "extras.defeated": {
+    "en": "Defeated",
+    "it": "Sconfitto"
+  },
+  "extras.all": {
+    "en": "All",
+    "it": "Tutti"
+  },
+  "extras.battle_status": {
+    "en": "Battle status",
+    "it": "Stato della lotta"
+  },
+  "extras.shards": {
+    "en": "Shards",
+    "it": "Cocci"
+  },
+  "extras.open_my_profile": {
+    "en": "Open my profile",
+    "it": "Apri il mio profilo"
+  },
+  "extras.rosa": {
+    "en": "Rosa",
+    "it": "Rosa"
+  },
+  "extras.nate": {
+    "en": "Nate",
+    "it": "Nate"
+  },
+  "extras.johto_league": {
+    "en": "Johto League",
+    "it": "Lega di Johto"
+  },
+  "extras.unova_league": {
+    "en": "Unova League",
+    "it": "Lega di Unima"
+  },
+  "extras.profile": {
+    "en": "Profile",
+    "it": "Profilo"
+  },
+  "extras.trainer": {
+    "en": "Trainer",
+    "it": "Allenatore"
+  },
+  "extras.not_cleared": {
+    "en": " not cleared",
+    "it": " non completata"
+  },
+  "extras.cleared": {
+    "en": " cleared",
+    "it": " completata"
+  },
+  "extras.play_time": {
+    "en": "Play time",
+    "it": "Tempo di gioco"
+  },
+  "extras.total_completion": {
+    "en": "Total completion",
+    "it": "Completamento totale"
+  },
+  "extras.national_pokedex_pokemon_caught": {
+    "en": "National Pokédex — Pokémon caught",
+    "it": "Pokédex nazionale — Pokémon catturati"
+  },
+  "extras.pokedollars": {
+    "en": "Pokédollars",
+    "it": "Pokédollari"
+  },
+  "loading.retry": {
+    "en": "Retry",
+    "it": "Riprova"
+  },
+  "loading.unable_to_load_the_documentation": {
+    "en": "Unable to load the documentation. ",
+    "it": "Impossibile caricare la documentazione. "
+  },
+  "loading.loading_documentation": {
+    "en": "Loading documentation…",
+    "it": "Caricamento della documentazione…"
+  },
+  "loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t": {
+    "en": "Open the documentation via HTTP: node tools/serve-local.mjs from the repository.",
+    "it": "Apri la documentazione tramite HTTP: node tools/serve-local.mjs dalla cartella del repository."
+  },
+  "loading.loading": {
+    "en": "Loading…",
+    "it": "Caricamento…"
+  },
+  "loading.unable_to_load_this_section": {
+    "en": "Unable to load this section.",
+    "it": "Impossibile caricare questa sezione."
+  },
+  "profile.shiny_declared_pending_save_verification": {
+    "en": "Shiny declared · pending save verification",
+    "it": "Cromatico dichiarato · in attesa di verifica del salvataggio"
+  },
+  "profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe": {
+    "en": "Trainer objectives completed manually or confirmed by the imported save.",
+    "it": "Obiettivi degli allenatori completati manualmente o confermati dal salvataggio importato."
+  },
+  "profile.reimport_the_save": {
+    "en": "Reimport the save",
+    "it": "Importa di nuovo il salvataggio"
+  },
+  "profile.distinct_shiny_species_including_provisional_hunt_declarations_on": {
+    "en": "Distinct shiny species, including provisional hunt declarations. Only a save can confirm a declaration.",
+    "it": "Specie cromatiche distinte, incluse le dichiarazioni provvisorie delle cacce. Solo un salvataggio può confermare una dichiarazione."
+  },
+  "profile.pending_save_verification": {
+    "en": " pending save verification",
+    "it": " in attesa di verifica del salvataggio"
+  },
+  "profile.view_trainer_progress": {
+    "en": "View trainer progress",
+    "it": "Visualizza i progressi degli allenatori"
+  },
+  "profile.items_collected": {
+    "en": "Items collected",
+    "it": "Strumenti raccolti"
+  },
+  "profile.trainer_progress": {
+    "en": "Trainer progress",
+    "it": "Progressi degli allenatori"
+  },
+  "zones.unable_to_load_trainers_please_try_again": {
+    "en": "Unable to load trainers. Please try again.",
+    "it": "Impossibile caricare gli allenatori. Riprova."
+  },
+  "zones.confirmed_by_the_imported_save": {
+    "en": "Confirmed by the imported save",
+    "it": "Confermato dal salvataggio importato"
+  },
+  "navigation.area": {
+    "en": "Area ",
+    "it": "Area "
+  },
+  "map.tms": {
+    "en": "TMs",
+    "it": "MT"
+  },
+  "map.map_of_unova": {
+    "en": "Map of Unova",
+    "it": "Mappa di Unima"
+  },
+  "map.map": {
+    "en": "Map",
+    "it": "Mappa"
+  },
+  "map.profile": {
+    "en": "Profile",
+    "it": "Profilo"
+  },
+  "map.unova": {
+    "en": "Unova",
+    "it": "Unima"
+  },
+  "map.region": {
+    "en": "Region",
+    "it": "Regione"
+  },
+  "map.in_development": {
+    "en": "In development",
+    "it": "In sviluppo"
+  },
+  "map.search_a_place_pokemon_trainer_item_or_tm": {
+    "en": "Search a place, Pokémon, Trainer, item or TM",
+    "it": "Cerca un luogo, un Pokémon, un allenatore, uno strumento o una MT"
+  },
+  "map.map_search": {
+    "en": "Map search",
+    "it": "Ricerca sulla mappa"
+  },
+  "map.view_the_area": {
+    "en": "View the area",
+    "it": "Visualizza l’area"
+  },
+  "map.back_to_the_map": {
+    "en": "← Back to the map",
+    "it": "← Torna alla mappa"
+  },
+  "map.sector": {
+    "en": "Sector",
+    "it": "Settore"
+  },
+  "map.after_the_league": {
+    "en": "After the League",
+    "it": "Dopo la Lega"
+  },
+  "map.no_wild_pokemon_or_area_sheet_for_this_place": {
+    "en": "No wild Pokémon or area sheet for this place.",
+    "it": "Nessun Pokémon selvatico o scheda dell’area per questo luogo."
+  },
+  "map.trainer": {
+    "en": "Trainer",
+    "it": "Allenatore"
+  },
+  "map.trainers": {
+    "en": "Trainers",
+    "it": "Allenatori"
+  },
+  "map.trainers_defeated": {
+    "en": "Trainers defeated",
+    "it": "Allenatori sconfitti"
+  },
+  "map.item": {
+    "en": "item",
+    "it": "strumento"
+  },
+  "map.items": {
+    "en": "items",
+    "it": "strumenti"
+  },
+  "map.tm": {
+    "en": "TM",
+    "it": "MT"
+  },
+  "map.place": {
+    "en": "Place",
+    "it": "Luogo"
+  },
+  "map.item_b01189": {
+    "en": "Item",
+    "it": "Strumento"
+  },
+  "map.area_complete": {
+    "en": "Area complete",
+    "it": "Area completata"
+  },
+  "map.area_started": {
+    "en": "Area started",
+    "it": "Area iniziata"
+  },
+  "map.town_visited": {
+    "en": "Town visited",
+    "it": "Città visitata"
+  },
+  "map.off_the_map": {
+    "en": "Off the map",
+    "it": "Fuori mappa"
+  },
+  "map.no_result": {
+    "en": "No result.",
+    "it": "Nessun risultato."
+  },
+  "map.place_064768": {
+    "en": "place",
+    "it": "luogo"
+  },
+  "map.places": {
+    "en": "places",
+    "it": "luoghi"
+  },
+  "map.johto_map_coming_soon": {
+    "en": "Johto · map coming soon",
+    "it": "Johto · mappa in arrivo"
+  },
+  "map.objectives": {
+    "en": "objectives",
+    "it": "obiettivi"
+  },
+  "map.sectors_complete": {
+    "en": "sectors complete",
+    "it": "settori completati"
+  },
+  "map.hover_a_place_to_see_what_it_holds_click_to_open_its_sheet_on_a_p": {
+    "en": "Hover a place to see what it holds, click to open its sheet. On a phone: tap once for the preview.",
+    "it": "Passa il mouse su un luogo per vedere cosa contiene, poi clicca per aprirne la scheda. Sul telefono, tocca una volta per l’anteprima."
+  },
+  "hunt.confirm": {
+    "en": "Did you catch shiny {name}?",
+    "it": "Hai catturato {name} cromatico?"
+  },
+  "profile.shadowTriad": {
+    "en": "Shadow Triad: {count}/3 detected. Collect the PP Up behind the trio in Icirrus City to validate all three fights.",
+    "it": "Trio Oscuro: {count}/3 rilevati. Raccogli il PP-Su dietro il trio a Mistralopoli per convalidare tutte e tre le lotte."
+  },
+  "extras.shardTutor": {
+    "en": " — Move Tutor — {cost} {color} shards.",
+    "it": " — Insegnamosse — {cost} cocci {color}."
+  },
+  "search.none": {
+    "en": "No results.",
+    "it": "Nessun risultato."
+  },
+  "search.found": {
+    "en": "{count} {noun} found.",
+    "it": "{count} {noun} trovati."
+  },
+  "search.outsideMore": {
+    "en": " Results are also available in another story phase.",
+    "it": " Sono disponibili risultati anche in un’altra fase della storia."
+  },
+  "search.outsideOnly": {
+    "en": " Results are also available in another story phase.",
+    "it": " Sono disponibili risultati anche in un’altra fase della storia."
+  },
+  "tutors.title": {
+    "en": "Move Tutors",
+    "it": "Insegnamosse"
+  },
+  "tutors.note": {
+    "en": "Compatibility and shard costs from ROM tables. Locations from Low Priority’s guide. Special tutors not included.",
+    "it": "Compatibilità e costi in cocci dalle tabelle della ROM. Luoghi dalla guida di Low Priority. Insegnamosse speciali non inclusi."
+  },
+  "tutors.search": {
+    "en": "Search for a move, Pokémon or location",
+    "it": "Cerca una mossa, un Pokémon o un luogo"
+  },
+  "tutors.all": {
+    "en": "All shards",
+    "it": "Tutti i cocci"
+  },
+  "tutors.red": {
+    "en": "Red Shards",
+    "it": "Cocci rossi"
+  },
+  "tutors.blue": {
+    "en": "Blue Shards",
+    "it": "Cocci blu"
+  },
+  "tutors.yellow": {
+    "en": "Yellow Shards",
+    "it": "Cocci gialli"
+  },
+  "tutors.green": {
+    "en": "Green Shards",
+    "it": "Cocci verdi"
+  },
+  "tutors.compatible": {
+    "en": "Compatible Pokémon ({count})",
+    "it": "Pokémon compatibili ({count})"
+  },
+  "tutors.cost": {
+    "en": "Cost",
+    "it": "Costo"
+  },
+  "tutors.empty": {
+    "en": "No matching move.",
+    "it": "Nessuna mossa corrispondente."
+  },
+  "tutors.location.red": {
+    "en": "Driftveil City",
+    "it": "Libecciopoli"
+  },
+  "tutors.location.blue": {
+    "en": "Lentimas Town",
+    "it": "Poggiovento"
+  },
+  "tutors.location.yellow": {
+    "en": "Humilau City",
+    "it": "Grecalopoli"
+  },
+  "tutors.location.green": {
+    "en": "Nacrene City",
+    "it": "Zefiropoli"
+  },
+  "tutors.count": {
+    "en": "{count} / {total} moves",
+    "it": "{count} / {total} mosse"
+  }
+}

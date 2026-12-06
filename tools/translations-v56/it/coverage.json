@@ -1,0 +1,112 @@
+{
+  "ui": {
+    "entries": 590,
+    "targets": 590,
+    "candidate": 207,
+    "approved": 0,
+    "missing": 383,
+    "candidateTargets": 207,
+    "approvedTargets": 0,
+    "missingTargets": 383
+  },
+  "dex": {
+    "entries": 3285,
+    "targets": 3285,
+    "candidate": 2555,
+    "approved": 0,
+    "missing": 730,
+    "candidateTargets": 2555,
+    "approvedTargets": 0,
+    "missingTargets": 730
+  },
+  "section-core": {
+    "entries": 1752,
+    "targets": 11993,
+    "candidate": 306,
+    "approved": 0,
+    "missing": 1446,
+    "candidateTargets": 2785,
+    "approvedTargets": 0,
+    "missingTargets": 9208
+  },
+  "section-trainers": {
+    "entries": 3416,
+    "targets": 40148,
+    "candidate": 1882,
+    "approved": 0,
+    "missing": 1534,
+    "candidateTargets": 29736,
+    "approvedTargets": 0,
+    "missingTargets": 10412
+  },
+  "section-venues": {
+    "entries": 3756,
+    "targets": 31809,
+    "candidate": 1301,
+    "approved": 0,
+    "missing": 2455,
+    "candidateTargets": 19002,
+    "approvedTargets": 0,
+    "missingTargets": 12807
+  },
+  "section-key-items": {
+    "entries": 796,
+    "targets": 2443,
+    "candidate": 387,
+    "approved": 0,
+    "missing": 409,
+    "candidateTargets": 971,
+    "approvedTargets": 0,
+    "missingTargets": 1472
+  },
+  "section-level-caps": {
+    "entries": 22,
+    "targets": 22,
+    "candidate": 2,
+    "approved": 0,
+    "missing": 20,
+    "candidateTargets": 2,
+    "approvedTargets": 0,
+    "missingTargets": 20
+  },
+  "section-natures": {
+    "entries": 9,
+    "targets": 9,
+    "candidate": 1,
+    "approved": 0,
+    "missing": 8,
+    "candidateTargets": 1,
+    "approvedTargets": 0,
+    "missingTargets": 8
+  },
+  "review-zones": {
+    "entries": 1426,
+    "targets": 7447,
+    "candidate": 483,
+    "approved": 0,
+    "missing": 943,
+    "candidateTargets": 3387,
+    "approvedTargets": 0,
+    "missingTargets": 4060
+  },
+  "review-evolution-links": {
+    "entries": 364,
+    "targets": 364,
+    "candidate": 146,
+    "approved": 0,
+    "missing": 218,
+    "candidateTargets": 146,
+    "approvedTargets": 0,
+    "missingTargets": 218
+  },
+  "domains": {
+    "entries": 86,
+    "targets": 86,
+    "candidate": 80,
+    "approved": 0,
+    "missing": 6,
+    "candidateTargets": 80,
+    "approvedTargets": 0,
+    "missingTargets": 6
+  }
+}

@@ -1,0 +1,1201 @@
+[
+  {
+    "id": "[\"locations\",\"Aspertia City\"]",
+    "english": "Aspertia City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Aspertia City"
+      ]
+    ],
+    "french": "Pavonnay",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Floccesy Town\"]",
+    "english": "Floccesy Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Floccesy Town"
+      ]
+    ],
+    "french": "Amaillide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Virbank City\"]",
+    "english": "Virbank City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Virbank City"
+      ]
+    ],
+    "french": "Ondes-sur-Mer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Castelia City\"]",
+    "english": "Castelia City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Castelia City"
+      ]
+    ],
+    "french": "Volucité",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Nimbasa City\"]",
+    "english": "Nimbasa City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nimbasa City"
+      ]
+    ],
+    "french": "Méanville",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Driftveil City\"]",
+    "english": "Driftveil City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Driftveil City"
+      ]
+    ],
+    "french": "Port Yoneuve",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Mistralton City\"]",
+    "english": "Mistralton City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Mistralton City"
+      ]
+    ],
+    "french": "Parsemille",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Icirrus City\"]",
+    "english": "Icirrus City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Icirrus City"
+      ]
+    ],
+    "french": "Flocombe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Opelucid City\"]",
+    "english": "Opelucid City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Opelucid City"
+      ]
+    ],
+    "french": "Janusia",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Lacunosa Town\"]",
+    "english": "Lacunosa Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Lacunosa Town"
+      ]
+    ],
+    "french": "Entrelasque",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Undella Town\"]",
+    "english": "Undella Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Undella Town"
+      ]
+    ],
+    "french": "Vaguelone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Humilau City\"]",
+    "english": "Humilau City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Humilau City"
+      ]
+    ],
+    "french": "Papeloa",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Lentimas Town\"]",
+    "english": "Lentimas Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Lentimas Town"
+      ]
+    ],
+    "french": "Arpentières",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Nacrene City\"]",
+    "english": "Nacrene City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nacrene City"
+      ]
+    ],
+    "french": "Maillard",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Striaton City\"]",
+    "english": "Striaton City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Striaton City"
+      ]
+    ],
+    "french": "Ogoesse",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Accumula Town\"]",
+    "english": "Accumula Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Accumula Town"
+      ]
+    ],
+    "french": "Arabelle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Nuvema Town\"]",
+    "english": "Nuvema Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nuvema Town"
+      ]
+    ],
+    "french": "Renouet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Black City / White Forest\"]",
+    "english": "Black City / White Forest",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Black City / White Forest"
+      ]
+    ],
+    "french": "Ville Noire / Forêt Blanche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Floccesy Ranch\"]",
+    "english": "Floccesy Ranch",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Floccesy Ranch"
+      ]
+    ],
+    "french": "Ranch d'Amaillide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Virbank Complex\"]",
+    "english": "Virbank Complex",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Virbank Complex"
+      ]
+    ],
+    "french": "Z.I. d'Ondes-sur-Mer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Castelia Sewers\"]",
+    "english": "Castelia Sewers",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Castelia Sewers"
+      ]
+    ],
+    "french": "Égouts de Volucité",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Relic Passage\"]",
+    "english": "Relic Passage",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Relic Passage"
+      ]
+    ],
+    "french": "Chemin Enfoui",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Relic Castle\"]",
+    "english": "Relic Castle",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Relic Castle"
+      ]
+    ],
+    "french": "Château Enfoui",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Lostlorn Forest\"]",
+    "english": "Lostlorn Forest",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Lostlorn Forest"
+      ]
+    ],
+    "french": "Bois des Illusions",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Chargestone Cave\"]",
+    "english": "Chargestone Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Chargestone Cave"
+      ]
+    ],
+    "french": "Grotte Électrolithe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Mistralton Cave\"]",
+    "english": "Mistralton Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Mistralton Cave"
+      ]
+    ],
+    "french": "Grotte Parsemille",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Celestial Tower\"]",
+    "english": "Celestial Tower",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Celestial Tower"
+      ]
+    ],
+    "french": "Tour des Cieux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Reversal Mountain\"]",
+    "english": "Reversal Mountain",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Reversal Mountain"
+      ]
+    ],
+    "french": "Mont Renenvers",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Strange House\"]",
+    "english": "Strange House",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Strange House"
+      ]
+    ],
+    "french": "Manoir de l'Étrange",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Seaside Cave\"]",
+    "english": "Seaside Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Seaside Cave"
+      ]
+    ],
+    "french": "Grotte Littorale",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Giant Chasm\"]",
+    "english": "Giant Chasm",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Giant Chasm"
+      ]
+    ],
+    "french": "Grotte Cyclopéenne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Abundant Shrine\"]",
+    "english": "Abundant Shrine",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Abundant Shrine"
+      ]
+    ],
+    "french": "Autel Abondance",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Victory Road\"]",
+    "english": "Victory Road",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Victory Road"
+      ]
+    ],
+    "french": "Route Victoire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Pinwheel Forest\"]",
+    "english": "Pinwheel Forest",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Pinwheel Forest"
+      ]
+    ],
+    "french": "Forêt d'Empoigne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Wellspring Cave\"]",
+    "english": "Wellspring Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Wellspring Cave"
+      ]
+    ],
+    "french": "Veine Souterraine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Dreamyard\"]",
+    "english": "Dreamyard",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Dreamyard"
+      ]
+    ],
+    "french": "Vestiges du Rêve",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"P2 Laboratory\"]",
+    "english": "P2 Laboratory",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "P2 Laboratory"
+      ]
+    ],
+    "french": "Labo P2",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Twist Mountain\"]",
+    "english": "Twist Mountain",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Twist Mountain"
+      ]
+    ],
+    "french": "Mont Foré",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Clay Tunnel\"]",
+    "english": "Clay Tunnel",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Clay Tunnel"
+      ]
+    ],
+    "french": "Route Bardane",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Moor of Icirrus\"]",
+    "english": "Moor of Icirrus",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Moor of Icirrus"
+      ]
+    ],
+    "french": "Tourbière Flocombe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Dragonspiral Tower\"]",
+    "english": "Dragonspiral Tower",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Dragonspiral Tower"
+      ]
+    ],
+    "french": "Tour Dragospire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Pokémon League\"]",
+    "english": "Pokémon League",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Pokémon League"
+      ]
+    ],
+    "french": "Ligue Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 1\"]",
+    "english": "Route 1",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 1"
+      ]
+    ],
+    "french": "Route 1",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 2\"]",
+    "english": "Route 2",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 2"
+      ]
+    ],
+    "french": "Route 2",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 3\"]",
+    "english": "Route 3",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 3"
+      ]
+    ],
+    "french": "Route 3",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 4\"]",
+    "english": "Route 4",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 4"
+      ]
+    ],
+    "french": "Route 4",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 5\"]",
+    "english": "Route 5",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 5"
+      ]
+    ],
+    "french": "Route 5",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 6\"]",
+    "english": "Route 6",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 6"
+      ]
+    ],
+    "french": "Route 6",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 7\"]",
+    "english": "Route 7",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 7"
+      ]
+    ],
+    "french": "Route 7",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 8\"]",
+    "english": "Route 8",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 8"
+      ]
+    ],
+    "french": "Route 8",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 9\"]",
+    "english": "Route 9",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 9"
+      ]
+    ],
+    "french": "Route 9",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 10\"]",
+    "english": "Route 10",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 10"
+      ]
+    ],
+    "french": "Route 10",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 11\"]",
+    "english": "Route 11",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 11"
+      ]
+    ],
+    "french": "Route 11",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 12\"]",
+    "english": "Route 12",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 12"
+      ]
+    ],
+    "french": "Route 12",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 13\"]",
+    "english": "Route 13",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 13"
+      ]
+    ],
+    "french": "Route 13",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 14\"]",
+    "english": "Route 14",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 14"
+      ]
+    ],
+    "french": "Route 14",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 15\"]",
+    "english": "Route 15",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 15"
+      ]
+    ],
+    "french": "Route 15",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 16\"]",
+    "english": "Route 16",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 16"
+      ]
+    ],
+    "french": "Route 16",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 17\"]",
+    "english": "Route 17",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 17"
+      ]
+    ],
+    "french": "Route 17",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 18\"]",
+    "english": "Route 18",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 18"
+      ]
+    ],
+    "french": "Route 18",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 19\"]",
+    "english": "Route 19",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 19"
+      ]
+    ],
+    "french": "Route 19",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 20\"]",
+    "english": "Route 20",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 20"
+      ]
+    ],
+    "french": "Route 20",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 21\"]",
+    "english": "Route 21",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 21"
+      ]
+    ],
+    "french": "Route 21",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 22\"]",
+    "english": "Route 22",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 22"
+      ]
+    ],
+    "french": "Route 22",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Route 23\"]",
+    "english": "Route 23",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 23"
+      ]
+    ],
+    "french": "Route 23",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Driftveil Drawbridge\"]",
+    "english": "Driftveil Drawbridge",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Driftveil Drawbridge"
+      ]
+    ],
+    "french": "Pont Yoneuve",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Village Bridge\"]",
+    "english": "Village Bridge",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Village Bridge"
+      ]
+    ],
+    "french": "Pont du Hameau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Marvelous Bridge\"]",
+    "english": "Marvelous Bridge",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Marvelous Bridge"
+      ]
+    ],
+    "french": "Pont de l'Inconnu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Desert Resort\"]",
+    "english": "Desert Resort",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Desert Resort"
+      ]
+    ],
+    "french": "Désert Délassant",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Undella Bay\"]",
+    "english": "Undella Bay",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Undella Bay"
+      ]
+    ],
+    "french": "Baie Vaguelone",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Nature Preserve\"]",
+    "english": "Nature Preserve",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nature Preserve"
+      ]
+    ],
+    "french": "Réserve Naturelle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Faraway Island\"]",
+    "english": "Faraway Island",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Faraway Island"
+      ]
+    ],
+    "french": "Île Lointaine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Flower Paradise\"]",
+    "english": "Flower Paradise",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Flower Paradise"
+      ]
+    ],
+    "french": "Paradis Fleuri",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Anville Town\"]",
+    "english": "Anville Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Anville Town"
+      ]
+    ],
+    "french": "Rotombourg",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Entralink\"]",
+    "english": "Entralink",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Entralink"
+      ]
+    ],
+    "french": "Heylink",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Poké Transfer Lab\"]",
+    "english": "Poké Transfer Lab",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Poké Transfer Lab"
+      ]
+    ],
+    "french": "Laboratoire Fret",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"PWT\"]",
+    "english": "PWT",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "PWT"
+      ]
+    ],
+    "french": "PWT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Pokéstar Studios\"]",
+    "english": "Pokéstar Studios",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Pokéstar Studios"
+      ]
+    ],
+    "french": "Pokéwood",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Join Avenue\"]",
+    "english": "Join Avenue",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Join Avenue"
+      ]
+    ],
+    "french": "Galerie Concorde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Cave of Being\"]",
+    "english": "Cave of Being",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Cave of Being"
+      ]
+    ],
+    "french": "Caverne des Esprits",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Liberty Garden\"]",
+    "english": "Liberty Garden",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Liberty Garden"
+      ]
+    ],
+    "french": "Île Liberté",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"White Treehollow\"]",
+    "english": "White Treehollow",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "White Treehollow"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"colors\",\"red\"]",
+    "english": "red",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "red"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"colors\",\"blue\"]",
+    "english": "blue",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "blue"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"colors\",\"yellow\"]",
+    "english": "yellow",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "yellow"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"colors\",\"green\"]",
+    "english": "green",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "green"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  }
+]
