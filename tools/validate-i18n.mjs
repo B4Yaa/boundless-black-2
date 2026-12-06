@@ -74,7 +74,7 @@ async function boot(saved,browser,explicit,registry=cfg,extra={}){
  return {context,store,storage};
 }
 assert.equal((await boot(null,'fr-FR')).context.BB2_LANG,'fr');
-assert.equal((await boot(null,'it-IT')).context.BB2_LANG,'en');
+assert.equal((await boot(null,'it-IT')).context.BB2_LANG,'it');
 assert.equal((await boot('fr','en-GB','es')).context.BB2_LANG,'fr');
 assert.equal((await boot('fr','fr-FR','en')).context.BB2_LANG,'en');
 const testCfg=structuredClone(cfg),es=testCfg.languages.find(l=>l.id==='es')||{id:'es',locale:'es-ES',base:'en'};

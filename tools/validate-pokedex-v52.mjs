@@ -38,10 +38,6 @@ for(const [actual,old] of [[f,oldFr],[e,oldEn]]){
   assert(Number.isInteger(value[6]),'Invalid priority '+id);
   value.pop();
  }
- // Special tutor labels are a reviewed additive extension, never a change to legacy moves.
- const added=Object.keys(comparable.moves).filter(id=>!Object.hasOwn(old.moves,id)).map(Number).sort((a,b)=>a-b);
- assert.deepEqual(added,[307,308,338,434,518,519,520,547,548]);
- for(const id of added)delete comparable.moves[id];
  assert.deepEqual(comparable,old,'Rendered catalogue differs from the accepted FR/EN reference');
 }
 const overlay={schema:1,pokemon:{'1-0':'Bulbasaur test'},moves:{'33':'Tackle test'},abilities:{'65':{name:'Overgrow test'}}};
@@ -79,5 +75,5 @@ for(const mon of game.mons){
  }
 }
 const registry=read('docs/i18n/languages.json');
-assert(!registry.languages.find(x=>x.id==='it').enabled&&!registry.languages.find(x=>x.id==='es').enabled);
+assert(registry.languages.find(x=>x.id==='it').enabled&&!registry.languages.find(x=>x.id==='es').enabled);
 console.log('OK: V5.2 shared catalogue, 1,317 stable keys, 919 moves, 413 abilities, identical FR/EN legacy rendering, sparse language fallback, 128 battle form overrides, 5,049 deferred TM flags.');

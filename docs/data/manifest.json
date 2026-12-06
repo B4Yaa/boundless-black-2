@@ -66,7 +66,8 @@
     },
     "languages": {
       "path": "i18n/languages.json",
-      "sha256": "0252239d31f57b9198c8cc6818f96a78b30dbe6b04272b99aeaad0151dcd1b88"
+      "sha256": "f3acb5e6be3aa18d8fbdd92926149d4d764b1a6e9526317d7099a48920144d26",
+      "bytes": 2217
     },
     "dexGame": {
       "path": "data/dex-game.json",
@@ -74,11 +75,11 @@
     },
     "dexFr": {
       "path": "i18n/fr/dex.json",
-      "sha256": "b64d87d67178253eaa3f9615f1f3c9280eb801570fbae1533e3e376427069b83"
+      "sha256": "c37fcfbf7bea830d64b696c2ea5bf7f3734c51d1e7cd68cdf372d85f45dda060"
     },
     "dexEn": {
       "path": "i18n/en/dex.json",
-      "sha256": "bb6eb3e35ff72442f31a3d1658e3192bed88bfbc3d7716fb82838d85488ff306"
+      "sha256": "9cedda84610c7a2b41420964dcd2280e8e4eda017184e68d0c492fefc6261021"
     },
     "englishRuntime": {
       "path": "i18n/en-runtime.json",
@@ -95,14 +96,6 @@
     "itemsGame": {
       "path": "data/items-game.json",
       "sha256": "1fc2a42704ea690e3488f41f279e7c7f429320a230f19b3d2012d0a2689b33fe"
-    },
-    "specialTutors": {
-      "path": "data/special-tutors.json",
-      "sha256": "bc10d0b2f7d9fcaa94c3be247a680a6da6b11c89d3d106774360d6dbb54aad2e"
-    },
-    "trainersVerified": {
-      "path": "data/trainers-verified.json",
-      "sha256": "f9407675741cb766e6c3d18f0ca0df496616ebcbe8290abf36f78ab8c780a0d1"
     }
   },
   "lazySections": [

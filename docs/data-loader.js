@@ -46,7 +46,7 @@
       const [html,patches,trainerCatalogue]=await Promise.all([
         store.entry(manifest.sections[id],'text'),
         en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
-        usesTrainerCatalogue ? store.entry(manifest.data.trainersVerified) : null
+        usesTrainerCatalogue ? store.entry(manifest.data.trainersGame) : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
@@ -56,6 +56,8 @@
       window.BB2_translateScope(target);
       if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,BB2Core.getDex());
       for(const fn of hooks.get(id)||[]) await fn(target);
+      if(id==='trainers'&&window.bb2Trainers?.mount)window.bb2Trainers.mount(target);
+      if(id==='venues'&&window.bb2Venues?.mount)window.bb2Venues.mount(target);
       loaded.add(id);
       target.removeAttribute('aria-busy');
       target.dataset.bb2Loaded='true';
@@ -104,7 +106,7 @@
     await BB2_I18N.load(store,manifest.data.languages);
     en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
-    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue, specialTutors] = await Promise.all([
+    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue] = await Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
       store.entry(manifest.data.dexGame),
       store.entry(manifest.data.dexFr),
@@ -113,12 +115,9 @@
       store.entry(manifest.data.exploreZones),
       en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null),
       store.entry(manifest.data.wildGame),
-      store.entry(manifest.data.itemsGame),
-      store.entry(manifest.data.specialTutors)
+      store.entry(manifest.data.itemsGame)
     ]);
     window.BB2_ITEMS_GAME=itemsCatalogue;
-    if(specialTutors?.schema!==1||specialTutors.rom!==game.source.rom.sha256)throw Error("Invalid special tutor catalogue");
-    window.BB2_SPECIAL_TUTORS=specialTutors;
     window.BB2_ITEMS_MANIFEST=manifest.sections;
     const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
     await domReady();

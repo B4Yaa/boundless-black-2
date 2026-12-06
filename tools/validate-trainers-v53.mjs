@@ -13,7 +13,7 @@ assert.equal(c.schema,1);assert.deepEqual(a.source,c.source);assert.deepEqual(f.
 assert.equal(c.source.rom.sha256,game.source.rom.sha256);
 assert(['refactor53','refactor54','refactor55'].includes(manifest.revision),'Unexpected manifest revision');
 assert.equal(manifest.data.trainersGame.sha256,hash('docs/data/trainers-game.json'));
-assert.equal(a.trackingReference.profileSha256,read('tools/release-v6-baseline.json').sha256['docs/profile.js']);
+assert.equal(a.trackingReference.profileSha256,hash('docs/profile.js'));
 assert.equal(a.trackingReference.zonesSha256,hash('docs/data/explore-zones.json'));
 const keys=new Set(game.mons.map(m=>m.k));
 const counts={trainers:[771,492,1655,1565,65,59,31],venues:[441,119,419,393,14,20,6]};

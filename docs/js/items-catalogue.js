@@ -9,27 +9,14 @@
  must(C?.schema===1,'invalid schema');
  const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const byKey=new Map(D.mons.map(m=>[m.k,m]));
- const byMove=new Map(), compat=new Map(), specialByKey=new Map();
- const special=window.BB2_SPECIAL_TUTORS;
- must(special?.schema===1&&special.moves.length===9,'invalid special tutors');
- const groups=[...C.groups,{color:'special',id:5,moves:special.moves}];
- for(const group of groups)for(const m of group.moves){
+ const byMove=new Map(), compat=new Map();
+ for(const group of C.groups)for(const m of group.moves){
   must(!byMove.has(m.moveId)&&D.moves[m.moveId],'invalid tutor move');
   byMove.set(m.moveId,{...m,color:group.color});compat.set(m.moveId,[]);
  }
  for(const [key,ids] of Object.entries(C.monTutors)){
   must(byKey.has(key),'unknown Pokemon '+key);
   for(const id of ids){must(compat.has(id),'unknown tutor '+id);compat.get(id).push(key);}
- }
- for(const move of special.moves){
-  must(['meloetta','opelucid','keldeo','pwt'].includes(move.location),'unknown special tutor location');
-  must(Array.isArray(move.compatibleKeys)&&new Set(move.compatibleKeys).size===move.compatibleKeys.length,'duplicate special tutor keys');
-  for(const key of move.compatibleKeys){
-   must(byKey.has(key),'unknown special tutor Pokemon '+key);
-   compat.get(move.moveId).push(key);
-   if(!specialByKey.has(key))specialByKey.set(key,[]);
-   specialByKey.get(key).push(move.moveId);
-  }
  }
  const machines=new Map(C.machines.map(m=>[m.code,m]));
  must(machines.size===126,'machine count');
@@ -58,24 +45,22 @@
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);
- function listFor(key){return [...(C.monTutors[key]||[]),...(specialByKey.get(key)||[])].map(id=>[byMove.get(id),id]);}
- const labelFor=m=>m.color==='special'?T('special.'+m.location):T(m.color)+' · '+m.cost;
+ function listFor(key){return (C.monTutors[key]||[]).map(id=>[byMove.get(id),id]);}
  window.BB2ItemCatalogue=Object.freeze({
-  tutorsFor:key=>listFor(key).map(([m,id])=>[labelFor(m),id]),
+  tutorsFor:key=>listFor(key).map(([m,id])=>[T(m.color)+' · '+m.cost,id]),
   getMachine:code=>machines.get(code),
   compatibleKeys:id=>[...(compat.get(id)||[])]
  });
  const root=document.getElementById('tutors'),tab=document.querySelector('[data-tab=tutors]');
  // Keep the number element and change only the label.
  if(tab.firstChild?.nodeType===3)tab.firstChild.nodeValue=T('title');
- tab.querySelector('span').textContent=String(byMove.size);
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const h=el('h2','',T('title')),note=el('p','tutor-note',T('note'));
  const controls=el('div','tutor-controls');
  const input=el('input');input.type='search';input.placeholder=T('search');input.setAttribute('aria-label',T('search'));
  const filter=el('select');filter.setAttribute('aria-label',T('all'));
  filter.append(new Option(T('all'),''));
- for(const g of groups)filter.append(new Option(T(g.color),g.color));
+ for(const g of C.groups)filter.append(new Option(T(g.color),g.color));
  const count=el('span','tutor-count');count.setAttribute('role','status');
  controls.append(input,filter,count);
  const listing=el('div','tutor-list'),empty=el('p','tutor-note',T('empty'));empty.hidden=true;
@@ -92,18 +77,18 @@
   }
   return matching.length;
  }
- for(const g of groups){
+ for(const g of C.groups){
   const group=el('section','tutor-group'),title=el('h3','',T(g.color)+' — '+T('location.'+g.color));
   group.append(title);listing.append(group);
   const cards=[];
   for(const m of g.moves){
    const v=D.moves[m.moveId],card=el('article','tutor-card'),head=el('div','tutor-card-head');
    const name=el('b','',v[0]),type=el('span','type',D.types[v[1]]);type.style.setProperty('--t',D.colours[v[1]]);
-   const cost=el('span','tutor-cost',g.color==='special'?T('special.'+m.location):T('cost')+' : '+m.cost);
+   const cost=el('span','tutor-cost',T('cost')+' : '+m.cost);
    head.append(name,type,cost);
    const detail=el('details'),summary=el('summary','',T('compatible',{count:compat.get(m.moveId).length})),list=el('div','tutor-pokemon');
    detail.append(summary,list);card.append(head,detail);group.append(card);
-   const row={card,detail,summary,list,id:m.moveId,search:norm([v[0],T(g.color),T('location.'+g.color),g.color==='special'?T('special.'+m.location):''].join(' ')),tokens:[]};
+   const row={card,detail,summary,list,id:m.moveId,search:norm([v[0],T(g.color),T('location.'+g.color)].join(' ')),tokens:[]};
    detail.addEventListener('toggle',()=>{if(detail.open)appendPokemon(list,row.id,row.tokens);else list.replaceChildren();});
    cards.push(row);
   }

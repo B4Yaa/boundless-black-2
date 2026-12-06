@@ -1,23 +1,23 @@
 {
   "ui": {
-    "entries": 597,
-    "targets": 597,
+    "entries": 590,
+    "targets": 590,
     "candidate": 0,
     "approved": 0,
-    "missing": 597,
+    "missing": 590,
     "candidateTargets": 0,
     "approvedTargets": 0,
-    "missingTargets": 597
+    "missingTargets": 590
   },
   "dex": {
-    "entries": 3294,
-    "targets": 3294,
+    "entries": 3285,
+    "targets": 3285,
     "candidate": 0,
     "approved": 0,
-    "missing": 3294,
+    "missing": 3285,
     "candidateTargets": 0,
     "approvedTargets": 0,
-    "missingTargets": 3294
+    "missingTargets": 3285
   },
   "section-core": {
     "entries": 1752,
@@ -100,13 +100,13 @@
     "missingTargets": 364
   },
   "domains": {
-    "entries": 87,
-    "targets": 87,
+    "entries": 86,
+    "targets": 86,
     "candidate": 0,
     "approved": 0,
-    "missing": 87,
+    "missing": 86,
     "candidateTargets": 0,
     "approvedTargets": 0,
-    "missingTargets": 87
+    "missingTargets": 86
   }
 }
