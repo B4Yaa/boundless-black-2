@@ -22,4 +22,9 @@ const server = http.createServer((req,res)=>{
     fs.createReadStream(real).on('error',()=>res.destroy()).pipe(res);
   }catch{res.writeHead(404).end('Not found');}
 });
+server.on('error', error=>{
+  if(error.code==='EADDRINUSE')console.error(`Port ${port} is already in use. Stop the previous server (Ctrl+C), or open http://127.0.0.1:${port}/docs/ if it is the BB2 server. To use another port: node tools/serve-local.mjs ${port===8000?8001:8000}`);
+  else console.error('Local server:',error.message);
+  process.exitCode=1;
+});
 server.listen(port,'127.0.0.1',()=>console.log(`BB2 local: http://127.0.0.1:${port}/docs/ (Ctrl+C to stop)`));

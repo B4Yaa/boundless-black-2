@@ -250,7 +250,7 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
  const top=document.querySelector('.topbar'),off=getComputedStyle(top).position==='sticky'?top.offsetHeight:0;
  scrollTo(0,r.getBoundingClientRect().top+scrollY-off-8)});
 // Noms de Pokémon (routes, Dresseurs, légendaires, Ultra-Exploration) : lien vers leur fiche.
-{const by=new Map(JSON.parse(document.getElementById('dexdata').textContent).mons.map(m=>[m.n,m.k]));
+{const by=new Map(BB2Core.getDex().mons.map(m=>[m.n,m.k]));
  const find=n=>{const w=n.split(' ');while(w.length){const k=by.get(w.join(' '));if(k)return k;w.pop()}};   // « Vivaldaim Forme Été », « … chromatique » : fiche de l'espèce
  function linkify(root){for(const el of root.querySelectorAll('#wild .name,.pname,.lname,.wrmons li>span:last-child')){
   const t=el.firstChild;if(!t||t.nodeType!==3)continue;
@@ -261,7 +261,7 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
  for(const id of ['trainers','venues','key-items','level-caps','natures'])window.BB2Lazy.onMount(id,linkify);
 }
 // Mobile : menu déroulant des onglets, groupé comme la barre.
-{const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label','Rubrique du guide');
+{const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label',BB2_I18N.usesEnglishData?'Guide section':'Rubrique du guide');
  for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;
   for(const b of g.querySelectorAll('[data-tab]:not([data-tab="profile"])'))og.append(new Option(b.firstChild.textContent,b.dataset.tab));if(og.children.length)sel.append(og)}   // FR : le Profil est dans l'en-tête, pas dans le menu du guide
  nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click();scrollTo(0,0)});

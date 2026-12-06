@@ -1,6 +1,6 @@
 
 (function(){
- const D=JSON.parse(document.getElementById('dexdata').textContent);
+ const D=BB2Core.getDex();
  const by=new Map(D.mons.map(m=>[m.k,m]));
  const norm=s=>String(s||'').normalize('NFC')
    .replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().toLowerCase();
@@ -365,10 +365,5 @@
    }
  });
 
- // Statistiques disponibles dans la console du navigateur
- console.info('[BB2] Fiches avec un lieu :',index.size,'/',D.mons.length);
- console.info('[BB2] Especes avec un lieu :',
-   new Set([...index.keys()].map(k=>by.get(k)?.d)).size
- );
 
 })();

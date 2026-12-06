@@ -1,4 +1,4 @@
-/* V5.4 startup: hydrate the required catalogues, mount secondary sections on demand. */
+/* V6 startup: hydrate the required catalogues, mount secondary sections on demand. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
@@ -54,7 +54,7 @@
       target.innerHTML=html;
       const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id]):null;
       window.BB2_translateScope(target);
-      if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,JSON.parse(document.getElementById('dexdata').textContent));
+      if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,BB2Core.getDex());
       for(const fn of hooks.get(id)||[]) await fn(target);
       loaded.add(id);
       target.removeAttribute('aria-busy');
@@ -128,6 +128,7 @@
     BB2WildCatalogue.render(wildPlan);
     const dexNode = document.getElementById('dexdata');
     if (!dexNode || !Array.isArray(dex.mons) || !Array.isArray(zones)) throw new Error('Invalid catalogues');
+    window.BB2_DEX = dex;
     dexNode.textContent = JSON.stringify(dex);
     window.BB2_EXPLORE_ZONES = zones;
     if (english) {

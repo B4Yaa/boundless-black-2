@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "it",
-  "sourceHash": "c11c8b9e394c48258668a0a037c783994bb811482c884fa9c0aad08fad6821b7",
+  "sourceHash": "5f370740e2f749d76edbc2c8cf90104e94df874ed50fbf98975c2b009c045422",
   "enabled": false,
   "source": {
     "name": "it.json",
@@ -9,7 +9,7 @@
   },
   "uiDraft": {
     "name": "it-ui-draft-v56.json",
-    "sha256": "1107d365d65f25c89c67a9e054397b75be152db3ef51d9b5bde174f31cfb09a8"
+    "sha256": "a6234d8dbc4af2b797563e7d6a0a2f50fb8018122e2a76d086f4018f28dc35d4"
   },
   "excludedSearchAliases": 1317,
   "emptyFields": 0,

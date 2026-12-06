@@ -100,8 +100,8 @@
     "it": "Cromatico catturato"
   },
   "hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t": {
-    "en": "For chain hunting, preferably disable Background Input and pause tracker shortcuts. Set encounters per press to 1 and count each encounter manually (+1). Keep Always On Top if you do not have a second screen for the counter.",
-    "it": "Per la caccia a catena, disattiva preferibilmente Background Input e sospendi le scorciatoie del contatore. Imposta gli incontri per pressione a 1 e conta ogni incontro manualmente (+1). Mantieni Always On Top se non hai un secondo schermo per il contatore."
+    "en": "For chain hunting, keep Background Input and tracker shortcuts enabled. Bind a key or controller button that has no action in the game or emulator. Set encounters per press to 1 (or your desired step). Keep the documentation focused and, on one screen, the emulator set to Always On Top.",
+    "it": "Per le catene, lascia attivi Background Input e le scorciatoie del contatore. Assegna un tasto o un pulsante del controller che non abbia alcuna funzione nel gioco o nell’emulatore. Imposta gli incontri per pressione a 1 (o al valore desiderato). Mantieni la documentazione in primo piano e, con un solo schermo, l’emulatore in Always On Top."
   },
   "hunt.chain_hunting": {
     "en": "Chain hunting",

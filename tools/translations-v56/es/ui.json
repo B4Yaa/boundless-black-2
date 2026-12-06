@@ -351,7 +351,7 @@
   },
   {
     "id": "[\"messages\",\"hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t\"]",
-    "english": "For chain hunting, preferably disable Background Input and pause tracker shortcuts. Set encounters per press to 1 and count each encounter manually (+1). Keep Always On Top if you do not have a second screen for the counter.",
+    "english": "For chain hunting, keep Background Input and tracker shortcuts enabled. Bind a key or controller button that has no action in the game or emulator. Set encounters per press to 1 (or your desired step). Keep the documentation focused and, on one screen, the emulator set to Always On Top.",
     "kind": "message",
     "targets": [
       [
@@ -359,7 +359,7 @@
         "hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t"
       ]
     ],
-    "french": "Pour une chaîne, désactivez de préférence Background Input et mettez les raccourcis du compteur en pause. Réglez les rencontres par appui sur 1 et comptez chaque rencontre manuellement (+1). Gardez Always On Top si vous n’avez pas de deuxième écran pour le compteur.",
+    "french": "Pour une chaîne, laissez Background Input et les raccourcis du compteur activés. Attribuez au compteur une touche ou un bouton inutilisé dans le jeu et l’émulateur. Réglez les rencontres par appui sur 1 (ou le nombre voulu). Gardez la documentation au premier plan et, sur un seul écran, l’émulateur en Always On Top.",
     "translation": null,
     "status": "missing"
   },

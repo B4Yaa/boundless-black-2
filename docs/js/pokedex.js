@@ -1,5 +1,5 @@
 
-{const D=JSON.parse(document.getElementById('dexdata').textContent),T=D.types,C=D.colours,by={};
+{const D=BB2Core.getDex(),T=D.types,C=D.colours,by={};
  D.mons.forEach(m=>by[m.k]=m);
  const tbody=document.querySelector('.dextable tbody'),q=document.getElementById('dexq'),e=BB2Core.escapeHTML;
  const chip=t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`;
@@ -35,7 +35,7 @@
   if(left||right)h+=`<div class="dex-move-columns${left&&right?'':' dex-move-single'}">${[left,right].filter(Boolean).map(column=>`<div class="dex-move-column">${column}</div>`).join('')}</div>`;
   return h}
  function close(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
- function open(k,scroll){if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;
+ function open(k,scroll){if(!Object.hasOwn(by,k))return;if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;
   r.hidden=false;r.setAttribute('aria-expanded','true');const d=document.createElement('tr');d.className='dexd';
   d.innerHTML=`<td colspan="12"><div class="dbox">${details(by[k])}</div></td>`;r.after(d);
   history.replaceState(null,'','#dex/'+k);if(scroll){const top=document.querySelector('.topbar');   /* the row just under the sticky bar */

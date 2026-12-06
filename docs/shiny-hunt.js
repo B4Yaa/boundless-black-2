@@ -11,7 +11,7 @@ const btn=(text,cls='bb2-sh-btn')=>{const b=el('button',cls,text);b.type='button
 function init(){
  const root=document.getElementById('pf-root'), dex=document.getElementById('dexdata');
  if(!root||!dex||!root.querySelector('.pf-heading')||document.getElementById('bb2-sh-dialog'))return false;
- const mons=JSON.parse(dex.textContent).mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
+ const mons=BB2Core.getDex().mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
  if(!Array.isArray(mons)||!mons.length)throw new Error('Pokédex catalogue unavailable');
  const entries=mons.map(m=>({key:m.k,name:m.n,num:m.d,terms:norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,m.d,'#'+m.d].filter(Boolean).join(' '))}));
  const byKey=new Map(entries.map(m=>[m.key,m]));

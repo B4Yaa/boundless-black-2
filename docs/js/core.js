@@ -34,5 +34,9 @@
     }
     return Object.freeze({load,entry});
   }
-  root.BB2Core = Object.freeze({escapeHTML,lookup,createDataStore});
+  // The boot loader creates one catalogue; legacy consumers can still read #dexdata.
+  function getDex() {
+    return root.BB2_DEX || JSON.parse(document.getElementById("dexdata").textContent);
+  }
+  root.BB2Core = Object.freeze({escapeHTML,lookup,createDataStore,getDex});
 })(globalThis);

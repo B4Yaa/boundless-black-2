@@ -1,9 +1,63 @@
-# Boundless Black 2 — Documentation française
+# Boundless Black 2 — Documentation communautaire / Community guide
 
-Traduction et adaptation françaises communautaires v1.0 par B4Ya et Dowflamingow, , avec l’assistance de ChatGPT.
+[**Ouvrir la documentation / Open the guide**](https://b4yaa.github.io/boundless-black-2-fr/docs/) · [Crédits / Credits](https://b4yaa.github.io/boundless-black-2-fr/credits/)
 
-Documentation originale : [magickappy et les contributeurs](https://magickappy.github.io/boundless-black-2/docs/). Tous les crédits originaux sont conservés dans la page Crédits.
+Guide communautaire bilingue (FR/EN) de Boundless Black 2, maintenu par B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Le rework utilise les données vérifiées de la ROM anglaise v1.0.9 et conserve les informations historiques du guide lorsqu’une correspondance reste incertaine.
 
-Projet de fans non officiel, gratuit et sans affiliation avec Nintendo, Creatures ou Game Freak. Aucune ROM n’est distribuée ici. Certains noms de Dresseurs et termes spécifiques au ROM hack sont conservés.
+## Features
 
-Publication sous réserve des autorisations nécessaires. Aucune licence nouvelle n’est accordée sur le contenu original.
+- Pokédex: 1,025 species and 292 alternate forms, stats, abilities, evolutions, learnsets and capture locations.
+- 161 exploration areas, wild encounters, trainers, battle facilities, items, TMs/HMs, legendary encounters and secrets.
+- 60 shard Move Tutor moves with costs and compatible Pokémon.
+- Explore Area, interactive map, player profile and read-only `.sav` / `.dsv` import.
+- Automatic trainer/item detection for supported objectives, local progression, shiny hunt counter and history.
+- FR/EN interface with shared progression. Italian and Spanish translation workspaces are ready for review, but neither language is enabled.
+
+Save data is read locally in the browser; it is not uploaded or modified. Auto-Sync requires a compatible browser supporting the File System Access API and user permission. Manual import remains available.
+
+## Local development
+
+Requires Node.js (no npm installation). From the repository root:
+
+```powershell
+node .\tools\serve-local.mjs
+```
+
+Open <http://127.0.0.1:8000/docs/>. Stop the server with Ctrl+C. A different port is supported, but browser storage and file permissions are origin-specific. The public GitHub Pages URL must remain unchanged to retain existing players' browser storage.
+
+Run the full release checks:
+
+```powershell
+node .\tools\validate-release-v6.mjs
+```
+
+After editing a static JavaScript/CSS file, refresh the fingerprints and preload list:
+
+```powershell
+node .\tools\update-assets-v6.mjs --write
+```
+
+Data file changes require regenerating their manifest hashes and checking all dependent catalogues; do not bypass the regression checks to publish unreviewed changes.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `docs/index.html` | Application shell and ordered startup |
+| `docs/data/` | Shared gameplay data, manifest and historical comparison data |
+| `docs/fragments/` | Existing presentation templates with stable IDs |
+| `docs/i18n/` | Language registry, dictionaries and legacy translations |
+| `docs/js/`, `docs/css/` | Feature modules and styles |
+| `docs/profile.js`, `docs/profile-save-reader.js`, `docs/explore-zones.js`, `docs/item-auto.js` | Save import and progression; preserve their keys and rules |
+| `docs/img/` | Original and community sprite assets |
+| `tools/` | ROM export conversion, audits, validation and translation workspaces |
+
+See [REWORK-V6](tools/REWORK-V6.md) for the release workflow and outstanding data verification, and [REWORK-V5.6](tools/REWORK-V5.6.md) for translation contribution instructions. [CHANGELOG](CHANGELOG.md) summarizes the rework.
+
+## Sources and credits
+
+Original documentation: [magickappy and contributors](https://magickappy.github.io/boundless-black-2/docs/). Original credits are preserved on the credits page.
+
+Low Priority contributed ROM extraction research, catalogue comparisons and Italian translation reference data. Italian translation candidates must be reviewed before publication.
+
+This is an unofficial, free, non-commercial fan project, not affiliated with Nintendo, Creatures or Game Freak. No ROM is distributed here. Pokémon and all original assets belong to their respective rights holders. Publication remains subject to necessary permissions; no new license is granted over original content.

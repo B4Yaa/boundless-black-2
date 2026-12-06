@@ -2,7 +2,7 @@
  * Existing item cards, translations and acquisition/progression keys stay intact. */
 (() => {
  'use strict';
- const C=window.BB2_ITEMS_GAME, D=JSON.parse(document.getElementById('dexdata').textContent);
+ const C=window.BB2_ITEMS_GAME, D=BB2Core.getDex();
  const translate=BB2_I18N.t;
  const T=(key,params)=>translate('tutors.'+key,params);
  const must=(ok,why)=>{if(!ok)throw Error('Items catalogue: '+why);};
