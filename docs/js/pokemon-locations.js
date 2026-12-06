@@ -46,7 +46,7 @@
      const name=row.querySelector('.name');
      if(!name)return;
 
-     const k=keyFor(name.dataset.bb2Fr||name.textContent);
+     const k=name.dataset.romPokedexKey||keyFor(name.dataset.bb2Fr||name.textContent);
      if(!k)return;
 
      name.dataset.obtainKey=k;

@@ -11,7 +11,7 @@ const c=read('docs/data/trainers-game.json'), a=read('tools/trainer-audit-v53.js
 const manifest=read('docs/data/manifest.json');
 assert.equal(c.schema,1);assert.deepEqual(a.source,c.source);assert.deepEqual(f.source,c.source);
 assert.equal(c.source.rom.sha256,game.source.rom.sha256);
-assert.equal(manifest.revision,'refactor53');
+assert(['refactor53','refactor54'].includes(manifest.revision),'Unexpected manifest revision');
 assert.equal(manifest.data.trainersGame.sha256,hash('docs/data/trainers-game.json'));
 assert.equal(a.trackingReference.profileSha256,hash('docs/profile.js'));
 assert.equal(a.trackingReference.zonesSha256,hash('docs/data/explore-zones.json'));

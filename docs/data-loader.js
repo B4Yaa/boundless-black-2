@@ -1,8 +1,8 @@
-/* V5.3 startup: hydrate the required catalogues, mount secondary sections on demand. */
+/* V5.4 startup: hydrate the required catalogues, mount secondary sections on demand. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const revision = 'refactor53';
+  const revision = 'refactor54';
   const status = document.getElementById('bb2-data-status');
   let en = false;
   // The manifest is always refreshed; immutable resource URLs use its hashes.
@@ -104,14 +104,15 @@
     await BB2_I18N.load(store,manifest.data.languages);
     en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
-    const [fragments, game, frLabels, enLabels, overlay, zones, english] = await Promise.all([
+    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue] = await Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
       store.entry(manifest.data.dexGame),
       store.entry(manifest.data.dexFr),
       en ? store.entry(manifest.data.dexEn) : Promise.resolve(null),
       BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : Promise.resolve(null),
       store.entry(manifest.data.exploreZones),
-      en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null)
+      en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null),
+      store.entry(manifest.data.wildGame)
     ]);
     const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
     await domReady();
@@ -120,6 +121,8 @@
       if (!target || target.tagName !== 'MAIN') throw new Error('Missing section: '+id);
       target.innerHTML = html;
     }
+    const wildPlan=BB2WildCatalogue.prepare(document.getElementById('wild'),wildCatalogue,manifest,game);
+    BB2WildCatalogue.render(wildPlan);
     const dexNode = document.getElementById('dexdata');
     if (!dexNode || !Array.isArray(dex.mons) || !Array.isArray(zones)) throw new Error('Invalid catalogues');
     dexNode.textContent = JSON.stringify(dex);

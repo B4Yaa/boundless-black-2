@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(repo,f),'utf8'));
 const manifest=read('docs/data/manifest.json');
-assert(['refactor52','refactor53'].includes(manifest.revision),'Unexpected manifest revision');
+assert(['refactor52','refactor53','refactor54'].includes(manifest.revision),'Unexpected manifest revision');
 for(const k of ['dexGame','dexFr','dexEn','englishRuntime']){
  const e=manifest.data[k];assert(e,'Missing '+k);
  const b=fs.readFileSync(path.join(repo,'docs',e.path),'utf8').replace(/\r\n/g,'\n');
