@@ -240,6 +240,8 @@ const workerQuestFlags=new Map([
  ['trainer:z-i-d-ondes-sur-mer:ouvrier-norbert:1',0x0135]
 ]);
 function isTrainerDefeated(key){
+ // Li/Jehan uses a scripted reward flag even when the regular victory bit is absent.
+ if(key==='trainer:tour-chetiflor:ancien-jehan:1'&&state.imported?.trainerEventFlags?.[0x3476]===true)return true;
  const workerFlag=workerQuestFlags.get(key);
  if(workerFlag!==undefined&&state.imported?.trainerEventFlags?.[workerFlag]===true)return true;
  const requiredBadge=storyBadgeFallback.get(key);
@@ -279,7 +281,7 @@ function isTrainerDefeated(key){
  return Array.isArray(ids)&&ids.includes(entry.id);
 }
 
-window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261205-boss12'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null};
+window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:103,forms:292,leagues:2
 });
@@ -601,7 +603,7 @@ function refresh(announce=false){
   ?fmt(tr.complete)+' / '+fmt(tr.total)
   :'— / 758';
 
- stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261205-boss12'?(BB2_I18N.t("profile.reimport_the_save")):'';
+ stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261206-jehan1'?(BB2_I18N.t("profile.reimport_the_save")):'';
  stats.trainers.n.parentElement.title=BB2_I18N.t("profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe");
  const it=window.bb2ExploreProgress?.getItemStats();
  stats.items.n.textContent=it?fmt(it.complete)+' / '+fmt(it.total):'—';
@@ -617,7 +619,7 @@ function refresh(announce=false){
  formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
  formBar.value=formTotal;formCount.textContent=fmt(formTotal)+' / '+fmt(forms.length)+BB2_T(" formes alternatives confirmées · ")+fmt(exactOwned.size)+' / '+fmt(data.length)+BB2_T(" fiches confirmées.");
  formRows.forEach(x=>{const n=x.keys.filter(owned).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261205-boss12'||imported.itemReadRevision!=='20261205-items1')){
+ if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261206-jehan1'||imported.itemReadRevision!=='20261205-items1')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,profileCaught));

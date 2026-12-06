@@ -1,6 +1,6 @@
-/* V5.3 — render verified ROM movesets in the existing trainer cards.
- * No tracker keys, difficulty attributes, card order or historical variant markup is changed.
- * Prepare against the original FR fragment, then render with the localized V5.2 catalogue.
+/* ROM moveset audit v2 — all displayed trainer and facility Pokémon.
+ * Verify the unchanged historical FR markup before localization; never change
+ * card structure, variants, levels, held items or tracker IDs.
  */
 (() => {
  'use strict';
@@ -9,53 +9,66 @@
  const must=(ok,message)=>{if(!ok)throw Error('Trainer catalogue: '+message);};
  function prepare(root,id,catalogue,fragment,translation){
   const section=catalogue?.sections?.[id];
-  must(catalogue?.schema===1&&section,'unsupported section '+id);
+  must(catalogue?.schema===2&&section,'unsupported section '+id);
   must(section.fragmentSha256===fragment.sha256&&section.translationSha256===translation.sha256,'source revision mismatch');
   const articles=[...root.querySelectorAll('article.trainer')];
   must(articles.length===section.articleCount,'article count mismatch');
   const plan=[],seen=new Set();
-  for(const party of section.parties){
-   const key=party.articleIndex+':'+party.gridIndex;
-   must(!seen.has(key),'duplicate party '+key);seen.add(key);
-   const article=articles[party.articleIndex],grid=article?.querySelectorAll('.party-grid')[party.gridIndex];
-   must(grid&&!grid.querySelector('.vcard'),'unexpected party '+key);
+  for(const entry of section.grids){
+   const key=entry.article+':'+entry.grid;
+   must(!seen.has(key),'duplicate grid '+key);seen.add(key);
+   const grid=articles[entry.article]?.querySelectorAll('.party-grid')[entry.grid];
+   must(grid,'unexpected grid '+key);
    const pokes=[...grid.querySelectorAll('.poke')];
-   must(pokes.length===party.members.length,'party size mismatch '+key);
-   for(const [slot,m] of party.members.entries()){
+   must(pokes.length===entry.members.length,'party size mismatch '+key);
+   for(const [slot,row] of entry.members.entries()){
+    const [label,levelText,rawLevel,delta,variant,oldNames,oldIds,ids,source,identity]=row;
     const poke=pokes[slot],name=poke.querySelector('.pname'),level=poke.querySelector('.plv');
-    must(name&&level&&m.slot===slot,'missing member '+key+':'+slot);
+    must(name&&level,'missing member '+key+':'+slot);
     const copy=name.cloneNode(true);copy.querySelector('.plv')?.remove();
-    must(norm(copy.textContent)===m.guideNameFr&&norm(level.textContent)===m.guideLevelText&&
-     (level.getAttribute('data-lv')===null||Number(level.dataset.lv)===m.rawLevel)&&
-     level.getAttribute('data-dl')===m.guideDifficultyDelta,'identity or level mismatch '+key+':'+slot);
+    const variantNode=poke.closest('.vcard');
+    must(norm(copy.textContent)===label&&norm(level.textContent)===levelText&&
+     (level.getAttribute('data-lv')===null||Number(level.dataset.lv)===rawLevel)&&
+     level.getAttribute('data-dl')===delta&&(variantNode?.getAttribute('data-v')??null)===variant,
+     'identity, variant or level mismatch '+key+':'+slot);
     const list=poke.querySelector('.pmoves'),old=[...(list?.querySelectorAll('li')??[])].map(li=>norm(li.textContent));
-    must(same(old,m.guideMoveNamesFr),'legacy moves mismatch '+key+':'+slot);
-    if(m.status==='same'||m.status==='different'){
-     must(list&&m.movesSource==='explicit-rom-slots'&&Array.isArray(m.moveSlots)&&m.moveSlots.length===4&&
-      same(m.moveSlots.filter(Boolean),m.moveIds),'invalid explicit slots '+key+':'+slot);
-    }
-    plan.push({poke,list,member:m,trainerId:party.trainerId});
+    must(same(old,oldNames),'legacy moves mismatch '+key+':'+slot);
+    must(['explicit-rom-slots','facility-explicit','level-up-derived'].includes(source)&&Array.isArray(ids)&&ids.length>0&&ids.length<=4&&ids.every(n=>Number.isSafeInteger(n)&&n>0),'invalid slots '+key+':'+slot);
+    if(source==='level-up-derived')must(same(oldIds,ids),'derived moves disagree '+key+':'+slot);
+    else must(list,'missing move list '+key+':'+slot);
+    plan.push({poke,list,oldIds,ids,source,identity});
    }
   }
-  return plan;
+  must(seen.size===root.querySelectorAll('article.trainer .party-grid').length&&plan.length===root.querySelectorAll('article.trainer .party-grid .poke').length,'incomplete catalogue coverage');
+  return {plan,extra:catalogue.extraMoves};
  }
- function render(plan,dex){
-  // Validate all moves before changing any card.
-  for(const {member:m} of plan)if(m.status==='same'||m.status==='different'){
-   must(m.moveIds.every(id=>Array.isArray(dex.moves[id])&&typeof dex.moves[id][0]==='string'&&
-    dex.types[dex.moves[id][1]]&&dex.colours[dex.moves[id][1]]),'missing localized move');
+ function render(prepared,dex){
+  const {plan,extra}=prepared;
+  const en=window.BB2_I18N.usesEnglishData;
+  function label(id){
+   const v=dex.moves[id],fallback=extra[id];
+   if(v)return [v[0],v[1]];
+   if(fallback)return [en?fallback.en:fallback.fr,fallback.type];
+   throw Error('Trainer catalogue: missing localized move '+id);
   }
-  for(const {poke,list,member:m,trainerId} of plan){
-   poke.dataset.romTrainerId=String(trainerId);poke.dataset.romPartySlot=String(m.slot);
-   poke.dataset.romSpeciesId=String(m.speciesId);poke.dataset.romForm=String(m.form);
-   poke.dataset.romMovesStatus=m.status;
-   if(m.status!=='same'&&m.status!=='different')continue;
+  for(const {ids,source} of plan)if(source!=='level-up-derived')for(const id of ids){
+   const [name,type]=label(id);must(typeof name==='string'&&dex.types[type]&&dex.colours[type],'invalid localized move '+id);
+  }
+  for(const {poke,list,oldIds,ids,source,identity} of plan){
+   const [trainerIds,species,form,romSlot]=identity;
+   if(romSlot!==null)poke.dataset.romPartySlot=String(romSlot);
+   if(trainerIds.length===1)poke.dataset.romTrainerId=String(trainerIds[0]);
+   // Multiple matching records may agree on moves without sharing a trainer ID.
+   poke.dataset.romSpeciesId=String(species);poke.dataset.romForm=String(form);
+   poke.dataset.romMovesSource=source;
+   poke.dataset.romMovesStatus=source==='level-up-derived'?'preserved-derived':same(oldIds,ids)?'same':'different';
+   if(source==='level-up-derived')continue;
    const doc=poke.ownerDocument;
-   const nodes=m.moveIds.map(id=>{
-    const [label,type]=dex.moves[id];
+   const nodes=ids.map(id=>{
+    const [name,type]=label(id);
     const li=doc.createElement('li');li.dataset.romMoveId=String(id);
     const dot=doc.createElement('span');dot.className='dot';dot.style.setProperty('--t',dex.colours[type]);dot.title=dex.types[type];
-    li.append(dot,doc.createTextNode(label));return li;
+    li.append(dot,doc.createTextNode(name));return li;
    });
    list.replaceChildren(...nodes);
   }

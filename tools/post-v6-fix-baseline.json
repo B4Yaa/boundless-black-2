@@ -1,14 +1,18 @@
 {
   "schema": 1,
-  "reason": "Legendary zone auto-tracking and additive special tutor labels",
+  "reason": "Legendary zone auto-tracking and additive special tutor labels; targeted Jehan scripted flag fallback and save-reader revision",
   "original": {
     "docs/explore-zones.js": "1c8e4f5c5192ae11fca852258ae164345f45984df8df87fab990f13309e3bdbb",
     "docs/i18n/en/dex.json": "9cedda84610c7a2b41420964dcd2280e8e4eda017184e68d0c492fefc6261021",
-    "docs/i18n/fr/dex.json": "c37fcfbf7bea830d64b696c2ea5bf7f3734c51d1e7cd68cdf372d85f45dda060"
+    "docs/i18n/fr/dex.json": "c37fcfbf7bea830d64b696c2ea5bf7f3734c51d1e7cd68cdf372d85f45dda060",
+    "docs/profile.js": "5a1bd15178f6a37e3ffba16d99f89878f7033bcd390b0de5880fabdcb3eede8a",
+    "docs/profile-save-reader.js": "b6bbd34af397e61db451155d0fbfa05debeaca76d41507c732c0985d2d56b259"
   },
   "sha256": {
     "docs/explore-zones.js": "be4173092b93652337eedfb8ecc8d27e9f7a8043f41f3225376e5d96b95229bf",
     "docs/i18n/en/dex.json": "bb6eb3e35ff72442f31a3d1658e3192bed88bfbc3d7716fb82838d85488ff306",
-    "docs/i18n/fr/dex.json": "b64d87d67178253eaa3f9615f1f3c9280eb801570fbae1533e3e376427069b83"
+    "docs/i18n/fr/dex.json": "b64d87d67178253eaa3f9615f1f3c9280eb801570fbae1533e3e376427069b83",
+    "docs/profile.js": "69d60e89132f95d29c1d32a0d7cb31ed9b0201d10cdce812464189c4dc0ad395",
+    "docs/profile-save-reader.js": "7af22b07c533023c17085d59ca7f18d7d0540b71dc25963fc694c7b34c2a9b23"
   }
 }

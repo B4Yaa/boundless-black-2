@@ -9,11 +9,11 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url))),docs=path.
 const read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
 const json=f=>JSON.parse(read(f));
 const hash=f=>createHash('sha256').update(read(f)).digest('hex');
-const commands=['validate-architecture.mjs','validate-rom-pipeline.mjs','validate-translations-v56.mjs','validate-post-v6-fix.mjs','update-assets-v6.mjs'];
+const commands=['validate-architecture.mjs','validate-rom-pipeline.mjs','validate-translations-v56.mjs','validate-post-v6-fix.mjs','validate-trainer-moves-v2.mjs','update-assets-v6.mjs'];
 for(const name of commands)execFileSync(process.execPath,[path.join(root,'tools',name)],{stdio:'inherit'});
 const pinned=json('tools/release-v6-baseline.json').sha256;
 const approved=json('tools/post-v6-fix-baseline.json');
-assert.deepEqual(Object.keys(approved.sha256).sort(),['docs/explore-zones.js','docs/i18n/en/dex.json','docs/i18n/fr/dex.json']);
+assert.deepEqual(Object.keys(approved.sha256).sort(),['docs/explore-zones.js','docs/i18n/en/dex.json','docs/i18n/fr/dex.json','docs/profile-save-reader.js','docs/profile.js']);
 for(const [f,digest] of Object.entries(pinned)){
  if(Object.hasOwn(approved.sha256,f))assert.equal(approved.original[f],digest,'Original release baseline changed: '+f);
  assert.equal(hash(f),approved.sha256[f]??digest,'Unexpected gameplay/tracking baseline change: '+f);

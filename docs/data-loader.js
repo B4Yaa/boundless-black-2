@@ -46,7 +46,7 @@
       const [html,patches,trainerCatalogue]=await Promise.all([
         store.entry(manifest.sections[id],'text'),
         en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
-        usesTrainerCatalogue ? store.entry(manifest.data.trainersGame) : null
+        usesTrainerCatalogue ? store.entry(manifest.data.trainersVerified) : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
