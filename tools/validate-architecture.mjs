@@ -60,3 +60,4 @@ await store.load('data/manifest.json','json',{fresh:true});
 assert.equal(calls.at(-1)[1],'no-store');
 console.log('OK: shared HTML escaping, exact translation, hash versioning, cache, failure recovery');
 execFileSync(process.execPath,[path.join(root,'tools/validate-data.mjs')],{stdio:'inherit'});
+execFileSync(process.execPath,[path.join(root,'tools/validate-i18n.mjs')],{stdio:'inherit'});

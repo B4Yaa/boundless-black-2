@@ -1,7 +1,7 @@
 /* Shared UI enhancements; no changes to save decoding or storage format. */
 (()=>{
 'use strict';
-const en=window.BB2_LANG==='en', tr=(fr,english)=>en?english:fr;
+const en=BB2_I18N.usesEnglishData;
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
 const btn=(txt,cls='pf-btn')=>{const b=el('button',cls,txt);b.type='button';return b;};
 
@@ -22,10 +22,10 @@ function miniProfile(){
  const progress=el('span','bb2-mini-progress');
  const time=el('span','bb2-mini-time');
  const metrics=el('span','bb2-mini-metrics');
- money.title=tr('Pokédollars','Pokédollars');
- dex.title=tr('Pokédex national — Pokémon capturés','National Pokédex — Pokémon caught');
- progress.title=tr('Progression totale','Total completion');
- time.title=tr('Temps de jeu','Play time');
+ money.title=BB2_I18N.t("extras.pokedollars");
+ dex.title=BB2_I18N.t("extras.national_pokedex_pokemon_caught");
+ progress.title=BB2_I18N.t("extras.total_completion");
+ time.title=BB2_I18N.t("extras.play_time");
  metrics.append(money,dex,progress,time);
  info.append(head,metrics);
 
@@ -40,13 +40,13 @@ function miniProfile(){
  const group=old.closest('.tabgroup');
  (group?.querySelectorAll('[data-tab]').length===1?group:old).classList.add('bb2-old-profile');
 
- function formatInt(n){return Number(n||0).toLocaleString(en?'en-GB':'fr-FR');}
+ function formatInt(n){return Number(n||0).toLocaleString(BB2_I18N.locale);}
  function formatMoney(n){return Number.isInteger(n)?('₽ '+formatInt(n)):'₽ —';}
- function formatPct(n){return (Math.round((Number(n)||0)*10)/10).toFixed(1).replace('.',en?'.':',')+' %';}
+ function formatPct(n){return Number(n||0).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:false})+' %';}
  function setLeagueChip(node,on,label){
   node.classList.toggle('is-on',!!on);
   node.classList.toggle('is-off',!on);
-  node.setAttribute('aria-label',label+(on?tr(' battue',' cleared'):tr(' non battue',' not cleared')));
+  node.setAttribute('aria-label',label+(on?BB2_I18N.t("extras.cleared"):BB2_I18N.t("extras.not_cleared")));
   node.title=node.getAttribute('aria-label');
  }
 
@@ -55,7 +55,7 @@ function miniProfile(){
   const summary=window.bb2Profile?.getRunSummary?.();
   const gender=player?.gender,sprite=gender===0?'img/8776ba3b37487c22.png':gender===1?'img/56274f41b5e0b89a.png':null;
   card.dataset.gender=gender===0?'male':gender===1?'female':'';
-  name.textContent=player?(player.name||tr('Dresseur','Trainer')):tr('Profil','Profile');
+  name.textContent=player?(player.name||BB2_I18N.t("extras.trainer")):BB2_I18N.t("extras.profile");
   money.textContent=formatMoney(summary?.money??null);
   dex.textContent=Number.isInteger(summary?.caught)&&Number.isInteger(summary?.caughtTotal)
    ?formatInt(summary.caught)+' / '+formatInt(summary.caughtTotal):'—';
@@ -63,12 +63,12 @@ function miniProfile(){
   const playTime=summary?.playTime;
   time.textContent=Number.isInteger(playTime?.hours)&&Number.isInteger(playTime?.minutes)
    ?playTime.hours+' h '+String(playTime.minutes).padStart(2,'0'):'—';
-  setLeagueChip(unova,summary?.leagues?.unova===true,tr("Ligue d'Unys",'Unova League'));
-  setLeagueChip(johto,summary?.leagues?.johto===true,tr('Ligue de Johto','Johto League'));
-  if(sprite){if(image.getAttribute('src')!==sprite)image.src=sprite;image.alt=gender===0?tr('Mélis','Nate'):tr('Écho','Rosa');}
+  setLeagueChip(unova,summary?.leagues?.unova===true,BB2_I18N.t("extras.unova_league"));
+  setLeagueChip(johto,summary?.leagues?.johto===true,BB2_I18N.t("extras.johto_league"));
+  if(sprite){if(image.getAttribute('src')!==sprite)image.src=sprite;image.alt=gender===0?BB2_I18N.t("extras.nate"):BB2_I18N.t("extras.rosa");}
   else image.removeAttribute('src');
   image.hidden=!sprite;unknown.hidden=!!sprite;
-  card.setAttribute('aria-label',tr('Ouvrir mon profil','Open my profile'));
+  card.setAttribute('aria-label',BB2_I18N.t("extras.open_my_profile"));
  }
 
  new MutationObserver(()=>card.setAttribute('aria-current',old.getAttribute('aria-selected')==='true'?'page':'false')).observe(old,{attributes:true,attributeFilter:['aria-selected']});
@@ -82,13 +82,13 @@ const shards={"CT100":["Papeloa","Humilau City","jaunes","yellow",10],"CT101":["
 function shardSources(){
  const select=document.getElementById('tm-method');
  if(!select)throw Error('TM method filter not found');
- const option=el('option','',tr('Tessons','Shards'));option.value='Tessons';select.append(option);
+ const option=el('option','',BB2_I18N.t("extras.shards"));option.value='Tessons';select.append(option);
  for(const [code,[cityFr,cityEn,colorFr,colorEn,cost]] of Object.entries(shards)){
   const body=document.querySelector('#tms [data-code="'+code+'"] .tm-info');
   if(!body)throw Error('Missing TM '+code);
   const line=el('div','tm-source bb2-shard-source');line.dataset.method='Tessons';
-  const tag=el('span','tm-method',tr('Tessons','Shards')), detail=el('span','tm-location');
-  detail.append(el('strong','',tr(cityFr,cityEn)),document.createTextNode(en?' — Move Tutor — '+cost+' '+colorEn+' shards.':' — Maître des capacités — '+cost+' tessons '+colorFr+'.'));
+  const tag=el('span','tm-method',BB2_I18N.t("extras.shards")), detail=el('span','tm-location');
+  detail.append(el('strong','',BB2_I18N.domain('locations',cityEn,cityFr)),document.createTextNode(BB2_I18N.t('extras.shardTutor',{cost,color:BB2_I18N.domain('colors',colorEn,colorFr)})));
   line.append(tag,detail);body.append(line);
  }
  select.dispatchEvent(new Event('change'));
@@ -107,14 +107,14 @@ function compactTrainers(){
  }
  const allKeys=new Set([...refs.values()].flatMap(s=>[...s]));
  if(cards.length!==771||allKeys.size!==758)throw Error('Unexpected trainer mapping '+cards.length+'/'+allKeys.size);
- const tools=el('div','bb2-tracker-tools'),toggle=btn(tr('Masquer les équipes','Hide teams'),'pf-btn bb2-tracker-toggle'),controls=el('div','bb2-tracker-filters');
+ const tools=el('div','bb2-tracker-tools'),toggle=btn(BB2_I18N.t("extras.hide_teams"),'pf-btn bb2-tracker-toggle'),controls=el('div','bb2-tracker-filters');
  toggle.setAttribute('aria-pressed','false');
  const select=el('select','bb2-tracker-select');
- select.setAttribute('aria-label',tr('Statut du combat','Battle status'));
- for(const [value,label] of [['all',tr('Tous','All')],['done',tr('Battus','Defeated')],['missing',tr('Non battus','Not defeated')],['auto',tr('Automatiques','Automatic')],['manual',tr('Cochés manuellement','Manually checked')]]){
+ select.setAttribute('aria-label',BB2_I18N.t("extras.battle_status"));
+ for(const [value,label] of [['all',BB2_I18N.t("extras.all")],['done',BB2_I18N.t("extras.defeated")],['missing',BB2_I18N.t("extras.not_defeated")],['auto',BB2_I18N.t("extras.automatic")],['manual',BB2_I18N.t("extras.manually_checked")]]){
   const option=el('option','',label);option.value=value;select.append(option);
  }
- const count=el('strong','bb2-tracker-count'),stale=el('span','bb2-tracker-stale',tr('Réimportez la sauvegarde','Reimport the save'));stale.hidden=true;controls.append(select,count,stale);tools.append(toggle,controls);search.append(tools);
+ const count=el('strong','bb2-tracker-count'),stale=el('span','bb2-tracker-stale',BB2_I18N.t("extras.reimport_the_save"));stale.hidden=true;controls.append(select,count,stale);tools.append(toggle,controls);search.append(tools);
  controls.hidden=true;
  const entries=[],groups=new Map();
  
@@ -128,9 +128,9 @@ function compactTrainers(){
   const keys=[...(refs.get(ref)||[])], key=keys.length===1?keys[0]:null;
   const who=card.querySelector(':scope > .who');if(!who)throw Error('Trainer header missing '+ref);
   const cell=el('label','bb2-tracker-cell'),hint=el('small','bb2-tracker-hint'),input=el('input');input.type='checkbox';
-  input.setAttribute('aria-label',tr('Dresseur battu','Trainer defeated'));
+  input.setAttribute('aria-label',BB2_I18N.t("extras.trainer_defeated"));
   if(key){cell.append(hint,input);input.addEventListener('change',()=>{api.setTrainerManual(key,input.checked);refresh();});}
-  else {hint.textContent='—';hint.title=tr('Combat ou variante hors du suivi actuel','Battle or variant outside current tracking');cell.append(hint);}
+  else {hint.textContent='—';hint.title=BB2_I18N.t("extras.battle_or_variant_outside_current_tracking");cell.append(hint);}
   who.append(cell);
   const entry={card,key,input,hint};entries.push(entry);
   groups.get(group).entries.push(entry);
@@ -143,9 +143,9 @@ function compactTrainers(){
    const status=e.key?api.getTrainerState(e.key):null;
    if(status){
     e.input.checked=status.done;e.input.disabled=status.automatic&&!status.manual;
-    const source=status.automatic?'Auto':status.manual?tr('Manuel','Manual'):'';
+    const source=status.automatic?'Auto':status.manual?BB2_I18N.t("extras.manual"):'';
     e.hint.textContent=source;
-    e.input.title=status.automatic?tr('Confirmé par la sauvegarde','Confirmed by the save'):'';
+    e.input.title=status.automatic?BB2_I18N.t("extras.confirmed_by_the_save"):'';
    }
    e.card.classList.toggle('bb2-tracker-done',!!status?.done);
    const visible=mode==='all'||(mode==='done'&&status?.done)||(mode==='missing'&&status&&!status.done)||(mode==='auto'&&status?.automatic)||(mode==='manual'&&status?.manual);
@@ -157,12 +157,12 @@ function compactTrainers(){
    g.badge.textContent=keys.length?complete+' / '+keys.length:'';
    group.classList.toggle('bb2-tracker-group-empty',compact&&!g.entries.some(e=>nativeVisible(e)&&!e.card.classList.contains('bb2-tracker-status-hidden')));
   }
-  const s=api.getTrainerStats();count.textContent=s.complete+' / '+s.total+tr(' dresseurs battus',' trainers defeated');
+  const s=api.getTrainerStats();count.textContent=s.complete+' / '+s.total+BB2_I18N.t("extras.trainers_defeated");
   stale.hidden=window.bb2Profile?.trainerDataStatus?.()!=='stale';
  }
  function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh();});}}
  function setCompact(value){
-  compact=!!value;root.classList.toggle('bb2-compact',compact);toggle.textContent=compact?tr('Afficher les équipes','Show teams'):tr('Masquer les équipes','Hide teams');
+  compact=!!value;root.classList.toggle('bb2-compact',compact);toggle.textContent=compact?BB2_I18N.t("extras.show_teams"):BB2_I18N.t("extras.hide_teams");
   toggle.setAttribute('aria-pressed',String(compact));controls.hidden=!compact;root.scrollLeft=0;refresh();window.dispatchEvent(new Event('resize'));
  }
  toggle.addEventListener('click',()=>setCompact(!compact));select.addEventListener('change',refresh);

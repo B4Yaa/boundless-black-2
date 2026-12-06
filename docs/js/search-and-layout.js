@@ -147,8 +147,8 @@ function trainers(p,tokens){
   if(!tokens.length&&!(p.id==='trainers'&&bossOnly())&&!(p.id==='key-items'&&p.itemCategory&&p.itemCategory!=='Tous')&&!(p.id==='legendaries'&&legendActive(p))){$$(p.main,'[data-doc-search-hidden]').forEach(x=>showMatch(x,true));p.meta.hidden=true;p.status.textContent='';}
   else{
    const r=apply[p.id](p,tokens);
-   let msg=BB2_LANG==='en'?(r.count?`${r.count} ${BB2_T(r.count===1?r.singular:r.plural)} found.`:'No results.'):(r.count?`${r.count} ${r.count===1?r.singular:r.plural} ${(r.feminine?'trouvée':'trouvé')+(r.count===1?'':'s')}.`:'Aucun résultat.');
-   if(r.outside)msg+=BB2_LANG==='en'?' Results are also available in another story phase.':` ${r.count?'Autres résultats':'Des résultats existent'} dans une autre étape de l’histoire.`;
+   let msg=r.count?BB2_I18N.t('search.found',{count:r.count,noun:BB2_T(r.count===1?r.singular:r.plural),agreement:(r.feminine?'trouvée':'trouvé')+(r.count===1?'':'s')}):BB2_I18N.t('search.none');
+   if(r.outside)msg+=BB2_I18N.t(r.count?'search.outsideMore':'search.outsideOnly');
    if(r.seasons?.length)msg+=BB2_T(" Des rencontres existent aussi à une autre saison.");
    p.status.textContent=msg;p.meta.hidden=false;
    if(p.all)p.all.hidden=!r.outside;

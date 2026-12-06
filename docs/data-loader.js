@@ -1,11 +1,10 @@
-/* V3 startup: hydrate the required catalogues, mount secondary sections on demand. */
+/* V4 startup: hydrate the required catalogues, mount secondary sections on demand. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const revision = 'refactor3';
+  const revision = 'refactor4';
   const status = document.getElementById('bb2-data-status');
-  const en = window.BB2_LANG === 'en';
-  const message = (fr, eng) => en ? eng : fr;
+  let en = false;
   // The manifest is always refreshed; immutable resource URLs use its hashes.
   // Concurrent requests for the same resource share one promise.
   const store = window.BB2Core.createDataStore(base);
@@ -26,11 +25,11 @@
     const box=document.createElement('div');box.className='bb2-lazy-status';
     box.setAttribute('role',error?'alert':'status');
     box.textContent=error
-      ? message('Impossible de charger cette rubrique.','Unable to load this section.')
-      : message('Chargement…','Loading…');
+      ? BB2_I18N.t("loading.unable_to_load_this_section")
+      : BB2_I18N.t("loading.loading");
     if(error){
       const retry=document.createElement('button');retry.type='button';
-      retry.textContent=message('Réessayer','Retry');
+      retry.textContent=BB2_I18N.t("loading.retry");
       retry.addEventListener('click',()=>reload?location.reload():ensure(id).catch(()=>{}));
       box.append(retry);
     }
@@ -45,7 +44,7 @@
       showState(id,false);
       const [html,patches]=await Promise.all([
         store.entry(manifest.sections[id],'text'),
-        en ? store.entry(manifest.englishSections[id]) : null
+        en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
@@ -93,14 +92,13 @@
   }
   async function boot() {
     if (location.protocol === 'file:') {
-      throw new Error(message(
-        'Ouvrez la documentation via HTTP : node tools/serve-local.mjs depuis le dépôt.',
-        'Open the documentation via HTTP: node tools/serve-local.mjs from the repository.'
-      ));
+      throw new Error(BB2_I18N.t("loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t"));
     }
-    status.textContent = message('Chargement de la documentation…', 'Loading documentation…');
+    status.textContent = BB2_I18N.t("loading.loading_documentation");
     manifest = await store.load('data/manifest.json', 'json', {fresh:true});
     if (manifest.schema !== 1 || manifest.revision !== revision) throw new Error('Incompatible data manifest');
+    await BB2_I18N.load(store,manifest.data.languages);
+    en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
     const [fragments, dex, zones, english] = await Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
@@ -118,7 +116,10 @@
     if (!dexNode || !Array.isArray(dex.mons) || !Array.isArray(zones)) throw new Error('Invalid catalogues');
     dexNode.textContent = JSON.stringify(dex);
     window.BB2_EXPLORE_ZONES = zones;
-    if (english) window.BB2_EN = english;
+    if (english) {
+      english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
+      window.BB2_EN = english;
+    }
     const template = document.getElementById('bb2-boot-scripts');
     const startup = Array.from(template.content.querySelectorAll('script'));
     template.remove();
@@ -135,10 +136,10 @@
     status.setAttribute('role','alert');
     status.replaceChildren();
     const body = document.createElement('div');
-    body.textContent = message('Impossible de charger la documentation. ', 'Unable to load the documentation. ') + error.message;
+    body.textContent = BB2_I18N.t("loading.unable_to_load_the_documentation") + error.message;
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = message('Réessayer', 'Retry');
+    button.textContent = BB2_I18N.t("loading.retry");
     button.style.cssText = 'display:block;margin:16px auto;padding:8px 16px;cursor:pointer';
     button.addEventListener('click', () => location.reload());
     body.append(button);
