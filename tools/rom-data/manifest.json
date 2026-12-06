@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "candidate-only",
+  "sourceHashes": {
+    "pokedex_and_moves.json": "656c541dc97af88bae6e9de28e7fbd64fd6f9bea3c5b669fa099b30de18da81e",
+    "trainers_unified.json": "971c1cd0041d868d9afbbb481eeca8c1dbdf72fd1d7c49e9ee8424079b845b1c",
+    "wild_and_grottos.json": "4c6c2cc1992946b649aee9edfbe7472629ab90ac5a4dc2194e807442991d4ecc",
+    "location_items.json": "5e5b7b5ed4054889f911df41fe50bc15c182847cba7c7123fcbd585a984804c4"
+  },
+  "docHashes": {
+    "docs/data/pokedex.json": "abea7b77be82ec8499b0bedfbf4ddd5df9b5e63a84f6537831388908ab65253a",
+    "docs/i18n/en-core.json": "de1de7c7d9aae26e563d69bc39ebbfa4c5e5390830a1f59e698dd4807df25c57",
+    "docs/data/explore-zones.json": "7c102c9900777bf203d8ce6dde1c0b44f71e7d68174379ef4cbd6e90d7166122"
+  },
+  "files": {
+    "species.json": {
+      "sha256": "0be9ec370d62b667adfa1dc09dfc87b5ab58121d52e634e9bd9fea0354afbe76",
+      "bytes": 1186303
+    },
+    "moves.json": {
+      "sha256": "d93f90fb95fc5a11a268c620b68763e7151eb5e988c8ff1db110249ae1870410",
+      "bytes": 51126
+    },
+    "abilities.json": {
+      "sha256": "3a4e4eae378100b7af0ce1fbffe331034348a4feeee508f9c703f5cf982bd0eb",
+      "bytes": 4437
+    },
+    "pokedex-mapping.json": {
+      "sha256": "8b2170a419fbb19ad610701cba090b3ebea311db780b39396b643e4d2713743d",
+      "bytes": 217585
+    },
+    "move-mapping.json": {
+      "sha256": "7b14d594dded9438a75e22ce53a3f0c14ba084dd03dd46159d81c45eeb4b6053",
+      "bytes": 27586
+    },
+    "ability-mapping.json": {
+      "sha256": "6213ba0e6c87b66493800ea0fd43f2902c3b77469381760e0cb507259aa82b13",
+      "bytes": 10652
+    },
+    "trainers.json": {
+      "sha256": "ebaf32020b2758c7d6a5528b7e7710d290057a73915114eaf69b08a777e53a36",
+      "bytes": 1794888
+    },
+    "wild.json": {
+      "sha256": "fafae96cda28fc24f4b0ddc697a8d7e9c3377202ccc45a4912eb6bbd1db92b0c",
+      "bytes": 604968
+    },
+    "grottos.json": {
+      "sha256": "4dff535fbfb8a2ba3e4db37443f9de58aa2f0f00da05707a4e946babf33d61bb",
+      "bytes": 38682
+    },
+    "zone-headers.json": {
+      "sha256": "70c0fac68479904d628bda35921599c67bda75c39d48889041d401239179c596",
+      "bytes": 181360
+    },
+    "tutors-and-tms.json": {
+      "sha256": "2889ed3f2ac5ccc44c668d9eb32e51dc7eea74f1b964914131d8aa80b6ed2372",
+      "bytes": 14711
+    },
+    "items-catalog.json": {
+      "sha256": "283f469631a6036f103038af78c7db9184b3cc2433f94a6c850f1266a72132bd",
+      "bytes": 206363
+    },
+    "labels.json": {
+      "sha256": "6d7d0ed8c4ab460dbffcb0e7684f6706982f4393b19ea5d3d62fc662b600af62",
+      "bytes": 281112
+    },
+    "tracking-reference.json": {
+      "sha256": "01cf31bd889d22b9cdb4ee1e7d7ae35df6173ddec239c46a39e29761e9aa6a42",
+      "bytes": 60504
+    },
+    "report.json": {
+      "sha256": "6e239142c2159714d0ff92d3a547b2da19bb28d430bb124061af91723fedf8de",
+      "bytes": 11259
+    }
+  }
+}
