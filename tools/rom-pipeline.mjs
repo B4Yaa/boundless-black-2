@@ -47,6 +47,18 @@ function safeOut(out,repo,src) {
 export function build(inputDir,repo,outDir) {
   const input=path.resolve(inputDir), output=safeOut(outDir,repo,input);
   const sourceHashes=Object.fromEntries(inputs.map(f=>[f,sha(fs.readFileSync(path.join(input,f)))]));
+  const sourceManifestPath=path.join(input,'manifest.json');
+  let sourceManifest=null;
+  if(fs.existsSync(sourceManifestPath)){
+    const m=read(sourceManifestPath);
+    assert.equal(m.schema,2,'Unsupported extractor manifest');
+    assert.equal(m.status,'candidate-only');
+    assert(/^[a-f0-9]{64}$/.test(m.rom?.sha256??''),'Invalid source ROM fingerprint');
+    const required=[...inputs,'facilities.json','trainers_raw.json','rom_inventory.json','extraction_report.json','trainers_unified.js'];
+    assert.deepEqual(Object.keys(m.files).sort(),required.sort(),'Incomplete extractor manifest');
+    for(const f of required){const b=fs.readFileSync(path.join(input,f));assert.equal(b.length,m.files[f].bytes,`Source size mismatch: ${f}`);assert.equal(sha(b),m.files[f].sha256,`Source hash mismatch: ${f}`);}
+    sourceManifest=m;
+  }
   const [dex,trainers,wild,item]=inputs.map(f=>read(path.join(input,f)));
   const species=arr(dex,'species'), moves=arr(dex,'moves'), abilities=arr(dex,'abilities');
   const sm=index(species,'id','species'), mm=index(moves,'id','moves'), am=index(abilities,'id','abilities');
@@ -117,7 +129,14 @@ export function build(inputDir,repo,outDir) {
   });
   const moveByName=new Map();
   for(const m of moves){const k=nameKey(m.name);if(!k)continue;const a=moveByName.get(k)??[];a.push(m.id);moveByName.set(k,a);}
+  const native=!!sourceManifest;
+  const formAlias=(id,form)=>{
+    if(!native||!Number.isInteger(form)||form<=0)return null;
+    const base=sm.get(id),key=`${id}-0`;
+    return base&&base.formStatsIdx===0&&form<base.formCount&&verified.has(key)?key:null;
+  };
   const trainerLabels={}, trainerCandidates=[];
+  let trainerFormAliases=0,wildFormAliases=0,nativeMoveCount=0,nativeExplicitCount=0,nativeDerivedCount=0,nativeItemCount=0;
   let memberCount=0,memberMapped=0,memberMissingMoves=0,memberZeroStats=0,memberMissingAbilities=0,trainerMissingLocations=0,itemIdCount=0;
   let explicitMoves=0,matchedMoves=0;
   for(const t of trainers){
@@ -126,13 +145,32 @@ export function build(inputDir,repo,outDir) {
     const partyOut=party.map((m,slot)=>{
       memberCount++;
       assert(Number.isSafeInteger(m.speciesId)&&Number.isSafeInteger(m.form),`Bad trainer species/form: ${t.id}:${slot}`);
-      const key=`${m.speciesId}-${m.form}`, r=verified.get(key);
+      const key=`${m.speciesId}-${m.form}`, alias=verified.has(key)?null:formAlias(m.speciesId,m.form);
+      const displayKey=alias??key,r=verified.get(displayKey);
       if(r)memberMapped++; else issue('trainerUnmappedSpecies',{trainerId:t.id,slot,key});
+      if(alias){trainerFormAliases++;issue('trainerSharedPersonalForm',{trainerId:t.id,slot,rawKey:key,displayCandidate:alias});}
       if(!nonzero(m.base))memberZeroStats++;
       if(!m.abil)memberMissingAbilities++;
       const rawMoves=arr(m,'moves');
       if(!rawMoves.length)memberMissingMoves++;
-      const moveIds=rawMoves.map(name=>{
+      const fromIds=Array.isArray(m.moveIds);
+      if(native)assert(fromIds,`Missing native moveIds: ${t.id}:${slot}`);
+      if(fromIds){
+        assert(m.moveIds.every(id=>Number.isSafeInteger(id)&&id>0&&mm.has(id)),`Unknown native move ID: ${t.id}:${slot}`);
+        assert.equal(m.moveIds.length,rawMoves.length,`Native move count differs: ${t.id}:${slot}`);
+        if(m.movesSource==='explicit-rom-slots'){
+          assert(Array.isArray(m.moveSlots)&&m.moveSlots.length===4&&m.moveSlots.every(id=>Number.isSafeInteger(id)&&id>=0),`Invalid raw move slots: ${t.id}:${slot}`);
+          assert.deepEqual(m.moveSlots.filter(Boolean),m.moveIds,`Explicit move slots differ from IDs: ${t.id}:${slot}`);
+          nativeExplicitCount+=m.moveIds.length;
+        }else if(m.movesSource==='level-up-derived')nativeDerivedCount+=m.moveIds.length;
+        nativeMoveCount+=m.moveIds.length;
+      }
+      const moveIds=rawMoves.map((name,i)=>{
+        if(fromIds){
+          const id=m.moveIds[i];explicitMoves++;matchedMoves++;
+          if(nameKey(mm.get(id).name)!==nameKey(name))issue('nativeMoveLabelDifference',{trainerId:t.id,slot,id,label:name,canonical:mm.get(id).name});
+          return id;
+        }
         explicitMoves++;
         const ids=moveByName.get(nameKey(name))??[];
         const numeric=num(name,'Move');
@@ -141,11 +179,21 @@ export function build(inputDir,repo,outDir) {
         else matchedMoves++;
         return id;
       });
-      const itemId=num(m.item,'Item');if(itemId!==null)itemIdCount++;
+      let itemId=num(m.item,'Item');
+      if(Object.hasOwn(m,'itemId')){
+        assert(Number.isSafeInteger(m.itemId)&&m.itemId>=0,`Invalid native item ID: ${t.id}:${slot}`);
+        itemId=m.itemId;
+        if(itemId>0){
+          nativeItemCount++;
+          if(!item.romItemNames?.[itemId])issue('unknownNativeHeldItem',{trainerId:t.id,slot,itemId});
+        }
+      }else if(native)throw Error(`Missing native item ID: ${t.id}:${slot}`);
+      if(itemId!==null&&(!native||itemId!==0))itemIdCount++;
       // Keep raw exported values and proposed enrichment separate. Slot 0
       // does not establish a deterministic ability; never guess moves or items.
-      const candidate=r?{pokedexKey:key,personalId:r.id,baseStats:r.baseStats,types:r.types,
-        rawPossibleAbilityIds:[...new Set(r.abilities.filter(Boolean))],abilitySetMatchesGuide:eq(sortedIds(r.abilities),sortedIds([...frByKey.get(key).a,frByKey.get(key).h]))}:null;
+      const candidate=r?{pokedexKey:displayKey,personalId:r.id,baseStats:r.baseStats,types:r.types,
+        rawPossibleAbilityIds:[...new Set(r.abilities.filter(Boolean))],abilitySetMatchesGuide:eq(sortedIds(r.abilities),sortedIds([...frByKey.get(displayKey).a,frByKey.get(displayKey).h])),
+        ...(alias?{rawFormKey:key,mappingStatus:'shared-personal-display-candidate'}:{})}:null;
       return {...without(m,'name','item','abil','moves'),rawName:m.name,rawItem:m.item,rawAbility:m.abil,
         rawMoves,moveIds,itemId,personalCandidate:candidate};
     });
@@ -158,7 +206,11 @@ export function build(inputDir,repo,outDir) {
       assert(Array.isArray(slots),`Invalid encounter slots ${row.id}/${method}`);
       for(const m of slots){
         if(!sm.has(m.species)){missingWildSpecies++;issue('wildMissingSpecies',{wildId:row.id,method,species:m.species});}
-        if(!verified.has(`${m.species}-${m.form}`)){unmappedWildForms++;issue('wildUnmappedForm',{wildId:row.id,season:season.season,method,species:m.species,form:m.form});}
+        if(!verified.has(`${m.species}-${m.form}`)){
+          const alias=formAlias(m.species,m.form);
+          if(alias){wildFormAliases++;issue('wildSharedPersonalForm',{wildId:row.id,season:season.season,method,species:m.species,form:m.form,displayCandidate:alias});}
+          else {unmappedWildForms++;issue('wildUnmappedForm',{wildId:row.id,season:season.season,method,species:m.species,form:m.form});}
+        }
       }
     }
   }
@@ -194,6 +246,8 @@ export function build(inputDir,repo,outDir) {
     'labels.json':labels,'tracking-reference.json':tracking,
     'report.json':{
       schema:SCHEMA,status:'candidate-only',sourceHashes,docHashes,
+      ...(native?{sourceRom:sourceManifest.rom,sourceManifestFiles:sourceManifest.files,sourceExtractorVersion:sourceManifest.extractorVersion??null,sourceGeneration:sourceManifest.generation??null,
+        nativeIds:{moves:nativeMoveCount,explicitSlots:nativeExplicitCount,derivedMoves:nativeDerivedCount,heldItems:nativeItemCount,trainerSharedPersonalForms:trainerFormAliases,wildSharedPersonalForms:wildFormAliases}}:{}),
       counts:{personalRecords:species.length,rawNamedSpecies:species.filter(x=>x.name).length,
         rawZeroStats:species.filter(x=>!nonzero(x.baseStats)).length,moves:moves.length,abilities:abilities.length,
         documentedPokemon:mappings.length,matchedPokemon:verified.size,additionalPokemonFieldMatches:extraMatches,
@@ -216,7 +270,7 @@ export function build(inputDir,repo,outDir) {
         'Item catalog includes historical guide/terrain data; not a full ROM extraction.',
         'Wild/grotto tables are not mapped to documentation zones by names alone.',
         'Tracking key counts include optional entries and only keys in explore-zones.json; they are not the profile completion totals.',
-        'Input hashes identify export files, not the ROM itself.'
+        native?'ROM identity is provided by the verified extractor manifest. Raw levels and explicit slots are preserved; shared-personal aliases are display candidates, not form substitutions.':'Input hashes identify export files, not the ROM itself.'
       ]}
   };
   fs.mkdirSync(path.dirname(output),{recursive:true});
