@@ -1,0 +1,104 @@
+
+<style>
+#natures[hidden]{display:none!important}
+#natures:not([hidden]){
+ display:block;overflow:visible;scroll-snap-type:none
+}
+#natures .nat-wrap{max-width:1100px;margin:12px auto}
+#natures h1{font-size:26px;margin:0 0 8px}
+#natures p{color:var(--muted);line-height:1.6}
+#natures .nat-summary{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;margin:22px 0
+}
+#natures .nat-card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:18px
+}
+#natures .nat-summary .nat-card{text-align:center}
+#natures .nat-summary strong{
+ display:block;font-size:26px;margin-bottom:4px
+}
+#natures .nat-up{color:#a8e6bf}
+#natures .nat-down{color:#f5bdb3}
+#natures .nat-muted{color:var(--muted);font-size:13px}
+#natures .nat-scroll{overflow-x:auto;border-radius:10px}
+#natures table{
+ width:100%;min-width:630px;border-collapse:separate;
+ border-spacing:2px;table-layout:fixed
+}
+#natures th,#natures td{
+ padding:16px 6px;text-align:center;border-radius:6px
+}
+#natures th{background:var(--head);font-size:13px}
+#natures td{background:var(--soft)}
+#natures td.neutral{background:var(--pic);color:var(--muted);font-style:italic}
+#natures td button{
+ border:0;background:transparent;color:inherit;
+ font:inherit;cursor:pointer;width:100%;padding:5px 0
+}
+#natures td:hover{outline:1px solid var(--accent)}
+#natures td.selected{background:var(--fill);color:white}
+#natures td button:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px
+}
+#natures .nat-details{margin-top:16px}
+#natures .nat-details strong{font-size:20px}
+#natures .nat-effects{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+#natures .nat-note{margin-top:16px}
+@media(max-width:600px){
+ #natures .nat-card{padding:12px}
+ #natures .nat-summary{gap:6px}
+ #natures .nat-summary strong{font-size:20px}
+ #natures .nat-summary .nat-muted{font-size:11px}
+}
+</style>
+<div class="nat-wrap">
+<h1>Natures</h1>
+<p data-bb2-i18n="73665">La nature d'un Pokémon influence ses statistiques.
+Elle augmente généralement une statistique de 10 %
+et en diminue une autre de 10 %.</p>
+
+<div class="nat-summary">
+ <div class="nat-card">
+  <strong class="nat-up">+10 %</strong>
+  <span class="nat-muted" data-bb2-i18n="73666">Stat. favorisée</span>
+ </div>
+ <div class="nat-card">
+  <strong class="nat-down">−10 %</strong>
+  <span class="nat-muted" data-bb2-i18n="73667">Stat. réduite</span>
+ </div>
+ <div class="nat-card">
+  <strong>5</strong>
+  <span class="nat-muted" data-bb2-i18n="73668">Natures neutres</span>
+ </div>
+</div>
+
+<div class="nat-card">
+<h2 data-bb2-i18n="73669">Tableau des 25 natures</h2>
+<p class="nat-muted">Lignes : statistique augmentée.
+Colonnes : statistique diminuée.
+Sélectionnez une nature pour afficher ses effets.</p>
+<div class="nat-scroll" tabindex="0" role="region" aria-label="Tableau des natures">
+<table aria-label="Effets des 25 natures">
+<thead id="nat-head"></thead>
+<tbody id="nat-body"></tbody>
+</table>
+</div>
+</div>
+
+<div class="nat-card nat-details" aria-live="polite">
+ <span class="nat-muted" data-bb2-i18n="73670">Nature sélectionnée</span>
+ <div><strong id="nat-name" data-bb2-i18n="73671">Rigide</strong></div>
+ <div class="nat-effects" id="nat-effects"></div>
+</div>
+
+<div class="nat-card nat-note">
+ <strong data-bb2-i18n="73672">À savoir</strong>
+ <p data-bb2-i18n="73673">Les PV ne sont jamais influencés par la nature.
+ Hardi, Docile, Pudique, Bizarre et Sérieux sont
+ les cinq natures neutres : elles ne modifient
+ aucune statistique.</p>
+</div>
+</div>
+
