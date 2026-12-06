@@ -7,7 +7,7 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n')).digest('hex');
 const m=read('docs/data/manifest.json'),c=read('docs/data/wild-game.json'),a=read('tools/wild-audit-v54.json'),raw=read('tools/wild-rom-v54.json'),g=read('docs/data/dex-game.json'),zones=read('docs/data/explore-zones.json'),details=read('tools/rom-dex-details-v52.json');
-assert.equal(m.revision,'refactor54');assert.equal(c.schema,1);
+assert(['refactor54','refactor55'].includes(m.revision));assert.equal(c.schema,1);
 assert.deepEqual(a.source,c.source);assert.deepEqual(raw.source,c.source);
 assert.equal(c.source.rom.sha256,g.source.rom.sha256);
 assert.equal(m.data.wildGame.sha256,hash('docs/data/wild-game.json'));

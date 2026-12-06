@@ -26,9 +26,13 @@
   const f=family(m.k);
   h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}</span></li>`).join('')+'</ul>':BB2_T('<p class="dsame">N’évolue pas.</p>'))+'</section>';
   if(m.same){h+=`<section class="wide"><h4>${BB2_T("Capacités")}</h4><p class="dsame">${BB2_T("Identique à ")}${link(m.same,m.k)}.</p></section>`;return h}
-  if(m.lv&&m.lv.length)h+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;
-  if(m.tm&&m.tm.length)h+=`<section class="wide"><h4>${BB2_T("CT et CS")}</h4>${moves(m.tm,BB2_T("CT/CS"),x=>x)}</section>`;
-  if(m.egg&&m.egg.length)h+=`<section class="wide"><h4>${BB2_T("Capacités Œuf")}</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
+  let left="",right="";
+  if(m.lv&&m.lv.length)left+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;
+  if(m.tm&&m.tm.length)right+=`<section class="wide"><h4>${BB2_T("CT et CS")}</h4>${moves(m.tm,BB2_T("CT/CS"),x=>x)}</section>`;
+  const tutor=window.BB2ItemCatalogue?.tutorsFor(m.k)||[];
+  if(tutor.length)left+=`<section class="wide"><h4>${e(BB2_I18N.t('tutors.title'))}</h4>${moves(tutor,e(BB2_I18N.t('tutors.cost')),x=>e(x))}</section>`;
+  if(m.egg&&m.egg.length)right+=`<section class="wide"><h4>${BB2_T("Capacités Œuf")}</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
+  if(left||right)h+=`<div class="dex-move-columns${left&&right?'':' dex-move-single'}">${[left,right].filter(Boolean).map(column=>`<div class="dex-move-column">${column}</div>`).join('')}</div>`;
   return h}
  function close(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
  function open(k,scroll){if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {build} from './build-items-v55.mjs';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
+const {catalogue,audit}=build();
+assert.deepEqual(JSON.parse(JSON.stringify(catalogue)),read('docs/data/items-game.json'));
+assert.deepEqual(audit,read('tools/items-audit-v55.json'));
+assert.deepEqual(audit.counts,{machines:126,items:439,itemsMapped:420,tutorCount:60,compatibilityCount:12181,compatibleEntries:1172,collaboratorChecks:1164,extraTmEntries:494,extraTmCount:5049,tmCorroborated:5049});
+assert.equal(audit.unmatchedItems.length,19);
+assert.equal(new Set(catalogue.machines.map(m=>m.itemId)).size,126);
+assert.equal(catalogue.groups.length,4);
+assert.equal(new Set(catalogue.groups.flatMap(g=>g.moves.map(m=>m.moveId))).size,60);
+console.log('OK: V5.5 126 machines, 420/439 exact item IDs, 60 shard tutors, 12,181 compatibility entries, 1,164 collaborator checks, 5,049 extra TM flags deferred.');
