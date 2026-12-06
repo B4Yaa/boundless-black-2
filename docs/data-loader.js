@@ -1,8 +1,8 @@
-/* V2 startup: hydrate the existing DOM, then run ordered classic scripts. */
+/* V3 startup: hydrate the required catalogues, mount secondary sections on demand. */
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const revision = 'refactor1';
+  const revision = 'refactor3';
   const status = document.getElementById('bb2-data-status');
   const en = window.BB2_LANG === 'en';
   const message = (fr, eng) => en ? eng : fr;
@@ -10,6 +10,66 @@
   // Concurrent requests for the same resource share one promise.
   const store = window.BB2Core.createDataStore(base);
   window.BB2_DATA = store;
+  const lazy = new Set(['trainers','venues','key-items','level-caps','natures']);
+  const loaded = new Set(), pending = new Map(), hooks = new Map(), mountErrors=new Map();
+  let manifest, resolveBoot, rejectBoot;
+  const booted = new Promise((resolve,reject)=>{resolveBoot=resolve;rejectBoot=reject;});
+  // No unhandled rejection when startup fails before a lazy section is requested.
+  booted.catch(()=>{});
+  function onMount(id,fn) {
+    if (!hooks.has(id)) hooks.set(id,[]);
+    hooks.get(id).push(fn);
+  }
+  function showState(id,error,reload=false) {
+    const target=document.getElementById(id);
+    target.setAttribute('aria-busy',String(!error));
+    const box=document.createElement('div');box.className='bb2-lazy-status';
+    box.setAttribute('role',error?'alert':'status');
+    box.textContent=error
+      ? message('Impossible de charger cette rubrique.','Unable to load this section.')
+      : message('Chargement…','Loading…');
+    if(error){
+      const retry=document.createElement('button');retry.type='button';
+      retry.textContent=message('Réessayer','Retry');
+      retry.addEventListener('click',()=>reload?location.reload():ensure(id).catch(()=>{}));
+      box.append(retry);
+    }
+    target.replaceChildren(box);
+  }
+  function ensure(id) {
+    if(!lazy.has(id)||loaded.has(id))return Promise.resolve();
+    if(mountErrors.has(id))return Promise.reject(mountErrors.get(id));
+    if(pending.has(id))return pending.get(id);
+    let mounting=false;
+    const task=booted.then(async()=>{
+      showState(id,false);
+      const [html,patches]=await Promise.all([
+        store.entry(manifest.sections[id],'text'),
+        en ? store.entry(manifest.englishSections[id]) : null
+      ]);
+      const target=document.getElementById(id);
+      mounting=true;
+      if(patches)Object.assign(window.BB2_EN.patches,patches);
+      target.innerHTML=html;
+      window.BB2_translateScope(target);
+      for(const fn of hooks.get(id)||[]) await fn(target);
+      loaded.add(id);
+      target.removeAttribute('aria-busy');
+      target.dataset.bb2Loaded='true';
+      // Restore saved horizontal scroll after content is present.
+      try{const x=+localStorage.getItem('scroll:'+id);if(x&&!target.hidden)target.scrollLeft=x;}catch{}
+      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new CustomEvent('bb2:section-ready',{detail:{id}}));
+    }).catch(error=>{
+      console.error('[BB2 section '+id+']',error);
+      if(mounting)mountErrors.set(id,error);
+      showState(id,true,mounting);
+      throw error;
+    }).finally(()=>pending.delete(id));
+    pending.set(id,task);
+    return task;
+  }
+  window.BB2Lazy=Object.freeze({ensure,onMount,isLoaded:id=>!lazy.has(id)||loaded.has(id),isLazy:id=>lazy.has(id)});
   function domReady() {
     return document.readyState === 'loading'
       ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}))
@@ -39,14 +99,14 @@
       ));
     }
     status.textContent = message('Chargement de la documentation…', 'Loading documentation…');
-    const manifest = await store.load('data/manifest.json', 'json', {fresh:true});
+    manifest = await store.load('data/manifest.json', 'json', {fresh:true});
     if (manifest.schema !== 1 || manifest.revision !== revision) throw new Error('Incompatible data manifest');
-    const sections = Object.entries(manifest.sections);
+    const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
     const [fragments, dex, zones, english] = await Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
       store.entry(manifest.data.pokedex),
       store.entry(manifest.data.exploreZones),
-      en ? store.entry(manifest.data.english) : Promise.resolve(null)
+      en ? store.entry(manifest.data.englishCore) : Promise.resolve(null)
     ]);
     await domReady();
     for (const [id, html] of fragments) {
@@ -63,12 +123,14 @@
     const startup = Array.from(template.content.querySelectorAll('script'));
     template.remove();
     for (const script of startup) await execute(script);
+    resolveBoot();
     window.dispatchEvent(new Event('bb2:ready'));
     document.documentElement.dataset.bb2Ready = 'true';
     status.remove();
     return true;
   }
   window.BB2_DATA_READY = boot().catch(error => {
+    rejectBoot(error);
     console.error('[BB2 data loader]', error);
     status.setAttribute('role','alert');
     status.replaceChildren();

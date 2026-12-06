@@ -1,5 +1,5 @@
 BB2_applyLanguage();
-(function(){
+window.BB2Lazy.onMount("trainers",function(){
  const heading=document.getElementById('bb2-treehollow-heading');
  if(!heading)return;
  if(BB2_LANG==='en')heading.textContent='White Treehollow';
@@ -10,4 +10,4 @@ BB2_applyLanguage();
   area.textContent=(BB2_LANG==='en'?'Area ':'Zone ')+(i+1);
   who.append(area);
  });
-})();
+});

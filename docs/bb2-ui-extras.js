@@ -176,6 +176,14 @@ function compactTrainers(){
  }};
  window.addEventListener('bb2-zone-progress',refresh);window.addEventListener('bb2-profile-progress',refresh);refresh();
 }
-function init(){for(const fn of [miniProfile,compactTrainers]){try{fn();}catch(e){console.error('BB2 UI:',fn.name,e);}}}
+function init(){
+ try{miniProfile();}catch(e){console.error('BB2 UI: miniProfile',e);}
+ window.bb2CompactTrainers={open:async()=>{
+  document.querySelector('[data-tab="trainers"]')?.click();
+  try{await window.BB2Lazy.ensure('trainers');if(!document.getElementById('trainers').hidden)window.bb2CompactTrainers.open();}
+  catch(e){console.error('BB2 trainer tracker',e);}
+ }};
+ window.BB2Lazy.onMount('trainers',compactTrainers);
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

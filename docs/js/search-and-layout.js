@@ -31,8 +31,8 @@
   }
   return {node,name,groups};
  });
- panels.trainers.places=$$(panels.trainers.main,'.place').map(node=>({node,name:norm(text(node,'h2')),cards:$$(node,'.trainer').map(el=>({el,name:norm(text(el,'.tclass')+' '+text(el,'.tname'))}))}));
- panels['key-items'].sections=$$(panels['key-items'].main,'.keyitems').map(node=>({node,groups:$$(node,'.kigrid').map(grid=>({grid,head:grid.previousElementSibling?.classList.contains('kigroup')?grid.previousElementSibling:null,rows:Array.from(grid.children).map(el=>({el,name:norm(text(el,'.kiwhere b')),items:$$(el,'.kiset li').map(li=>({li,name:norm(li.textContent)}))}))}))}));
+ panels.trainers.places=[];
+ panels['key-items'].sections=[];
  panels.legendaries.cards=$$(panels.legendaries.main,'.legend').map(el=>({el,name:norm(text(el,'.lname')+' '+($$(el,'.lfacts dd')[0]?.textContent||''))}));
  function wild(p,tokens){
   let count=0,outside=0;const seasons=new Set();
@@ -131,6 +131,7 @@ function trainers(p,tokens){
  const apply={wild,trainers,'key-items':items,legendaries:legends};
  const seasonNames=[BB2_T("printemps"),BB2_T("été"),BB2_T("automne"),BB2_T("hiver")];
  function filter(p,resetScroll=false){
+  if(window.BB2Lazy.isLazy(p.id)&&!window.BB2Lazy.isLoaded(p.id)&&!p.indexReady)return;
   if(p.id==='key-items'&&p.input.dataset.evoItemExact
       &&p.input.value!==p.input.dataset.evoItemQuery){
     delete p.input.dataset.evoItemExact;
@@ -187,16 +188,28 @@ function trainers(p,tokens){
  };
  $(lp.bar,'#legend-reset').addEventListener('click',window.bb2ResetLegendFilters);
  const itemPanel=panels['key-items'];
- const itemFilters=$$(itemPanel.main,'[data-item-filter]');
+ let itemFilters=[];
  function itemCategory(value){
   itemPanel.itemCategory=value;
   for(const btn of itemFilters)btn.setAttribute('aria-pressed',String(btn.dataset.itemFilter===value));
  }
- for(const btn of itemFilters)btn.addEventListener('click',()=>{
-  itemCategory(btn.dataset.itemFilter);
-  delete itemPanel.input.dataset.evoItemExact;
-  delete itemPanel.input.dataset.evoItemQuery;
-  filter(itemPanel,true);
+ window.BB2Lazy.onMount('trainers',()=>{
+ panels.trainers.places=$$(panels.trainers.main,'.place').map(node=>({node,name:norm(text(node,'h2')),cards:$$(node,'.trainer').map(el=>({el,name:norm(text(el,'.tclass')+' '+text(el,'.tname'))}))}));
+  panels.trainers.indexReady=true;
+  filter(panels.trainers);
+ });
+ window.BB2Lazy.onMount('key-items',()=>{
+ panels['key-items'].sections=$$(panels['key-items'].main,'.keyitems').map(node=>({node,groups:$$(node,'.kigrid').map(grid=>({grid,head:grid.previousElementSibling?.classList.contains('kigroup')?grid.previousElementSibling:null,rows:Array.from(grid.children).map(el=>({el,name:norm(text(el,'.kiwhere b')),items:$$(el,'.kiset li').map(li=>({li,name:norm(li.textContent)}))}))}))}));
+  itemFilters=$$(itemPanel.main,'[data-item-filter]');
+  itemCategory(itemPanel.itemCategory||'Tous');
+  for(const btn of itemFilters)btn.addEventListener('click',()=>{
+   itemCategory(btn.dataset.itemFilter);
+   delete itemPanel.input.dataset.evoItemExact;
+   delete itemPanel.input.dataset.evoItemQuery;
+   filter(itemPanel,true);
+  });
+  itemPanel.indexReady=true;
+  filter(itemPanel);
  });
  window.bb2OpenEvolutionItem=function(name){
   const p=panels['key-items'];
@@ -205,7 +218,7 @@ function trainers(p,tokens){
   p.input.value=name;
   p.input.dataset.evoItemQuery=name;
   p.input.dataset.evoItemExact=norm(name);
-  filter(p,true);
+  if(p.indexReady)filter(p,true);
   scrollTo(0,0);
  };
  const bossButton=document.getElementById('boss-only');
@@ -239,11 +252,14 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
 // Noms de Pokémon (routes, Dresseurs, légendaires, Ultra-Exploration) : lien vers leur fiche.
 {const by=new Map(JSON.parse(document.getElementById('dexdata').textContent).mons.map(m=>[m.n,m.k]));
  const find=n=>{const w=n.split(' ');while(w.length){const k=by.get(w.join(' '));if(k)return k;w.pop()}};   // « Vivaldaim Forme Été », « … chromatique » : fiche de l'espèce
- for(const el of document.querySelectorAll('#wild .name,.pname,.lname,.wrmons li>span:last-child')){
+ function linkify(root){for(const el of root.querySelectorAll('#wild .name,.pname,.lname,.wrmons li>span:last-child')){
   const t=el.firstChild;if(!t||t.nodeType!==3)continue;
   const n=t.textContent.trim(),k=n&&find(n);if(!k)continue;
   const a=document.createElement('a');a.className='dexlink';a.href='#dex/'+k;a.textContent=n;
   t.textContent=t.textContent.slice(t.textContent.indexOf(n)+n.length);el.insertBefore(a,t)}}
+ linkify(document);
+ for(const id of ['trainers','venues','key-items','level-caps','natures'])window.BB2Lazy.onMount(id,linkify);
+}
 // Mobile : menu déroulant des onglets, groupé comme la barre.
 {const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label','Rubrique du guide');
  for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;

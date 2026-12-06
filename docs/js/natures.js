@@ -1,5 +1,5 @@
 
-(function(){
+window.BB2Lazy.onMount("natures",function(){
  const stats=[BB2_T("Attaque"),BB2_T("Défense"),BB2_T("Att. Spé."),BB2_T("Déf. Spé."),BB2_T("Vitesse")];
  const full=[BB2_T("Attaque"),BB2_T("Défense"),BB2_T("Attaque Spéciale"),BB2_T("Défense Spéciale"),BB2_T("Vitesse")];
  const names=[
@@ -48,4 +48,4 @@
      '<span class="nat-down">↓ '+full[j]+' −10 %</span>';
  }
  select(0,2,body.rows[0].cells[3]);
-})();
+});

@@ -33,15 +33,14 @@
   } catch {}
   next.searchParams.set('lang',value);location.href=next.href;
  }
- window.BB2_applyLanguage=function(){
+ window.BB2_translateScope=function(scope){
   let en=window.BB2_LANG==='en'&&window.BB2_EN;
   if(window.BB2_LANG==='en'&&!en){
    console.warn('BB2: English language data could not be loaded.');
    window.BB2_LANG='fr';
   }
-  document.documentElement.lang=window.BB2_LANG;
   if(en){
-   for(const node of document.querySelectorAll('[data-bb2-i18n]')){
+   for(const node of scope.querySelectorAll('[data-bb2-i18n]')){
     const fields=en.patches[Number(node.dataset.bb2I18n)];
     if(!fields)continue;
     for(const [field,value] of Object.entries(fields)){
@@ -54,6 +53,13 @@
      }else node.setAttribute(field,value);
     }
    }
+  }
+ };
+ window.BB2_applyLanguage=function(){
+  window.BB2_translateScope(document);
+  document.documentElement.lang=window.BB2_LANG;
+  const en=window.BB2_LANG==='en'&&window.BB2_EN;
+  if(en){
    const dex=document.getElementById('dexdata');
    if(dex&&en.dex)dex.textContent=JSON.stringify(en.dex);
   }

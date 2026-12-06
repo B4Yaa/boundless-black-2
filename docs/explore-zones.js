@@ -8,7 +8,8 @@ const wild=document.getElementById('wild');
 if(!wild||!data)return;
 const routes=[...wild.querySelectorAll(':scope > .route')];
 if(routes.length!==data.length)return;
-const trainers=[...document.querySelectorAll('#trainers .trainer')];
+let trainers=[];
+window.BB2Lazy.onMount('trainers',root=>{trainers=[...root.querySelectorAll('.trainer')];});
 const tms=[...document.querySelectorAll('#tms .tm-row')];
 const legends=[...document.querySelectorAll('#legendaries .legend')];
 const STORAGE='bb2-fr-explore-v1';
@@ -293,8 +294,17 @@ function refresh(){
  summary.number.textContent=n+' / '+keys.length+BB2_T(" objectifs terminés")+(keys.length&&n===keys.length?BB2_T(" · Zone complétée !"):'');
  refreshLaunchers();
 }
-function open(i,button){
- if(active!==null)return;
+let openingZone=false;
+async function open(i,button){
+ if(active!==null||openingZone)return false;
+ if(data[i].trainers.length&&!window.BB2Lazy.isLoaded('trainers')){
+  openingZone=true;button.disabled=true;
+  try{await window.BB2Lazy.ensure('trainers');}
+  catch{alert(BB2_LANG==='en'?'Unable to load trainers. Please try again.':'Impossible de charger les dresseurs. Réessayez.');return false;}
+  finally{openingZone=false;button.disabled=false;}
+  if(wild.hidden||active!==null)return false;
+ }
+
  active=i;onlyMissing=false;controls=new Map();units=[];panels={};
  const d=data[i];saved={x:wild.scrollLeft,y:window.scrollY,focus:button,bars:[...document.querySelectorAll('[data-for]')].map(a=>[a,a.hidden])};
  // Keep source elements untouched (including search and story filters).
@@ -323,7 +333,7 @@ function open(i,button){
  }
  const status=el('p','ex-save');main.append(status);
  summary={pct,bar,number,stats,status};save();refresh();
- window.scrollTo(0,0);back.focus({preventScroll:true});
+ window.scrollTo(0,0);back.focus({preventScroll:true});return true;
 }
 function close(restore){
  if(active===null)return;

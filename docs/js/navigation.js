@@ -2,10 +2,10 @@
 const tabs=[...document.querySelectorAll('[data-tab]')];
 function show(id,quiet){tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
  document.getElementById(b.dataset.tab).hidden=!on});
- document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));if(!quiet)history.replaceState(null,'','#'+id)}
+ document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));if(!quiet)history.replaceState(null,'','#'+id);window.BB2Lazy.ensure(id).catch(()=>{});}
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
-const wanted=location.hash.slice(1);if(tabs.some(b=>b.dataset.tab===wanted))show(wanted);
+const wanted=location.hash.slice(1).split('/')[0];if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
 function starter(k){document.querySelectorAll('[data-starter-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.starterPick===k));
  document.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==k);
@@ -61,3 +61,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
  addEventListener('resize',fit);fine.addEventListener('change',fit);
  document.addEventListener('click',()=>requestAnimationFrame(fit));   /* a tab, story, season or starter pick */
  requestAnimationFrame(fit)}
+
+/* Apply current story, starter, mode and season settings to newly mounted content. */
+for(const id of ['trainers','venues','key-items','level-caps','natures']){
+ window.BB2Lazy.onMount(id,root=>{
+  const selected=(type,fallback)=>document.querySelector('[data-'+type+'-pick][aria-pressed="true"]')?.dataset[type+'Pick']||fallback;
+  const st=selected('starter','0'), ph=selected('phase','pre'), mo=selected('mode','normal'), se=selected('season','0');
+  root.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==st);
+  root.querySelectorAll('[data-phase]').forEach(x=>x.hidden=ph!=='all'&&!x.dataset.phase.split(' ').includes(ph));
+  if(ph!=='all')root.querySelectorAll('.trainer[data-phase="pre post"]').forEach(a=>{
+   const b=a.querySelector(ph==='post'?'[data-pick][data-late]':'[data-pick]:not([data-late])');if(b)b.click();
+  });
+  root.querySelectorAll('.plv[data-dl]').forEach(x=>{const lv=+x.dataset.lv,dl=+x.dataset.dl;
+   x.textContent=BB2_T('Niv. ')+(mo==='easy'?Math.max(1,lv-dl):mo==='challenge'?lv+dl:lv);
+  });
+  root.querySelectorAll('.vchip[data-mode="'+(mo==='challenge'?'challenge':'normal')+'"]').forEach(b=>{if(b.getAttribute('aria-pressed')!=='true')b.click();});
+  root.querySelectorAll('[data-seasons]').forEach(x=>x.hidden=!x.dataset.seasons.split(' ').includes(se));
+ });
+}

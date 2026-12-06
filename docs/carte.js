@@ -193,9 +193,9 @@ addEventListener('resize',()=>{if(!tip.hidden)position();});
 
 // --- Ouverture d'une fiche et retour ---
 let fromMap=false,back=null;
-function openZone(i){
+async function openZone(i){
  back=anchor||back;hide();fromMap=true;
- show('wild');api.open(i);
+ show('wild');if(!await api.open(i)){fromMap=false;return;}
  const b=document.querySelector('#explore-zone .ex-top button');if(b)b.textContent=T('← Retour à la carte');
 }
 // Un onglet choisi pendant la fiche l'emporte sur le retour à la carte.
