@@ -104,7 +104,7 @@
     await BB2_I18N.load(store,manifest.data.languages);
     en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
-    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue] = await Promise.all([
+    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue, specialTutors] = await Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
       store.entry(manifest.data.dexGame),
       store.entry(manifest.data.dexFr),
@@ -113,9 +113,12 @@
       store.entry(manifest.data.exploreZones),
       en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null),
       store.entry(manifest.data.wildGame),
-      store.entry(manifest.data.itemsGame)
+      store.entry(manifest.data.itemsGame),
+      store.entry(manifest.data.specialTutors)
     ]);
     window.BB2_ITEMS_GAME=itemsCatalogue;
+    if(specialTutors?.schema!==1||specialTutors.rom!==game.source.rom.sha256)throw Error("Invalid special tutor catalogue");
+    window.BB2_SPECIAL_TUTORS=specialTutors;
     window.BB2_ITEMS_MANIFEST=manifest.sections;
     const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
     await domReady();

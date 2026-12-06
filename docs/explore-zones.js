@@ -32,7 +32,7 @@ function save(){
 }
 const manualDone=k=>progress[k]===true;
 const autoDone=k=>{
- if(k.startsWith('wild:'))
+ if(k.startsWith('wild:')||k.startsWith('legend:'))
   return !!window.bb2Profile?.isWildCaught(zoneDex.get(k));
 
  if(k.startsWith('trainer:'))

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "reason": "Legendary zone auto-tracking and additive special tutor labels",
+  "original": {
+    "docs/explore-zones.js": "1c8e4f5c5192ae11fca852258ae164345f45984df8df87fab990f13309e3bdbb",
+    "docs/i18n/en/dex.json": "9cedda84610c7a2b41420964dcd2280e8e4eda017184e68d0c492fefc6261021",
+    "docs/i18n/fr/dex.json": "c37fcfbf7bea830d64b696c2ea5bf7f3734c51d1e7cd68cdf372d85f45dda060"
+  },
+  "sha256": {
+    "docs/explore-zones.js": "be4173092b93652337eedfb8ecc8d27e9f7a8043f41f3225376e5d96b95229bf",
+    "docs/i18n/en/dex.json": "bb6eb3e35ff72442f31a3d1658e3192bed88bfbc3d7716fb82838d85488ff306",
+    "docs/i18n/fr/dex.json": "b64d87d67178253eaa3f9615f1f3c9280eb801570fbae1533e3e376427069b83"
+  }
+}

@@ -23002,6 +23002,34 @@
     "status": "missing"
   },
   {
+    "id": "[\"moves\",\"307\"]",
+    "english": "Blast Burn",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "307"
+      ]
+    ],
+    "french": "Rafale Feu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"moves\",\"308\"]",
+    "english": "Hydro Cannon",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "308"
+      ]
+    ],
+    "french": "Hydroblast",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"moves\",\"309\"]",
     "english": "Meteor Mash",
     "kind": "moves",
@@ -23404,6 +23432,20 @@
       ]
     ],
     "french": "Draco-Griffe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"moves\",\"338\"]",
+    "english": "Frenzy Plant",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "338"
+      ]
+    ],
+    "french": "Végé-Attaque",
     "translation": null,
     "status": "missing"
   },
@@ -24738,6 +24780,20 @@
     "status": "missing"
   },
   {
+    "id": "[\"moves\",\"434\"]",
+    "english": "Draco Meteor",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "434"
+      ]
+    ],
+    "french": "Draco-Météore",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"moves\",\"435\"]",
     "english": "Discharge",
     "kind": "moves",
@@ -25900,6 +25956,48 @@
     "status": "missing"
   },
   {
+    "id": "[\"moves\",\"518\"]",
+    "english": "Water Pledge",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "518"
+      ]
+    ],
+    "french": "Aire d’Eau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"moves\",\"519\"]",
+    "english": "Fire Pledge",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "519"
+      ]
+    ],
+    "french": "Aire de Feu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"moves\",\"520\"]",
+    "english": "Grass Pledge",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "520"
+      ]
+    ],
+    "french": "Aire d’Herbe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"moves\",\"521\"]",
     "english": "Volt Switch",
     "kind": "moves",
@@ -26260,6 +26358,34 @@
       ]
     ],
     "french": "Techno-Buster",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"moves\",\"547\"]",
+    "english": "Relic Song",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "547"
+      ]
+    ],
+    "french": "Chant Antique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"moves\",\"548\"]",
+    "english": "Secret Sword",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "548"
+      ]
+    ],
+    "french": "Lame Ointe",
     "translation": null,
     "status": "missing"
   },

@@ -1835,7 +1835,7 @@
   },
   {
     "id": "[\"messages\",\"tutors.note\"]",
-    "english": "Compatibility and shard costs from ROM tables. Locations from Low Priority’s guide. Special tutors not included.",
+    "english": "Shard costs and compatibility from the ROM. Locations and special tutors from Low Priority’s guide; special requirements not yet verified.",
     "kind": "message",
     "targets": [
       [
@@ -1843,7 +1843,7 @@
         "tutors.note"
       ]
     ],
-    "french": "Compatibilités et coûts en tessons issus des tables de la ROM. Lieux d’après le guide de Low Priority. Maîtres spéciaux non inclus.",
+    "french": "Coûts et compatibilités des maîtres à tessons issus de la ROM. Lieux et maîtres spéciaux d’après le guide de Low Priority ; conditions spéciales à vérifier.",
     "translation": null,
     "status": "missing"
   },
@@ -1863,7 +1863,7 @@
   },
   {
     "id": "[\"messages\",\"tutors.all\"]",
-    "english": "All shards",
+    "english": "All tutors",
     "kind": "message",
     "targets": [
       [
@@ -1871,7 +1871,7 @@
         "tutors.all"
       ]
     ],
-    "french": "Tous les tessons",
+    "french": "Tous les maîtres",
     "translation": null,
     "status": "missing"
   },
@@ -2040,6 +2040,104 @@
       ]
     ],
     "french": "{count} / {total} capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.special\"]",
+    "english": "Special Tutors",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.special"
+      ]
+    ],
+    "french": "Maîtres spéciaux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.location.special\"]",
+    "english": "Various locations",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.location.special"
+      ]
+    ],
+    "french": "Divers lieux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.special.meloetta\"]",
+    "english": "Castelia Café (Meloetta)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.special.meloetta"
+      ]
+    ],
+    "french": "Café de Volucité (Meloetta)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.special.opelucid\"]",
+    "english": "Opelucid City",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.special.opelucid"
+      ]
+    ],
+    "french": "Janusia",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.special.keldeo\"]",
+    "english": "Pledge Grove (Keldeo)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.special.keldeo"
+      ]
+    ],
+    "french": "Bois du Serment (Keldeo)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.special.pwt\"]",
+    "english": "PWT",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.special.pwt"
+      ]
+    ],
+    "french": "PWT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"tutors.cost_or_location\"]",
+    "english": "Cost / location",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "tutors.cost_or_location"
+      ]
+    ],
+    "french": "Coût / lieu",
     "translation": null,
     "status": "missing"
   },

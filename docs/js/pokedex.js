@@ -30,8 +30,8 @@
   if(m.lv&&m.lv.length)left+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;
   if(m.tm&&m.tm.length)right+=`<section class="wide"><h4>${BB2_T("CT et CS")}</h4>${moves(m.tm,BB2_T("CT/CS"),x=>x)}</section>`;
   const tutor=window.BB2ItemCatalogue?.tutorsFor(m.k)||[];
-  if(tutor.length)left+=`<section class="wide"><h4>${e(BB2_I18N.t('tutors.title'))}</h4>${moves(tutor,e(BB2_I18N.t('tutors.cost')),x=>e(x))}</section>`;
-  if(m.egg&&m.egg.length)right+=`<section class="wide"><h4>${BB2_T("Capacités Œuf")}</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
+  if(tutor.length)left+=`<section class="wide"><h4>${e(BB2_I18N.t('tutors.title'))}</h4>${moves(tutor,e(BB2_I18N.t('tutors.cost_or_location')),x=>e(x))}</section>`;
+  if(m.egg&&m.egg.length)left+=`<section class="wide"><h4>${BB2_T("Capacités Œuf")}</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
   if(left||right)h+=`<div class="dex-move-columns${left&&right?'':' dex-move-single'}">${[left,right].filter(Boolean).map(column=>`<div class="dex-move-column">${column}</div>`).join('')}</div>`;
   return h}
  function close(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}

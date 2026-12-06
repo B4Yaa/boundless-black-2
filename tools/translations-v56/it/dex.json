@@ -24433,6 +24433,36 @@
     "origin": "Low Priority — exact move name"
   },
   {
+    "id": "[\"moves\",\"307\"]",
+    "english": "Blast Burn",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "307"
+      ]
+    ],
+    "french": "Rafale Feu",
+    "translation": "Incendio",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
+    "id": "[\"moves\",\"308\"]",
+    "english": "Hydro Cannon",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "308"
+      ]
+    ],
+    "french": "Hydroblast",
+    "translation": "Idrocannone",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
     "id": "[\"moves\",\"309\"]",
     "english": "Meteor Mash",
     "kind": "moves",
@@ -24864,6 +24894,21 @@
     ],
     "french": "Draco-Griffe",
     "translation": "Dragartigli",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
+    "id": "[\"moves\",\"338\"]",
+    "english": "Frenzy Plant",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "338"
+      ]
+    ],
+    "french": "Végé-Attaque",
+    "translation": "Radicalbero",
     "status": "candidate",
     "origin": "Low Priority — exact move name"
   },
@@ -26293,6 +26338,21 @@
     "origin": "Low Priority — exact move name"
   },
   {
+    "id": "[\"moves\",\"434\"]",
+    "english": "Draco Meteor",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "434"
+      ]
+    ],
+    "french": "Draco-Météore",
+    "translation": "Dragobolide",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
     "id": "[\"moves\",\"435\"]",
     "english": "Discharge",
     "kind": "moves",
@@ -27538,6 +27598,51 @@
     "origin": "Low Priority — exact move name"
   },
   {
+    "id": "[\"moves\",\"518\"]",
+    "english": "Water Pledge",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "518"
+      ]
+    ],
+    "french": "Aire d’Eau",
+    "translation": "Acquapatto",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
+    "id": "[\"moves\",\"519\"]",
+    "english": "Fire Pledge",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "519"
+      ]
+    ],
+    "french": "Aire de Feu",
+    "translation": "Fiammapatto",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
+    "id": "[\"moves\",\"520\"]",
+    "english": "Grass Pledge",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "520"
+      ]
+    ],
+    "french": "Aire d’Herbe",
+    "translation": "Erbapatto",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
     "id": "[\"moves\",\"521\"]",
     "english": "Volt Switch",
     "kind": "moves",
@@ -27924,6 +28029,36 @@
     ],
     "french": "Techno-Buster",
     "translation": "Tecnobotto",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
+    "id": "[\"moves\",\"547\"]",
+    "english": "Relic Song",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "547"
+      ]
+    ],
+    "french": "Chant Antique",
+    "translation": "Cantoantico",
+    "status": "candidate",
+    "origin": "Low Priority — exact move name"
+  },
+  {
+    "id": "[\"moves\",\"548\"]",
+    "english": "Secret Sword",
+    "kind": "moves",
+    "targets": [
+      [
+        "moves",
+        "548"
+      ]
+    ],
+    "french": "Lame Ointe",
+    "translation": "Spadamistica",
     "status": "candidate",
     "origin": "Low Priority — exact move name"
   },
