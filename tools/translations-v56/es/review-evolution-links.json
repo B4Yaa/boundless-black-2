@@ -1,0 +1,4923 @@
+[
+  {
+    "id": "[\"Auspicious Armor\",\"condition\"]",
+    "english": "Auspicious Armor",
+    "kind": "condition",
+    "targets": [
+      [
+        "Auspicious Armor",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Auspicious Armor\",\"items\",\"0\"]",
+    "english": "Auspicious Armor",
+    "kind": "item",
+    "targets": [
+      [
+        "Auspicious Armor",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Malicious Armor\",\"condition\"]",
+    "english": "Malicious Armor",
+    "kind": "condition",
+    "targets": [
+      [
+        "Malicious Armor",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Malicious Armor\",\"items\",\"0\"]",
+    "english": "Malicious Armor",
+    "kind": "item",
+    "targets": [
+      [
+        "Malicious Armor",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Peat Block, night\",\"condition\"]",
+    "english": "Peat Block, night",
+    "kind": "condition",
+    "targets": [
+      [
+        "Peat Block, night",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Peat Block, night\",\"items\",\"0\"]",
+    "english": "Peat Block",
+    "kind": "item",
+    "targets": [
+      [
+        "Peat Block, night",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Unremarkable Cup\",\"condition\"]",
+    "english": "Unremarkable Cup",
+    "kind": "condition",
+    "targets": [
+      [
+        "Unremarkable Cup",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Unremarkable Cup\",\"items\",\"0\"]",
+    "english": "Unremarkable Cup",
+    "kind": "item",
+    "targets": [
+      [
+        "Unremarkable Cup",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Galarica Cuff\",\"condition\"]",
+    "english": "Galarica Cuff",
+    "kind": "condition",
+    "targets": [
+      [
+        "Galarica Cuff",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Galarica Cuff\",\"items\",\"0\"]",
+    "english": "Galarica Cuff",
+    "kind": "item",
+    "targets": [
+      [
+        "Galarica Cuff",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Galarica Wreath\",\"condition\"]",
+    "english": "Galarica Wreath",
+    "kind": "condition",
+    "targets": [
+      [
+        "Galarica Wreath",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Galarica Wreath\",\"items\",\"0\"]",
+    "english": "Galarica Wreath",
+    "kind": "item",
+    "targets": [
+      [
+        "Galarica Wreath",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Strawberry Sweet\",\"condition\"]",
+    "english": "Strawberry Sweet",
+    "kind": "condition",
+    "targets": [
+      [
+        "Strawberry Sweet",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Strawberry Sweet\",\"items\",\"0\"]",
+    "english": "Strawberry Sweet",
+    "kind": "item",
+    "targets": [
+      [
+        "Strawberry Sweet",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Razor Fang, night\",\"condition\"]",
+    "english": "Level up holding Razor Fang, night",
+    "kind": "condition",
+    "targets": [
+      [
+        "Level up holding Razor Fang, night",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Razor Fang, night\",\"items\",\"0\"]",
+    "english": "Razor Fang",
+    "kind": "item",
+    "targets": [
+      [
+        "Level up holding Razor Fang, night",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Razor Claw, day\",\"condition\"]",
+    "english": "Level up holding Razor Claw, day",
+    "kind": "condition",
+    "targets": [
+      [
+        "Level up holding Razor Claw, day",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Razor Claw, day\",\"items\",\"0\"]",
+    "english": "Razor Claw",
+    "kind": "item",
+    "targets": [
+      [
+        "Level up holding Razor Claw, day",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Razor Claw, night\",\"condition\"]",
+    "english": "Level up holding Razor Claw, night",
+    "kind": "condition",
+    "targets": [
+      [
+        "Level up holding Razor Claw, night",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Razor Claw, night\",\"items\",\"0\"]",
+    "english": "Razor Claw",
+    "kind": "item",
+    "targets": [
+      [
+        "Level up holding Razor Claw, night",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Oval Stone, day\",\"condition\"]",
+    "english": "Level up holding Oval Stone, day",
+    "kind": "condition",
+    "targets": [
+      [
+        "Level up holding Oval Stone, day",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Level up holding Oval Stone, day\",\"items\",\"0\"]",
+    "english": "Oval Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Level up holding Oval Stone, day",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Metal Alloy\",\"condition\"]",
+    "english": "Metal Alloy",
+    "kind": "condition",
+    "targets": [
+      [
+        "Metal Alloy",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Metal Alloy\",\"items\",\"0\"]",
+    "english": "Metal Alloy",
+    "kind": "item",
+    "targets": [
+      [
+        "Metal Alloy",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Black Augurite\",\"condition\"]",
+    "english": "Black Augurite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Black Augurite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Black Augurite\",\"items\",\"0\"]",
+    "english": "Black Augurite",
+    "kind": "item",
+    "targets": [
+      [
+        "Black Augurite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dawn Stone\",\"condition\"]",
+    "english": "Dawn Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Dawn Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dawn Stone\",\"items\",\"0\"]",
+    "english": "Dawn Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Dawn Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dawn Stone, female\",\"condition\"]",
+    "english": "Dawn Stone, female",
+    "kind": "condition",
+    "targets": [
+      [
+        "Dawn Stone, female",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dawn Stone, female\",\"items\",\"0\"]",
+    "english": "Dawn Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Dawn Stone, female",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dawn Stone, male\",\"condition\"]",
+    "english": "Dawn Stone, male",
+    "kind": "condition",
+    "targets": [
+      [
+        "Dawn Stone, male",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dawn Stone, male\",\"items\",\"0\"]",
+    "english": "Dawn Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Dawn Stone, male",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Water Stone\",\"condition\"]",
+    "english": "Water Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Water Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Water Stone\",\"items\",\"0\"]",
+    "english": "Water Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Water Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Fire Stone\",\"condition\"]",
+    "english": "Fire Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Fire Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Fire Stone\",\"items\",\"0\"]",
+    "english": "Fire Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Fire Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Thunderstone\",\"condition\"]",
+    "english": "Thunderstone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Thunderstone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Thunderstone\",\"items\",\"0\"]",
+    "english": "Thunderstone",
+    "kind": "item",
+    "targets": [
+      [
+        "Thunderstone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Ice Stone\",\"condition\"]",
+    "english": "Ice Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Ice Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Ice Stone\",\"items\",\"0\"]",
+    "english": "Ice Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Ice Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Moon Stone\",\"condition\"]",
+    "english": "Moon Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Moon Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Moon Stone\",\"items\",\"0\"]",
+    "english": "Moon Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Moon Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dusk Stone\",\"condition\"]",
+    "english": "Dusk Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Dusk Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Dusk Stone\",\"items\",\"0\"]",
+    "english": "Dusk Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Dusk Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Leaf Stone\",\"condition\"]",
+    "english": "Leaf Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Leaf Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Leaf Stone\",\"items\",\"0\"]",
+    "english": "Leaf Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Leaf Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Sun Stone\",\"condition\"]",
+    "english": "Sun Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Sun Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Sun Stone\",\"items\",\"0\"]",
+    "english": "Sun Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Sun Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Shiny Stone\",\"condition\"]",
+    "english": "Shiny Stone",
+    "kind": "condition",
+    "targets": [
+      [
+        "Shiny Stone",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Shiny Stone\",\"items\",\"0\"]",
+    "english": "Shiny Stone",
+    "kind": "item",
+    "targets": [
+      [
+        "Shiny Stone",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Gimmighoul Coin\",\"condition\"]",
+    "english": "Gimmighoul Coin",
+    "kind": "condition",
+    "targets": [
+      [
+        "Gimmighoul Coin",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Gimmighoul Coin\",\"items\",\"0\"]",
+    "english": "Gimmighoul Coin",
+    "kind": "item",
+    "targets": [
+      [
+        "Gimmighoul Coin",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Tart Apple\",\"condition\"]",
+    "english": "Tart Apple",
+    "kind": "condition",
+    "targets": [
+      [
+        "Tart Apple",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Tart Apple\",\"items\",\"0\"]",
+    "english": "Tart Apple",
+    "kind": "item",
+    "targets": [
+      [
+        "Tart Apple",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Syrupy Apple\",\"condition\"]",
+    "english": "Syrupy Apple",
+    "kind": "condition",
+    "targets": [
+      [
+        "Syrupy Apple",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Syrupy Apple\",\"items\",\"0\"]",
+    "english": "Syrupy Apple",
+    "kind": "item",
+    "targets": [
+      [
+        "Syrupy Apple",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Sweet Apple\",\"condition\"]",
+    "english": "Sweet Apple",
+    "kind": "condition",
+    "targets": [
+      [
+        "Sweet Apple",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Sweet Apple\",\"items\",\"0\"]",
+    "english": "Sweet Apple",
+    "kind": "item",
+    "targets": [
+      [
+        "Sweet Apple",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Absolite\",\"condition\"]",
+    "english": "Holding Absolite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Absolite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Absolite\",\"items\",\"0\"]",
+    "english": "Absolite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Absolite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Absolite Z\",\"condition\"]",
+    "english": "Holding Absolite Z",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Absolite Z",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Absolite Z\",\"items\",\"0\"]",
+    "english": "Absolite Z",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Absolite Z",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Skarmorite\",\"condition\"]",
+    "english": "Holding Skarmorite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Skarmorite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Skarmorite\",\"items\",\"0\"]",
+    "english": "Skarmorite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Skarmorite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Alakazite\",\"condition\"]",
+    "english": "Holding Alakazite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Alakazite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Alakazite\",\"items\",\"0\"]",
+    "english": "Alakazite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Alakazite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Feraligite\",\"condition\"]",
+    "english": "Holding Feraligite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Feraligite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Feraligite\",\"items\",\"0\"]",
+    "english": "Feraligite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Feraligite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Altarianite\",\"condition\"]",
+    "english": "Holding Altarianite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Altarianite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Altarianite\",\"items\",\"0\"]",
+    "english": "Altarianite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Altarianite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Greninjite\",\"condition\"]",
+    "english": "Holding Greninjite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Greninjite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Greninjite\",\"items\",\"0\"]",
+    "english": "Greninjite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Greninjite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scraftinite\",\"condition\"]",
+    "english": "Holding Scraftinite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Scraftinite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scraftinite\",\"items\",\"0\"]",
+    "english": "Scraftinite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Scraftinite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Chesnaughtite\",\"condition\"]",
+    "english": "Holding Chesnaughtite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Chesnaughtite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Chesnaughtite\",\"items\",\"0\"]",
+    "english": "Chesnaughtite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Chesnaughtite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Abomasite\",\"condition\"]",
+    "english": "Holding Abomasite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Abomasite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Abomasite\",\"items\",\"0\"]",
+    "english": "Abomasite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Abomasite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Rusted Shield\",\"condition\"]",
+    "english": "Holding Rusted Shield",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Rusted Shield",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Rusted Shield\",\"items\",\"0\"]",
+    "english": "Rusted Shield",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Rusted Shield",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Banettite\",\"condition\"]",
+    "english": "Holding Banettite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Banettite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Banettite\",\"items\",\"0\"]",
+    "english": "Banettite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Banettite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blazikenite\",\"condition\"]",
+    "english": "Holding Blazikenite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Blazikenite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blazikenite\",\"items\",\"0\"]",
+    "english": "Blazikenite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Blazikenite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Hawluchanite\",\"condition\"]",
+    "english": "Holding Hawluchanite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Hawluchanite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Hawluchanite\",\"items\",\"0\"]",
+    "english": "Hawluchanite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Hawluchanite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scolipite\",\"condition\"]",
+    "english": "Holding Scolipite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Scolipite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scolipite\",\"items\",\"0\"]",
+    "english": "Scolipite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Scolipite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Cameruptite\",\"condition\"]",
+    "english": "Holding Cameruptite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Cameruptite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Cameruptite\",\"items\",\"0\"]",
+    "english": "Cameruptite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Cameruptite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Garchompite\",\"condition\"]",
+    "english": "Holding Garchompite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Garchompite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Garchompite\",\"items\",\"0\"]",
+    "english": "Garchompite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Garchompite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Garchompite Z\",\"condition\"]",
+    "english": "Holding Garchompite Z",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Garchompite Z",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Garchompite Z\",\"items\",\"0\"]",
+    "english": "Garchompite Z",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Garchompite Z",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Medichamite\",\"condition\"]",
+    "english": "Holding Medichamite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Medichamite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Medichamite\",\"items\",\"0\"]",
+    "english": "Medichamite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Medichamite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scizorite\",\"condition\"]",
+    "english": "Holding Scizorite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Scizorite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scizorite\",\"items\",\"0\"]",
+    "english": "Scizorite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Scizorite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Crabominite\",\"condition\"]",
+    "english": "Holding Crabominite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Crabominite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Crabominite\",\"items\",\"0\"]",
+    "english": "Crabominite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Crabominite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Beedrillite\",\"condition\"]",
+    "english": "Holding Beedrillite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Beedrillite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Beedrillite\",\"items\",\"0\"]",
+    "english": "Beedrillite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Beedrillite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Darkranite\",\"condition\"]",
+    "english": "Holding Darkranite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Darkranite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Darkranite\",\"items\",\"0\"]",
+    "english": "Darkranite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Darkranite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Diancite\",\"condition\"]",
+    "english": "Holding Diancite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Diancite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Diancite\",\"items\",\"0\"]",
+    "english": "Diancite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Diancite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Charizardite X\",\"condition\"]",
+    "english": "Holding Charizardite X",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Charizardite X",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Charizardite X\",\"items\",\"0\"]",
+    "english": "Charizardite X",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Charizardite X",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Charizardite Y\",\"condition\"]",
+    "english": "Holding Charizardite Y",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Charizardite Y",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Charizardite Y\",\"items\",\"0\"]",
+    "english": "Charizardite Y",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Charizardite Y",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Dragoninite\",\"condition\"]",
+    "english": "Holding Dragoninite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Dragoninite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Dragoninite\",\"items\",\"0\"]",
+    "english": "Dragoninite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Dragoninite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Salamencite\",\"condition\"]",
+    "english": "Holding Salamencite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Salamencite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Salamencite\",\"items\",\"0\"]",
+    "english": "Salamencite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Salamencite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Drampanite\",\"condition\"]",
+    "english": "Holding Drampanite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Drampanite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Drampanite\",\"items\",\"0\"]",
+    "english": "Drampanite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Drampanite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Houndoominite\",\"condition\"]",
+    "english": "Holding Houndoominite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Houndoominite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Houndoominite\",\"items\",\"0\"]",
+    "english": "Houndoominite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Houndoominite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gengarite\",\"condition\"]",
+    "english": "Holding Gengarite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Gengarite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gengarite\",\"items\",\"0\"]",
+    "english": "Gengarite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Gengarite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Victreebelite\",\"condition\"]",
+    "english": "Holding Victreebelite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Victreebelite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Victreebelite\",\"items\",\"0\"]",
+    "english": "Victreebelite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Victreebelite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Slowbronite\",\"condition\"]",
+    "english": "Holding Slowbronite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Slowbronite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Slowbronite\",\"items\",\"0\"]",
+    "english": "Slowbronite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Slowbronite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Floettite\",\"condition\"]",
+    "english": "Holding Floettite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Floettite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Floettite\",\"items\",\"0\"]",
+    "english": "Floettite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Floettite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Venusaurite\",\"condition\"]",
+    "english": "Holding Venusaurite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Venusaurite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Venusaurite\",\"items\",\"0\"]",
+    "english": "Venusaurite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Venusaurite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Glimmoranite\",\"condition\"]",
+    "english": "Holding Glimmoranite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Glimmoranite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Glimmoranite\",\"items\",\"0\"]",
+    "english": "Glimmoranite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Glimmoranite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Aggronite\",\"condition\"]",
+    "english": "Holding Aggronite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Aggronite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Aggronite\",\"items\",\"0\"]",
+    "english": "Aggronite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Aggronite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Galladite\",\"condition\"]",
+    "english": "Holding Galladite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Galladite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Galladite\",\"items\",\"0\"]",
+    "english": "Galladite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Galladite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gardevoirite\",\"condition\"]",
+    "english": "Holding Gardevoirite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Gardevoirite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gardevoirite\",\"items\",\"0\"]",
+    "english": "Gardevoirite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Gardevoirite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blue Orb\",\"condition\"]",
+    "english": "Holding Blue Orb",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Blue Orb",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blue Orb\",\"items\",\"0\"]",
+    "english": "Blue Orb",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Blue Orb",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Red Orb\",\"condition\"]",
+    "english": "Holding Red Orb",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Red Orb",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Red Orb\",\"items\",\"0\"]",
+    "english": "Red Orb",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Red Orb",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Baxcalibrite\",\"condition\"]",
+    "english": "Holding Baxcalibrite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Baxcalibrite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Baxcalibrite\",\"items\",\"0\"]",
+    "english": "Baxcalibrite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Baxcalibrite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Golurkite\",\"condition\"]",
+    "english": "Holding Golurkite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Golurkite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Golurkite\",\"items\",\"0\"]",
+    "english": "Golurkite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Golurkite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Barbaracite\",\"condition\"]",
+    "english": "Holding Barbaracite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Barbaracite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Barbaracite\",\"items\",\"0\"]",
+    "english": "Barbaracite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Barbaracite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Delphoxite\",\"condition\"]",
+    "english": "Holding Delphoxite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Delphoxite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Delphoxite\",\"items\",\"0\"]",
+    "english": "Delphoxite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Delphoxite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Heatranite\",\"condition\"]",
+    "english": "Holding Heatranite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Heatranite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Heatranite\",\"items\",\"0\"]",
+    "english": "Heatranite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Heatranite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Falinksite\",\"condition\"]",
+    "english": "Holding Falinksite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Falinksite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Falinksite\",\"items\",\"0\"]",
+    "english": "Falinksite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Falinksite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sceptilite\",\"condition\"]",
+    "english": "Holding Sceptilite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Sceptilite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sceptilite\",\"items\",\"0\"]",
+    "english": "Sceptilite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Sceptilite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Kangaskhanite\",\"condition\"]",
+    "english": "Holding Kangaskhanite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Kangaskhanite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Kangaskhanite\",\"items\",\"0\"]",
+    "english": "Kangaskhanite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Kangaskhanite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Dragalgite\",\"condition\"]",
+    "english": "Holding Dragalgite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Dragalgite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Dragalgite\",\"items\",\"0\"]",
+    "english": "Dragalgite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Dragalgite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Swampertite\",\"condition\"]",
+    "english": "Holding Swampertite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Swampertite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Swampertite\",\"items\",\"0\"]",
+    "english": "Swampertite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Swampertite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Latiasite\",\"condition\"]",
+    "english": "Holding Latiasite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Latiasite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Latiasite\",\"items\",\"0\"]",
+    "english": "Latiasite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Latiasite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Latiosite\",\"condition\"]",
+    "english": "Holding Latiosite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Latiosite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Latiosite\",\"items\",\"0\"]",
+    "english": "Latiosite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Latiosite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Lopunnite\",\"condition\"]",
+    "english": "Holding Lopunnite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Lopunnite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Lopunnite\",\"items\",\"0\"]",
+    "english": "Lopunnite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Lopunnite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Lucarionite\",\"condition\"]",
+    "english": "Holding Lucarionite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Lucarionite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Lucarionite\",\"items\",\"0\"]",
+    "english": "Lucarionite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Lucarionite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Lucarionite Z\",\"condition\"]",
+    "english": "Holding Lucarionite Z",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Lucarionite Z",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Lucarionite Z\",\"items\",\"0\"]",
+    "english": "Lucarionite Z",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Lucarionite Z",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Chandelurite\",\"condition\"]",
+    "english": "Holding Chandelurite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Chandelurite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Chandelurite\",\"items\",\"0\"]",
+    "english": "Chandelurite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Chandelurite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gyaradosite\",\"condition\"]",
+    "english": "Holding Gyaradosite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Gyaradosite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gyaradosite\",\"items\",\"0\"]",
+    "english": "Gyaradosite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Gyaradosite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Magearnite\",\"condition\"]",
+    "english": "Holding Magearnite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Magearnite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Magearnite\",\"items\",\"0\"]",
+    "english": "Magearnite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Magearnite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Mewtwonite X\",\"condition\"]",
+    "english": "Holding Mewtwonite X",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Mewtwonite X",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Mewtwonite X\",\"items\",\"0\"]",
+    "english": "Mewtwonite X",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Mewtwonite X",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Mewtwonite Y\",\"condition\"]",
+    "english": "Holding Mewtwonite Y",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Mewtwonite Y",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Mewtwonite Y\",\"items\",\"0\"]",
+    "english": "Mewtwonite Y",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Mewtwonite Y",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Excadrite\",\"condition\"]",
+    "english": "Holding Excadrite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Excadrite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Excadrite\",\"items\",\"0\"]",
+    "english": "Excadrite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Excadrite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Meowsticite\",\"condition\"]",
+    "english": "Holding Meowsticite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Meowsticite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Meowsticite\",\"items\",\"0\"]",
+    "english": "Meowsticite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Meowsticite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Froslassite\",\"condition\"]",
+    "english": "Holding Froslassite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Froslassite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Froslassite\",\"items\",\"0\"]",
+    "english": "Froslassite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Froslassite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Mawilite\",\"condition\"]",
+    "english": "Holding Mawilite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Mawilite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Mawilite\",\"items\",\"0\"]",
+    "english": "Mawilite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Mawilite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Grimmsnarlite G\",\"condition\"]",
+    "english": "Holding Grimmsnarlite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Grimmsnarlite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Grimmsnarlite G\",\"items\",\"0\"]",
+    "english": "Grimmsnarlite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Grimmsnarlite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Orbeetlite G\",\"condition\"]",
+    "english": "Holding Orbeetlite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Orbeetlite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Orbeetlite G\",\"items\",\"0\"]",
+    "english": "Orbeetlite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Orbeetlite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gengarite G\",\"condition\"]",
+    "english": "Holding Gengarite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Gengarite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Gengarite G\",\"items\",\"0\"]",
+    "english": "Gengarite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Gengarite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Eeveeite G\",\"condition\"]",
+    "english": "Holding Eeveeite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Eeveeite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Eeveeite G\",\"items\",\"0\"]",
+    "english": "Eeveeite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Eeveeite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Alcremite G\",\"condition\"]",
+    "english": "Holding Alcremite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Alcremite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Alcremite G\",\"items\",\"0\"]",
+    "english": "Alcremite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Alcremite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Corviknightite G\",\"condition\"]",
+    "english": "Holding Corviknightite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Corviknightite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Corviknightite G\",\"items\",\"0\"]",
+    "english": "Corviknightite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Corviknightite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Charizardite G\",\"condition\"]",
+    "english": "Holding Charizardite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Charizardite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Charizardite G\",\"items\",\"0\"]",
+    "english": "Charizardite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Charizardite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sandacondite G\",\"condition\"]",
+    "english": "Holding Sandacondite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Sandacondite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sandacondite G\",\"items\",\"0\"]",
+    "english": "Sandacondite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Sandacondite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Duraludonite G\",\"condition\"]",
+    "english": "Holding Duraludonite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Duraludonite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Duraludonite G\",\"items\",\"0\"]",
+    "english": "Duraludonite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Duraludonite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Venusaurite G\",\"condition\"]",
+    "english": "Holding Venusaurite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Venusaurite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Venusaurite G\",\"items\",\"0\"]",
+    "english": "Venusaurite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Venusaurite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Rillaboomite G\",\"condition\"]",
+    "english": "Holding Rillaboomite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Rillaboomite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Rillaboomite G\",\"items\",\"0\"]",
+    "english": "Rillaboomite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Rillaboomite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Kinglerite G\",\"condition\"]",
+    "english": "Holding Kinglerite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Kinglerite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Kinglerite G\",\"items\",\"0\"]",
+    "english": "Kinglerite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Kinglerite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Laprasite G\",\"condition\"]",
+    "english": "Holding Laprasite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Laprasite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Laprasite G\",\"items\",\"0\"]",
+    "english": "Laprasite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Laprasite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Inteleonite G\",\"condition\"]",
+    "english": "Holding Inteleonite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Inteleonite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Inteleonite G\",\"items\",\"0\"]",
+    "english": "Inteleonite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Inteleonite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Machampite G\",\"condition\"]",
+    "english": "Holding Machampite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Machampite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Machampite G\",\"items\",\"0\"]",
+    "english": "Machampite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Machampite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Melmetalite G\",\"condition\"]",
+    "english": "Holding Melmetalite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Melmetalite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Melmetalite G\",\"items\",\"0\"]",
+    "english": "Melmetalite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Melmetalite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Meowthite G\",\"condition\"]",
+    "english": "Holding Meowthite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Meowthite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Meowthite G\",\"items\",\"0\"]",
+    "english": "Meowthite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Meowthite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Garbodorite G\",\"condition\"]",
+    "english": "Holding Garbodorite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Garbodorite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Garbodorite G\",\"items\",\"0\"]",
+    "english": "Garbodorite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Garbodorite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Coalossalite G\",\"condition\"]",
+    "english": "Holding Coalossalite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Coalossalite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Coalossalite G\",\"items\",\"0\"]",
+    "english": "Coalossalite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Coalossalite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Copperajite G\",\"condition\"]",
+    "english": "Holding Copperajite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Copperajite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Copperajite G\",\"items\",\"0\"]",
+    "english": "Copperajite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Copperajite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Butterfreeite G\",\"condition\"]",
+    "english": "Holding Butterfreeite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Butterfreeite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Butterfreeite G\",\"items\",\"0\"]",
+    "english": "Butterfreeite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Butterfreeite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pikachunite G\",\"condition\"]",
+    "english": "Holding Pikachunite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Pikachunite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pikachunite G\",\"items\",\"0\"]",
+    "english": "Pikachunite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Pikachunite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Cinderacite G\",\"condition\"]",
+    "english": "Holding Cinderacite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Cinderacite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Cinderacite G\",\"items\",\"0\"]",
+    "english": "Cinderacite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Cinderacite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Snorlaxite G\",\"condition\"]",
+    "english": "Holding Snorlaxite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Snorlaxite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Snorlaxite G\",\"items\",\"0\"]",
+    "english": "Snorlaxite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Snorlaxite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Toxtricite G\",\"condition\"]",
+    "english": "Holding Toxtricite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Toxtricite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Toxtricite G\",\"items\",\"0\"]",
+    "english": "Toxtricite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Toxtricite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Centiskorchite G\",\"condition\"]",
+    "english": "Holding Centiskorchite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Centiskorchite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Centiskorchite G\",\"items\",\"0\"]",
+    "english": "Centiskorchite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Centiskorchite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Urshifite G\",\"condition\"]",
+    "english": "Holding Urshifite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Urshifite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Urshifite G\",\"items\",\"0\"]",
+    "english": "Urshifite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Urshifite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Hatterenite G\",\"condition\"]",
+    "english": "Holding Hatterenite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Hatterenite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Hatterenite G\",\"items\",\"0\"]",
+    "english": "Hatterenite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Hatterenite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Drednawite G\",\"condition\"]",
+    "english": "Holding Drednawite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Drednawite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Drednawite G\",\"items\",\"0\"]",
+    "english": "Drednawite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Drednawite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blastoisinite G\",\"condition\"]",
+    "english": "Holding Blastoisinite G",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Blastoisinite G",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blastoisinite G\",\"items\",\"0\"]",
+    "english": "Blastoisinite G",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Blastoisinite G",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Terapagosite\",\"condition\"]",
+    "english": "Holding Terapagosite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Terapagosite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Terapagosite\",\"items\",\"0\"]",
+    "english": "Terapagosite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Terapagosite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Meganiumite\",\"condition\"]",
+    "english": "Holding Meganiumite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Meganiumite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Meganiumite\",\"items\",\"0\"]",
+    "english": "Meganiumite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Meganiumite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Clefablite\",\"condition\"]",
+    "english": "Holding Clefablite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Clefablite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Clefablite\",\"items\",\"0\"]",
+    "english": "Clefablite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Clefablite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Metagrossite\",\"condition\"]",
+    "english": "Holding Metagrossite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Metagrossite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Metagrossite\",\"items\",\"0\"]",
+    "english": "Metagrossite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Metagrossite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Audinite\",\"condition\"]",
+    "english": "Holding Audinite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Audinite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Audinite\",\"items\",\"0\"]",
+    "english": "Audinite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Audinite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Tatsugirinite\",\"condition\"]",
+    "english": "Holding Tatsugirinite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Tatsugirinite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Tatsugirinite\",\"items\",\"0\"]",
+    "english": "Tatsugirinite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Tatsugirinite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pyroarite\",\"condition\"]",
+    "english": "Holding Pyroarite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Pyroarite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pyroarite\",\"items\",\"0\"]",
+    "english": "Pyroarite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Pyroarite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Eelektrossite\",\"condition\"]",
+    "english": "Holding Eelektrossite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Eelektrossite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Eelektrossite\",\"items\",\"0\"]",
+    "english": "Eelektrossite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Eelektrossite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Glalitite\",\"condition\"]",
+    "english": "Holding Glalitite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Glalitite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Glalitite\",\"items\",\"0\"]",
+    "english": "Glalitite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Glalitite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Ampharosite\",\"condition\"]",
+    "english": "Holding Ampharosite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Ampharosite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Ampharosite\",\"items\",\"0\"]",
+    "english": "Ampharosite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Ampharosite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Aerodactylite\",\"condition\"]",
+    "english": "Holding Aerodactylite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Aerodactylite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Aerodactylite\",\"items\",\"0\"]",
+    "english": "Aerodactylite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Aerodactylite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Raichunite X\",\"condition\"]",
+    "english": "Holding Raichunite X",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Raichunite X",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Raichunite X\",\"items\",\"0\"]",
+    "english": "Raichunite X",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Raichunite X",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Raichunite Y\",\"condition\"]",
+    "english": "Holding Raichunite Y",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Raichunite Y",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Raichunite Y\",\"items\",\"0\"]",
+    "english": "Raichunite Y",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Raichunite Y",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Emboarite\",\"condition\"]",
+    "english": "Holding Emboarite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Emboarite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Emboarite\",\"items\",\"0\"]",
+    "english": "Emboarite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Emboarite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pidgeotite\",\"condition\"]",
+    "english": "Holding Pidgeotite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Pidgeotite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pidgeotite\",\"items\",\"0\"]",
+    "english": "Pidgeotite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Pidgeotite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Golisopite\",\"condition\"]",
+    "english": "Holding Golisopite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Golisopite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Golisopite\",\"items\",\"0\"]",
+    "english": "Golisopite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Golisopite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pinsirite\",\"condition\"]",
+    "english": "Holding Pinsirite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Pinsirite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Pinsirite\",\"items\",\"0\"]",
+    "english": "Pinsirite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Pinsirite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Heracronite\",\"condition\"]",
+    "english": "Holding Heracronite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Heracronite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Heracronite\",\"items\",\"0\"]",
+    "english": "Heracronite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Heracronite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scovillainite\",\"condition\"]",
+    "english": "Holding Scovillainite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Scovillainite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Scovillainite\",\"items\",\"0\"]",
+    "english": "Scovillainite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Scovillainite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Malamarite\",\"condition\"]",
+    "english": "Holding Malamarite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Malamarite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Malamarite\",\"items\",\"0\"]",
+    "english": "Malamarite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Malamarite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sharpedonite\",\"condition\"]",
+    "english": "Holding Sharpedonite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Sharpedonite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sharpedonite\",\"items\",\"0\"]",
+    "english": "Sharpedonite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Sharpedonite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Starminite\",\"condition\"]",
+    "english": "Holding Starminite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Starminite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Starminite\",\"items\",\"0\"]",
+    "english": "Starminite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Starminite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Steelixite\",\"condition\"]",
+    "english": "Holding Steelixite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Steelixite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Steelixite\",\"items\",\"0\"]",
+    "english": "Steelixite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Steelixite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blastoisinite\",\"condition\"]",
+    "english": "Holding Blastoisinite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Blastoisinite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Blastoisinite\",\"items\",\"0\"]",
+    "english": "Blastoisinite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Blastoisinite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Tyranitarite\",\"condition\"]",
+    "english": "Holding Tyranitarite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Tyranitarite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Tyranitarite\",\"items\",\"0\"]",
+    "english": "Tyranitarite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Tyranitarite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sablenite\",\"condition\"]",
+    "english": "Holding Sablenite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Sablenite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Sablenite\",\"items\",\"0\"]",
+    "english": "Sablenite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Sablenite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Ultranecrozium Z\",\"condition\"]",
+    "english": "Holding Ultranecrozium Z",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Ultranecrozium Z",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Ultranecrozium Z\",\"items\",\"0\"]",
+    "english": "Ultranecrozium Z",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Ultranecrozium Z",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Zeraorite\",\"condition\"]",
+    "english": "Holding Zeraorite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Zeraorite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Zeraorite\",\"items\",\"0\"]",
+    "english": "Zeraorite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Zeraorite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Zygardite\",\"condition\"]",
+    "english": "Holding Zygardite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Zygardite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Zygardite\",\"items\",\"0\"]",
+    "english": "Zygardite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Zygardite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Manectite\",\"condition\"]",
+    "english": "Holding Manectite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Manectite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Manectite\",\"items\",\"0\"]",
+    "english": "Manectite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Manectite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Chimechite\",\"condition\"]",
+    "english": "Holding Chimechite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Chimechite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Chimechite\",\"items\",\"0\"]",
+    "english": "Chimechite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Chimechite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Rusted Sword\",\"condition\"]",
+    "english": "Holding Rusted Sword",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Rusted Sword",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Rusted Sword\",\"items\",\"0\"]",
+    "english": "Rusted Sword",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Rusted Sword",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Staraptite\",\"condition\"]",
+    "english": "Holding Staraptite",
+    "kind": "condition",
+    "targets": [
+      [
+        "Holding Staraptite",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Holding Staraptite\",\"items\",\"0\"]",
+    "english": "Staraptite",
+    "kind": "item",
+    "targets": [
+      [
+        "Holding Staraptite",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Cracked Pot\",\"condition\"]",
+    "english": "Cracked Pot",
+    "kind": "condition",
+    "targets": [
+      [
+        "Cracked Pot",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Cracked Pot\",\"items\",\"0\"]",
+    "english": "Cracked Pot",
+    "kind": "item",
+    "targets": [
+      [
+        "Cracked Pot",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade for Karrablast, or Linking Cord\",\"condition\"]",
+    "english": "Trade for Karrablast, or Linking Cord",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade for Karrablast, or Linking Cord",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade for Karrablast, or Linking Cord\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade for Karrablast, or Linking Cord",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade for Shelmet, or Linking Cord\",\"condition\"]",
+    "english": "Trade for Shelmet, or Linking Cord",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade for Shelmet, or Linking Cord",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade for Shelmet, or Linking Cord\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade for Shelmet, or Linking Cord",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord\",\"condition\"]",
+    "english": "Trade or Linking Cord",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Up-Grade\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Up-Grade",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Up-Grade",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Up-Grade\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Up-Grade",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Up-Grade\",\"items\",\"1\"]",
+    "english": "Up-Grade",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Up-Grade",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Prism Scale\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Prism Scale",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Prism Scale",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Prism Scale\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Prism Scale",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Prism Scale\",\"items\",\"1\"]",
+    "english": "Prism Scale",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Prism Scale",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Dubious Disc\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Dubious Disc",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Dubious Disc",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Dubious Disc\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Dubious Disc",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Dubious Disc\",\"items\",\"1\"]",
+    "english": "Dubious Disc",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Dubious Disc",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Whipped Dream\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Whipped Dream",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Whipped Dream",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Whipped Dream\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Whipped Dream",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Whipped Dream\",\"items\",\"1\"]",
+    "english": "Whipped Dream",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Whipped Dream",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding DeepSeaTooth\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding DeepSeaTooth",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding DeepSeaTooth",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding DeepSeaTooth\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding DeepSeaTooth",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding DeepSeaTooth\",\"items\",\"1\"]",
+    "english": "DeepSeaTooth",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding DeepSeaTooth",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Magmarizer\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Magmarizer",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Magmarizer",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Magmarizer\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Magmarizer",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Magmarizer\",\"items\",\"1\"]",
+    "english": "Magmarizer",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Magmarizer",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Metal Coat\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Metal Coat",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Metal Coat",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Metal Coat\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Metal Coat",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Metal Coat\",\"items\",\"1\"]",
+    "english": "Metal Coat",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Metal Coat",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Protector\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Protector",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Protector",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Protector\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Protector",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Protector\",\"items\",\"1\"]",
+    "english": "Protector",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Protector",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding King's Rock\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding King's Rock",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding King's Rock",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding King's Rock\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding King's Rock",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding King's Rock\",\"items\",\"1\"]",
+    "english": "King's Rock",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding King's Rock",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Sachet\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Sachet",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Sachet",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Sachet\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Sachet",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Sachet\",\"items\",\"1\"]",
+    "english": "Sachet",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Sachet",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Reaper Cloth\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Reaper Cloth",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Reaper Cloth",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Reaper Cloth\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Reaper Cloth",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Reaper Cloth\",\"items\",\"1\"]",
+    "english": "Reaper Cloth",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Reaper Cloth",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Dragon Scale\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Dragon Scale",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Dragon Scale",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Dragon Scale\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Dragon Scale",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Dragon Scale\",\"items\",\"1\"]",
+    "english": "Dragon Scale",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Dragon Scale",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding DeepSeaScale\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding DeepSeaScale",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding DeepSeaScale",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding DeepSeaScale\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding DeepSeaScale",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding DeepSeaScale\",\"items\",\"1\"]",
+    "english": "DeepSeaScale",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding DeepSeaScale",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Electirizer\",\"condition\"]",
+    "english": "Trade or Linking Cord, holding Electirizer",
+    "kind": "condition",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Electirizer",
+        "condition"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Electirizer\",\"items\",\"0\"]",
+    "english": "Linking Cord",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Electirizer",
+        "items",
+        "0"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"Trade or Linking Cord, holding Electirizer\",\"items\",\"1\"]",
+    "english": "Electirizer",
+    "kind": "item",
+    "targets": [
+      [
+        "Trade or Linking Cord, holding Electirizer",
+        "items",
+        "1"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  }
+]

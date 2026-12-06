@@ -1,0 +1,6559 @@
+{
+  "moves": {
+    "1": {
+      "name": "Botta"
+    },
+    "2": {
+      "name": "Colpokarate"
+    },
+    "3": {
+      "name": "Doppiasberla"
+    },
+    "4": {
+      "name": "Cometapugno"
+    },
+    "5": {
+      "name": "Megapugno"
+    },
+    "6": {
+      "name": "Giornopaga"
+    },
+    "7": {
+      "name": "Fuocopugno"
+    },
+    "8": {
+      "name": "Gelopugno"
+    },
+    "9": {
+      "name": "Tuonopugno"
+    },
+    "10": {
+      "name": "Graffio"
+    },
+    "11": {
+      "name": "Presa"
+    },
+    "12": {
+      "name": "Ghigliottina"
+    },
+    "13": {
+      "name": "Ventagliente"
+    },
+    "14": {
+      "name": "Danzaspada"
+    },
+    "15": {
+      "name": "Taglio"
+    },
+    "16": {
+      "name": "Raffica"
+    },
+    "17": {
+      "name": "Attacco d’Ala"
+    },
+    "18": {
+      "name": "Turbine"
+    },
+    "19": {
+      "name": "Volo"
+    },
+    "20": {
+      "name": "Legatutto"
+    },
+    "21": {
+      "name": "Schianto"
+    },
+    "22": {
+      "name": "Frustata"
+    },
+    "23": {
+      "name": "Pestone"
+    },
+    "24": {
+      "name": "Doppiocalcio"
+    },
+    "25": {
+      "name": "Megacalcio"
+    },
+    "26": {
+      "name": "Calciosalto"
+    },
+    "27": {
+      "name": "Calciorullo"
+    },
+    "28": {
+      "name": "Turbosabbia"
+    },
+    "29": {
+      "name": "Bottintesta"
+    },
+    "30": {
+      "name": "Incornata"
+    },
+    "31": {
+      "name": "Furia"
+    },
+    "32": {
+      "name": "Perforcorno"
+    },
+    "33": {
+      "name": "Azione"
+    },
+    "34": {
+      "name": "Corposcontro"
+    },
+    "35": {
+      "name": "Avvolgibotta"
+    },
+    "36": {
+      "name": "Riduttore"
+    },
+    "37": {
+      "name": "Colpo"
+    },
+    "38": {
+      "name": "Sdoppiatore"
+    },
+    "39": {
+      "name": "Colpocoda"
+    },
+    "40": {
+      "name": "Velenospina"
+    },
+    "41": {
+      "name": "Doppio Ago"
+    },
+    "42": {
+      "name": "Missilspillo"
+    },
+    "43": {
+      "name": "Fulmisguardo"
+    },
+    "44": {
+      "name": "Morso"
+    },
+    "45": {
+      "name": "Ruggito"
+    },
+    "46": {
+      "name": "Boato"
+    },
+    "47": {
+      "name": "Canto"
+    },
+    "48": {
+      "name": "Supersuono"
+    },
+    "49": {
+      "name": "Sonicboom"
+    },
+    "50": {
+      "name": "Inibitore"
+    },
+    "51": {
+      "name": "Acido"
+    },
+    "52": {
+      "name": "Braciere"
+    },
+    "53": {
+      "name": "Lanciafiamme"
+    },
+    "54": {
+      "name": "Nebbia"
+    },
+    "55": {
+      "name": "Pistolacqua"
+    },
+    "56": {
+      "name": "Idropompa"
+    },
+    "57": {
+      "name": "Surf"
+    },
+    "58": {
+      "name": "Geloraggio"
+    },
+    "59": {
+      "name": "Bora"
+    },
+    "60": {
+      "name": "Psicoraggio"
+    },
+    "61": {
+      "name": "Bollaraggio"
+    },
+    "62": {
+      "name": "Raggiaurora"
+    },
+    "63": {
+      "name": "Iper Raggio"
+    },
+    "64": {
+      "name": "Beccata"
+    },
+    "65": {
+      "name": "Perforbecco"
+    },
+    "66": {
+      "name": "Sottomissione"
+    },
+    "67": {
+      "name": "Colpo Basso"
+    },
+    "68": {
+      "name": "Contrattacco"
+    },
+    "69": {
+      "name": "Movim. Sismico"
+    },
+    "70": {
+      "name": "Forza"
+    },
+    "71": {
+      "name": "Assorbimento"
+    },
+    "72": {
+      "name": "Megassorbimento"
+    },
+    "73": {
+      "name": "Parassiseme"
+    },
+    "74": {
+      "name": "Crescita"
+    },
+    "75": {
+      "name": "Foglielama"
+    },
+    "76": {
+      "name": "Solarraggio"
+    },
+    "77": {
+      "name": "Velenpolvere"
+    },
+    "78": {
+      "name": "Paralizzante"
+    },
+    "79": {
+      "name": "Sonnifero"
+    },
+    "80": {
+      "name": "Petalodanza"
+    },
+    "81": {
+      "name": "Millebave"
+    },
+    "82": {
+      "name": "Ira di Drago"
+    },
+    "83": {
+      "name": "Turbofuoco"
+    },
+    "84": {
+      "name": "Tuonoshock"
+    },
+    "85": {
+      "name": "Fulmine"
+    },
+    "86": {
+      "name": "Tuononda"
+    },
+    "87": {
+      "name": "Tuono"
+    },
+    "88": {
+      "name": "Sassata"
+    },
+    "89": {
+      "name": "Terremoto"
+    },
+    "90": {
+      "name": "Abisso"
+    },
+    "91": {
+      "name": "Fossa"
+    },
+    "92": {
+      "name": "Tossina"
+    },
+    "93": {
+      "name": "Confusione"
+    },
+    "94": {
+      "name": "Psichico"
+    },
+    "95": {
+      "name": "Ipnosi"
+    },
+    "96": {
+      "name": "Meditazione"
+    },
+    "97": {
+      "name": "Agilità"
+    },
+    "98": {
+      "name": "Attacco Rapido"
+    },
+    "99": {
+      "name": "Ira"
+    },
+    "100": {
+      "name": "Teletrasporto"
+    },
+    "101": {
+      "name": "Ombra Notturna"
+    },
+    "102": {
+      "name": "Mimica"
+    },
+    "103": {
+      "name": "Stridio"
+    },
+    "104": {
+      "name": "Doppioteam"
+    },
+    "105": {
+      "name": "Ripresa"
+    },
+    "106": {
+      "name": "Rafforzatore"
+    },
+    "107": {
+      "name": "Minimizzato"
+    },
+    "108": {
+      "name": "Muro di Fumo"
+    },
+    "109": {
+      "name": "Stordiraggio"
+    },
+    "110": {
+      "name": "Ritirata"
+    },
+    "111": {
+      "name": "Ricciolscudo"
+    },
+    "112": {
+      "name": "Barriera"
+    },
+    "113": {
+      "name": "Schermoluce"
+    },
+    "114": {
+      "name": "Nube"
+    },
+    "115": {
+      "name": "Riflesso"
+    },
+    "116": {
+      "name": "Focalenergia"
+    },
+    "117": {
+      "name": "Pazienza"
+    },
+    "118": {
+      "name": "Metronomo"
+    },
+    "119": {
+      "name": "Speculmossa"
+    },
+    "120": {
+      "name": "Autodistruzione"
+    },
+    "121": {
+      "name": "Uovobomba"
+    },
+    "122": {
+      "name": "Leccata"
+    },
+    "123": {
+      "name": "Smog"
+    },
+    "124": {
+      "name": "Fango"
+    },
+    "125": {
+      "name": "Ossoclava"
+    },
+    "126": {
+      "name": "Fuocobomba"
+    },
+    "127": {
+      "name": "Cascata"
+    },
+    "128": {
+      "name": "Tenaglia"
+    },
+    "129": {
+      "name": "Comete"
+    },
+    "130": {
+      "name": "Capocciata"
+    },
+    "131": {
+      "name": "Sparalance"
+    },
+    "132": {
+      "name": "Limitazione"
+    },
+    "133": {
+      "name": "Amnesia"
+    },
+    "134": {
+      "name": "Cinèsi"
+    },
+    "135": {
+      "name": "Covauova"
+    },
+    "136": {
+      "name": "Calcinvolo"
+    },
+    "137": {
+      "name": "Sguardo Feroce"
+    },
+    "138": {
+      "name": "Mangiasogni"
+    },
+    "139": {
+      "name": "Velenogas"
+    },
+    "140": {
+      "name": "Sferattacco"
+    },
+    "141": {
+      "name": "Sanguisuga"
+    },
+    "142": {
+      "name": "Demonbacio"
+    },
+    "143": {
+      "name": "Aeroattacco"
+    },
+    "144": {
+      "name": "Trasformazione"
+    },
+    "145": {
+      "name": "Bolla"
+    },
+    "146": {
+      "name": "Stordipugno"
+    },
+    "147": {
+      "name": "Spora"
+    },
+    "148": {
+      "name": "Flash"
+    },
+    "149": {
+      "name": "Psiconda"
+    },
+    "150": {
+      "name": "Splash"
+    },
+    "151": {
+      "name": "Scudo Acido"
+    },
+    "152": {
+      "name": "Martellata"
+    },
+    "153": {
+      "name": "Esplosione"
+    },
+    "154": {
+      "name": "Sfuriate"
+    },
+    "155": {
+      "name": "Ossomerang"
+    },
+    "156": {
+      "name": "Riposo"
+    },
+    "157": {
+      "name": "Frana"
+    },
+    "158": {
+      "name": "Iperzanna"
+    },
+    "159": {
+      "name": "Affilatore"
+    },
+    "160": {
+      "name": "Conversione"
+    },
+    "161": {
+      "name": "Tripletta"
+    },
+    "162": {
+      "name": "Superzanna"
+    },
+    "163": {
+      "name": "Lacerazione"
+    },
+    "164": {
+      "name": "Sostituto"
+    },
+    "166": {
+      "name": "Schizzo"
+    },
+    "167": {
+      "name": "Triplocalcio"
+    },
+    "168": {
+      "name": "Furto"
+    },
+    "169": {
+      "name": "Ragnatela"
+    },
+    "170": {
+      "name": "Leggimente"
+    },
+    "171": {
+      "name": "Incubo"
+    },
+    "172": {
+      "name": "Ruotafuoco"
+    },
+    "173": {
+      "name": "Russare"
+    },
+    "174": {
+      "name": "Maledizione"
+    },
+    "175": {
+      "name": "Flagello"
+    },
+    "176": {
+      "name": "Conversione2"
+    },
+    "177": {
+      "name": "Aerocolpo"
+    },
+    "178": {
+      "name": "Cotonspora"
+    },
+    "179": {
+      "name": "Contropiede"
+    },
+    "180": {
+      "name": "Dispetto"
+    },
+    "181": {
+      "name": "Polneve"
+    },
+    "182": {
+      "name": "Protezione"
+    },
+    "183": {
+      "name": "Pugnorapido"
+    },
+    "184": {
+      "name": "Visotruce"
+    },
+    "185": {
+      "name": "Finta"
+    },
+    "186": {
+      "name": "Dolcebacio"
+    },
+    "187": {
+      "name": "Panciamburo"
+    },
+    "188": {
+      "name": "Fangobomba"
+    },
+    "189": {
+      "name": "Fangosberla"
+    },
+    "190": {
+      "name": "Octazooka"
+    },
+    "191": {
+      "name": "Punte"
+    },
+    "192": {
+      "name": "Elettrocannone"
+    },
+    "193": {
+      "name": "Preveggenza"
+    },
+    "194": {
+      "name": "Destinobbligato"
+    },
+    "195": {
+      "name": "Ultimocanto"
+    },
+    "196": {
+      "name": "Ventogelato"
+    },
+    "197": {
+      "name": "Individua"
+    },
+    "198": {
+      "name": "Ossoraffica"
+    },
+    "199": {
+      "name": "Localizza"
+    },
+    "200": {
+      "name": "Oltraggio"
+    },
+    "201": {
+      "name": "Terrempesta"
+    },
+    "202": {
+      "name": "Gigassorbimento"
+    },
+    "203": {
+      "name": "Resistenza"
+    },
+    "204": {
+      "name": "Fascino"
+    },
+    "205": {
+      "name": "Rotolamento"
+    },
+    "206": {
+      "name": "Falsofinale"
+    },
+    "207": {
+      "name": "Bullo"
+    },
+    "208": {
+      "name": "Buonlatte"
+    },
+    "209": {
+      "name": "Scintilla"
+    },
+    "210": {
+      "name": "Tagliofuria"
+    },
+    "211": {
+      "name": "Alacciaio"
+    },
+    "212": {
+      "name": "Malosguardo"
+    },
+    "213": {
+      "name": "Attrazione"
+    },
+    "214": {
+      "name": "Sonnolalia"
+    },
+    "215": {
+      "name": "Rintoccasana"
+    },
+    "216": {
+      "name": "Ritorno"
+    },
+    "217": {
+      "name": "Regalino"
+    },
+    "218": {
+      "name": "Frustrazione"
+    },
+    "219": {
+      "name": "Salvaguardia"
+    },
+    "220": {
+      "name": "Malcomune"
+    },
+    "221": {
+      "name": "Magifuoco"
+    },
+    "222": {
+      "name": "Magnitudo"
+    },
+    "223": {
+      "name": "Dinamipugno"
+    },
+    "224": {
+      "name": "Megacorno"
+    },
+    "225": {
+      "name": "Dragospiro"
+    },
+    "226": {
+      "name": "Staffetta"
+    },
+    "227": {
+      "name": "Ripeti"
+    },
+    "228": {
+      "name": "Inseguimento"
+    },
+    "229": {
+      "name": "Rapigiro"
+    },
+    "230": {
+      "name": "Profumino"
+    },
+    "231": {
+      "name": "Codacciaio"
+    },
+    "232": {
+      "name": "Ferrartigli"
+    },
+    "233": {
+      "name": "Vitaltiro"
+    },
+    "234": {
+      "name": "Mattindoro"
+    },
+    "235": {
+      "name": "Sintesi"
+    },
+    "236": {
+      "name": "Lucelunare"
+    },
+    "237": {
+      "name": "Introforza"
+    },
+    "238": {
+      "name": "Incrocolpo"
+    },
+    "239": {
+      "name": "Tornado"
+    },
+    "240": {
+      "name": "Pioggiadanza"
+    },
+    "241": {
+      "name": "Giornodisole"
+    },
+    "242": {
+      "name": "Sgranocchio"
+    },
+    "243": {
+      "name": "Specchiovelo"
+    },
+    "244": {
+      "name": "Psicamisù"
+    },
+    "245": {
+      "name": "Extrarapido"
+    },
+    "246": {
+      "name": "Forzantica"
+    },
+    "247": {
+      "name": "Palla Ombra"
+    },
+    "248": {
+      "name": "Divinazione"
+    },
+    "249": {
+      "name": "Spaccaroccia"
+    },
+    "250": {
+      "name": "Mulinello"
+    },
+    "251": {
+      "name": "Picchiaduro"
+    },
+    "252": {
+      "name": "Bruciapelo"
+    },
+    "253": {
+      "name": "Baraonda"
+    },
+    "254": {
+      "name": "Accumulo"
+    },
+    "255": {
+      "name": "Sfoghenergia"
+    },
+    "256": {
+      "name": "Introenergia"
+    },
+    "257": {
+      "name": "Ondacalda"
+    },
+    "258": {
+      "name": "Grandine"
+    },
+    "259": {
+      "name": "Attaccalite"
+    },
+    "260": {
+      "name": "Adulazione"
+    },
+    "261": {
+      "name": "Fuocofatuo"
+    },
+    "262": {
+      "name": "Memento"
+    },
+    "263": {
+      "name": "Facciata"
+    },
+    "264": {
+      "name": "Centripugno"
+    },
+    "265": {
+      "name": "Maniereforti"
+    },
+    "266": {
+      "name": "Sonoqui"
+    },
+    "267": {
+      "name": "Naturforza"
+    },
+    "268": {
+      "name": "Sottocarica"
+    },
+    "269": {
+      "name": "Provocazione"
+    },
+    "270": {
+      "name": "Altruismo"
+    },
+    "271": {
+      "name": "Raggiro"
+    },
+    "272": {
+      "name": "Giocodiruolo"
+    },
+    "273": {
+      "name": "Desiderio"
+    },
+    "274": {
+      "name": "Assistente"
+    },
+    "275": {
+      "name": "Radicamento"
+    },
+    "276": {
+      "name": "Troppoforte"
+    },
+    "277": {
+      "name": "Magivelo"
+    },
+    "278": {
+      "name": "Riciclo"
+    },
+    "279": {
+      "name": "Vendetta"
+    },
+    "280": {
+      "name": "Breccia"
+    },
+    "281": {
+      "name": "Sbadiglio"
+    },
+    "282": {
+      "name": "Privazione"
+    },
+    "283": {
+      "name": "Rimonta"
+    },
+    "284": {
+      "name": "Eruzione"
+    },
+    "285": {
+      "name": "Baratto"
+    },
+    "286": {
+      "name": "Esclusiva"
+    },
+    "287": {
+      "name": "Rinfrescata"
+    },
+    "288": {
+      "name": "Rancore"
+    },
+    "289": {
+      "name": "Scippo"
+    },
+    "290": {
+      "name": "Forzasegreta"
+    },
+    "291": {
+      "name": "Sub"
+    },
+    "292": {
+      "name": "Sberletese"
+    },
+    "293": {
+      "name": "Camuffamento"
+    },
+    "294": {
+      "name": "Codadiluce"
+    },
+    "295": {
+      "name": "Abbagliante"
+    },
+    "296": {
+      "name": "Foschisfera"
+    },
+    "297": {
+      "name": "Danzadipiume"
+    },
+    "298": {
+      "name": "Strampadanza"
+    },
+    "299": {
+      "name": "Calciardente"
+    },
+    "300": {
+      "name": "Fangata"
+    },
+    "301": {
+      "name": "Palla Gelo"
+    },
+    "302": {
+      "name": "Pugnospine"
+    },
+    "303": {
+      "name": "Pigro"
+    },
+    "304": {
+      "name": "Granvoce"
+    },
+    "305": {
+      "name": "Velenodenti"
+    },
+    "306": {
+      "name": "Tritartigli"
+    },
+    "309": {
+      "name": "Meteorpugno"
+    },
+    "310": {
+      "name": "Sgomento"
+    },
+    "311": {
+      "name": "Palla Clima"
+    },
+    "312": {
+      "name": "Aromaterapia"
+    },
+    "313": {
+      "name": "Falselacrime"
+    },
+    "314": {
+      "name": "Aerasoio"
+    },
+    "315": {
+      "name": "Vampata"
+    },
+    "316": {
+      "name": "Segugio"
+    },
+    "317": {
+      "name": "Rocciotomba"
+    },
+    "318": {
+      "name": "Ventargenteo"
+    },
+    "319": {
+      "name": "Ferrostrido"
+    },
+    "320": {
+      "name": "Meloderba"
+    },
+    "321": {
+      "name": "Solletico"
+    },
+    "322": {
+      "name": "Cosmoforza"
+    },
+    "323": {
+      "name": "Zampillo"
+    },
+    "324": {
+      "name": "Segnoraggio"
+    },
+    "325": {
+      "name": "Pugnodombra"
+    },
+    "326": {
+      "name": "Extrasenso"
+    },
+    "327": {
+      "name": "Stramontante"
+    },
+    "328": {
+      "name": "Sabbiotomba"
+    },
+    "329": {
+      "name": "Purogelo"
+    },
+    "330": {
+      "name": "Fanghiglia"
+    },
+    "331": {
+      "name": "Semitraglia"
+    },
+    "332": {
+      "name": "Aeroassalto"
+    },
+    "333": {
+      "name": "Gelolancia"
+    },
+    "334": {
+      "name": "Ferroscudo"
+    },
+    "335": {
+      "name": "Blocco"
+    },
+    "336": {
+      "name": "Gridodilotta"
+    },
+    "337": {
+      "name": "Dragartigli"
+    },
+    "339": {
+      "name": "Granfisico"
+    },
+    "340": {
+      "name": "Rimbalzo"
+    },
+    "341": {
+      "name": "Colpodifango"
+    },
+    "342": {
+      "name": "Velenocoda"
+    },
+    "343": {
+      "name": "Supplica"
+    },
+    "344": {
+      "name": "Locomovolt"
+    },
+    "345": {
+      "name": "Fogliamagica"
+    },
+    "346": {
+      "name": "Docciascudo"
+    },
+    "347": {
+      "name": "Calmamente"
+    },
+    "348": {
+      "name": "Fendifoglia"
+    },
+    "349": {
+      "name": "Dragodanza"
+    },
+    "350": {
+      "name": "Cadutamassi"
+    },
+    "351": {
+      "name": "Ondashock"
+    },
+    "352": {
+      "name": "Idropulsar"
+    },
+    "353": {
+      "name": "Desiderio Fatale"
+    },
+    "354": {
+      "name": "Psicoslancio"
+    },
+    "355": {
+      "name": "Trespolo"
+    },
+    "356": {
+      "name": "Gravità"
+    },
+    "357": {
+      "name": "Miracolvista"
+    },
+    "358": {
+      "name": "Svegliopacca"
+    },
+    "359": {
+      "name": "Martelpugno"
+    },
+    "360": {
+      "name": "Vortexpalla"
+    },
+    "361": {
+      "name": "Curardore"
+    },
+    "362": {
+      "name": "Acquadisale"
+    },
+    "363": {
+      "name": "Dononaturale"
+    },
+    "364": {
+      "name": "Fintoattacco"
+    },
+    "365": {
+      "name": "Spennata"
+    },
+    "366": {
+      "name": "Ventoincoda"
+    },
+    "367": {
+      "name": "Acupressione"
+    },
+    "368": {
+      "name": "Metalscoppio"
+    },
+    "369": {
+      "name": "Retromarcia"
+    },
+    "370": {
+      "name": "Zuffa"
+    },
+    "371": {
+      "name": "Rivincita"
+    },
+    "372": {
+      "name": "Garanzia"
+    },
+    "373": {
+      "name": "Divieto"
+    },
+    "374": {
+      "name": "Lancio"
+    },
+    "375": {
+      "name": "Psicotransfer"
+    },
+    "376": {
+      "name": "Asso"
+    },
+    "377": {
+      "name": "Anticura"
+    },
+    "378": {
+      "name": "Strizzata"
+    },
+    "379": {
+      "name": "Ingannoforza"
+    },
+    "380": {
+      "name": "Gastroacido"
+    },
+    "381": {
+      "name": "Fortuncanto"
+    },
+    "382": {
+      "name": "Precedenza"
+    },
+    "383": {
+      "name": "Copione"
+    },
+    "384": {
+      "name": "Barattoforza"
+    },
+    "385": {
+      "name": "Barattoscudo"
+    },
+    "386": {
+      "name": "Punizione"
+    },
+    "387": {
+      "name": "Ultimascelta"
+    },
+    "388": {
+      "name": "Affannoseme"
+    },
+    "389": {
+      "name": "Sbigoattacco"
+    },
+    "390": {
+      "name": "Fielepunte"
+    },
+    "391": {
+      "name": "Cuorbaratto"
+    },
+    "392": {
+      "name": "Acquanello"
+    },
+    "393": {
+      "name": "Magnetascesa"
+    },
+    "394": {
+      "name": "Fuococarica"
+    },
+    "395": {
+      "name": "Palmoforza"
+    },
+    "396": {
+      "name": "Sferapulsar"
+    },
+    "397": {
+      "name": "Lucidatura"
+    },
+    "398": {
+      "name": "Velenpuntura"
+    },
+    "399": {
+      "name": "Neropulsar"
+    },
+    "400": {
+      "name": "Nottesferza"
+    },
+    "401": {
+      "name": "Idrondata"
+    },
+    "402": {
+      "name": "Semebomba"
+    },
+    "403": {
+      "name": "Eterelama"
+    },
+    "404": {
+      "name": "Forbice X"
+    },
+    "405": {
+      "name": "Ronzio"
+    },
+    "406": {
+      "name": "Dragopulsar"
+    },
+    "407": {
+      "name": "Dragofuria"
+    },
+    "408": {
+      "name": "Gemmoforza"
+    },
+    "409": {
+      "name": "Assorbipugno"
+    },
+    "410": {
+      "name": "Vuotonda"
+    },
+    "411": {
+      "name": "Focalcolpo"
+    },
+    "412": {
+      "name": "Energipalla"
+    },
+    "413": {
+      "name": "Baldeali"
+    },
+    "414": {
+      "name": "Geoforza"
+    },
+    "415": {
+      "name": "Rapidscambio"
+    },
+    "416": {
+      "name": "Gigaimpatto"
+    },
+    "417": {
+      "name": "Congiura"
+    },
+    "418": {
+      "name": "Pugnoscarica"
+    },
+    "419": {
+      "name": "Slavina"
+    },
+    "420": {
+      "name": "Geloscheggia"
+    },
+    "421": {
+      "name": "Ombrartigli"
+    },
+    "422": {
+      "name": "Fulmindenti"
+    },
+    "423": {
+      "name": "Gelodenti"
+    },
+    "424": {
+      "name": "Rogodenti"
+    },
+    "425": {
+      "name": "Furtivombra"
+    },
+    "426": {
+      "name": "Pantanobomba"
+    },
+    "427": {
+      "name": "Psicotaglio"
+    },
+    "428": {
+      "name": "Cozzata Zen"
+    },
+    "429": {
+      "name": "Cristalcolpo"
+    },
+    "430": {
+      "name": "Cannonflash"
+    },
+    "431": {
+      "name": "Scalaroccia"
+    },
+    "432": {
+      "name": "Scacciabruma"
+    },
+    "433": {
+      "name": "Distortozona"
+    },
+    "435": {
+      "name": "Scarica"
+    },
+    "436": {
+      "name": "Lavasbuffo"
+    },
+    "437": {
+      "name": "Verdebufera"
+    },
+    "438": {
+      "name": "Vigorcolpo"
+    },
+    "439": {
+      "name": "Devastomasso"
+    },
+    "440": {
+      "name": "Velenocroce"
+    },
+    "441": {
+      "name": "Sporcolancio"
+    },
+    "442": {
+      "name": "Metaltestata"
+    },
+    "443": {
+      "name": "Bombagnete"
+    },
+    "444": {
+      "name": "Pietrataglio"
+    },
+    "445": {
+      "name": "Incanto"
+    },
+    "446": {
+      "name": "Levitoroccia"
+    },
+    "447": {
+      "name": "Laccioerboso"
+    },
+    "448": {
+      "name": "Schiamazzo"
+    },
+    "449": {
+      "name": "Giudizio"
+    },
+    "450": {
+      "name": "Coleomorso"
+    },
+    "451": {
+      "name": "Raggioscossa"
+    },
+    "452": {
+      "name": "Mazzuolegno"
+    },
+    "453": {
+      "name": "Acquagetto"
+    },
+    "454": {
+      "name": "Comandourto"
+    },
+    "455": {
+      "name": "Comandoscudo"
+    },
+    "456": {
+      "name": "Comandocura"
+    },
+    "457": {
+      "name": "Zuccata"
+    },
+    "458": {
+      "name": "Doppiosmash"
+    },
+    "459": {
+      "name": "Fragortempo"
+    },
+    "460": {
+      "name": "Fendispazio"
+    },
+    "461": {
+      "name": "Lunardanza"
+    },
+    "462": {
+      "name": "Sbriciolmano"
+    },
+    "463": {
+      "name": "Magmaclisma"
+    },
+    "464": {
+      "name": "Vuototetro"
+    },
+    "465": {
+      "name": "Infuriaseme"
+    },
+    "466": {
+      "name": "Funestovento"
+    },
+    "467": {
+      "name": "Oscurotuffo"
+    },
+    "468": {
+      "name": "Unghiaguzze"
+    },
+    "469": {
+      "name": "Bodyguard"
+    },
+    "470": {
+      "name": "Paridifesa"
+    },
+    "471": {
+      "name": "Pariattacco"
+    },
+    "472": {
+      "name": "Mirabilzona"
+    },
+    "473": {
+      "name": "Psicoshock"
+    },
+    "474": {
+      "name": "Velenoshock"
+    },
+    "475": {
+      "name": "Sganciapesi"
+    },
+    "476": {
+      "name": "Polverabbia"
+    },
+    "477": {
+      "name": "Telecinesi"
+    },
+    "478": {
+      "name": "Magicozona"
+    },
+    "479": {
+      "name": "Abbattimento"
+    },
+    "480": {
+      "name": "Tempestretta"
+    },
+    "481": {
+      "name": "Pirolancio"
+    },
+    "482": {
+      "name": "Fangonda"
+    },
+    "483": {
+      "name": "Eledanza"
+    },
+    "484": {
+      "name": "Pesobomba"
+    },
+    "485": {
+      "name": "Sincrumore"
+    },
+    "486": {
+      "name": "Energisfera"
+    },
+    "487": {
+      "name": "Inondazione"
+    },
+    "488": {
+      "name": "Nitrocarica"
+    },
+    "489": {
+      "name": "Arrotola"
+    },
+    "490": {
+      "name": "Calciobasso"
+    },
+    "491": {
+      "name": "Acidobomba"
+    },
+    "492": {
+      "name": "Ripicca"
+    },
+    "493": {
+      "name": "Ondisinvolta"
+    },
+    "494": {
+      "name": "Saltamicizia"
+    },
+    "495": {
+      "name": "Cortesia"
+    },
+    "496": {
+      "name": "Coro"
+    },
+    "497": {
+      "name": "Echeggiavoce"
+    },
+    "498": {
+      "name": "Insidia"
+    },
+    "499": {
+      "name": "Pulifumo"
+    },
+    "500": {
+      "name": "Veicolaforza"
+    },
+    "501": {
+      "name": "Anticipo"
+    },
+    "502": {
+      "name": "Cambiaposto"
+    },
+    "503": {
+      "name": "Idrovampata"
+    },
+    "504": {
+      "name": "Gettaguscio"
+    },
+    "505": {
+      "name": "Curapulsar"
+    },
+    "506": {
+      "name": "Sciagura"
+    },
+    "507": {
+      "name": "Cadutalibera"
+    },
+    "508": {
+      "name": "Cambiomarcia"
+    },
+    "509": {
+      "name": "Ribaltiro"
+    },
+    "510": {
+      "name": "Bruciatutto"
+    },
+    "511": {
+      "name": "Spintone"
+    },
+    "512": {
+      "name": "Acrobazia"
+    },
+    "513": {
+      "name": "Riflettipo"
+    },
+    "514": {
+      "name": "Nemesi"
+    },
+    "515": {
+      "name": "Azzardo"
+    },
+    "516": {
+      "name": "Cediregalo"
+    },
+    "517": {
+      "name": "Marchiatura"
+    },
+    "521": {
+      "name": "Invertivolt"
+    },
+    "522": {
+      "name": "Entomoblocco"
+    },
+    "523": {
+      "name": "Battiterra"
+    },
+    "524": {
+      "name": "Alitogelido"
+    },
+    "525": {
+      "name": "Codadrago"
+    },
+    "526": {
+      "name": "Cuordileone"
+    },
+    "527": {
+      "name": "Elettrotela"
+    },
+    "528": {
+      "name": "Sprizzalampo"
+    },
+    "529": {
+      "name": "Giravvita"
+    },
+    "530": {
+      "name": "Doppiocolpo"
+    },
+    "531": {
+      "name": "Cuorestampo"
+    },
+    "532": {
+      "name": "Legnicorno"
+    },
+    "533": {
+      "name": "Spadasolenne"
+    },
+    "534": {
+      "name": "Conchilama"
+    },
+    "535": {
+      "name": "Marchiafuoco"
+    },
+    "536": {
+      "name": "Vorticerba"
+    },
+    "537": {
+      "name": "Rulloduro"
+    },
+    "538": {
+      "name": "Cotonscudo"
+    },
+    "539": {
+      "name": "Urtoscuro"
+    },
+    "540": {
+      "name": "Psicobotta"
+    },
+    "541": {
+      "name": "Spazzasberla"
+    },
+    "542": {
+      "name": "Tifone"
+    },
+    "543": {
+      "name": "Ricciolata"
+    },
+    "544": {
+      "name": "Ingracolpo"
+    },
+    "545": {
+      "name": "Sparafuoco"
+    },
+    "546": {
+      "name": "Tecnobotto"
+    },
+    "549": {
+      "name": "Gelamondo"
+    },
+    "550": {
+      "name": "Lucesiluro"
+    },
+    "551": {
+      "name": "Fuocoblu"
+    },
+    "552": {
+      "name": "Voldifuoco"
+    },
+    "553": {
+      "name": "Elettrogelo"
+    },
+    "554": {
+      "name": "Vampagelida"
+    },
+    "555": {
+      "name": "Urlorabbia"
+    },
+    "556": {
+      "name": "Scagliagelo"
+    },
+    "558": {
+      "name": "Incrofiamma"
+    },
+    "559": {
+      "name": "Incrotuono"
+    },
+    "562": {
+      "name": "Rutto"
+    },
+    "564": {
+      "name": "Rete Vischiosa"
+    },
+    "566": {
+      "name": "Spettrotuffo"
+    },
+    "568": {
+      "name": "Urlo"
+    },
+    "572": {
+      "name": "Fiortempesta"
+    },
+    "573": {
+      "name": "Liofilizzazione"
+    },
+    "574": {
+      "name": "Incantavoce"
+    },
+    "575": {
+      "name": "Monito"
+    },
+    "577": {
+      "name": "Assorbibacio"
+    },
+    "580": {
+      "name": "Campo Erboso"
+    },
+    "581": {
+      "name": "Campo Nebbioso"
+    },
+    "583": {
+      "name": "Carineria"
+    },
+    "584": {
+      "name": "Vento di Fata"
+    },
+    "585": {
+      "name": "Forza Lunare"
+    },
+    "586": {
+      "name": "Ondaboato"
+    },
+    "588": {
+      "name": "Scudo Reale"
+    },
+    "589": {
+      "name": "Simpatia"
+    },
+    "590": {
+      "name": "Confidenza"
+    },
+    "591": {
+      "name": "Diamantempesta"
+    },
+    "592": {
+      "name": "Vaporscoppio"
+    },
+    "594": {
+      "name": "Acqualame"
+    },
+    "595": {
+      "name": "Magifiamma"
+    },
+    "596": {
+      "name": "Agodifesa"
+    },
+    "598": {
+      "name": "Elettromistero"
+    },
+    "604": {
+      "name": "Campo Elettrico"
+    },
+    "605": {
+      "name": "Magibrillio"
+    },
+    "608": {
+      "name": "Occhioni Teneri"
+    },
+    "609": {
+      "name": "Elettrococcola"
+    },
+    "611": {
+      "name": "Assillo"
+    },
+    "612": {
+      "name": "Crescipugno"
+    },
+    "613": {
+      "name": "Ali del Fato"
+    },
+    "618": {
+      "name": "Primopulsar"
+    },
+    "619": {
+      "name": "Spade Telluriche"
+    },
+    "620": {
+      "name": "Ascesa del Drago"
+    },
+    "659": {
+      "name": "Sabbiaccumulo"
+    },
+    "660": {
+      "name": "Schermaglia"
+    },
+    "663": {
+      "name": "Braccioteso"
+    },
+    "667": {
+      "name": "Forza Equina"
+    },
+    "668": {
+      "name": "Assorbiforza"
+    },
+    "669": {
+      "name": "Lama Solare"
+    },
+    "670": {
+      "name": "Fogliame"
+    },
+    "675": {
+      "name": "Colpo Infernale"
+    },
+    "678": {
+      "name": "Campo Psichico"
+    },
+    "679": {
+      "name": "Assalto"
+    },
+    "680": {
+      "name": "Frusta di Fuoco"
+    },
+    "681": {
+      "name": "Tracotanza"
+    },
+    "684": {
+      "name": "Sottilcorno"
+    },
+    "686": {
+      "name": "Mutadanza"
+    },
+    "692": {
+      "name": "Marteldrago"
+    },
+    "693": {
+      "name": "Vorticolpo"
+    },
+    "694": {
+      "name": "Velaurora"
+    },
+    "705": {
+      "name": "Cannonfiore"
+    },
+    "706": {
+      "name": "Psicozanna"
+    },
+    "707": {
+      "name": "Battipiedi"
+    },
+    "709": {
+      "name": "Rocciarapida"
+    },
+    "710": {
+      "name": "Idrobreccia"
+    },
+    "711": {
+      "name": "Prismalaser"
+    },
+    "715": {
+      "name": "Occhionilucidi"
+    },
+    "716": {
+      "name": "Elettropizzico"
+    },
+    "717": {
+      "name": "Ira della Natura"
+    },
+    "718": {
+      "name": "Multiattacco"
+    },
+    "751": {
+      "name": "Dragofrecce"
+    },
+    "776": {
+      "name": "Schiacciacorpo"
+    },
+    "778": {
+      "name": "Tamburattacco"
+    },
+    "780": {
+      "name": "Palla Infuocata"
+    },
+    "783": {
+      "name": "Ruota d’Aura"
+    },
+    "784": {
+      "name": "Vastoimpatto"
+    },
+    "785": {
+      "name": "Ramostoccata"
+    },
+    "786": {
+      "name": "Overdrive"
+    },
+    "789": {
+      "name": "Frantumanima"
+    },
+    "791": {
+      "name": "Goccia Vitale"
+    },
+    "793": {
+      "name": "Supplicolpo"
+    },
+    "799": {
+      "name": "Squamacolpo"
+    },
+    "806": {
+      "name": "Strisciacolpo"
+    },
+    "812": {
+      "name": "Virata"
+    },
+    "814": {
+      "name": "Doppia Ala"
+    },
+    "817": {
+      "name": "Pugnotenebra"
+    },
+    "834": {
+      "name": "Ondaschianto"
+    },
+    "838": {
+      "name": "Scontro Frontale"
+    },
+    "853": {
+      "name": "Calcio ad Ascia"
+    },
+    "857": {
+      "name": "Pugnojet"
+    },
+    "859": {
+      "name": "Slittaruote"
+    },
+    "861": {
+      "name": "Vortighiaccio"
+    },
+    "869": {
+      "name": "Genufendente"
+    },
+    "870": {
+      "name": "Prestigiafiore"
+    },
+    "871": {
+      "name": "Canzone Ardente"
+    },
+    "872": {
+      "name": "Idroballetto"
+    },
+    "874": {
+      "name": "Corsa all’Oro"
+    },
+    "877": {
+      "name": "Catastrofe"
+    },
+    "890": {
+      "name": "Corazza Cannone"
+    },
+    "891": {
+      "name": "Lama del Rimorso"
+    },
+    "895": {
+      "name": "Idrotaglio"
+    },
+    "904": {
+      "name": "Clava di Liane"
+    },
+    "905": {
+      "name": "Elettroraggio"
+    },
+    "909": {
+      "name": "Saetta"
+    },
+    "919": {
+      "name": "Intossicatena"
+    }
+  },
+  "abilities": {
+    "1": {
+      "name": "Tanfo",
+      "description": "Quando il Pokémon attacca il bersaglio, può farlo tentennare grazie al cattivo odore che emana."
+    },
+    "2": {
+      "name": "Piovischio",
+      "description": "Quando il Pokémon entra in campo, attira la pioggia."
+    },
+    "3": {
+      "name": "Acceleratore",
+      "description": "La Velocità aumenta a ogni turno."
+    },
+    "4": {
+      "name": "Lottascudo",
+      "description": "Il Pokémon è protetto da una dura corazza che gli evita di subire brutti colpi."
+    },
+    "5": {
+      "name": "Vigore",
+      "description": "Evita che il Pokémon vada KO in un sol colpo se ha tutti i PS e lo rende immune alle mosse che causano KO immediato."
+    },
+    "6": {
+      "name": "Umidità",
+      "description": "Aumenta l’umidità circostante, impedendo l’uso di Autodistruzione e di altre mosse esplosive."
+    },
+    "7": {
+      "name": "Scioltezza",
+      "description": "Il corpo flessibile del Pokémon gli impedisce di subire gli effetti della paralisi."
+    },
+    "8": {
+      "name": "Sabbiavelo",
+      "description": "L’elusione aumenta durante le tempeste di sabbia."
+    },
+    "9": {
+      "name": "Statico",
+      "description": "Il Pokémon si ricopre di elettricità statica e può causare paralisi a chi è entrato in contatto con lui."
+    },
+    "10": {
+      "name": "Assorbivolt",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Elettro, recupera PS anziché subire danni."
+    },
+    "11": {
+      "name": "Assorbacqua",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Acqua, recupera PS anziché subire danni."
+    },
+    "12": {
+      "name": "Indifferenza",
+      "description": "L’imperturbabilità del Pokémon lo protegge da infatuazioni, provocazioni e dall’effetto di Prepotenza."
+    },
+    "13": {
+      "name": "Antimeteo",
+      "description": "Neutralizza gli effetti di tutte le condizioni atmosferiche."
+    },
+    "14": {
+      "name": "Insettocchi",
+      "description": "La precisione del Pokémon aumenta grazie ai suoi occhi composti."
+    },
+    "15": {
+      "name": "Insonnia",
+      "description": "Il Pokémon soffre d’insonnia e non può addormentarsi."
+    },
+    "16": {
+      "name": "Cambiacolore",
+      "description": "Il Pokémon acquisisce il tipo della mossa subita."
+    },
+    "17": {
+      "name": "Immunità",
+      "description": "L’immunità naturale del Pokémon gli impedisce di essere avvelenato."
+    },
+    "18": {
+      "name": "Fuocardore",
+      "description": "Se il Pokémon subisce una mossa di tipo Fuoco, ne sfrutta il calore per potenziare le proprie mosse di tipo Fuoco."
+    },
+    "19": {
+      "name": "Polvoscudo",
+      "description": "Il Pokémon è protetto da uno strato di scaglie che annulla gli effetti aggiuntivi delle mosse subite."
+    },
+    "20": {
+      "name": "Mente Locale",
+      "description": "Il Pokémon affronta la vita al proprio ritmo e per questo non può essere confuso o subire l’effetto di Prepotenza."
+    },
+    "21": {
+      "name": "Ventose",
+      "description": "Il Pokémon resiste a strumenti e mosse che causano la sostituzione appiccicandosi al terreno con le ventose."
+    },
+    "22": {
+      "name": "Prepotenza",
+      "description": "Quando il Pokémon entra in campo, la sua prepotenza crea soggezione, riducendo l’Attacco degli avversari intimiditi."
+    },
+    "23": {
+      "name": "Pedinombra",
+      "description": "Il Pokémon impedisce la fuga o la sostituzione degli avversari di cui calpesta l’ombra."
+    },
+    "24": {
+      "name": "Cartavetro",
+      "description": "Quando il Pokémon subisce un attacco, grazie alla sua pelle ruvida infligge a sua volta danni al Pokémon con cui è entrato in contatto."
+    },
+    "25": {
+      "name": "Magidifesa",
+      "description": "Un potere misterioso protegge il Pokémon e lo rende vulnerabile solo alle mosse superefficaci."
+    },
+    "26": {
+      "name": "Levitazione",
+      "description": "La capacità di levitare conferisce al Pokémon immunità agli attacchi di tipo Terra."
+    },
+    "27": {
+      "name": "Spargispora",
+      "description": "Può causare avvelenamento, paralisi o sonno a chi attacca il Pokémon entrando in contatto con lui."
+    },
+    "28": {
+      "name": "Sincronismo",
+      "description": "Se un Pokémon con questa abilità viene avvelenato, paralizzato o scottato, contagia con lo stesso problema di stato chi lo ha causato."
+    },
+    "29": {
+      "name": "Corpochiaro",
+      "description": "Impedisce la diminuzione delle statistiche causata da abilità o mosse di altri Pokémon."
+    },
+    "30": {
+      "name": "Alternacura",
+      "description": "Quando il Pokémon lascia il campo, guarisce dai problemi di stato."
+    },
+    "31": {
+      "name": "Parafulmine",
+      "description": "Il Pokémon attira e neutralizza le mosse di tipo Elettro, facendo aumentare il suo Attacco Speciale."
+    },
+    "32": {
+      "name": "Leggiadro",
+      "description": "Rende più probabili gli effetti aggiuntivi delle mosse."
+    },
+    "33": {
+      "name": "Nuotovelox",
+      "description": "Se piove, la Velocità aumenta."
+    },
+    "34": {
+      "name": "Clorofilla",
+      "description": "Se la luce del sole è intensa, la Velocità aumenta."
+    },
+    "35": {
+      "name": "Risplendi",
+      "description": "Illuminando l’ambiente circostante, il Pokémon impedisce che la sua precisione diminuisca."
+    },
+    "36": {
+      "name": "Traccia",
+      "description": "Quando il Pokémon entra in campo, copia l’abilità di un avversario."
+    },
+    "37": {
+      "name": "Macroforza",
+      "description": "Raddoppia la potenza degli attacchi fisici del Pokémon."
+    },
+    "38": {
+      "name": "Velenopunte",
+      "description": "Può avvelenare chi entra in contatto con il Pokémon."
+    },
+    "39": {
+      "name": "Forza Interiore",
+      "description": "La capacità di concentrazione del Pokémon evita che tentenni per gli attacchi subiti e lo protegge dall’effetto di Prepotenza."
+    },
+    "40": {
+      "name": "Magmascudo",
+      "description": "Il magma riveste il corpo del Pokémon impedendogli di venire congelato."
+    },
+    "41": {
+      "name": "Idrovelo",
+      "description": "Un velo d’acqua riveste il corpo del Pokémon impedendogli di venire scottato."
+    },
+    "42": {
+      "name": "Magnetismo",
+      "description": "La carica magnetica attrae i Pokémon di tipo Acciaio impedendogli la fuga o la sostituzione."
+    },
+    "43": {
+      "name": "Antisuono",
+      "description": "Il Pokémon è dotato di una sorta di isolamento acustico che lo rende immune alle mosse basate sul suono."
+    },
+    "44": {
+      "name": "Copripioggia",
+      "description": "Il Pokémon recupera PS quando piove."
+    },
+    "45": {
+      "name": "Sabbiafiume",
+      "description": "Quando il Pokémon entra in campo, scatena una tempesta di sabbia."
+    },
+    "46": {
+      "name": "Pressione",
+      "description": "Il Pokémon mette pressione agli avversari, facendogli consumare più PP."
+    },
+    "47": {
+      "name": "Grassospesso",
+      "description": "Il Pokémon è protetto da uno spesso strato di grasso che dimezza il danno causato da mosse di tipo Fuoco e Ghiaccio."
+    },
+    "48": {
+      "name": "Sveglialampo",
+      "description": "Anche se il Pokémon si addormenta, può risvegliarsi due volte più velocemente."
+    },
+    "49": {
+      "name": "Corpodifuoco",
+      "description": "Può scottare chi entra in contatto con il Pokémon."
+    },
+    "50": {
+      "name": "Fugafacile",
+      "description": "Garantisce la fuga dai Pokémon selvatici."
+    },
+    "51": {
+      "name": "Sguardofermo",
+      "description": "La vista acuta del Pokémon impedisce che la sua precisione diminuisca."
+    },
+    "52": {
+      "name": "Ipertaglio",
+      "description": "Le possenti chele o tenaglie di cui è dotato il Pokémon fanno sì che il suo Attacco non possa essere diminuito da altri."
+    },
+    "53": {
+      "name": "Raccolta",
+      "description": "Il Pokémon può raccogliere strumenti usati da altri durante la lotta. Potrebbe raccogliere strumenti anche fuori dalla lotta."
+    },
+    "54": {
+      "name": "Pigrone",
+      "description": "Quando il Pokémon usa una mossa, nel turno successivo si riposerà."
+    },
+    "55": {
+      "name": "Tuttafretta",
+      "description": "L’Attacco aumenta, ma la precisione diminuisce."
+    },
+    "56": {
+      "name": "Incantevole",
+      "description": "Può causare infatuazione a chi entra in contatto con il Pokémon."
+    },
+    "57": {
+      "name": "Più",
+      "description": "L’Attacco Speciale aumenta se ci sono alleati con l’abilità Meno o Più."
+    },
+    "58": {
+      "name": "Meno",
+      "description": "L’Attacco Speciale aumenta se ci sono alleati con l’abilità Meno o Più."
+    },
+    "59": {
+      "name": "Previsioni",
+      "description": "Cambia il tipo del Pokémon in Acqua, Fuoco o Ghiaccio in base alle condizioni atmosferiche."
+    },
+    "60": {
+      "name": "Antifurto",
+      "description": "Gli strumenti restano appiccicati al corpo adesivo del Pokémon e non possono essere rubati."
+    },
+    "61": {
+      "name": "Muta",
+      "description": "Il Pokémon può guarire dai problemi di stato facendo la muta completa della pelle."
+    },
+    "62": {
+      "name": "Dentistretti",
+      "description": "Se il Pokémon è affetto da un problema di stato, tira fuori la grinta e aumenta il proprio Attacco."
+    },
+    "63": {
+      "name": "Pelledura",
+      "description": "Se il Pokémon è affetto da un problema di stato, le squame sulla sua pelle si induriscono aumentando la sua Difesa."
+    },
+    "64": {
+      "name": "Melma",
+      "description": "La melma del Pokémon infligge danni a chi la assorbe, facendogli perdere PS a causa del fortissimo tanfo."
+    },
+    "65": {
+      "name": "Erbaiuto",
+      "description": "Quando al Pokémon rimangono pochi PS, la potenza delle sue mosse di tipo Erba aumenta."
+    },
+    "66": {
+      "name": "Aiutofuoco",
+      "description": "Quando al Pokémon rimangono pochi PS, la potenza delle sue mosse di tipo Fuoco aumenta."
+    },
+    "67": {
+      "name": "Acquaiuto",
+      "description": "Quando al Pokémon rimangono pochi PS, la potenza delle sue mosse di tipo Acqua aumenta."
+    },
+    "68": {
+      "name": "Aiutinsetto",
+      "description": "Quando al Pokémon rimangono pochi PS, la potenza delle sue mosse di tipo Coleottero aumenta."
+    },
+    "69": {
+      "name": "Testadura",
+      "description": "Anche se il Pokémon usa delle mosse che causano un contraccolpo, non perde PS."
+    },
+    "70": {
+      "name": "Siccità",
+      "description": "Quando il Pokémon entra in campo, la luce solare diventa intensa."
+    },
+    "71": {
+      "name": "Trappoarena",
+      "description": "Impedisce la fuga agli avversari."
+    },
+    "72": {
+      "name": "Spiritovivo",
+      "description": "Il Pokémon è talmente vivace che non può addormentarsi."
+    },
+    "73": {
+      "name": "Fumochiaro",
+      "description": "Il Pokémon è protetto da un fumo chiaro che impedisce che le sue statistiche vengano diminuite da altri."
+    },
+    "74": {
+      "name": "Forzapura",
+      "description": "La potenza degli attacchi fisici del Pokémon raddoppia grazie alla sua padronanza delle tecniche yoga."
+    },
+    "75": {
+      "name": "Guscioscudo",
+      "description": "Il Pokémon è protetto da un guscio robusto che gli evita di subire brutti colpi."
+    },
+    "76": {
+      "name": "Riparo",
+      "description": "Neutralizza gli effetti di tutte le condizioni atmosferiche."
+    },
+    "77": {
+      "name": "Intricopiedi",
+      "description": "Se il Pokémon è confuso, la sua elusione aumenta."
+    },
+    "78": {
+      "name": "Elettrorapid",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Elettro, la neutralizza e sfrutta la carica elettrica per aumentare la propria Velocità."
+    },
+    "79": {
+      "name": "Antagonismo",
+      "description": "Rende più forti contro Pokémon dello stesso sesso, ma più deboli contro Pokémon di sesso opposto."
+    },
+    "80": {
+      "name": "Cuordeciso",
+      "description": "Se il Pokémon tentenna, il suo animo indomito si risveglia e la sua Velocità aumenta."
+    },
+    "81": {
+      "name": "Mantelneve",
+      "description": "Se nevica, l’elusione aumenta."
+    },
+    "82": {
+      "name": "Voracità",
+      "description": "Il Pokémon non attende di aver perso molti PS per mangiare la sua bacca, ma lo fa non appena i suoi PS scendono a metà o meno."
+    },
+    "83": {
+      "name": "Grancollera",
+      "description": "Se il Pokémon subisce un brutto colpo, monta su tutte le furie e il suo Attacco aumenta al massimo."
+    },
+    "84": {
+      "name": "Agiltecnica",
+      "description": "Se il Pokémon usa o perde uno strumento, la sua Velocità aumenta."
+    },
+    "85": {
+      "name": "Antifuoco",
+      "description": "Il corpo termoresistente del Pokémon dimezza i danni provocati dalle mosse di tipo Fuoco che subisce."
+    },
+    "86": {
+      "name": "Disinvoltura",
+      "description": "Raddoppia le modifiche alle statistiche."
+    },
+    "87": {
+      "name": "Pellearsa",
+      "description": "Il Pokémon recupera PS se piove o se subisce mosse di tipo Acqua, ma perde PS con la luce solare intensa. Subisce più danni dalle mosse di tipo Fuoco."
+    },
+    "88": {
+      "name": "Download",
+      "description": "Il Pokémon analizza Difesa e Difesa Speciale degli avversari e, a seconda di qual è più bassa, aumenta il proprio Attacco o Attacco Speciale."
+    },
+    "89": {
+      "name": "Ferropugno",
+      "description": "Potenzia le mosse che utilizzano pugni."
+    },
+    "90": {
+      "name": "Velencura",
+      "description": "Se il Pokémon è avvelenato, recupera PS anziché perderli."
+    },
+    "91": {
+      "name": "Adattabilità",
+      "description": "Aumenta la potenza delle mosse dello stesso tipo del Pokémon."
+    },
+    "92": {
+      "name": "Abillegame",
+      "description": "Le mosse multicolpo mandano a segno sempre il massimo dei colpi possibili."
+    },
+    "93": {
+      "name": "Idratazione",
+      "description": "Se piove, il Pokémon guarisce dai problemi di stato."
+    },
+    "94": {
+      "name": "Solarpotere",
+      "description": "Se la luce del sole è intensa, l’Attacco Speciale aumenta, ma il Pokémon perde PS a ogni turno."
+    },
+    "95": {
+      "name": "Piedisvelti",
+      "description": "Se il Pokémon è affetto da un problema di stato, la Velocità aumenta."
+    },
+    "96": {
+      "name": "Normalità",
+      "description": "Tutte le mosse del Pokémon diventano di tipo Normale e la loro potenza aumenta un po’."
+    },
+    "97": {
+      "name": "Cecchino",
+      "description": "Aumenta ulteriormente la potenza dei brutti colpi."
+    },
+    "98": {
+      "name": "Magicscudo",
+      "description": "Il Pokémon subisce danni solo dagli attacchi."
+    },
+    "99": {
+      "name": "Nullodifesa",
+      "description": "Il Pokémon e chiunque lo attacchi abbassano la guardia e le loro mosse vanno sempre a segno."
+    },
+    "100": {
+      "name": "Rallentatore",
+      "description": "Il Pokémon agisce sempre per ultimo."
+    },
+    "101": {
+      "name": "Tecnico",
+      "description": "Potenzia le mosse più deboli del Pokémon."
+    },
+    "102": {
+      "name": "Fogliamanto",
+      "description": "Se la luce del sole è intensa, evita i problemi di stato."
+    },
+    "103": {
+      "name": "Impaccio",
+      "description": "Il Pokémon non può usare lo strumento che ha con sé."
+    },
+    "104": {
+      "name": "Rompiforma",
+      "description": "Il Pokémon può usare le sue mosse sul bersaglio indipendentemente dall’abilità di quest’ultimo."
+    },
+    "105": {
+      "name": "Supersorte",
+      "description": "L’incredibile fortuna del Pokémon aumenta la sua probabilità di infliggere brutti colpi."
+    },
+    "106": {
+      "name": "Scoppio",
+      "description": "Infligge danni a chi manda KO questo Pokémon entrando in contatto con lui."
+    },
+    "107": {
+      "name": "Presagio",
+      "description": "Rivela se gli avversari hanno mosse pericolose."
+    },
+    "108": {
+      "name": "Premonizione",
+      "description": "Quando il Pokémon entra in campo, rivela una delle mosse degli avversari."
+    },
+    "109": {
+      "name": "Imprudenza",
+      "description": "Il Pokémon ignora le modifiche alle statistiche del bersaglio e di chi lo attacca."
+    },
+    "110": {
+      "name": "Lentifumé",
+      "description": "Fa in modo che le mosse non molto efficaci abbiano la potenza usuale."
+    },
+    "111": {
+      "name": "Filtro",
+      "description": "Può ridurre la potenza degli attacchi superefficaci subiti dal Pokémon."
+    },
+    "112": {
+      "name": "Lentoinizio",
+      "description": "Dimezza per cinque turni l’Attacco e la Velocità."
+    },
+    "113": {
+      "name": "Nervisaldi",
+      "description": "Permette di colpire Pokémon di tipo Spettro con mosse di tipo Normale e Lotta. Inoltre, rende immuni all’effetto di Prepotenza."
+    },
+    "114": {
+      "name": "Acquascolo",
+      "description": "Il Pokémon attira e neutralizza le mosse di tipo Acqua e fa aumentare il proprio Attacco Speciale."
+    },
+    "115": {
+      "name": "Corpogelo",
+      "description": "Se nevica, il Pokémon recupera gradualmente PS."
+    },
+    "116": {
+      "name": "Solidroccia",
+      "description": "Può ridurre la potenza degli attacchi superefficaci subiti dal Pokémon."
+    },
+    "117": {
+      "name": "Scendineve",
+      "description": "Quando il Pokémon entra in campo, provoca una nevicata."
+    },
+    "118": {
+      "name": "Mielincetta",
+      "description": "Il Pokémon può raccogliere del Miele alla fine della lotta."
+    },
+    "119": {
+      "name": "Indagine",
+      "description": "Quando il Pokémon entra in campo, rivela lo strumento di un avversario."
+    },
+    "120": {
+      "name": "Temerarietà",
+      "description": "Aumenta la potenza delle mosse che causano contraccolpo."
+    },
+    "121": {
+      "name": "Multitipo",
+      "description": "Cambia il tipo del Pokémon a seconda della lastra che ha con sé."
+    },
+    "122": {
+      "name": "Regalfiore",
+      "description": "Se la luce del sole è intensa, aumenta l’Attacco e la Difesa Speciale del Pokémon e dei suoi alleati."
+    },
+    "123": {
+      "name": "Sogniamari",
+      "description": "Infligge danni agli avversari addormentati."
+    },
+    "124": {
+      "name": "Arraffalesto",
+      "description": "Se il Pokémon viene colpito, ruba lo strumento di chi è entrato in contatto con lui."
+    },
+    "125": {
+      "name": "Forzabruta",
+      "description": "Aumenta la potenza delle mosse, ma ne annulla gli effetti aggiuntivi."
+    },
+    "126": {
+      "name": "Inversione",
+      "description": "Le modifiche alle statistiche hanno effetto inverso: le statistiche aumentano quando dovrebbero diminuire e viceversa."
+    },
+    "127": {
+      "name": "Agitazione",
+      "description": "Gli avversari vengono intimiditi e non possono mangiare bacche."
+    },
+    "128": {
+      "name": "Agonismo",
+      "description": "L’Attacco aumenta di molto quando le statistiche diminuiscono a causa di un avversario."
+    },
+    "129": {
+      "name": "Sconforto",
+      "description": "Quando i PS scendono a metà o meno, il Pokémon si scoraggia e l’Attacco e l’Attacco Speciale vengono dimezzati."
+    },
+    "130": {
+      "name": "Corpofunesto",
+      "description": "Quando il Pokémon subisce un attacco, la mossa di chi lo ha attaccato può essere bloccata."
+    },
+    "131": {
+      "name": "Curacuore",
+      "description": "A volte cura i problemi di stato degli alleati."
+    },
+    "132": {
+      "name": "Amicoscudo",
+      "description": "I danni inflitti agli alleati vengono ridotti."
+    },
+    "133": {
+      "name": "Sottilguscio",
+      "description": "Se il Pokémon subisce danni da mosse fisiche, la Difesa diminuisce e la Velocità aumenta di molto."
+    },
+    "134": {
+      "name": "Metalpesante",
+      "description": "Raddoppia il peso del Pokémon."
+    },
+    "135": {
+      "name": "Metalleggero",
+      "description": "Dimezza il peso del Pokémon."
+    },
+    "136": {
+      "name": "Multisquame",
+      "description": "Se i PS sono al massimo, riduce il danno subito."
+    },
+    "137": {
+      "name": "Velenimpeto",
+      "description": "Se il Pokémon è avvelenato, la potenza delle sue mosse fisiche aumenta."
+    },
+    "138": {
+      "name": "Bruciaimpeto",
+      "description": "Se il Pokémon è scottato, la potenza delle sue mosse speciali aumenta."
+    },
+    "139": {
+      "name": "Coglibacche",
+      "description": "Può ricreare più volte una bacca utilizzata."
+    },
+    "140": {
+      "name": "Telepatia",
+      "description": "Il Pokémon prevede ed evita gli attacchi degli alleati."
+    },
+    "141": {
+      "name": "Altalena",
+      "description": "A ogni turno, aumenta di molto una statistica e ne riduce un’altra."
+    },
+    "142": {
+      "name": "Copricapo",
+      "description": "Rende immuni ai danni da tempesta di sabbia, nonché agli effetti di polveri e spore, inclusi quelli delle mosse Paralizzante e Sonnifero."
+    },
+    "143": {
+      "name": "Velentocco",
+      "description": "Il Pokémon può avvelenare al solo contatto."
+    },
+    "144": {
+      "name": "Rigenergia",
+      "description": "Il Pokémon recupera un po’ di PS quando lascia il campo."
+    },
+    "145": {
+      "name": "Pettinfuori",
+      "description": "Evita che la Difesa venga ridotta."
+    },
+    "146": {
+      "name": "Remasabbia",
+      "description": "Se c’è una tempesta di sabbia, la Velocità aumenta."
+    },
+    "147": {
+      "name": "Splendicute",
+      "description": "Il Pokémon resiste più facilmente alle mosse di stato."
+    },
+    "148": {
+      "name": "Ponderazione",
+      "description": "Se il Pokémon agisce per ultimo, la potenza della mossa aumenta."
+    },
+    "149": {
+      "name": "Illusione",
+      "description": "Il Pokémon crea un’illusione entrando in campo con le sembianze dell’ultimo Pokémon della propria squadra."
+    },
+    "150": {
+      "name": "Sosia",
+      "description": "Il Pokémon si trasforma in chi ha davanti."
+    },
+    "151": {
+      "name": "Intrapasso",
+      "description": "Il Pokémon attacca evitando le barriere e i sostituti."
+    },
+    "152": {
+      "name": "Mummia",
+      "description": "L’abilità di chi entra in contatto con il Pokémon diventa Mummia."
+    },
+    "153": {
+      "name": "Arroganza",
+      "description": "Quando causa un KO, il Pokémon si fa sicuro di sé e aumenta il proprio Attacco."
+    },
+    "154": {
+      "name": "Giustizia",
+      "description": "Quando il Pokémon subisce un attacco di tipo Buio, il suo forte senso di giustizia fa sì che l’Attacco aumenti."
+    },
+    "155": {
+      "name": "Paura",
+      "description": "Se il Pokémon subisce un attacco di tipo Buio, Spettro o Coleottero, oppure subisce l’effetto di Prepotenza, si spaventa e la sua Velocità aumenta."
+    },
+    "156": {
+      "name": "Magispecchio",
+      "description": "Il Pokémon rimanda al mittente le mosse di stato senza subirne gli effetti."
+    },
+    "157": {
+      "name": "Mangiaerba",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Erba, la neutralizza e aumenta il proprio Attacco."
+    },
+    "158": {
+      "name": "Burla",
+      "description": "Le mosse di stato del Pokémon acquistano priorità alta."
+    },
+    "159": {
+      "name": "Silicoforza",
+      "description": "Potenzia le mosse di tipo Roccia, Terra e Acciaio durante le tempeste di sabbia."
+    },
+    "160": {
+      "name": "Spineferrate",
+      "description": "Grazie alle sue spine di ferro, il Pokémon infligge danni a chi entra in contatto con lui."
+    },
+    "161": {
+      "name": "Stato Zen",
+      "description": "Cambia la forma del Pokémon se i PS scendono a metà o meno."
+    },
+    "162": {
+      "name": "Vittorstella",
+      "description": "Aumenta la precisione del Pokémon e degli alleati."
+    },
+    "163": {
+      "name": "Piroturbina",
+      "description": "Quando il Pokémon attacca, ignora l’abilità del bersaglio se questa ha effetto sulle mosse."
+    },
+    "164": {
+      "name": "Teravolt",
+      "description": "Quando il Pokémon attacca, ignora l’abilità del bersaglio se questa ha effetto sulle mosse."
+    },
+    "165": {
+      "name": "Aromavelo",
+      "description": "Protegge tutta la squadra da certi effetti che limitano l’uso delle mosse."
+    },
+    "166": {
+      "name": "Fiorvelo",
+      "description": "Rende gli alleati di tipo Erba immuni alla diminuzione delle statistiche e ai problemi di stato."
+    },
+    "167": {
+      "name": "Guancegonfie",
+      "description": "Quando il Pokémon mangia una bacca, recupera anche dei PS."
+    },
+    "168": {
+      "name": "Mutatipo",
+      "description": "Ogni volta che il Pokémon entra in campo, cambia il suo tipo in quello della prima mossa che usa."
+    },
+    "169": {
+      "name": "Foltopelo",
+      "description": "Dimezza il danno subito dalle mosse fisiche."
+    },
+    "170": {
+      "name": "Prestigiatore",
+      "description": "Quando chi la usa colpisce un Pokémon con una mossa, gli ruba lo strumento."
+    },
+    "171": {
+      "name": "Antiproiettile",
+      "description": "Protegge da alcune mosse a base di proiettili e bombe."
+    },
+    "172": {
+      "name": "Tenacia",
+      "description": "L’Attacco Speciale aumenta di molto quando le statistiche diminuiscono a causa di un avversario."
+    },
+    "173": {
+      "name": "Ferromascella",
+      "description": "La robusta mascella del Pokémon fa sì che la potenza delle mosse basate sui morsi aumenti."
+    },
+    "174": {
+      "name": "Pellegelo",
+      "description": "Le mosse di tipo Normale diventano di tipo Ghiaccio e la loro potenza aumenta un po’."
+    },
+    "175": {
+      "name": "Dolcevelo",
+      "description": "Rende il Pokémon e i suoi alleati immuni al sonno."
+    },
+    "176": {
+      "name": "Accendilotta",
+      "description": "Assume la Forma Spada se usa una mossa d’attacco e la Forma Scudo se usa Scudo Reale."
+    },
+    "177": {
+      "name": "Aliraffica",
+      "description": "Se il Pokémon ha tutti i PS, le sue mosse di tipo Volante acquistano priorità alta."
+    },
+    "178": {
+      "name": "Megalancio",
+      "description": "Potenzia le mosse \"pulsar\"."
+    },
+    "179": {
+      "name": "Peloderba",
+      "description": "In presenza di un Campo Erboso, la Difesa aumenta."
+    },
+    "180": {
+      "name": "Simbiosi",
+      "description": "Se un alleato usa uno strumento, il Pokémon gli passa il proprio."
+    },
+    "181": {
+      "name": "Unghiedure",
+      "description": "Potenzia le mosse da contatto."
+    },
+    "182": {
+      "name": "Pellefolletto",
+      "description": "Le mosse di tipo Normale diventano di tipo Folletto e la loro potenza aumenta un po’."
+    },
+    "183": {
+      "name": "Viscosità",
+      "description": "Diminuisce la Velocità di chi entra in contatto con il Pokémon."
+    },
+    "184": {
+      "name": "Pellecielo",
+      "description": "Le mosse di tipo Normale diventano di tipo Volante e la loro potenza aumenta un po’."
+    },
+    "185": {
+      "name": "Amorefiliale",
+      "description": "Il Pokémon e il suo piccolo possono attaccare insieme."
+    },
+    "186": {
+      "name": "Auratetra",
+      "description": "Potenzia le mosse di tipo Buio di tutti i Pokémon."
+    },
+    "187": {
+      "name": "Aurafolletto",
+      "description": "Potenzia le mosse di tipo Folletto di tutti i Pokémon."
+    },
+    "188": {
+      "name": "Frangiaura",
+      "description": "Inverte gli effetti delle aure riducendo la potenza delle mosse associate."
+    },
+    "189": {
+      "name": "Mare Primordiale",
+      "description": "Crea un clima che rende inefficaci gli attacchi di tipo Fuoco."
+    },
+    "190": {
+      "name": "Terra Estrema",
+      "description": "Crea un clima che rende inefficaci gli attacchi di tipo Acqua."
+    },
+    "191": {
+      "name": "Flusso Delta",
+      "description": "Crea un clima che annulla i punti deboli del tipo Volante."
+    },
+    "192": {
+      "name": "Sopportazione",
+      "description": "Se il Pokémon subisce un attacco, la sua Difesa aumenta."
+    },
+    "193": {
+      "name": "Fuggifuggi",
+      "description": "Se i PS scendono a metà o meno, il Pokémon si fa prendere dalla paura e abbandona la lotta in tutta fretta."
+    },
+    "194": {
+      "name": "Passoindietro",
+      "description": "Se i PS scendono a metà o meno, il Pokémon abbandona la lotta per sfuggire al pericolo."
+    },
+    "195": {
+      "name": "Idrorinforzo",
+      "description": "Se il Pokémon subisce una mossa di tipo Acqua, la sua Difesa aumenta di molto."
+    },
+    "196": {
+      "name": "Spietatezza",
+      "description": "Gli attacchi sferrati su un bersaglio avvelenato producono sempre brutti colpi."
+    },
+    "197": {
+      "name": "Scudosoglia",
+      "description": "Se i PS scendono a metà o meno, il guscio si rompe e il Pokémon si prepara all’offensiva."
+    },
+    "198": {
+      "name": "Sorveglianza",
+      "description": "Può infliggere il doppio dei danni a un bersaglio che è appena entrato in campo per sostituire un altro Pokémon."
+    },
+    "199": {
+      "name": "Bolladacqua",
+      "description": "Diminuisce la potenza delle mosse di tipo Fuoco subite dal Pokémon e lo rende immune alle scottature."
+    },
+    "200": {
+      "name": "Tempracciaio",
+      "description": "Aumenta la potenza delle mosse di tipo Acciaio."
+    },
+    "201": {
+      "name": "Furore",
+      "description": "Se i PS scendono a metà o meno a causa di un attacco, l’Attacco Speciale aumenta."
+    },
+    "202": {
+      "name": "Spalaneve",
+      "description": "Se nevica, la Velocità aumenta."
+    },
+    "203": {
+      "name": "Distacco",
+      "description": "Il Pokémon è in grado di usare tutte le sue mosse senza entrare in contatto con il bersaglio."
+    },
+    "204": {
+      "name": "Idrovoce",
+      "description": "Le mosse del Pokémon basate sul suono diventano di tipo Acqua."
+    },
+    "205": {
+      "name": "Primacura",
+      "description": "Le mosse che ripristinano i PS del Pokémon acquistano priorità alta."
+    },
+    "206": {
+      "name": "Pellelettro",
+      "description": "Le mosse di tipo Normale diventano di tipo Elettro e la loro potenza aumenta un po’."
+    },
+    "207": {
+      "name": "Codasurf",
+      "description": "In presenza di un Campo Elettrico, la Velocità raddoppia."
+    },
+    "208": {
+      "name": "Banco",
+      "description": "Quando ha molti PS, il Pokémon forma un banco con i propri simili e si rafforza. Quando ne ha pochi, il banco si disperde."
+    },
+    "209": {
+      "name": "Fantasmanto",
+      "description": "Il panno che ricopre il Pokémon può proteggerlo da un singolo attacco."
+    },
+    "210": {
+      "name": "Morfosintonia",
+      "description": "Se il Pokémon causa un KO, il legame con l’Allenatore si rafforza, e l’Attacco, l’Attacco Speciale e la Velocità aumentano."
+    },
+    "211": {
+      "name": "Sciamefusione",
+      "description": "Se i PS del Pokémon scendono a metà o meno, le cellule si raggruppano e gli permettono di assumere la Forma Perfetta."
+    },
+    "212": {
+      "name": "Corrosione",
+      "description": "Il Pokémon è in grado di avvelenare il bersaglio anche se questo è di tipo Acciaio o Veleno."
+    },
+    "213": {
+      "name": "Sonno Assoluto",
+      "description": "Il Pokémon si trova in un costante stato di dormiveglia che gli impedisce di svegliarsi. Può attaccare anche da addormentato."
+    },
+    "214": {
+      "name": "Regalità",
+      "description": "L’aura di regalità del Pokémon impedisce agli avversari di usare mosse che hanno priorità alta contro di lui o i suoi alleati."
+    },
+    "215": {
+      "name": "Espellinterno",
+      "description": "Se il Pokémon va KO, infligge a chi lo ha colpito tanti danni quanti erano i PS che gli restavano."
+    },
+    "216": {
+      "name": "Sincrodanza",
+      "description": "Permette al Pokémon di copiare immediatamente qualsiasi mossa basata sulla danza usata da un altro Pokémon in campo."
+    },
+    "217": {
+      "name": "Batteria",
+      "description": "Aumenta la potenza delle mosse speciali degli alleati."
+    },
+    "218": {
+      "name": "Morbidone",
+      "description": "Dimezza il danno causato dalle mosse da contatto, ma raddoppia quello subito dalle mosse di tipo Fuoco."
+    },
+    "219": {
+      "name": "Corposgargiante",
+      "description": "Il Pokémon sbalordisce gli avversari e gli impedisce di usare mosse che hanno priorità alta contro di lui o i suoi alleati."
+    },
+    "220": {
+      "name": "Cuoreanima",
+      "description": "Aumenta l’Attacco Speciale ogni volta che un Pokémon va KO."
+    },
+    "221": {
+      "name": "Boccolidoro",
+      "description": "Diminuisce la Velocità di chi entra in contatto con il Pokémon."
+    },
+    "222": {
+      "name": "Ricezione",
+      "description": "Il Pokémon acquisisce l’abilità di un alleato andato KO."
+    },
+    "223": {
+      "name": "Forza Chimica",
+      "description": "Il Pokémon trasforma la propria abilità in quella di un alleato andato KO."
+    },
+    "224": {
+      "name": "Ultraboost",
+      "description": "Quando il Pokémon manda KO un altro Pokémon, aumenta la propria statistica di punta."
+    },
+    "225": {
+      "name": "Sistema Primevo",
+      "description": "Il tipo del Pokémon cambia in base alla ROM installata."
+    },
+    "226": {
+      "name": "Elettrogenesi",
+      "description": "Quando il Pokémon entra in campo, lo trasforma in un Campo Elettrico."
+    },
+    "227": {
+      "name": "Psicogenesi",
+      "description": "Quando il Pokémon entra in campo, lo trasforma in un Campo Psichico."
+    },
+    "228": {
+      "name": "Nebbiogenesi",
+      "description": "Quando il Pokémon entra in campo, lo trasforma in un Campo Nebbioso."
+    },
+    "229": {
+      "name": "Erbogenesi",
+      "description": "Quando il Pokémon entra in campo, lo trasforma in un Campo Erboso."
+    },
+    "230": {
+      "name": "Metalprotezione",
+      "description": "Impedisce la diminuzione delle statistiche causata da abilità o mosse di altri Pokémon."
+    },
+    "231": {
+      "name": "Spettroguardia",
+      "description": "Se i PS sono al massimo, riduce il danno subito."
+    },
+    "232": {
+      "name": "Scudoprisma",
+      "description": "Può ridurre la potenza degli attacchi superefficaci subiti dal Pokémon."
+    },
+    "233": {
+      "name": "Cerebroforza",
+      "description": "Potenzia ulteriormente gli attacchi superefficaci."
+    },
+    "234": {
+      "name": "Spada Indomita",
+      "description": "La prima volta che il Pokémon entra in campo, il suo Attacco aumenta."
+    },
+    "235": {
+      "name": "Scudo Saldo",
+      "description": "La prima volta che il Pokémon entra in campo, la sua Difesa aumenta."
+    },
+    "236": {
+      "name": "Libero",
+      "description": "Ogni volta che il Pokémon entra in campo, cambia il suo tipo in quello della prima mossa che usa."
+    },
+    "237": {
+      "name": "Raccattapalle",
+      "description": "Se il Pokémon non ha uno strumento con sé, raccoglie la Poké Ball del primo tentativo di cattura fallito."
+    },
+    "238": {
+      "name": "Lanugine",
+      "description": "Se il Pokémon subisce un attacco, sparge della lanugine che diminuisce la Velocità di tutti i Pokémon in campo tranne la sua."
+    },
+    "239": {
+      "name": "Elicopinna",
+      "description": "Permette di ignorare gli effetti di mosse e abilità avversarie che attirano le mosse."
+    },
+    "240": {
+      "name": "Blindospecchio",
+      "description": "Rimanda al mittente le diminuzioni alle statistiche subite."
+    },
+    "241": {
+      "name": "Inghiottimissile",
+      "description": "Quando usa Surf o Sub, il Pokémon cattura una preda. Se subisce dei danni, la sputa fuori per attaccare."
+    },
+    "242": {
+      "name": "Volontà di Ferro",
+      "description": "Permette di ignorare gli effetti di mosse e abilità avversarie che attirano le mosse."
+    },
+    "243": {
+      "name": "Vapormacchina",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Acqua o Fuoco, la sua Velocità aumenta moltissimo."
+    },
+    "244": {
+      "name": "Punk Rock",
+      "description": "Aumenta la potenza delle mosse basate sul suono. Inoltre, dimezza i danni subiti dal Pokémon se viene colpito da tali mosse."
+    },
+    "245": {
+      "name": "Sputasabbia",
+      "description": "Quando il Pokémon viene colpito da un attacco, scatena una tempesta di sabbia."
+    },
+    "246": {
+      "name": "Geloscaglie",
+      "description": "Scaglie di ghiaccio proteggono il Pokémon dalle mosse speciali, dimezzandone i danni subiti."
+    },
+    "247": {
+      "name": "Maturazione",
+      "description": "Fa maturare le bacche raddoppiandone gli effetti."
+    },
+    "248": {
+      "name": "Gelofaccia",
+      "description": "Grazie al ghiaccio sulla testa, il Pokémon può incassare i danni causati dagli attacchi fisici, ma cambia forma. Torna al suo stato originale quando nevica."
+    },
+    "249": {
+      "name": "Fonte Energetica",
+      "description": "Potenzia le mosse di chi si trova nelle immediate vicinanze."
+    },
+    "250": {
+      "name": "Mimetismo",
+      "description": "Il tipo del Pokémon cambia a seconda dello stato del campo."
+    },
+    "251": {
+      "name": "Annullabarriere",
+      "description": "Quando il Pokémon entra in campo, annulla l’effetto di Schermoluce, Riflesso e Velaurora sia per gli avversari che per gli alleati."
+    },
+    "252": {
+      "name": "Spiritoferreo",
+      "description": "Potenzia gli attacchi di tipo Acciaio del Pokémon e dei suoi alleati."
+    },
+    "253": {
+      "name": "Ultimotocco",
+      "description": "Se il Pokémon viene colpito da una mossa da contatto, dopo tre turni va KO assieme a chi lo ha attaccato. Se uno dei due viene sostituito, non va KO."
+    },
+    "254": {
+      "name": "Anima Errante",
+      "description": "Se il Pokémon subisce una mossa da contatto, scambia la sua abilità con quella di chi lo ha colpito."
+    },
+    "255": {
+      "name": "Vigorilla",
+      "description": "Aumenta l’Attacco ma costringe il Pokémon a usare solo la prima mossa selezionata."
+    },
+    "256": {
+      "name": "Gas Reagente",
+      "description": "Se in campo c’è un Pokémon con Gas Reagente, gli effetti delle abilità di tutti gli altri Pokémon vengono annullati o non si attivano."
+    },
+    "257": {
+      "name": "Pastelvelo",
+      "description": "Protegge il Pokémon e gli alleati dai problemi di stato causati dal veleno."
+    },
+    "258": {
+      "name": "Pancialterna",
+      "description": "Alla fine di ogni turno cambia forma, alternando tra Motivo Panciapiena e Motivo Panciavuota."
+    },
+    "259": {
+      "name": "Colpolesto",
+      "description": "Il Pokémon può agire prima degli altri."
+    },
+    "260": {
+      "name": "Pugni Invisibili",
+      "description": "Quando il Pokémon utilizza una mossa da contatto, gli effetti delle mosse protettive vengono ignorati."
+    },
+    "261": {
+      "name": "Stranofarmaco",
+      "description": "Quando il Pokémon entra in campo, sparge un farmaco dalla conchiglia che annulla le modifiche alle statistiche degli alleati."
+    },
+    "262": {
+      "name": "Transistor",
+      "description": "Potenzia le mosse di tipo Elettro."
+    },
+    "263": {
+      "name": "Dragomascelle",
+      "description": "Potenzia le mosse di tipo Drago."
+    },
+    "264": {
+      "name": "Nitrito Bianco",
+      "description": "Quando il Pokémon causa un KO, emette un nitrito agghiacciante, aumentando il proprio Attacco."
+    },
+    "265": {
+      "name": "Nitrito Nero",
+      "description": "Quando il Pokémon causa un KO, emette un nitrito terrificante, aumentando il proprio Attacco Speciale."
+    },
+    "266": {
+      "name": "Sintonia Equina",
+      "description": "Il Pokémon ha una doppia abilità: Agitazione di Calyrex e Nitrito Bianco di Glastrier."
+    },
+    "267": {
+      "name": "Sintonia Equina",
+      "description": "Il Pokémon ha una doppia abilità: Agitazione di Calyrex e Nitrito Bianco di Glastrier."
+    },
+    "268": {
+      "name": "Odore Tenace",
+      "description": "L’abilità di chi entra in contatto con il Pokémon diventa Odore Tenace."
+    },
+    "269": {
+      "name": "Spargisemi",
+      "description": "Se il Pokémon subisce un attacco, il terreno entra nello stato di Campo Erboso."
+    },
+    "270": {
+      "name": "Termoscambio",
+      "description": "Impedisce al Pokémon di venire scottato e aumenta il suo Attacco se subisce una mossa di tipo Fuoco."
+    },
+    "271": {
+      "name": "Iraguscio",
+      "description": "Se un attacco subìto porta i PS a metà o meno, la rabbia del Pokémon ne riduce la Difesa e la Difesa Speciale ma ne aumenta l’Attacco, l’Attacco Speciale e la Velocità."
+    },
+    "272": {
+      "name": "Sale Purificante",
+      "description": "Protegge il Pokémon dai problemi di stato e dimezza il danno causato dalle mosse di tipo Spettro."
+    },
+    "273": {
+      "name": "Bentostato",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Fuoco, la neutralizza e aumenta di molto la propria Difesa."
+    },
+    "274": {
+      "name": "Vento Propizio",
+      "description": "L’Attacco aumenta se vengono usate mosse come Ventoincoda o se il Pokémon è colpito da una mossa basata sul vento, che viene inoltre neutralizzata."
+    },
+    "275": {
+      "name": "Cane da Guardia",
+      "description": "Il Pokémon resiste a strumenti e mosse che causano la sostituzione. Se subisce l’effetto di Prepotenza, il suo Attacco aumenta."
+    },
+    "276": {
+      "name": "Portamassi",
+      "description": "Aumenta la potenza delle mosse di tipo Roccia."
+    },
+    "277": {
+      "name": "Energia Eolica",
+      "description": "Se il Pokémon è esposto a una mossa basata sul vento, si carica di elettricità."
+    },
+    "278": {
+      "name": "Supercambio",
+      "description": "Se il Pokémon lascia il campo, assume la Forma Possente."
+    },
+    "280": {
+      "name": "Convertivolt",
+      "description": "Se il Pokémon subisce danni, si carica di elettricità."
+    },
+    "281": {
+      "name": "Paleoattivazione",
+      "description": "Quando il Pokémon ha con sé una Capsula energetica o la luce solare è intensa, la sua statistica più alta aumenta."
+    },
+    "282": {
+      "name": "Carica Quark",
+      "description": "Quando il Pokémon ha con sé una Capsula energetica o è in presenza di un Campo Elettrico, la sua statistica più alta aumenta."
+    },
+    "283": {
+      "name": "Corpo Aureo",
+      "description": "Grazie al robusto e inossidabile corpo d’oro, il Pokémon è immune alle mosse di stato sferrate da altri."
+    },
+    "284": {
+      "name": "Vaso Nefasto",
+      "description": "L’Attacco Speciale degli altri Pokémon viene indebolito dal potere del vaso che richiama le disgrazie."
+    },
+    "285": {
+      "name": "Spada Nefasta",
+      "description": "La Difesa degli altri Pokémon viene indebolita dal potere della spada che richiama le disgrazie."
+    },
+    "286": {
+      "name": "Amuleto Nefasto",
+      "description": "L’Attacco degli altri Pokémon viene indebolito dal potere delle tavolette che richiamano le disgrazie."
+    },
+    "287": {
+      "name": "Monile Nefasto",
+      "description": "La Difesa Speciale degli altri Pokémon viene indebolita dal potere dei gioielli che richiamano le disgrazie."
+    },
+    "288": {
+      "name": "Ritmo d’Oricalco",
+      "description": "Quando il Pokémon entra in campo, la luce solare diventa intensa. Con la luce solare intensa l’Attacco del Pokémon aumenta grazie al battito dell’antichità."
+    },
+    "289": {
+      "name": "Motore Adronico",
+      "description": "Quando il Pokémon entra in campo il terreno entra nello stato di Campo Elettrico. In presenza di Campo Elettrico l’Attacco Speciale aumenta grazie al motore del futuro."
+    },
+    "290": {
+      "name": "Scrocco",
+      "description": "Quando la statistica di un avversario viene aumentata, il Pokémon se ne approfitta e aumenta anche la propria."
+    },
+    "291": {
+      "name": "Ruminante",
+      "description": "Se il Pokémon mangia una bacca, alla fine del turno successivo questa risale dal suo stomaco per essere mangiata una seconda volta."
+    },
+    "292": {
+      "name": "Affilama",
+      "description": "Aumenta la potenza delle mosse che tagliano il bersaglio."
+    },
+    "293": {
+      "name": "Generale Supremo",
+      "description": "Quando il Pokémon entra in campo, il suo Attacco e il suo Attacco Speciale aumentano un po’ per ciascuno dei suoi compagni di squadra andati KO."
+    },
+    "294": {
+      "name": "Coprotagonismo",
+      "description": "Quando il Pokémon entra in campo, copia le modifiche alle statistiche dell’alleato."
+    },
+    "295": {
+      "name": "Mantossina",
+      "description": "Se il Pokémon subisce danni da mosse fisiche, piazza ai piedi degli avversari una trappola di punte velenose."
+    },
+    "296": {
+      "name": "Codarmatura",
+      "description": "La misteriosa coda che avvolge la testa del Pokémon impedisce agli avversari di usare mosse che hanno priorità alta contro di lui o i suoi alleati."
+    },
+    "297": {
+      "name": "Mangiaterra",
+      "description": "Se il Pokémon viene colpito da una mossa di tipo Terra, recupera PS anziché subire danni."
+    },
+    "298": {
+      "name": "Micoforza",
+      "description": "Quando usa mosse di stato, il Pokémon agisce più lentamente, ma ignora l’abilità del bersaglio se questa ha effetto su tali mosse."
+    },
+    "299": {
+      "name": "Occhio Interiore",
+      "description": "La prima volta che il Pokémon entra in campo, spande un odore dolciastro che diminuisce l’elusione degli avversari."
+    },
+    "300": {
+      "name": "Sciroppo Sublime",
+      "description": "Quando assume la Forma Astrale, Terapagos azzera tutti gli effetti delle condizioni atmosferiche e lo stato del terreno di lotta grazie al suo potere occulto."
+    },
+    "301": {
+      "name": "Ospitalità",
+      "description": "Permette di colpire bersagli di tipo Spettro con mosse di tipo Normale e Lotta, di ignorare modifiche alla loro elusione e di non veder ridotta la propria precisione."
+    },
+    "302": {
+      "name": "Catena Tossica",
+      "description": "Grazie al suo guscio che racchiude il potere di tutti i tipi, se il Pokémon ha tutti i PS, le mosse che subisce non saranno molto efficaci."
+    },
+    "304": {
+      "name": "Teramorfosi",
+      "description": "I Pokémon avvelenati dalle mosse di Pecharunt entreranno anche in stato di confusione."
+    },
+    "305": {
+      "name": "Teraguscio",
+      "description": "Se il Pokémon ha tutti i PS, rende poco efficaci tutte le mosse offensive subite."
+    },
+    "306": {
+      "name": "Zeroformazione",
+      "description": "Quando entra in campo, annulla le condizioni atmosferiche e il terreno attivi."
+    },
+    "307": {
+      "name": "Malia Tossica",
+      "description": "I Pokémon avvelenati dalle mosse di questo Pokémon vengono anche confusi."
+    },
+    "308": {
+      "name": "Piercing Drill",
+      "description": "Le mosse da contatto attraversano le protezioni infliggendo danni ridotti."
+    },
+    "309": {
+      "name": "Dragonize",
+      "description": "Potenzia le mosse di tipo Normale e le trasforma in tipo Drago."
+    },
+    "310": {
+      "name": "Mega Sol",
+      "description": "Le sue mosse agiscono sempre come se splendesse il sole intenso."
+    },
+    "311": {
+      "name": "Spicy Spray",
+      "description": "Scotta l'attaccante quando viene colpito da una mossa offensiva."
+    },
+    "312": {
+      "name": "Eelevate",
+      "description": "Fluttua (immune a Terra). Mandare KO un nemico potenzia la statistica più alta."
+    },
+    "313": {
+      "name": "Fire Mane",
+      "description": "Aumenta Attacco e Attacco Speciale quando usa mosse di tipo Fuoco."
+    },
+    "314": {
+      "name": "Aura Guard",
+      "description": "Dimezza i danni subiti dalle mosse da contatto."
+    },
+    "400": {
+      "name": "Canopy",
+      "description": "Annulla le condizioni atmosferiche e crea un Campo Erboso."
+    },
+    "401": {
+      "name": "Deadeye",
+      "description": "Aumenta probabilità e danni dei brutti colpi."
+    },
+    "402": {
+      "name": "Boiler",
+      "description": "Subire attacchi Acqua o Fuoco aumenta di molto la Velocità."
+    },
+    "403": {
+      "name": "Quicksand",
+      "description": "Scatena una tempesta di sabbia e intrappola i nemici a terra."
+    },
+    "404": {
+      "name": "Stun Shock",
+      "description": "Potenzia le mosse sonore. Le mosse da contatto possono avvelenare."
+    },
+    "405": {
+      "name": "One Blow",
+      "description": "Le mosse da contatto potenziate colpiscono attraverso le protezioni."
+    },
+    "406": {
+      "name": "Rapid Flow",
+      "description": "Le mosse da contatto ignorano le protezioni. Più veloce sotto la pioggia."
+    },
+    "407": {
+      "name": "Soul Engine",
+      "description": "Aumenta l'Att. Sp. quando un Pokémon va KO. Previene cali auto-inflitti."
+    },
+    "408": {
+      "name": "Underdog",
+      "description": "Infligge più danni ai nemici con statistiche base più alte."
+    },
+    "409": {
+      "name": "Molten Core",
+      "description": "Subire mosse Fuoco o Terra potenzia le proprie mosse di tipo Fuoco."
+    },
+    "410": {
+      "name": "Thunder Fist",
+      "description": "Assorbe le mosse Elettro e potenzia le mosse basate sui pugni."
+    },
+    "411": {
+      "name": "Storm Commander",
+      "description": "Attira le mosse Acqua. La pioggia potenzia le mosse Acqua e Drago."
+    },
+    "412": {
+      "name": "Nihil Core",
+      "description": "Le sue mosse Drago ignorano i potenziamenti e colpiscono i tipi Folletto."
+    },
+    "413": {
+      "name": "Endless Nightmare",
+      "description": "Tormenta i nemici ogni turno, infliggendo ancora più danni a chi dorme."
+    }
+  },
+  "pokemon": {
+    "1-0": {
+      "name": "Bulbasaur"
+    },
+    "2-0": {
+      "name": "Ivysaur"
+    },
+    "3-0": {
+      "name": "Venusaur"
+    },
+    "4-0": {
+      "name": "Charmander"
+    },
+    "5-0": {
+      "name": "Charmeleon"
+    },
+    "6-0": {
+      "name": "Charizard"
+    },
+    "7-0": {
+      "name": "Squirtle"
+    },
+    "8-0": {
+      "name": "Wartortle"
+    },
+    "9-0": {
+      "name": "Blastoise"
+    },
+    "10-0": {
+      "name": "Caterpie"
+    },
+    "11-0": {
+      "name": "Metapod"
+    },
+    "12-0": {
+      "name": "Butterfree"
+    },
+    "13-0": {
+      "name": "Weedle"
+    },
+    "14-0": {
+      "name": "Kakuna"
+    },
+    "15-0": {
+      "name": "Beedrill"
+    },
+    "16-0": {
+      "name": "Pidgey"
+    },
+    "17-0": {
+      "name": "Pidgeotto"
+    },
+    "18-0": {
+      "name": "Pidgeot"
+    },
+    "19-0": {
+      "name": "Rattata"
+    },
+    "20-0": {
+      "name": "Raticate"
+    },
+    "21-0": {
+      "name": "Spearow"
+    },
+    "22-0": {
+      "name": "Fearow"
+    },
+    "23-0": {
+      "name": "Ekans"
+    },
+    "24-0": {
+      "name": "Arbok"
+    },
+    "25-0": {
+      "name": "Pikachu"
+    },
+    "25-1": {
+      "name": "Pikachu Cosplay"
+    },
+    "25-2": {
+      "name": "Pikachu Rockstar"
+    },
+    "25-3": {
+      "name": "Pikachu Damigella"
+    },
+    "25-4": {
+      "name": "Pikachu Confetto"
+    },
+    "25-5": {
+      "name": "Pikachu Scienziata"
+    },
+    "25-6": {
+      "name": "Pikachu Wrestler"
+    },
+    "26-0": {
+      "name": "Raichu"
+    },
+    "27-0": {
+      "name": "Sandshrew"
+    },
+    "28-0": {
+      "name": "Sandslash"
+    },
+    "29-0": {
+      "name": "Nidoran F"
+    },
+    "30-0": {
+      "name": "Nidorina"
+    },
+    "31-0": {
+      "name": "Nidoqueen"
+    },
+    "32-0": {
+      "name": "Nidoran M"
+    },
+    "33-0": {
+      "name": "Nidorino"
+    },
+    "34-0": {
+      "name": "Nidoking"
+    },
+    "35-0": {
+      "name": "Clefairy"
+    },
+    "36-0": {
+      "name": "Clefable"
+    },
+    "37-0": {
+      "name": "Vulpix"
+    },
+    "38-0": {
+      "name": "Ninetales"
+    },
+    "39-0": {
+      "name": "Jigglypuff"
+    },
+    "40-0": {
+      "name": "Wigglytuff"
+    },
+    "41-0": {
+      "name": "Zubat"
+    },
+    "42-0": {
+      "name": "Golbat"
+    },
+    "43-0": {
+      "name": "Oddish"
+    },
+    "44-0": {
+      "name": "Gloom"
+    },
+    "45-0": {
+      "name": "Vileplume"
+    },
+    "46-0": {
+      "name": "Paras"
+    },
+    "47-0": {
+      "name": "Parasect"
+    },
+    "48-0": {
+      "name": "Venonat"
+    },
+    "49-0": {
+      "name": "Venomoth"
+    },
+    "50-0": {
+      "name": "Diglett"
+    },
+    "51-0": {
+      "name": "Dugtrio"
+    },
+    "52-0": {
+      "name": "Meowth"
+    },
+    "53-0": {
+      "name": "Persian"
+    },
+    "54-0": {
+      "name": "Psyduck"
+    },
+    "55-0": {
+      "name": "Golduck"
+    },
+    "56-0": {
+      "name": "Mankey"
+    },
+    "57-0": {
+      "name": "Primeape"
+    },
+    "58-0": {
+      "name": "Growlithe"
+    },
+    "59-0": {
+      "name": "Arcanine"
+    },
+    "60-0": {
+      "name": "Poliwag"
+    },
+    "61-0": {
+      "name": "Poliwhirl"
+    },
+    "62-0": {
+      "name": "Poliwrath"
+    },
+    "63-0": {
+      "name": "Abra"
+    },
+    "64-0": {
+      "name": "Kadabra"
+    },
+    "65-0": {
+      "name": "Alakazam"
+    },
+    "66-0": {
+      "name": "Machop"
+    },
+    "67-0": {
+      "name": "Machoke"
+    },
+    "68-0": {
+      "name": "Machamp"
+    },
+    "69-0": {
+      "name": "Bellsprout"
+    },
+    "70-0": {
+      "name": "Weepinbell"
+    },
+    "71-0": {
+      "name": "Victreebel"
+    },
+    "72-0": {
+      "name": "Tentacool"
+    },
+    "73-0": {
+      "name": "Tentacruel"
+    },
+    "74-0": {
+      "name": "Geodude"
+    },
+    "75-0": {
+      "name": "Graveler"
+    },
+    "76-0": {
+      "name": "Golem"
+    },
+    "77-0": {
+      "name": "Ponyta"
+    },
+    "78-0": {
+      "name": "Rapidash"
+    },
+    "79-0": {
+      "name": "Slowpoke"
+    },
+    "80-0": {
+      "name": "Slowbro"
+    },
+    "81-0": {
+      "name": "Magnemite"
+    },
+    "82-0": {
+      "name": "Magneton"
+    },
+    "83-0": {
+      "name": "Farfetch'd"
+    },
+    "83-1": {
+      "name": "Farfetch’d di Galar"
+    },
+    "84-0": {
+      "name": "Doduo"
+    },
+    "85-0": {
+      "name": "Dodrio"
+    },
+    "86-0": {
+      "name": "Seel"
+    },
+    "87-0": {
+      "name": "Dewgong"
+    },
+    "88-0": {
+      "name": "Grimer"
+    },
+    "89-0": {
+      "name": "Muk"
+    },
+    "90-0": {
+      "name": "Shellder"
+    },
+    "91-0": {
+      "name": "Cloyster"
+    },
+    "92-0": {
+      "name": "Gastly"
+    },
+    "93-0": {
+      "name": "Haunter"
+    },
+    "94-0": {
+      "name": "Gengar"
+    },
+    "95-0": {
+      "name": "Onix"
+    },
+    "96-0": {
+      "name": "Drowzee"
+    },
+    "97-0": {
+      "name": "Hypno"
+    },
+    "98-0": {
+      "name": "Krabby"
+    },
+    "99-0": {
+      "name": "Kingler"
+    },
+    "100-0": {
+      "name": "Voltorb"
+    },
+    "101-0": {
+      "name": "Electrode"
+    },
+    "102-0": {
+      "name": "Exeggcute"
+    },
+    "103-0": {
+      "name": "Exeggutor"
+    },
+    "104-0": {
+      "name": "Cubone"
+    },
+    "105-0": {
+      "name": "Marowak"
+    },
+    "106-0": {
+      "name": "Hitmonlee"
+    },
+    "107-0": {
+      "name": "Hitmonchan"
+    },
+    "108-0": {
+      "name": "Lickitung"
+    },
+    "109-0": {
+      "name": "Koffing"
+    },
+    "110-0": {
+      "name": "Weezing"
+    },
+    "111-0": {
+      "name": "Rhyhorn"
+    },
+    "112-0": {
+      "name": "Rhydon"
+    },
+    "113-0": {
+      "name": "Chansey"
+    },
+    "114-0": {
+      "name": "Tangela"
+    },
+    "115-0": {
+      "name": "Kangaskhan"
+    },
+    "116-0": {
+      "name": "Horsea"
+    },
+    "117-0": {
+      "name": "Seadra"
+    },
+    "118-0": {
+      "name": "Goldeen"
+    },
+    "119-0": {
+      "name": "Seaking"
+    },
+    "120-0": {
+      "name": "Staryu"
+    },
+    "121-0": {
+      "name": "Starmie"
+    },
+    "122-0": {
+      "name": "Mr. Mime"
+    },
+    "123-0": {
+      "name": "Scyther"
+    },
+    "124-0": {
+      "name": "Jynx"
+    },
+    "125-0": {
+      "name": "Electabuzz"
+    },
+    "126-0": {
+      "name": "Magmar"
+    },
+    "127-0": {
+      "name": "Pinsir"
+    },
+    "128-0": {
+      "name": "Tauros"
+    },
+    "129-0": {
+      "name": "Magikarp"
+    },
+    "130-0": {
+      "name": "Gyarados"
+    },
+    "131-0": {
+      "name": "Lapras"
+    },
+    "132-0": {
+      "name": "Ditto"
+    },
+    "133-0": {
+      "name": "Eevee"
+    },
+    "134-0": {
+      "name": "Vaporeon"
+    },
+    "135-0": {
+      "name": "Jolteon"
+    },
+    "136-0": {
+      "name": "Flareon"
+    },
+    "137-0": {
+      "name": "Porygon"
+    },
+    "138-0": {
+      "name": "Omanyte"
+    },
+    "139-0": {
+      "name": "Omastar"
+    },
+    "140-0": {
+      "name": "Kabuto"
+    },
+    "141-0": {
+      "name": "Kabutops"
+    },
+    "142-0": {
+      "name": "Aerodactyl"
+    },
+    "143-0": {
+      "name": "Snorlax"
+    },
+    "144-0": {
+      "name": "Articuno"
+    },
+    "145-0": {
+      "name": "Zapdos"
+    },
+    "146-0": {
+      "name": "Moltres"
+    },
+    "147-0": {
+      "name": "Dratini"
+    },
+    "148-0": {
+      "name": "Dragonair"
+    },
+    "149-0": {
+      "name": "Dragonite"
+    },
+    "150-0": {
+      "name": "Mewtwo"
+    },
+    "151-0": {
+      "name": "Mew"
+    },
+    "152-0": {
+      "name": "Chikorita"
+    },
+    "153-0": {
+      "name": "Bayleef"
+    },
+    "154-0": {
+      "name": "Meganium"
+    },
+    "155-0": {
+      "name": "Cyndaquil"
+    },
+    "156-0": {
+      "name": "Quilava"
+    },
+    "157-0": {
+      "name": "Typhlosion"
+    },
+    "158-0": {
+      "name": "Totodile"
+    },
+    "159-0": {
+      "name": "Croconaw"
+    },
+    "160-0": {
+      "name": "Feraligatr"
+    },
+    "161-0": {
+      "name": "Sentret"
+    },
+    "162-0": {
+      "name": "Furret"
+    },
+    "163-0": {
+      "name": "Hoothoot"
+    },
+    "164-0": {
+      "name": "Noctowl"
+    },
+    "165-0": {
+      "name": "Ledyba"
+    },
+    "166-0": {
+      "name": "Ledian"
+    },
+    "167-0": {
+      "name": "Spinarak"
+    },
+    "168-0": {
+      "name": "Ariados"
+    },
+    "169-0": {
+      "name": "Crobat"
+    },
+    "170-0": {
+      "name": "Chinchou"
+    },
+    "171-0": {
+      "name": "Lanturn"
+    },
+    "172-0": {
+      "name": "Pichu"
+    },
+    "173-0": {
+      "name": "Cleffa"
+    },
+    "174-0": {
+      "name": "Igglybuff"
+    },
+    "175-0": {
+      "name": "Togepi"
+    },
+    "176-0": {
+      "name": "Togetic"
+    },
+    "177-0": {
+      "name": "Natu"
+    },
+    "178-0": {
+      "name": "Xatu"
+    },
+    "179-0": {
+      "name": "Mareep"
+    },
+    "180-0": {
+      "name": "Flaaffy"
+    },
+    "181-0": {
+      "name": "Ampharos"
+    },
+    "182-0": {
+      "name": "Bellossom"
+    },
+    "183-0": {
+      "name": "Marill"
+    },
+    "184-0": {
+      "name": "Azumarill"
+    },
+    "185-0": {
+      "name": "Sudowoodo"
+    },
+    "186-0": {
+      "name": "Politoed"
+    },
+    "187-0": {
+      "name": "Hoppip"
+    },
+    "188-0": {
+      "name": "Skiploom"
+    },
+    "189-0": {
+      "name": "Jumpluff"
+    },
+    "190-0": {
+      "name": "Aipom"
+    },
+    "191-0": {
+      "name": "Sunkern"
+    },
+    "192-0": {
+      "name": "Sunflora"
+    },
+    "193-0": {
+      "name": "Yanma"
+    },
+    "194-0": {
+      "name": "Wooper"
+    },
+    "195-0": {
+      "name": "Quagsire"
+    },
+    "196-0": {
+      "name": "Espeon"
+    },
+    "197-0": {
+      "name": "Umbreon"
+    },
+    "198-0": {
+      "name": "Murkrow"
+    },
+    "199-0": {
+      "name": "Slowking"
+    },
+    "200-0": {
+      "name": "Misdreavus"
+    },
+    "201-0": {
+      "name": "Unown"
+    },
+    "202-0": {
+      "name": "Wobbuffet"
+    },
+    "203-0": {
+      "name": "Girafarig"
+    },
+    "204-0": {
+      "name": "Pineco"
+    },
+    "205-0": {
+      "name": "Forretress"
+    },
+    "206-0": {
+      "name": "Dunsparce"
+    },
+    "207-0": {
+      "name": "Gligar"
+    },
+    "208-0": {
+      "name": "Steelix"
+    },
+    "209-0": {
+      "name": "Snubbull"
+    },
+    "210-0": {
+      "name": "Granbull"
+    },
+    "211-0": {
+      "name": "Qwilfish"
+    },
+    "212-0": {
+      "name": "Scizor"
+    },
+    "213-0": {
+      "name": "Shuckle"
+    },
+    "214-0": {
+      "name": "Heracross"
+    },
+    "215-0": {
+      "name": "Sneasel"
+    },
+    "216-0": {
+      "name": "Teddiursa"
+    },
+    "217-0": {
+      "name": "Ursaring"
+    },
+    "218-0": {
+      "name": "Slugma"
+    },
+    "219-0": {
+      "name": "Magcargo"
+    },
+    "220-0": {
+      "name": "Swinub"
+    },
+    "221-0": {
+      "name": "Piloswine"
+    },
+    "222-0": {
+      "name": "Corsola"
+    },
+    "223-0": {
+      "name": "Remoraid"
+    },
+    "224-0": {
+      "name": "Octillery"
+    },
+    "225-0": {
+      "name": "Delibird"
+    },
+    "226-0": {
+      "name": "Mantine"
+    },
+    "227-0": {
+      "name": "Skarmory"
+    },
+    "228-0": {
+      "name": "Houndour"
+    },
+    "229-0": {
+      "name": "Houndoom"
+    },
+    "230-0": {
+      "name": "Kingdra"
+    },
+    "231-0": {
+      "name": "Phanpy"
+    },
+    "232-0": {
+      "name": "Donphan"
+    },
+    "233-0": {
+      "name": "Porygon2"
+    },
+    "234-0": {
+      "name": "Stantler"
+    },
+    "235-0": {
+      "name": "Smeargle"
+    },
+    "236-0": {
+      "name": "Tyrogue"
+    },
+    "237-0": {
+      "name": "Hitmontop"
+    },
+    "238-0": {
+      "name": "Smoochum"
+    },
+    "239-0": {
+      "name": "Elekid"
+    },
+    "240-0": {
+      "name": "Magby"
+    },
+    "241-0": {
+      "name": "Miltank"
+    },
+    "242-0": {
+      "name": "Blissey"
+    },
+    "243-0": {
+      "name": "Raikou"
+    },
+    "244-0": {
+      "name": "Entei"
+    },
+    "245-0": {
+      "name": "Suicune"
+    },
+    "246-0": {
+      "name": "Larvitar"
+    },
+    "247-0": {
+      "name": "Pupitar"
+    },
+    "248-0": {
+      "name": "Tyranitar"
+    },
+    "249-0": {
+      "name": "Lugia"
+    },
+    "250-0": {
+      "name": "Ho-Oh"
+    },
+    "251-0": {
+      "name": "Celebi"
+    },
+    "252-0": {
+      "name": "Treecko"
+    },
+    "253-0": {
+      "name": "Grovyle"
+    },
+    "254-0": {
+      "name": "Sceptile"
+    },
+    "255-0": {
+      "name": "Torchic"
+    },
+    "256-0": {
+      "name": "Combusken"
+    },
+    "257-0": {
+      "name": "Blaziken"
+    },
+    "258-0": {
+      "name": "Mudkip"
+    },
+    "259-0": {
+      "name": "Marshtomp"
+    },
+    "260-0": {
+      "name": "Swampert"
+    },
+    "261-0": {
+      "name": "Poochyena"
+    },
+    "262-0": {
+      "name": "Mightyena"
+    },
+    "263-0": {
+      "name": "Zigzagoon"
+    },
+    "264-0": {
+      "name": "Linoone"
+    },
+    "265-0": {
+      "name": "Wurmple"
+    },
+    "266-0": {
+      "name": "Silcoon"
+    },
+    "267-0": {
+      "name": "Beautifly"
+    },
+    "268-0": {
+      "name": "Cascoon"
+    },
+    "269-0": {
+      "name": "Dustox"
+    },
+    "270-0": {
+      "name": "Lotad"
+    },
+    "271-0": {
+      "name": "Lombre"
+    },
+    "272-0": {
+      "name": "Ludicolo"
+    },
+    "273-0": {
+      "name": "Seedot"
+    },
+    "274-0": {
+      "name": "Nuzleaf"
+    },
+    "275-0": {
+      "name": "Shiftry"
+    },
+    "276-0": {
+      "name": "Taillow"
+    },
+    "277-0": {
+      "name": "Swellow"
+    },
+    "278-0": {
+      "name": "Wingull"
+    },
+    "279-0": {
+      "name": "Pelipper"
+    },
+    "280-0": {
+      "name": "Ralts"
+    },
+    "281-0": {
+      "name": "Kirlia"
+    },
+    "282-0": {
+      "name": "Gardevoir"
+    },
+    "283-0": {
+      "name": "Surskit"
+    },
+    "284-0": {
+      "name": "Masquerain"
+    },
+    "285-0": {
+      "name": "Shroomish"
+    },
+    "286-0": {
+      "name": "Breloom"
+    },
+    "287-0": {
+      "name": "Slakoth"
+    },
+    "288-0": {
+      "name": "Vigoroth"
+    },
+    "289-0": {
+      "name": "Slaking"
+    },
+    "290-0": {
+      "name": "Nincada"
+    },
+    "291-0": {
+      "name": "Ninjask"
+    },
+    "292-0": {
+      "name": "Shedinja"
+    },
+    "293-0": {
+      "name": "Whismur"
+    },
+    "294-0": {
+      "name": "Loudred"
+    },
+    "295-0": {
+      "name": "Exploud"
+    },
+    "296-0": {
+      "name": "Makuhita"
+    },
+    "297-0": {
+      "name": "Hariyama"
+    },
+    "298-0": {
+      "name": "Azurill"
+    },
+    "299-0": {
+      "name": "Nosepass"
+    },
+    "300-0": {
+      "name": "Skitty"
+    },
+    "301-0": {
+      "name": "Delcatty"
+    },
+    "302-0": {
+      "name": "Sableye"
+    },
+    "303-0": {
+      "name": "Mawile"
+    },
+    "304-0": {
+      "name": "Aron"
+    },
+    "305-0": {
+      "name": "Lairon"
+    },
+    "306-0": {
+      "name": "Aggron"
+    },
+    "307-0": {
+      "name": "Meditite"
+    },
+    "308-0": {
+      "name": "Medicham"
+    },
+    "309-0": {
+      "name": "Electrike"
+    },
+    "310-0": {
+      "name": "Manectric"
+    },
+    "311-0": {
+      "name": "Plusle"
+    },
+    "312-0": {
+      "name": "Minun"
+    },
+    "313-0": {
+      "name": "Volbeat"
+    },
+    "314-0": {
+      "name": "Illumise"
+    },
+    "315-0": {
+      "name": "Roselia"
+    },
+    "316-0": {
+      "name": "Gulpin"
+    },
+    "317-0": {
+      "name": "Swalot"
+    },
+    "318-0": {
+      "name": "Carvanha"
+    },
+    "319-0": {
+      "name": "Sharpedo"
+    },
+    "320-0": {
+      "name": "Wailmer"
+    },
+    "321-0": {
+      "name": "Wailord"
+    },
+    "322-0": {
+      "name": "Numel"
+    },
+    "323-0": {
+      "name": "Camerupt"
+    },
+    "324-0": {
+      "name": "Torkoal"
+    },
+    "325-0": {
+      "name": "Spoink"
+    },
+    "326-0": {
+      "name": "Grumpig"
+    },
+    "327-0": {
+      "name": "Spinda"
+    },
+    "328-0": {
+      "name": "Trapinch"
+    },
+    "329-0": {
+      "name": "Vibrava"
+    },
+    "330-0": {
+      "name": "Flygon"
+    },
+    "331-0": {
+      "name": "Cacnea"
+    },
+    "332-0": {
+      "name": "Cacturne"
+    },
+    "333-0": {
+      "name": "Swablu"
+    },
+    "334-0": {
+      "name": "Altaria"
+    },
+    "335-0": {
+      "name": "Zangoose"
+    },
+    "336-0": {
+      "name": "Seviper"
+    },
+    "337-0": {
+      "name": "Lunatone"
+    },
+    "338-0": {
+      "name": "Solrock"
+    },
+    "339-0": {
+      "name": "Barboach"
+    },
+    "340-0": {
+      "name": "Whiscash"
+    },
+    "341-0": {
+      "name": "Corphish"
+    },
+    "342-0": {
+      "name": "Crawdaunt"
+    },
+    "343-0": {
+      "name": "Baltoy"
+    },
+    "344-0": {
+      "name": "Claydol"
+    },
+    "345-0": {
+      "name": "Lileep"
+    },
+    "346-0": {
+      "name": "Cradily"
+    },
+    "347-0": {
+      "name": "Anorith"
+    },
+    "348-0": {
+      "name": "Armaldo"
+    },
+    "349-0": {
+      "name": "Feebas"
+    },
+    "350-0": {
+      "name": "Milotic"
+    },
+    "351-0": {
+      "name": "Castform"
+    },
+    "351-1": {
+      "name": "Castform Forma Sole"
+    },
+    "351-2": {
+      "name": "Castform Forma Pioggia"
+    },
+    "351-3": {
+      "name": "Castform Forma Nuvola di Neve"
+    },
+    "352-0": {
+      "name": "Kecleon"
+    },
+    "353-0": {
+      "name": "Shuppet"
+    },
+    "354-0": {
+      "name": "Banette"
+    },
+    "355-0": {
+      "name": "Duskull"
+    },
+    "356-0": {
+      "name": "Dusclops"
+    },
+    "357-0": {
+      "name": "Tropius"
+    },
+    "358-0": {
+      "name": "Chimecho"
+    },
+    "359-0": {
+      "name": "Absol"
+    },
+    "360-0": {
+      "name": "Wynaut"
+    },
+    "361-0": {
+      "name": "Snorunt"
+    },
+    "362-0": {
+      "name": "Glalie"
+    },
+    "363-0": {
+      "name": "Spheal"
+    },
+    "364-0": {
+      "name": "Sealeo"
+    },
+    "365-0": {
+      "name": "Walrein"
+    },
+    "366-0": {
+      "name": "Clamperl"
+    },
+    "367-0": {
+      "name": "Huntail"
+    },
+    "368-0": {
+      "name": "Gorebyss"
+    },
+    "369-0": {
+      "name": "Relicanth"
+    },
+    "370-0": {
+      "name": "Luvdisc"
+    },
+    "371-0": {
+      "name": "Bagon"
+    },
+    "372-0": {
+      "name": "Shelgon"
+    },
+    "373-0": {
+      "name": "Salamence"
+    },
+    "374-0": {
+      "name": "Beldum"
+    },
+    "375-0": {
+      "name": "Metang"
+    },
+    "376-0": {
+      "name": "Metagross"
+    },
+    "377-0": {
+      "name": "Regirock"
+    },
+    "378-0": {
+      "name": "Regice"
+    },
+    "379-0": {
+      "name": "Registeel"
+    },
+    "380-0": {
+      "name": "Latias"
+    },
+    "381-0": {
+      "name": "Latios"
+    },
+    "382-0": {
+      "name": "Kyogre"
+    },
+    "382-1": {
+      "name": "ArcheoKyogre"
+    },
+    "383-0": {
+      "name": "Groudon"
+    },
+    "383-1": {
+      "name": "ArcheoGroudon"
+    },
+    "384-0": {
+      "name": "Rayquaza"
+    },
+    "385-0": {
+      "name": "Jirachi"
+    },
+    "386-0": {
+      "name": "Deoxys"
+    },
+    "386-1": {
+      "name": "Deoxys Forma Attacco"
+    },
+    "386-2": {
+      "name": "Deoxys Forma Difesa"
+    },
+    "386-3": {
+      "name": "Deoxys Forma Velocità"
+    },
+    "387-0": {
+      "name": "Turtwig"
+    },
+    "388-0": {
+      "name": "Grotle"
+    },
+    "389-0": {
+      "name": "Torterra"
+    },
+    "390-0": {
+      "name": "Chimchar"
+    },
+    "391-0": {
+      "name": "Monferno"
+    },
+    "392-0": {
+      "name": "Infernape"
+    },
+    "393-0": {
+      "name": "Piplup"
+    },
+    "394-0": {
+      "name": "Prinplup"
+    },
+    "395-0": {
+      "name": "Empoleon"
+    },
+    "396-0": {
+      "name": "Starly"
+    },
+    "397-0": {
+      "name": "Staravia"
+    },
+    "398-0": {
+      "name": "Staraptor"
+    },
+    "399-0": {
+      "name": "Bidoof"
+    },
+    "400-0": {
+      "name": "Bibarel"
+    },
+    "401-0": {
+      "name": "Kricketot"
+    },
+    "402-0": {
+      "name": "Kricketune"
+    },
+    "403-0": {
+      "name": "Shinx"
+    },
+    "404-0": {
+      "name": "Luxio"
+    },
+    "405-0": {
+      "name": "Luxray"
+    },
+    "406-0": {
+      "name": "Budew"
+    },
+    "407-0": {
+      "name": "Roserade"
+    },
+    "408-0": {
+      "name": "Cranidos"
+    },
+    "409-0": {
+      "name": "Rampardos"
+    },
+    "410-0": {
+      "name": "Shieldon"
+    },
+    "411-0": {
+      "name": "Bastiodon"
+    },
+    "412-0": {
+      "name": "Burmy"
+    },
+    "413-0": {
+      "name": "Wormadam"
+    },
+    "413-1": {
+      "name": "Wormadam Manto Sabbia"
+    },
+    "413-2": {
+      "name": "Wormadam Manto Scarti"
+    },
+    "414-0": {
+      "name": "Mothim"
+    },
+    "415-0": {
+      "name": "Combee"
+    },
+    "416-0": {
+      "name": "Vespiquen"
+    },
+    "417-0": {
+      "name": "Pachirisu"
+    },
+    "418-0": {
+      "name": "Buizel"
+    },
+    "419-0": {
+      "name": "Floatzel"
+    },
+    "420-0": {
+      "name": "Cherubi"
+    },
+    "421-0": {
+      "name": "Cherrim"
+    },
+    "422-0": {
+      "name": "Shellos"
+    },
+    "423-0": {
+      "name": "Gastrodon"
+    },
+    "424-0": {
+      "name": "Ambipom"
+    },
+    "425-0": {
+      "name": "Drifloon"
+    },
+    "426-0": {
+      "name": "Drifblim"
+    },
+    "427-0": {
+      "name": "Buneary"
+    },
+    "428-0": {
+      "name": "Lopunny"
+    },
+    "429-0": {
+      "name": "Mismagius"
+    },
+    "430-0": {
+      "name": "Honchkrow"
+    },
+    "431-0": {
+      "name": "Glameow"
+    },
+    "432-0": {
+      "name": "Purugly"
+    },
+    "433-0": {
+      "name": "Chingling"
+    },
+    "434-0": {
+      "name": "Stunky"
+    },
+    "435-0": {
+      "name": "Skuntank"
+    },
+    "436-0": {
+      "name": "Bronzor"
+    },
+    "437-0": {
+      "name": "Bronzong"
+    },
+    "438-0": {
+      "name": "Bonsly"
+    },
+    "439-0": {
+      "name": "Mime Jr."
+    },
+    "440-0": {
+      "name": "Happiny"
+    },
+    "441-0": {
+      "name": "Chatot"
+    },
+    "442-0": {
+      "name": "Spiritomb"
+    },
+    "443-0": {
+      "name": "Gible"
+    },
+    "444-0": {
+      "name": "Gabite"
+    },
+    "445-0": {
+      "name": "Garchomp"
+    },
+    "446-0": {
+      "name": "Munchlax"
+    },
+    "447-0": {
+      "name": "Riolu"
+    },
+    "448-0": {
+      "name": "Lucario"
+    },
+    "449-0": {
+      "name": "Hippopotas"
+    },
+    "450-0": {
+      "name": "Hippowdon"
+    },
+    "451-0": {
+      "name": "Skorupi"
+    },
+    "452-0": {
+      "name": "Drapion"
+    },
+    "453-0": {
+      "name": "Croagunk"
+    },
+    "454-0": {
+      "name": "Toxicroak"
+    },
+    "455-0": {
+      "name": "Carnivine"
+    },
+    "456-0": {
+      "name": "Finneon"
+    },
+    "457-0": {
+      "name": "Lumineon"
+    },
+    "458-0": {
+      "name": "Mantyke"
+    },
+    "459-0": {
+      "name": "Snover"
+    },
+    "460-0": {
+      "name": "Abomasnow"
+    },
+    "461-0": {
+      "name": "Weavile"
+    },
+    "462-0": {
+      "name": "Magnezone"
+    },
+    "463-0": {
+      "name": "Lickilicky"
+    },
+    "464-0": {
+      "name": "Rhyperior"
+    },
+    "465-0": {
+      "name": "Tangrowth"
+    },
+    "466-0": {
+      "name": "Electivire"
+    },
+    "467-0": {
+      "name": "Magmortar"
+    },
+    "468-0": {
+      "name": "Togekiss"
+    },
+    "469-0": {
+      "name": "Yanmega"
+    },
+    "470-0": {
+      "name": "Leafeon"
+    },
+    "471-0": {
+      "name": "Glaceon"
+    },
+    "472-0": {
+      "name": "Gliscor"
+    },
+    "473-0": {
+      "name": "Mamoswine"
+    },
+    "474-0": {
+      "name": "Porygon-Z"
+    },
+    "475-0": {
+      "name": "Gallade"
+    },
+    "476-0": {
+      "name": "Probopass"
+    },
+    "477-0": {
+      "name": "Dusknoir"
+    },
+    "478-0": {
+      "name": "Froslass"
+    },
+    "479-0": {
+      "name": "Rotom"
+    },
+    "479-1": {
+      "name": "Rotom Calore"
+    },
+    "479-2": {
+      "name": "Rotom Lavaggio"
+    },
+    "479-3": {
+      "name": "Rotom Gelo"
+    },
+    "479-4": {
+      "name": "Rotom Vortice"
+    },
+    "479-5": {
+      "name": "Rotom Taglio"
+    },
+    "480-0": {
+      "name": "Uxie"
+    },
+    "481-0": {
+      "name": "Mesprit"
+    },
+    "482-0": {
+      "name": "Azelf"
+    },
+    "483-0": {
+      "name": "Dialga"
+    },
+    "484-0": {
+      "name": "Palkia"
+    },
+    "485-0": {
+      "name": "Heatran"
+    },
+    "486-0": {
+      "name": "Regigigas"
+    },
+    "487-0": {
+      "name": "Giratina"
+    },
+    "488-0": {
+      "name": "Cresselia"
+    },
+    "489-0": {
+      "name": "Phione"
+    },
+    "490-0": {
+      "name": "Manaphy"
+    },
+    "491-0": {
+      "name": "Darkrai"
+    },
+    "492-0": {
+      "name": "Shaymin"
+    },
+    "492-1": {
+      "name": "Shaymin Forma Cielo"
+    },
+    "493-0": {
+      "name": "Arceus"
+    },
+    "493-17": {
+      "name": "Arceus (Tipo Folletto)"
+    },
+    "494-0": {
+      "name": "Victini"
+    },
+    "495-0": {
+      "name": "Snivy"
+    },
+    "496-0": {
+      "name": "Servine"
+    },
+    "497-0": {
+      "name": "Serperior"
+    },
+    "498-0": {
+      "name": "Tepig"
+    },
+    "499-0": {
+      "name": "Pignite"
+    },
+    "500-0": {
+      "name": "Emboar"
+    },
+    "501-0": {
+      "name": "Oshawott"
+    },
+    "502-0": {
+      "name": "Dewott"
+    },
+    "503-0": {
+      "name": "Samurott"
+    },
+    "504-0": {
+      "name": "Patrat"
+    },
+    "505-0": {
+      "name": "Watchog"
+    },
+    "506-0": {
+      "name": "Lillipup"
+    },
+    "507-0": {
+      "name": "Herdier"
+    },
+    "508-0": {
+      "name": "Stoutland"
+    },
+    "509-0": {
+      "name": "Purrloin"
+    },
+    "510-0": {
+      "name": "Liepard"
+    },
+    "511-0": {
+      "name": "Pansage"
+    },
+    "512-0": {
+      "name": "Simisage"
+    },
+    "513-0": {
+      "name": "Pansear"
+    },
+    "514-0": {
+      "name": "Simisear"
+    },
+    "515-0": {
+      "name": "Panpour"
+    },
+    "516-0": {
+      "name": "Simipour"
+    },
+    "517-0": {
+      "name": "Munna"
+    },
+    "518-0": {
+      "name": "Musharna"
+    },
+    "519-0": {
+      "name": "Pidove"
+    },
+    "520-0": {
+      "name": "Tranquill"
+    },
+    "521-0": {
+      "name": "Unfezant"
+    },
+    "522-0": {
+      "name": "Blitzle"
+    },
+    "523-0": {
+      "name": "Zebstrika"
+    },
+    "524-0": {
+      "name": "Roggenrola"
+    },
+    "525-0": {
+      "name": "Boldore"
+    },
+    "526-0": {
+      "name": "Gigalith"
+    },
+    "527-0": {
+      "name": "Woobat"
+    },
+    "528-0": {
+      "name": "Swoobat"
+    },
+    "529-0": {
+      "name": "Drilbur"
+    },
+    "530-0": {
+      "name": "Excadrill"
+    },
+    "531-0": {
+      "name": "Audino"
+    },
+    "532-0": {
+      "name": "Timburr"
+    },
+    "533-0": {
+      "name": "Gurdurr"
+    },
+    "534-0": {
+      "name": "Conkeldurr"
+    },
+    "535-0": {
+      "name": "Tympole"
+    },
+    "536-0": {
+      "name": "Palpitoad"
+    },
+    "537-0": {
+      "name": "Seismitoad"
+    },
+    "538-0": {
+      "name": "Throh"
+    },
+    "539-0": {
+      "name": "Sawk"
+    },
+    "540-0": {
+      "name": "Sewaddle"
+    },
+    "541-0": {
+      "name": "Swadloon"
+    },
+    "542-0": {
+      "name": "Leavanny"
+    },
+    "543-0": {
+      "name": "Venipede"
+    },
+    "544-0": {
+      "name": "Whirlipede"
+    },
+    "545-0": {
+      "name": "Scolipede"
+    },
+    "546-0": {
+      "name": "Cottonee"
+    },
+    "547-0": {
+      "name": "Whimsicott"
+    },
+    "548-0": {
+      "name": "Petilil"
+    },
+    "549-0": {
+      "name": "Lilligant"
+    },
+    "550-0": {
+      "name": "Basculin"
+    },
+    "550-1": {
+      "name": "Basculin Lineablu"
+    },
+    "550-2": {
+      "name": "Basculin Lineabianca"
+    },
+    "551-0": {
+      "name": "Sandile"
+    },
+    "552-0": {
+      "name": "Krokorok"
+    },
+    "553-0": {
+      "name": "Krookodile"
+    },
+    "554-0": {
+      "name": "Darumaka"
+    },
+    "555-0": {
+      "name": "Darmanitan"
+    },
+    "555-1": {
+      "name": "Darmanitan (Stato Zen)"
+    },
+    "555-2": {
+      "name": "Darmanitan di Galar (Stato Normale)"
+    },
+    "555-3": {
+      "name": "Darmanitan di Galar (Stato Zen)"
+    },
+    "556-0": {
+      "name": "Maractus"
+    },
+    "557-0": {
+      "name": "Dwebble"
+    },
+    "558-0": {
+      "name": "Crustle"
+    },
+    "559-0": {
+      "name": "Scraggy"
+    },
+    "560-0": {
+      "name": "Scrafty"
+    },
+    "561-0": {
+      "name": "Sigilyph"
+    },
+    "562-0": {
+      "name": "Yamask"
+    },
+    "563-0": {
+      "name": "Cofagrigus"
+    },
+    "564-0": {
+      "name": "Tirtouga"
+    },
+    "565-0": {
+      "name": "Carracosta"
+    },
+    "566-0": {
+      "name": "Archen"
+    },
+    "567-0": {
+      "name": "Archeops"
+    },
+    "568-0": {
+      "name": "Trubbish"
+    },
+    "569-0": {
+      "name": "Garbodor"
+    },
+    "570-0": {
+      "name": "Zorua"
+    },
+    "571-0": {
+      "name": "Zoroark"
+    },
+    "572-0": {
+      "name": "Minccino"
+    },
+    "573-0": {
+      "name": "Cinccino"
+    },
+    "574-0": {
+      "name": "Gothita"
+    },
+    "575-0": {
+      "name": "Gothorita"
+    },
+    "576-0": {
+      "name": "Gothitelle"
+    },
+    "577-0": {
+      "name": "Solosis"
+    },
+    "578-0": {
+      "name": "Duosion"
+    },
+    "579-0": {
+      "name": "Reuniclus"
+    },
+    "580-0": {
+      "name": "Ducklett"
+    },
+    "581-0": {
+      "name": "Swanna"
+    },
+    "582-0": {
+      "name": "Vanillite"
+    },
+    "583-0": {
+      "name": "Vanillish"
+    },
+    "584-0": {
+      "name": "Vanilluxe"
+    },
+    "585-0": {
+      "name": "Deerling"
+    },
+    "586-0": {
+      "name": "Sawsbuck"
+    },
+    "587-0": {
+      "name": "Emolga"
+    },
+    "588-0": {
+      "name": "Karrablast"
+    },
+    "589-0": {
+      "name": "Escavalier"
+    },
+    "590-0": {
+      "name": "Foongus"
+    },
+    "591-0": {
+      "name": "Amoonguss"
+    },
+    "592-0": {
+      "name": "Frillish"
+    },
+    "593-0": {
+      "name": "Jellicent"
+    },
+    "594-0": {
+      "name": "Alomomola"
+    },
+    "595-0": {
+      "name": "Joltik"
+    },
+    "596-0": {
+      "name": "Galvantula"
+    },
+    "597-0": {
+      "name": "Ferroseed"
+    },
+    "598-0": {
+      "name": "Ferrothorn"
+    },
+    "599-0": {
+      "name": "Klink"
+    },
+    "600-0": {
+      "name": "Klang"
+    },
+    "601-0": {
+      "name": "Klinklang"
+    },
+    "602-0": {
+      "name": "Tynamo"
+    },
+    "603-0": {
+      "name": "Eelektrik"
+    },
+    "604-0": {
+      "name": "Eelektross"
+    },
+    "605-0": {
+      "name": "Elgyem"
+    },
+    "606-0": {
+      "name": "Beheeyem"
+    },
+    "607-0": {
+      "name": "Litwick"
+    },
+    "608-0": {
+      "name": "Lampent"
+    },
+    "609-0": {
+      "name": "Chandelure"
+    },
+    "610-0": {
+      "name": "Axew"
+    },
+    "611-0": {
+      "name": "Fraxure"
+    },
+    "612-0": {
+      "name": "Haxorus"
+    },
+    "613-0": {
+      "name": "Cubchoo"
+    },
+    "614-0": {
+      "name": "Beartic"
+    },
+    "615-0": {
+      "name": "Cryogonal"
+    },
+    "616-0": {
+      "name": "Shelmet"
+    },
+    "617-0": {
+      "name": "Accelgor"
+    },
+    "618-0": {
+      "name": "Stunfisk"
+    },
+    "619-0": {
+      "name": "Mienfoo"
+    },
+    "620-0": {
+      "name": "Mienshao"
+    },
+    "621-0": {
+      "name": "Druddigon"
+    },
+    "622-0": {
+      "name": "Golett"
+    },
+    "623-0": {
+      "name": "Golurk"
+    },
+    "624-0": {
+      "name": "Pawniard"
+    },
+    "625-0": {
+      "name": "Bisharp"
+    },
+    "626-0": {
+      "name": "Bouffalant"
+    },
+    "627-0": {
+      "name": "Rufflet"
+    },
+    "628-0": {
+      "name": "Braviary"
+    },
+    "629-0": {
+      "name": "Vullaby"
+    },
+    "630-0": {
+      "name": "Mandibuzz"
+    },
+    "631-0": {
+      "name": "Heatmor"
+    },
+    "632-0": {
+      "name": "Durant"
+    },
+    "633-0": {
+      "name": "Deino"
+    },
+    "634-0": {
+      "name": "Zweilous"
+    },
+    "635-0": {
+      "name": "Hydreigon"
+    },
+    "636-0": {
+      "name": "Larvesta"
+    },
+    "637-0": {
+      "name": "Volcarona"
+    },
+    "638-0": {
+      "name": "Cobalion"
+    },
+    "639-0": {
+      "name": "Terrakion"
+    },
+    "640-0": {
+      "name": "Virizion"
+    },
+    "641-0": {
+      "name": "Tornadus"
+    },
+    "642-0": {
+      "name": "Thundurus"
+    },
+    "643-0": {
+      "name": "Reshiram"
+    },
+    "644-0": {
+      "name": "Zekrom"
+    },
+    "645-0": {
+      "name": "Landorus"
+    },
+    "646-0": {
+      "name": "Kyurem"
+    },
+    "646-1": {
+      "name": "Kyurem Bianco"
+    },
+    "646-2": {
+      "name": "Kyurem Nero"
+    },
+    "647-0": {
+      "name": "Keldeo"
+    },
+    "648-0": {
+      "name": "Meloetta"
+    },
+    "648-1": {
+      "name": "Meloetta Forma Danza"
+    },
+    "649-0": {
+      "name": "Genesect"
+    },
+    "809-0": {
+      "name": "Chespin"
+    },
+    "810-0": {
+      "name": "Quilladin"
+    },
+    "811-0": {
+      "name": "Chesnaught"
+    },
+    "812-0": {
+      "name": "Fennekin"
+    },
+    "813-0": {
+      "name": "Braixen"
+    },
+    "814-0": {
+      "name": "Delphox"
+    },
+    "710-0": {
+      "name": "Froakie"
+    },
+    "711-0": {
+      "name": "Frogadier"
+    },
+    "712-0": {
+      "name": "Greninja"
+    },
+    "712-2": {
+      "name": "Greninja (Morfosintonia)"
+    },
+    "712-3": {
+      "name": "Ash-Greninja"
+    },
+    "769-0": {
+      "name": "Bunnelby"
+    },
+    "770-0": {
+      "name": "Diggersby"
+    },
+    "713-0": {
+      "name": "Fletchling"
+    },
+    "714-0": {
+      "name": "Fletchinder"
+    },
+    "715-0": {
+      "name": "Talonflame"
+    },
+    "883-0": {
+      "name": "Scatterbug"
+    },
+    "884-0": {
+      "name": "Spewpa"
+    },
+    "885-0": {
+      "name": "Vivillon"
+    },
+    "801-0": {
+      "name": "Litleo"
+    },
+    "802-0": {
+      "name": "Pyroar"
+    },
+    "716-0": {
+      "name": "Flabébé"
+    },
+    "717-0": {
+      "name": "Floette"
+    },
+    "717-5": {
+      "name": "Floette Fiore Eterno"
+    },
+    "718-0": {
+      "name": "Florges"
+    },
+    "751-0": {
+      "name": "Skiddo"
+    },
+    "752-0": {
+      "name": "Gogoat"
+    },
+    "719-0": {
+      "name": "Pancham"
+    },
+    "720-0": {
+      "name": "Pangoro"
+    },
+    "915-0": {
+      "name": "Furfrou"
+    },
+    "867-0": {
+      "name": "Espurr"
+    },
+    "868-0": {
+      "name": "Meowstic"
+    },
+    "901-0": {
+      "name": "Honedge"
+    },
+    "902-0": {
+      "name": "Doublade"
+    },
+    "903-0": {
+      "name": "Aegislash"
+    },
+    "903-1": {
+      "name": "Aegislash Forma Spada"
+    },
+    "775-0": {
+      "name": "Spritzee"
+    },
+    "776-0": {
+      "name": "Aromatisse"
+    },
+    "782-0": {
+      "name": "Swirlix"
+    },
+    "783-0": {
+      "name": "Slurpuff"
+    },
+    "815-0": {
+      "name": "Inkay"
+    },
+    "816-0": {
+      "name": "Malamar"
+    },
+    "947-0": {
+      "name": "Binacle"
+    },
+    "948-0": {
+      "name": "Barbaracle"
+    },
+    "737-0": {
+      "name": "Skrelp"
+    },
+    "738-0": {
+      "name": "Dragalge"
+    },
+    "860-0": {
+      "name": "Clauncher"
+    },
+    "861-0": {
+      "name": "Clawitzer"
+    },
+    "803-0": {
+      "name": "Helioptile"
+    },
+    "804-0": {
+      "name": "Heliolisk"
+    },
+    "894-0": {
+      "name": "Tyrunt"
+    },
+    "895-0": {
+      "name": "Tyrantrum"
+    },
+    "963-0": {
+      "name": "Amaura"
+    },
+    "964-0": {
+      "name": "Aurorus"
+    },
+    "923-0": {
+      "name": "Sylveon"
+    },
+    "922-0": {
+      "name": "Hawlucha"
+    },
+    "787-0": {
+      "name": "Dedenne"
+    },
+    "879-0": {
+      "name": "Carbink"
+    },
+    "874-0": {
+      "name": "Goomy"
+    },
+    "875-0": {
+      "name": "Sliggoo"
+    },
+    "876-0": {
+      "name": "Goodra"
+    },
+    "847-0": {
+      "name": "Klefki"
+    },
+    "918-0": {
+      "name": "Phantump"
+    },
+    "919-0": {
+      "name": "Trevenant"
+    },
+    "916-0": {
+      "name": "Pumpkaboo"
+    },
+    "917-0": {
+      "name": "Gourgeist"
+    },
+    "950-0": {
+      "name": "Bergmite"
+    },
+    "951-0": {
+      "name": "Avalugg"
+    },
+    "843-0": {
+      "name": "Noibat"
+    },
+    "844-0": {
+      "name": "Noivern"
+    },
+    "1000-0": {
+      "name": "Xerneas"
+    },
+    "960-0": {
+      "name": "Yveltal"
+    },
+    "1008-0": {
+      "name": "Zygarde"
+    },
+    "1008-1": {
+      "name": "Zygarde Forma 10% (Sciamefusione)"
+    },
+    "1008-2": {
+      "name": "Zygarde Forma 50%"
+    },
+    "1008-3": {
+      "name": "Zygarde Forma 10%"
+    },
+    "1008-4": {
+      "name": "Zygarde Forma Perfetta"
+    },
+    "967-0": {
+      "name": "Diancie"
+    },
+    "1065-0": {
+      "name": "Hoopa"
+    },
+    "1065-1": {
+      "name": "Hoopa Libero"
+    },
+    "1021-0": {
+      "name": "Volcanion"
+    },
+    "977-0": {
+      "name": "Rowlet"
+    },
+    "978-0": {
+      "name": "Dartrix"
+    },
+    "975-0": {
+      "name": "Decidueye"
+    },
+    "979-0": {
+      "name": "Litten"
+    },
+    "980-0": {
+      "name": "Torracat"
+    },
+    "981-0": {
+      "name": "Incineroar"
+    },
+    "982-0": {
+      "name": "Popplio"
+    },
+    "983-0": {
+      "name": "Brionne"
+    },
+    "984-0": {
+      "name": "Primarina"
+    },
+    "788-0": {
+      "name": "Pikipek"
+    },
+    "789-0": {
+      "name": "Trumbeak"
+    },
+    "790-0": {
+      "name": "Toucannon"
+    },
+    "777-0": {
+      "name": "Yungoos"
+    },
+    "778-0": {
+      "name": "Gumshoos"
+    },
+    "791-0": {
+      "name": "Grubbin"
+    },
+    "792-0": {
+      "name": "Charjabug"
+    },
+    "793-0": {
+      "name": "Vikavolt"
+    },
+    "907-0": {
+      "name": "Crabrawler"
+    },
+    "908-0": {
+      "name": "Crabominable"
+    },
+    "929-0": {
+      "name": "Oricorio"
+    },
+    "929-1": {
+      "name": "Oricorio Stile Cheerdance"
+    },
+    "929-2": {
+      "name": "Oricorio Stile Hula"
+    },
+    "929-3": {
+      "name": "Oricorio Stile Buyō"
+    },
+    "721-0": {
+      "name": "Cutiefly"
+    },
+    "722-0": {
+      "name": "Ribombee"
+    },
+    "723-0": {
+      "name": "Rockruff"
+    },
+    "723-1": {
+      "name": "Rockruff (Mente Locale)"
+    },
+    "724-0": {
+      "name": "Lycanroc"
+    },
+    "724-1": {
+      "name": "Lycanroc Forma Notte"
+    },
+    "724-2": {
+      "name": "Lycanroc Forma Crepuscolo"
+    },
+    "939-0": {
+      "name": "Wishiwashi"
+    },
+    "939-1": {
+      "name": "Wishiwashi Forma Banco"
+    },
+    "821-0": {
+      "name": "Mareanie"
+    },
+    "822-0": {
+      "name": "Toxapex"
+    },
+    "753-0": {
+      "name": "Mudbray"
+    },
+    "754-0": {
+      "name": "Mudsdale"
+    },
+    "739-0": {
+      "name": "Dewpider"
+    },
+    "740-0": {
+      "name": "Araquanid"
+    },
+    "838-0": {
+      "name": "Fomantis"
+    },
+    "839-0": {
+      "name": "Lurantis"
+    },
+    "871-0": {
+      "name": "Morelull"
+    },
+    "872-0": {
+      "name": "Shiinotic"
+    },
+    "819-0": {
+      "name": "Salandit"
+    },
+    "820-0": {
+      "name": "Salazzle"
+    },
+    "807-0": {
+      "name": "Stufful"
+    },
+    "808-0": {
+      "name": "Bewear"
+    },
+    "898-0": {
+      "name": "Bounsweet"
+    },
+    "899-0": {
+      "name": "Steenee"
+    },
+    "900-0": {
+      "name": "Tsareena"
+    },
+    "818-0": {
+      "name": "Comfey"
+    },
+    "1022-0": {
+      "name": "Oranguru"
+    },
+    "909-0": {
+      "name": "Passimian"
+    },
+    "741-0": {
+      "name": "Wimpod"
+    },
+    "742-0": {
+      "name": "Golisopod"
+    },
+    "880-0": {
+      "name": "Sandygast"
+    },
+    "976-0": {
+      "name": "Palossand"
+    },
+    "779-0": {
+      "name": "Pyukumuku"
+    },
+    "1066-0": {
+      "name": "Type: Null"
+    },
+    "970-0": {
+      "name": "Silvally"
+    },
+    "928-0": {
+      "name": "Minior"
+    },
+    "933-0": {
+      "name": "Komala"
+    },
+    "931-0": {
+      "name": "Turtonator"
+    },
+    "848-0": {
+      "name": "Togedemaru"
+    },
+    "873-0": {
+      "name": "Mimikyu"
+    },
+    "873-1": {
+      "name": "Mimikyu (Smascherato)"
+    },
+    "823-0": {
+      "name": "Bruxish"
+    },
+    "946-0": {
+      "name": "Drampa"
+    },
+    "768-0": {
+      "name": "Dhelmise"
+    },
+    "942-0": {
+      "name": "Jangmo-o"
+    },
+    "943-0": {
+      "name": "Hakamo-o"
+    },
+    "944-0": {
+      "name": "Kommo-o"
+    },
+    "1012-0": {
+      "name": "Tapu Koko"
+    },
+    "961-0": {
+      "name": "Tapu Lele"
+    },
+    "969-0": {
+      "name": "Tapu Bulu"
+    },
+    "966-0": {
+      "name": "Tapu Fini"
+    },
+    "1052-0": {
+      "name": "Cosmog"
+    },
+    "1053-0": {
+      "name": "Cosmoem"
+    },
+    "1001-0": {
+      "name": "Solgaleo"
+    },
+    "1002-0": {
+      "name": "Lunala"
+    },
+    "1018-0": {
+      "name": "Nihilego"
+    },
+    "1017-0": {
+      "name": "Buzzwole"
+    },
+    "974-0": {
+      "name": "Pheromosa"
+    },
+    "1037-0": {
+      "name": "Xurkitree"
+    },
+    "1038-0": {
+      "name": "Celesteela"
+    },
+    "1039-0": {
+      "name": "Kartana"
+    },
+    "1040-0": {
+      "name": "Guzzlord"
+    },
+    "1054-0": {
+      "name": "Necrozma"
+    },
+    "1054-1": {
+      "name": "Necrozma Criniera del Vespro"
+    },
+    "1054-2": {
+      "name": "Necrozma Ali dell’Aurora"
+    },
+    "1054-3": {
+      "name": "UltraNecrozma"
+    },
+    "1013-0": {
+      "name": "Magearna"
+    },
+    "971-0": {
+      "name": "Marshadow"
+    },
+    "1041-0": {
+      "name": "Poipole"
+    },
+    "1042-0": {
+      "name": "Naganadel"
+    },
+    "1043-0": {
+      "name": "Stakataka"
+    },
+    "1044-0": {
+      "name": "Blacephalon"
+    },
+    "1032-0": {
+      "name": "Zeraora"
+    },
+    "1045-0": {
+      "name": "Meltan"
+    },
+    "1046-0": {
+      "name": "Melmetal"
+    },
+    "985-0": {
+      "name": "Grookey"
+    },
+    "986-0": {
+      "name": "Thwackey"
+    },
+    "987-0": {
+      "name": "Rillaboom"
+    },
+    "910-0": {
+      "name": "Scorbunny"
+    },
+    "911-0": {
+      "name": "Raboot"
+    },
+    "912-0": {
+      "name": "Cinderace"
+    },
+    "988-0": {
+      "name": "Sobble"
+    },
+    "989-0": {
+      "name": "Drizzile"
+    },
+    "990-0": {
+      "name": "Inteleon"
+    },
+    "725-0": {
+      "name": "Skwovet"
+    },
+    "726-0": {
+      "name": "Greedent"
+    },
+    "755-0": {
+      "name": "Rookidee"
+    },
+    "756-0": {
+      "name": "Corvisquire"
+    },
+    "757-0": {
+      "name": "Corviknight"
+    },
+    "887-0": {
+      "name": "Blipbug"
+    },
+    "888-0": {
+      "name": "Dottler"
+    },
+    "889-0": {
+      "name": "Orbeetle"
+    },
+    "758-0": {
+      "name": "Nickit"
+    },
+    "759-0": {
+      "name": "Thievul"
+    },
+    "862-0": {
+      "name": "Gossifleur"
+    },
+    "863-0": {
+      "name": "Eldegoss"
+    },
+    "771-0": {
+      "name": "Wooloo"
+    },
+    "772-0": {
+      "name": "Dubwool"
+    },
+    "743-0": {
+      "name": "Chewtle"
+    },
+    "744-0": {
+      "name": "Drednaw"
+    },
+    "773-0": {
+      "name": "Yamper"
+    },
+    "774-0": {
+      "name": "Boltund"
+    },
+    "784-0": {
+      "name": "Rolycoly"
+    },
+    "785-0": {
+      "name": "Carkol"
+    },
+    "786-0": {
+      "name": "Coalossal"
+    },
+    "882-0": {
+      "name": "Applin"
+    },
+    "952-0": {
+      "name": "Flapple"
+    },
+    "953-0": {
+      "name": "Appletun"
+    },
+    "794-0": {
+      "name": "Silicobra"
+    },
+    "795-0": {
+      "name": "Sandaconda"
+    },
+    "865-0": {
+      "name": "Cramorant"
+    },
+    "865-1": {
+      "name": "Cramorant (Forma Inghiottone)"
+    },
+    "865-2": {
+      "name": "Cramorant (Forma Ingoiatutto)"
+    },
+    "745-0": {
+      "name": "Arrokuda"
+    },
+    "746-0": {
+      "name": "Barraskewda"
+    },
+    "829-0": {
+      "name": "Toxel"
+    },
+    "830-0": {
+      "name": "Toxtricity"
+    },
+    "830-1": {
+      "name": "Toxtricity Forma Basso"
+    },
+    "830-2": {
+      "name": "Toxtricity Forma Melodia Gigamax"
+    },
+    "845-0": {
+      "name": "Sizzlipede"
+    },
+    "846-0": {
+      "name": "Centiskorch"
+    },
+    "825-0": {
+      "name": "Clobbopus"
+    },
+    "826-0": {
+      "name": "Grapploct"
+    },
+    "896-0": {
+      "name": "Sinistea"
+    },
+    "897-0": {
+      "name": "Polteageist"
+    },
+    "840-0": {
+      "name": "Hatenna"
+    },
+    "841-0": {
+      "name": "Hattrem"
+    },
+    "842-0": {
+      "name": "Hatterene"
+    },
+    "854-0": {
+      "name": "Impidimp"
+    },
+    "855-0": {
+      "name": "Morgrem"
+    },
+    "856-0": {
+      "name": "Grimmsnarl"
+    },
+    "727-0": {
+      "name": "Obstagoon"
+    },
+    "824-0": {
+      "name": "Perrserker"
+    },
+    "1023-0": {
+      "name": "Cursola"
+    },
+    "1019-0": {
+      "name": "Sirfetch’d"
+    },
+    "1024-0": {
+      "name": "Mr. Rime"
+    },
+    "1067-0": {
+      "name": "Runerigus"
+    },
+    "913-0": {
+      "name": "Milcery"
+    },
+    "914-0": {
+      "name": "Alcremie"
+    },
+    "864-0": {
+      "name": "Falinks"
+    },
+    "866-0": {
+      "name": "Pincurchin"
+    },
+    "796-0": {
+      "name": "Snom"
+    },
+    "797-0": {
+      "name": "Frosmoth"
+    },
+    "1068-0": {
+      "name": "Stonjourner"
+    },
+    "945-0": {
+      "name": "Eiscue"
+    },
+    "945-1": {
+      "name": "Eiscue (Forma Liquefaccia)"
+    },
+    "877-0": {
+      "name": "Indeedee"
+    },
+    "890-0": {
+      "name": "Morpeko"
+    },
+    "890-1": {
+      "name": "Morpeko Forma Panciavuota"
+    },
+    "827-0": {
+      "name": "Cufant"
+    },
+    "828-0": {
+      "name": "Copperajah"
+    },
+    "1025-0": {
+      "name": "Dracozolt"
+    },
+    "1026-0": {
+      "name": "Arctozolt"
+    },
+    "957-0": {
+      "name": "Dracovish"
+    },
+    "956-0": {
+      "name": "Arctovish"
+    },
+    "932-0": {
+      "name": "Duraludon"
+    },
+    "934-0": {
+      "name": "Dreepy"
+    },
+    "935-0": {
+      "name": "Drakloak"
+    },
+    "936-0": {
+      "name": "Dragapult"
+    },
+    "1003-0": {
+      "name": "Zacian"
+    },
+    "1003-1": {
+      "name": "Zacian Re delle Spade"
+    },
+    "1004-0": {
+      "name": "Zamazenta"
+    },
+    "1004-1": {
+      "name": "Zamazenta Re degli Scudi"
+    },
+    "965-0": {
+      "name": "Eternatus"
+    },
+    "1069-0": {
+      "name": "Kubfu"
+    },
+    "962-0": {
+      "name": "Urshifu"
+    },
+    "962-1": {
+      "name": "Urshifu Stile Pluricolpo"
+    },
+    "962-2": {
+      "name": "Urshifu Stile Singolcolpo Gigamax"
+    },
+    "962-3": {
+      "name": "Urshifu Stile Pluricolpo Gigamax"
+    },
+    "1047-0": {
+      "name": "Zarude"
+    },
+    "1070-0": {
+      "name": "Regieleki"
+    },
+    "1071-0": {
+      "name": "Regidrago"
+    },
+    "972-0": {
+      "name": "Glastrier"
+    },
+    "959-0": {
+      "name": "Spectrier"
+    },
+    "1048-0": {
+      "name": "Calyrex"
+    },
+    "1048-1": {
+      "name": "Calyrex Cavaliere Glaciale"
+    },
+    "1048-2": {
+      "name": "Calyrex Cavaliere Spettrale"
+    },
+    "1009-0": {
+      "name": "Wyrdeer"
+    },
+    "973-0": {
+      "name": "Kleavor"
+    },
+    "1011-0": {
+      "name": "Ursaluna"
+    },
+    "1011-1": {
+      "name": "Ursaluna Luna Cremisi"
+    },
+    "958-0": {
+      "name": "Basculegion"
+    },
+    "853-0": {
+      "name": "Sneasler"
+    },
+    "837-0": {
+      "name": "Overqwil"
+    },
+    "1030-0": {
+      "name": "Enamorus"
+    },
+    "991-0": {
+      "name": "Sprigatito"
+    },
+    "992-0": {
+      "name": "Floragato"
+    },
+    "993-0": {
+      "name": "Meowscarada"
+    },
+    "994-0": {
+      "name": "Fuecoco"
+    },
+    "995-0": {
+      "name": "Crocalor"
+    },
+    "996-0": {
+      "name": "Skeledirge"
+    },
+    "997-0": {
+      "name": "Quaxly"
+    },
+    "998-0": {
+      "name": "Quaxwell"
+    },
+    "999-0": {
+      "name": "Quaquaval"
+    },
+    "760-0": {
+      "name": "Lechonk"
+    },
+    "761-0": {
+      "name": "Oinkologne"
+    },
+    "762-0": {
+      "name": "Tarountula"
+    },
+    "763-0": {
+      "name": "Spidops"
+    },
+    "728-0": {
+      "name": "Nymble"
+    },
+    "729-0": {
+      "name": "Lokix"
+    },
+    "730-0": {
+      "name": "Pawmi"
+    },
+    "731-0": {
+      "name": "Pawmo"
+    },
+    "732-0": {
+      "name": "Pawmot"
+    },
+    "805-0": {
+      "name": "Tandemaus"
+    },
+    "806-0": {
+      "name": "Maushold"
+    },
+    "764-0": {
+      "name": "Fidough"
+    },
+    "765-0": {
+      "name": "Dachsbun"
+    },
+    "733-0": {
+      "name": "Smoliv"
+    },
+    "734-0": {
+      "name": "Dolliv"
+    },
+    "735-0": {
+      "name": "Arboliva"
+    },
+    "930-0": {
+      "name": "Squawkabilly"
+    },
+    "930-1": {
+      "name": "Squawkabilly Piume Blu"
+    },
+    "930-2": {
+      "name": "Squawkabilly Piume Gialle"
+    },
+    "930-3": {
+      "name": "Squawkabilly Piume Bianche"
+    },
+    "798-0": {
+      "name": "Nacli"
+    },
+    "799-0": {
+      "name": "Naclstack"
+    },
+    "800-0": {
+      "name": "Garganacl"
+    },
+    "831-0": {
+      "name": "Charcadet"
+    },
+    "832-0": {
+      "name": "Armarouge"
+    },
+    "833-0": {
+      "name": "Ceruledge"
+    },
+    "747-0": {
+      "name": "Tadbulb"
+    },
+    "748-0": {
+      "name": "Bellibolt"
+    },
+    "766-0": {
+      "name": "Wattrel"
+    },
+    "767-0": {
+      "name": "Kilowattrel"
+    },
+    "869-0": {
+      "name": "Maschiff"
+    },
+    "870-0": {
+      "name": "Mabosstiff"
+    },
+    "849-0": {
+      "name": "Shroodle"
+    },
+    "850-0": {
+      "name": "Grafaiai"
+    },
+    "881-0": {
+      "name": "Bramblin"
+    },
+    "1049-0": {
+      "name": "Brambleghast"
+    },
+    "858-0": {
+      "name": "Toedscool"
+    },
+    "859-0": {
+      "name": "Toedscruel"
+    },
+    "817-0": {
+      "name": "Klawf"
+    },
+    "920-0": {
+      "name": "Capsakid"
+    },
+    "921-0": {
+      "name": "Scovillain"
+    },
+    "886-0": {
+      "name": "Rellor"
+    },
+    "906-0": {
+      "name": "Rabsca"
+    },
+    "891-0": {
+      "name": "Flittle"
+    },
+    "892-0": {
+      "name": "Espathra"
+    },
+    "834-0": {
+      "name": "Tinkatink"
+    },
+    "835-0": {
+      "name": "Tinkatuff"
+    },
+    "836-0": {
+      "name": "Tinkaton"
+    },
+    "749-0": {
+      "name": "Wiglett"
+    },
+    "750-0": {
+      "name": "Wugtrio"
+    },
+    "857-0": {
+      "name": "Bombirdier"
+    },
+    "937-0": {
+      "name": "Finizen"
+    },
+    "938-0": {
+      "name": "Palafin"
+    },
+    "938-1": {
+      "name": "Palafin Forma Possente"
+    },
+    "780-0": {
+      "name": "Varoom"
+    },
+    "781-0": {
+      "name": "Revavroom"
+    },
+    "893-0": {
+      "name": "Cyclizar"
+    },
+    "878-0": {
+      "name": "Orthworm"
+    },
+    "851-0": {
+      "name": "Glimmet"
+    },
+    "852-0": {
+      "name": "Glimmora"
+    },
+    "926-0": {
+      "name": "Greavard"
+    },
+    "927-0": {
+      "name": "Houndstone"
+    },
+    "925-0": {
+      "name": "Flamigo"
+    },
+    "1033-0": {
+      "name": "Cetoddle"
+    },
+    "955-0": {
+      "name": "Cetitan"
+    },
+    "949-0": {
+      "name": "Veluza"
+    },
+    "940-0": {
+      "name": "Dondozo"
+    },
+    "941-0": {
+      "name": "Tatsugiri"
+    },
+    "941-1": {
+      "name": "Tatsugiri Forma Cascante"
+    },
+    "941-2": {
+      "name": "Tatsugiri Forma Tesa"
+    },
+    "941-3": {
+      "name": "MegaTatsugiri (Forma Arcuata)"
+    },
+    "941-4": {
+      "name": "MegaTatsugiri (Forma Adagiata)"
+    },
+    "941-5": {
+      "name": "MegaTatsugiri (Forma Tesa)"
+    },
+    "1010-0": {
+      "name": "Annihilape"
+    },
+    "736-0": {
+      "name": "Clodsire"
+    },
+    "924-0": {
+      "name": "Farigiraf"
+    },
+    "1031-0": {
+      "name": "Dudunsparce"
+    },
+    "954-0": {
+      "name": "Kingambit"
+    },
+    "1055-0": {
+      "name": "Great Tusk"
+    },
+    "1056-0": {
+      "name": "Scream Tail"
+    },
+    "1057-0": {
+      "name": "Brute Bonnet"
+    },
+    "1058-0": {
+      "name": "Flutter Mane"
+    },
+    "1059-0": {
+      "name": "Slither Wing"
+    },
+    "1060-0": {
+      "name": "Sandy Shocks"
+    },
+    "1072-0": {
+      "name": "Iron Treads"
+    },
+    "1073-0": {
+      "name": "Iron Bundle"
+    },
+    "1074-0": {
+      "name": "Iron Hands"
+    },
+    "1075-0": {
+      "name": "Iron Jugulis"
+    },
+    "1076-0": {
+      "name": "Iron Moth"
+    },
+    "1077-0": {
+      "name": "Iron Thorns"
+    },
+    "1027-0": {
+      "name": "Frigibax"
+    },
+    "1028-0": {
+      "name": "Arctibax"
+    },
+    "1005-0": {
+      "name": "Baxcalibur"
+    },
+    "904-0": {
+      "name": "Gimmighoul"
+    },
+    "905-0": {
+      "name": "Gholdengo"
+    },
+    "1014-0": {
+      "name": "Wo-Chien"
+    },
+    "1078-0": {
+      "name": "Chien-Pao"
+    },
+    "1015-0": {
+      "name": "Ting-Lu"
+    },
+    "1016-0": {
+      "name": "Chi-Yu"
+    },
+    "1061-0": {
+      "name": "Roaring Moon"
+    },
+    "1079-0": {
+      "name": "Iron Valiant"
+    },
+    "1006-0": {
+      "name": "Koraidon"
+    },
+    "1007-0": {
+      "name": "Miraidon"
+    },
+    "1062-0": {
+      "name": "Walking Wake"
+    },
+    "1080-0": {
+      "name": "Iron Leaves"
+    },
+    "1034-0": {
+      "name": "Dipplin"
+    },
+    "1050-0": {
+      "name": "Poltchageist"
+    },
+    "1035-0": {
+      "name": "Sinistcha"
+    },
+    "1081-0": {
+      "name": "Okidogi"
+    },
+    "968-0": {
+      "name": "Munkidori"
+    },
+    "1029-0": {
+      "name": "Fezandipiti"
+    },
+    "1051-0": {
+      "name": "Ogerpon"
+    },
+    "1051-1": {
+      "name": "Ogerpon Maschera Pozzo"
+    },
+    "1051-2": {
+      "name": "Ogerpon Maschera Focolare"
+    },
+    "1051-3": {
+      "name": "Ogerpon Maschera Fondamenta"
+    },
+    "1020-0": {
+      "name": "Archaludon"
+    },
+    "1036-0": {
+      "name": "Hydrapple"
+    },
+    "1063-0": {
+      "name": "Gouging Fire"
+    },
+    "1064-0": {
+      "name": "Raging Bolt"
+    },
+    "1082-0": {
+      "name": "Iron Boulder"
+    },
+    "1083-0": {
+      "name": "Iron Crown"
+    },
+    "1084-0": {
+      "name": "Terapagos"
+    },
+    "1084-1": {
+      "name": "Terapagos Forma Teracristal"
+    },
+    "1084-2": {
+      "name": "Terapagos Forma Astrale"
+    },
+    "1085-0": {
+      "name": "Pecharunt"
+    }
+  }
+}

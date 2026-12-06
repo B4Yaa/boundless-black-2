@@ -1,0 +1,119 @@
+[
+  {
+    "id": "809ce0078b96f57c14d936cd",
+    "english": "A Pokémon's nature usually raises one stat by 10% and lowers another by 10%.",
+    "kind": "text",
+    "targets": [
+      [
+        "73665",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "6ae3583e72a366dd76c9786a",
+    "english": "Increased stat",
+    "kind": "text",
+    "targets": [
+      [
+        "73666",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "84b31229ac75a09bb2fbfc44",
+    "english": "Decreased stat",
+    "kind": "text",
+    "targets": [
+      [
+        "73667",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "cebab1712b6256bce4ce01e6",
+    "english": "Neutral natures",
+    "kind": "text",
+    "targets": [
+      [
+        "73668",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "00e020e0eda8983b6de3c849",
+    "english": "All 25 natures",
+    "kind": "text",
+    "targets": [
+      [
+        "73669",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "cad055078178ba878cf50166",
+    "english": "Selected nature",
+    "kind": "text",
+    "targets": [
+      [
+        "73670",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "f6973bb07a0e3e9892db9516",
+    "english": "Adamant",
+    "kind": "text",
+    "targets": [
+      [
+        "73671",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "fc755282cc3b1fc371da0f5b",
+    "english": "Notes",
+    "kind": "text",
+    "targets": [
+      [
+        "73672",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "027eeb175694af4281efb3b1",
+    "english": "Natures never affect HP. Hardy, Docile, Bashful, Quirky and Serious are neutral natures and do not change any stats.",
+    "kind": "text",
+    "targets": [
+      [
+        "73673",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  }
+]

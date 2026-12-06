@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "language": "it",
+  "sourceHash": "5f370740e2f749d76edbc2c8cf90104e94df874ed50fbf98975c2b009c045422",
+  "enabled": false,
+  "source": {
+    "name": "it.json",
+    "sha256": "be3a3d5f7cc32883f16e993dd1fdfd6229d4d1b75b4f41b5eda02e3d99e6c3f6"
+  },
+  "uiDraft": {
+    "name": "it-ui-draft-v56.json",
+    "sha256": "a6234d8dbc4af2b797563e7d6a0a2f50fb8018122e2a76d086f4018f28dc35d4"
+  },
+  "excludedSearchAliases": 1317,
+  "emptyFields": 0,
+  "files": [
+    "ui.json",
+    "dex.json",
+    "section-core.json",
+    "section-trainers.json",
+    "section-venues.json",
+    "section-key-items.json",
+    "section-level-caps.json",
+    "section-natures.json",
+    "review-zones.json",
+    "review-evolution-links.json",
+    "domains.json"
+  ]
+}

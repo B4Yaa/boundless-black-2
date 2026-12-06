@@ -1,0 +1,288 @@
+[
+  {
+    "id": "f86855d9d5dd3760921f309c",
+    "english": "Level caps",
+    "kind": "text",
+    "targets": [
+      [
+        "68518",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "14d168a53177b029d892d2c5",
+    "english": "Start",
+    "kind": "text",
+    "targets": [
+      [
+        "68519",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "bf826ac27b86e595edd5f5fc",
+    "english": "Lv 15",
+    "kind": "text",
+    "targets": [
+      [
+        "68520",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "f2d40ab6236174ea3a70f7af",
+    "english": "until you beat Cheren",
+    "kind": "text",
+    "targets": [
+      [
+        "68521",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "c199ab00e0b82773777578b7",
+    "english": "Lv 21",
+    "kind": "text",
+    "targets": [
+      [
+        "68522",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "c275e2d45c6419e516ed557d",
+    "english": "until you beat Roxie",
+    "kind": "text",
+    "targets": [
+      [
+        "68523",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "0b3b9b9dc600f0d1733ed493",
+    "english": "Lv 28",
+    "kind": "text",
+    "targets": [
+      [
+        "68524",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "3dc814b53554e44c4b1a665e",
+    "english": "until you beat Burgh",
+    "kind": "text",
+    "targets": [
+      [
+        "68525",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "c126f85b07f4c0e53301a270",
+    "english": "Lv 34",
+    "kind": "text",
+    "targets": [
+      [
+        "68526",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "f5f5e3624978959f41b0ffcc",
+    "english": "until you beat Elesa",
+    "kind": "text",
+    "targets": [
+      [
+        "68527",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "90a8ea2432777c3282d1d870",
+    "english": "Lv 38",
+    "kind": "text",
+    "targets": [
+      [
+        "68528",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "8b971967a82ec041be13c88d",
+    "english": "until you beat Clay",
+    "kind": "text",
+    "targets": [
+      [
+        "68529",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "8c865b6e576303442584da14",
+    "english": "Lv 45",
+    "kind": "text",
+    "targets": [
+      [
+        "68530",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "a6cb70cbd24680096adf296d",
+    "english": "until you beat Skyla",
+    "kind": "text",
+    "targets": [
+      [
+        "68531",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "09dfdbe6dd2d8dca25bb3694",
+    "english": "Lv 53",
+    "kind": "text",
+    "targets": [
+      [
+        "68532",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "f2bb5fe7a261d9f3f6aad9f9",
+    "english": "until you beat Drayden",
+    "kind": "text",
+    "targets": [
+      [
+        "68533",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "75dddc8085c7cb0f15fbde3f",
+    "english": "Lv 58",
+    "kind": "text",
+    "targets": [
+      [
+        "68534",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "5979f73c1e818f7f2543023c",
+    "english": "until you beat Marlon",
+    "kind": "text",
+    "targets": [
+      [
+        "68535",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "18a5eda0ab676a6c77ed08ae",
+    "english": "Lv 74",
+    "kind": "text",
+    "targets": [
+      [
+        "68536",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "33dd497f3709b55b96c9603d",
+    "english": "until you beat Iris",
+    "kind": "text",
+    "targets": [
+      [
+        "68537",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "6bc9c999c858d99498838c89",
+    "english": "After the Champion",
+    "kind": "text",
+    "targets": [
+      [
+        "68538",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "b760b2411e878cf1eb472ca9",
+    "english": "No cap",
+    "kind": "text",
+    "targets": [
+      [
+        "68539",
+        "text"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  }
+]

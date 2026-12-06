@@ -2,13 +2,14 @@
 (() => {
 'use strict';
 const allyTrainerRefs=new Set([58, 101, 102, 151, 152, 203, 257, 325, 397, 572, 575, 641, 706]);
-const sourceData=BB2_LANG==='en'&&window.BB2_EN?.zones?window.BB2_EN.zones:window.BB2_EXPLORE_ZONES;
+const sourceData=BB2_I18N.usesEnglishData&&window.BB2_EN?.zones?window.BB2_EN.zones:window.BB2_EXPLORE_ZONES;
 const data=sourceData?.map(d=>({...d,trainers:d.trainers.filter(t=>!allyTrainerRefs.has(t.ref))}));
 const wild=document.getElementById('wild');
 if(!wild||!data)return;
 const routes=[...wild.querySelectorAll(':scope > .route')];
 if(routes.length!==data.length)return;
-const trainers=[...document.querySelectorAll('#trainers .trainer')];
+let trainers=[];
+window.BB2Lazy.onMount('trainers',root=>{trainers=[...root.querySelectorAll('.trainer')];});
 const tms=[...document.querySelectorAll('#tms .tm-row')];
 const legends=[...document.querySelectorAll('#legendaries .legend')];
 const STORAGE='bb2-fr-explore-v1';
@@ -243,9 +244,7 @@ function refresh(){
   if(k.startsWith('trainer:')||k.startsWith('item:')||k.startsWith('tm:')){
     const automatic=autoDone(k);
     const label=k.startsWith('trainer:')?BB2_T("Dresseur battu"):k.startsWith('tm:')?BB2_T("CT/CS récupérée"):BB2_T("Objet récupéré");
-    const detail=BB2_LANG==='en'
-     ?'Confirmed by the imported save'
-     :'Confirmé par la sauvegarde importée';
+    const detail=BB2_I18N.t("zones.confirmed_by_the_imported_save");
 
     input.title=automatic?detail:'';
     input.setAttribute('aria-label',
@@ -293,8 +292,17 @@ function refresh(){
  summary.number.textContent=n+' / '+keys.length+BB2_T(" objectifs terminés")+(keys.length&&n===keys.length?BB2_T(" · Zone complétée !"):'');
  refreshLaunchers();
 }
-function open(i,button){
- if(active!==null)return;
+let openingZone=false;
+async function open(i,button){
+ if(active!==null||openingZone)return false;
+ if(data[i].trainers.length&&!window.BB2Lazy.isLoaded('trainers')){
+  openingZone=true;button.disabled=true;
+  try{await window.BB2Lazy.ensure('trainers');}
+  catch{alert(BB2_I18N.t("zones.unable_to_load_trainers_please_try_again"));return false;}
+  finally{openingZone=false;button.disabled=false;}
+  if(wild.hidden||active!==null)return false;
+ }
+
  active=i;onlyMissing=false;controls=new Map();units=[];panels={};
  const d=data[i];saved={x:wild.scrollLeft,y:window.scrollY,focus:button,bars:[...document.querySelectorAll('[data-for]')].map(a=>[a,a.hidden])};
  // Keep source elements untouched (including search and story filters).
@@ -323,7 +331,7 @@ function open(i,button){
  }
  const status=el('p','ex-save');main.append(status);
  summary={pct,bar,number,stats,status};save();refresh();
- window.scrollTo(0,0);back.focus({preventScroll:true});
+ window.scrollTo(0,0);back.focus({preventScroll:true});return true;
 }
 function close(restore){
  if(active===null)return;

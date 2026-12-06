@@ -1,0 +1,7 @@
+
+
+.bb2-lang-label{display:inline-flex;align-items:center;margin-left:4px}
+#bb2-language{font:inherit;font-weight:700;color:var(--ink,#e8edf5);background-color:var(--head,#242a34);border:1px solid var(--line,#414857);border-radius:7px;color-scheme:dark;appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;padding:5px 27px 5px 9px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%239aa3b2%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center;background-size:13px 13px;transition:border-color .15s,background-color .15s}
+#bb2-language:hover{border-color:var(--accent,#5aa9ff);background-color:var(--head,#242a34)}
+#bb2-language option{background:var(--head,#242a34);color:var(--ink,#e8edf5)}
+#bb2-language:focus-visible{outline:2px solid var(--accent,#5aa9ff);outline-offset:2px}

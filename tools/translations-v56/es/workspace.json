@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "language": "es",
+  "sourceHash": "5f370740e2f749d76edbc2c8cf90104e94df874ed50fbf98975c2b009c045422",
+  "enabled": false,
+  "source": null,
+  "uiDraft": null,
+  "excludedSearchAliases": 1317,
+  "emptyFields": 0,
+  "files": [
+    "ui.json",
+    "dex.json",
+    "section-core.json",
+    "section-trainers.json",
+    "section-venues.json",
+    "section-key-items.json",
+    "section-level-caps.json",
+    "section-natures.json",
+    "review-zones.json",
+    "review-evolution-links.json",
+    "domains.json"
+  ]
+}

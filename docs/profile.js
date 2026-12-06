@@ -121,7 +121,7 @@ function status(k){
 }
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a;};
 const button=(txt,cls='pf-btn')=>{const b=el('button',cls,txt);b.type='button';return b;};
-const fmt=n=>n.toLocaleString(BB2_LANG==='en'?'en-GB':'fr-FR');
+const fmt=n=>n.toLocaleString(BB2_I18N.locale);
 const gen=id=>[151,251,386,493,649,721,809,905,1025].findIndex(x=>id<=x)+1;
 const specials={legendaire:new Set(),fabuleux:new Set(),paradoxe:new Set(),ultra:new Set()};
 document.querySelectorAll('#legendaries .legend').forEach(a=>{
@@ -406,7 +406,7 @@ const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clea
 upload.append(file,uploadActions,result,shadowInfo,error);
 root.append(upload);
 const statGrid=el('section','pf-stats'),stats={};
-for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges','Badges','badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers'],['trainers',BB2_LANG==='en'?'Trainer progress':'Suivi des dresseurs','check'],['items',BB2_LANG==='en'?'Items collected':'Objets récupérés','check']]){
+for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges','Badges','badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers'],['trainers',BB2_I18N.t("profile.trainer_progress"),'check'],['items',BB2_I18N.t("profile.items_collected"),'check']]){
  const card=el('div','pf-stat'),n=el('strong'),sub=el('small','pf-muted');card.append(icon(ic),el('span','pf-muted',label),n,sub);
  if(id==='shiny'){
   card.classList.add('pf-shiny-stat');
@@ -420,7 +420,7 @@ for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['see
    if(id==='trainers'){
    card.classList.add('bb2-trainer-stat');
    const view=button(BB2_T("Voir"),'pf-btn pf-forms-view bb2-trainer-view');
-   view.setAttribute('aria-label',BB2_LANG==='en'?'View trainer progress':'Voir la progression des dresseurs');
+   view.setAttribute('aria-label',BB2_I18N.t("profile.view_trainer_progress"));
    view.addEventListener('click',()=>window.bb2CompactTrainers?.open());
    card.append(view);
   }
@@ -574,14 +574,12 @@ function refresh(announce=false){
  result.hidden=!imported;
  const savedAt=imported?.fileModifiedAt;
  const dateKnown=Number.isFinite(savedAt)&&savedAt>0&&Number.isFinite(new Date(savedAt).getTime());
- result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_LANG==='en'?'en-GB':'fr-FR',{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
+ result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_I18N.locale,{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
  result.title=imported?(dateKnown?BB2_T("Date et heure de dernière modification du fichier de sauvegarde."):BB2_T("Actualisez la sauvegarde pour récupérer sa date de modification.")):'';
 
  const shadowCount=imported?.storyEvents?.shadowItemCollected===true?3:(imported?.shadowTracker?.candidates??0);
  shadowInfo.hidden=!imported||shadowCount===3;
- shadowInfo.textContent=BB2_LANG==='en'
-  ?'Shadow Triad: '+shadowCount+'/3 detected. Collect the PP Up behind the trio in Icirrus City to validate all three fights.'
-  :'Trio des Ombres : '+shadowCount+'/3 détectés. Récupérez le PP Plus derrière le trio à Flocombe pour valider les trois combats.';
+ shadowInfo.textContent=BB2_I18N.t('profile.shadowTriad',{count:shadowCount});
  stats.caught.n.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length);
  stats.caught.sub.textContent='';
  stats.seen.n.textContent=fmt(profileSeen.size)+' / '+fmt(bases.length);
@@ -591,8 +589,8 @@ function refresh(announce=false){
  const shinyCount=shinyIds.size;
  stats.shiny.n.textContent=(shinyReady||pendingShiny.size)?fmt(shinyCount)+' / '+fmt(bases.length):'— / '+fmt(bases.length);
  stats.shiny.sub.textContent=shinyReady?(imported.boxesRead===40&&imported.partyRead?'':BB2_T("Lecture partielle")):(imported?BB2_T("Réimportez la sauvegarde"):'');
- if(pendingShiny.size)stats.shiny.sub.textContent=[stats.shiny.sub.textContent,fmt(pendingShiny.size)+(BB2_LANG==='en'?' pending save verification':' en attente de vérification')].filter(Boolean).join(' · ');
-  stats.shiny.n.parentElement.title=BB2_LANG==='en'?'Distinct shiny species, including provisional hunt declarations. Only a save can confirm a declaration.':'Espèces shiny distinctes, déclarations de chasse provisoires comprises. Seule une sauvegarde peut confirmer une déclaration.';
+ if(pendingShiny.size)stats.shiny.sub.textContent=[stats.shiny.sub.textContent,fmt(pendingShiny.size)+(BB2_I18N.t("profile.pending_save_verification"))].filter(Boolean).join(' · ');
+  stats.shiny.n.parentElement.title=BB2_I18N.t("profile.distinct_shiny_species_including_provisional_hunt_declarations_on");
  stats.time.n.textContent=imported?.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—';
  stats.time.sub.textContent='';
  const z=window.bb2ExploreProgress?.getStats()||{complete:0,total:161};
@@ -603,10 +601,8 @@ function refresh(announce=false){
   ?fmt(tr.complete)+' / '+fmt(tr.total)
   :'— / 758';
 
- stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261205-boss12'?(BB2_LANG==='en'?'Reimport the save':'Réimportez la sauvegarde'):'';
- stats.trainers.n.parentElement.title=BB2_LANG==='en'
-  ?'Trainer objectives completed manually or confirmed by the imported save.'
-  :'Objectifs de dresseurs terminés manuellement ou confirmés par la sauvegarde importée.';
+ stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261205-boss12'?(BB2_I18N.t("profile.reimport_the_save")):'';
+ stats.trainers.n.parentElement.title=BB2_I18N.t("profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe");
  const it=window.bb2ExploreProgress?.getItemStats();
  stats.items.n.textContent=it?fmt(it.complete)+' / '+fmt(it.total):'—';
  stats.items.sub.textContent='';
@@ -631,7 +627,7 @@ function refresh(announce=false){
   hint.textContent=input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
   hint.hidden=!hint.textContent;
   mark.hidden=!shinyRows.has(k);
-  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_LANG==='en'?'Shiny declared · pending save verification':'Shiny déclaré · en attente de vérification'):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
+  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
   mark.setAttribute('aria-label',mark.title);
   if(sprite&&normalSrc){
    const useShiny=(exactShiny.has(k)||pendingShiny.has(k))&&shinyAssetKeys.has(k);

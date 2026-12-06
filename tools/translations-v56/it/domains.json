@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "[\"locations\",\"Aspertia City\"]",
+    "english": "Aspertia City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Aspertia City"
+      ]
+    ],
+    "french": "Pavonnay",
+    "translation": "Alisopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Floccesy Town\"]",
+    "english": "Floccesy Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Floccesy Town"
+      ]
+    ],
+    "french": "Amaillide",
+    "translation": "Venturia",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Virbank City\"]",
+    "english": "Virbank City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Virbank City"
+      ]
+    ],
+    "french": "Ondes-sur-Mer",
+    "translation": "Zondopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Castelia City\"]",
+    "english": "Castelia City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Castelia City"
+      ]
+    ],
+    "french": "Volucité",
+    "translation": "Austropoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Nimbasa City\"]",
+    "english": "Nimbasa City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nimbasa City"
+      ]
+    ],
+    "french": "Méanville",
+    "translation": "Sciroccopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Driftveil City\"]",
+    "english": "Driftveil City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Driftveil City"
+      ]
+    ],
+    "french": "Port Yoneuve",
+    "translation": "Libecciopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Mistralton City\"]",
+    "english": "Mistralton City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Mistralton City"
+      ]
+    ],
+    "french": "Parsemille",
+    "translation": "Ponentopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Icirrus City\"]",
+    "english": "Icirrus City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Icirrus City"
+      ]
+    ],
+    "french": "Flocombe",
+    "translation": "Mistralopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Opelucid City\"]",
+    "english": "Opelucid City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Opelucid City"
+      ]
+    ],
+    "french": "Janusia",
+    "translation": "Boreduopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Lacunosa Town\"]",
+    "english": "Lacunosa Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Lacunosa Town"
+      ]
+    ],
+    "french": "Entrelasque",
+    "translation": "Fortebrezza",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Undella Town\"]",
+    "english": "Undella Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Undella Town"
+      ]
+    ],
+    "french": "Vaguelone",
+    "translation": "Spiraria",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Humilau City\"]",
+    "english": "Humilau City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Humilau City"
+      ]
+    ],
+    "french": "Papeloa",
+    "translation": "Grecalopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Lentimas Town\"]",
+    "english": "Lentimas Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Lentimas Town"
+      ]
+    ],
+    "french": "Arpentières",
+    "translation": "Poggiovento",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Nacrene City\"]",
+    "english": "Nacrene City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nacrene City"
+      ]
+    ],
+    "french": "Maillard",
+    "translation": "Zefiropoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Striaton City\"]",
+    "english": "Striaton City",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Striaton City"
+      ]
+    ],
+    "french": "Ogoesse",
+    "translation": "Levantopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Accumula Town\"]",
+    "english": "Accumula Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Accumula Town"
+      ]
+    ],
+    "french": "Arabelle",
+    "translation": "Quattroventi",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Nuvema Town\"]",
+    "english": "Nuvema Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nuvema Town"
+      ]
+    ],
+    "french": "Renouet",
+    "translation": "Soffiolieve",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Black City / White Forest\"]",
+    "english": "Black City / White Forest",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Black City / White Forest"
+      ]
+    ],
+    "french": "Ville Noire / Forêt Blanche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Floccesy Ranch\"]",
+    "english": "Floccesy Ranch",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Floccesy Ranch"
+      ]
+    ],
+    "french": "Ranch d'Amaillide",
+    "translation": "Fattoria di Venturia",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Virbank Complex\"]",
+    "english": "Virbank Complex",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Virbank Complex"
+      ]
+    ],
+    "french": "Z.I. d'Ondes-sur-Mer",
+    "translation": "Cantiere Zondopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Castelia Sewers\"]",
+    "english": "Castelia Sewers",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Castelia Sewers"
+      ]
+    ],
+    "french": "Égouts de Volucité",
+    "translation": "Fogne di Austropoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Relic Passage\"]",
+    "english": "Relic Passage",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Relic Passage"
+      ]
+    ],
+    "french": "Chemin Enfoui",
+    "translation": "Antico Sentiero",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Relic Castle\"]",
+    "english": "Relic Castle",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Relic Castle"
+      ]
+    ],
+    "french": "Château Enfoui",
+    "translation": "Castello Sepolto",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Lostlorn Forest\"]",
+    "english": "Lostlorn Forest",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Lostlorn Forest"
+      ]
+    ],
+    "french": "Bois des Illusions",
+    "translation": "Bosco Smarrimento",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Chargestone Cave\"]",
+    "english": "Chargestone Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Chargestone Cave"
+      ]
+    ],
+    "french": "Grotte Électrolithe",
+    "translation": "Cava Pietrelettrica",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Mistralton Cave\"]",
+    "english": "Mistralton Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Mistralton Cave"
+      ]
+    ],
+    "french": "Grotte Parsemille",
+    "translation": "Cava Ponentopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Celestial Tower\"]",
+    "english": "Celestial Tower",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Celestial Tower"
+      ]
+    ],
+    "french": "Tour des Cieux",
+    "translation": "Torre Cielo",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Reversal Mountain\"]",
+    "english": "Reversal Mountain",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Reversal Mountain"
+      ]
+    ],
+    "french": "Mont Renenvers",
+    "translation": "Monte Antipodi",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Strange House\"]",
+    "english": "Strange House",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Strange House"
+      ]
+    ],
+    "french": "Manoir de l'Étrange",
+    "translation": "Casa Bizzarra",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Seaside Cave\"]",
+    "english": "Seaside Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Seaside Cave"
+      ]
+    ],
+    "french": "Grotte Littorale",
+    "translation": "Grotta Costiera",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Giant Chasm\"]",
+    "english": "Giant Chasm",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Giant Chasm"
+      ]
+    ],
+    "french": "Grotte Cyclopéenne",
+    "translation": "Fossa Gigante",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Abundant Shrine\"]",
+    "english": "Abundant Shrine",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Abundant Shrine"
+      ]
+    ],
+    "french": "Autel Abondance",
+    "translation": "Tempio Abbondanza",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Victory Road\"]",
+    "english": "Victory Road",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Victory Road"
+      ]
+    ],
+    "french": "Route Victoire",
+    "translation": "Via Vittoria",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Pinwheel Forest\"]",
+    "english": "Pinwheel Forest",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Pinwheel Forest"
+      ]
+    ],
+    "french": "Forêt d'Empoigne",
+    "translation": "Bosco Girandola",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Wellspring Cave\"]",
+    "english": "Wellspring Cave",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Wellspring Cave"
+      ]
+    ],
+    "french": "Veine Souterraine",
+    "translation": "Falda Sotterranea",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Dreamyard\"]",
+    "english": "Dreamyard",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Dreamyard"
+      ]
+    ],
+    "french": "Vestiges du Rêve",
+    "translation": "Cantiere dei Sogni",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"P2 Laboratory\"]",
+    "english": "P2 Laboratory",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "P2 Laboratory"
+      ]
+    ],
+    "french": "Labo P2",
+    "translation": "Laboratorio P&P",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Twist Mountain\"]",
+    "english": "Twist Mountain",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Twist Mountain"
+      ]
+    ],
+    "french": "Mont Foré",
+    "translation": "Monte Vite",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Clay Tunnel\"]",
+    "english": "Clay Tunnel",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Clay Tunnel"
+      ]
+    ],
+    "french": "Route Bardane",
+    "translation": "Passo di Rafan",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Moor of Icirrus\"]",
+    "english": "Moor of Icirrus",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Moor of Icirrus"
+      ]
+    ],
+    "french": "Tourbière Flocombe",
+    "translation": "Palude Mistralopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Dragonspiral Tower\"]",
+    "english": "Dragonspiral Tower",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Dragonspiral Tower"
+      ]
+    ],
+    "french": "Tour Dragospire",
+    "translation": "Torre Dragospira",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Pokémon League\"]",
+    "english": "Pokémon League",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Pokémon League"
+      ]
+    ],
+    "french": "Ligue Pokémon",
+    "translation": "Lega Pokémon",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 1\"]",
+    "english": "Route 1",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 1"
+      ]
+    ],
+    "french": "Route 1",
+    "translation": "Percorso 1",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 2\"]",
+    "english": "Route 2",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 2"
+      ]
+    ],
+    "french": "Route 2",
+    "translation": "Percorso 2",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 3\"]",
+    "english": "Route 3",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 3"
+      ]
+    ],
+    "french": "Route 3",
+    "translation": "Percorso 3",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 4\"]",
+    "english": "Route 4",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 4"
+      ]
+    ],
+    "french": "Route 4",
+    "translation": "Percorso 4",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 5\"]",
+    "english": "Route 5",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 5"
+      ]
+    ],
+    "french": "Route 5",
+    "translation": "Percorso 5",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 6\"]",
+    "english": "Route 6",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 6"
+      ]
+    ],
+    "french": "Route 6",
+    "translation": "Percorso 6",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 7\"]",
+    "english": "Route 7",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 7"
+      ]
+    ],
+    "french": "Route 7",
+    "translation": "Percorso 7",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 8\"]",
+    "english": "Route 8",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 8"
+      ]
+    ],
+    "french": "Route 8",
+    "translation": "Percorso 8",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 9\"]",
+    "english": "Route 9",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 9"
+      ]
+    ],
+    "french": "Route 9",
+    "translation": "Percorso 9",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 10\"]",
+    "english": "Route 10",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 10"
+      ]
+    ],
+    "french": "Route 10",
+    "translation": "Percorso 10",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 11\"]",
+    "english": "Route 11",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 11"
+      ]
+    ],
+    "french": "Route 11",
+    "translation": "Percorso 11",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 12\"]",
+    "english": "Route 12",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 12"
+      ]
+    ],
+    "french": "Route 12",
+    "translation": "Percorso 12",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 13\"]",
+    "english": "Route 13",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 13"
+      ]
+    ],
+    "french": "Route 13",
+    "translation": "Percorso 13",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 14\"]",
+    "english": "Route 14",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 14"
+      ]
+    ],
+    "french": "Route 14",
+    "translation": "Percorso 14",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 15\"]",
+    "english": "Route 15",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 15"
+      ]
+    ],
+    "french": "Route 15",
+    "translation": "Percorso 15",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 16\"]",
+    "english": "Route 16",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 16"
+      ]
+    ],
+    "french": "Route 16",
+    "translation": "Percorso 16",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 17\"]",
+    "english": "Route 17",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 17"
+      ]
+    ],
+    "french": "Route 17",
+    "translation": "Percorso 17",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 18\"]",
+    "english": "Route 18",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 18"
+      ]
+    ],
+    "french": "Route 18",
+    "translation": "Percorso 18",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 19\"]",
+    "english": "Route 19",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 19"
+      ]
+    ],
+    "french": "Route 19",
+    "translation": "Percorso 19",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 20\"]",
+    "english": "Route 20",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 20"
+      ]
+    ],
+    "french": "Route 20",
+    "translation": "Percorso 20",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 21\"]",
+    "english": "Route 21",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 21"
+      ]
+    ],
+    "french": "Route 21",
+    "translation": "Percorso 21",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 22\"]",
+    "english": "Route 22",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 22"
+      ]
+    ],
+    "french": "Route 22",
+    "translation": "Percorso 22",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Route 23\"]",
+    "english": "Route 23",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Route 23"
+      ]
+    ],
+    "french": "Route 23",
+    "translation": "Percorso 23",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Driftveil Drawbridge\"]",
+    "english": "Driftveil Drawbridge",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Driftveil Drawbridge"
+      ]
+    ],
+    "french": "Pont Yoneuve",
+    "translation": "Ponte Libecciopoli",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Village Bridge\"]",
+    "english": "Village Bridge",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Village Bridge"
+      ]
+    ],
+    "french": "Pont du Hameau",
+    "translation": "Ponte Villaggio",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Marvelous Bridge\"]",
+    "english": "Marvelous Bridge",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Marvelous Bridge"
+      ]
+    ],
+    "french": "Pont de l'Inconnu",
+    "translation": "Ponte Meraviglie",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Desert Resort\"]",
+    "english": "Desert Resort",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Desert Resort"
+      ]
+    ],
+    "french": "Désert Délassant",
+    "translation": "Deserto della Quiete",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Undella Bay\"]",
+    "english": "Undella Bay",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Undella Bay"
+      ]
+    ],
+    "french": "Baie Vaguelone",
+    "translation": "Baia Spiraria",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Nature Preserve\"]",
+    "english": "Nature Preserve",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Nature Preserve"
+      ]
+    ],
+    "french": "Réserve Naturelle",
+    "translation": "Riserva Naturale",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Faraway Island\"]",
+    "english": "Faraway Island",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Faraway Island"
+      ]
+    ],
+    "french": "Île Lointaine",
+    "translation": "Isola Suprema",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Flower Paradise\"]",
+    "english": "Flower Paradise",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Flower Paradise"
+      ]
+    ],
+    "french": "Paradis Fleuri",
+    "translation": "Paradiso Fiore",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Anville Town\"]",
+    "english": "Anville Town",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Anville Town"
+      ]
+    ],
+    "french": "Rotombourg",
+    "translation": "Roteolia",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Entralink\"]",
+    "english": "Entralink",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Entralink"
+      ]
+    ],
+    "french": "Heylink",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Poké Transfer Lab\"]",
+    "english": "Poké Transfer Lab",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Poké Transfer Lab"
+      ]
+    ],
+    "french": "Laboratoire Fret",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"PWT\"]",
+    "english": "PWT",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "PWT"
+      ]
+    ],
+    "french": "PWT",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Pokéstar Studios\"]",
+    "english": "Pokéstar Studios",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Pokéstar Studios"
+      ]
+    ],
+    "french": "Pokéwood",
+    "translation": "Pokéwood",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Join Avenue\"]",
+    "english": "Join Avenue",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Join Avenue"
+      ]
+    ],
+    "french": "Galerie Concorde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"locations\",\"Cave of Being\"]",
+    "english": "Cave of Being",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Cave of Being"
+      ]
+    ],
+    "french": "Caverne des Esprits",
+    "translation": "Grotta dei Sospiri",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"Liberty Garden\"]",
+    "english": "Liberty Garden",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "Liberty Garden"
+      ]
+    ],
+    "french": "Île Liberté",
+    "translation": "Isola Libertà",
+    "status": "candidate",
+    "origin": "Low Priority — exact location"
+  },
+  {
+    "id": "[\"locations\",\"White Treehollow\"]",
+    "english": "White Treehollow",
+    "kind": "location",
+    "targets": [
+      [
+        "locations",
+        "White Treehollow"
+      ]
+    ],
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"colors\",\"red\"]",
+    "english": "red",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "red"
+      ]
+    ],
+    "translation": "rossi",
+    "status": "candidate",
+    "origin": "V5.6 terminology draft"
+  },
+  {
+    "id": "[\"colors\",\"blue\"]",
+    "english": "blue",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "blue"
+      ]
+    ],
+    "translation": "blu",
+    "status": "candidate",
+    "origin": "V5.6 terminology draft"
+  },
+  {
+    "id": "[\"colors\",\"yellow\"]",
+    "english": "yellow",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "yellow"
+      ]
+    ],
+    "translation": "gialli",
+    "status": "candidate",
+    "origin": "V5.6 terminology draft"
+  },
+  {
+    "id": "[\"colors\",\"green\"]",
+    "english": "green",
+    "kind": "color",
+    "targets": [
+      [
+        "colors",
+        "green"
+      ]
+    ],
+    "translation": "verdi",
+    "status": "candidate",
+    "origin": "V5.6 terminology draft"
+  }
+]

@@ -1,0 +1,4 @@
+
+.devo a.evo-item,.obtain-card a.evo-item{color:var(--accent);font-weight:650;text-decoration:none}
+.devo a.evo-item:hover,.obtain-card a.evo-item:hover{text-decoration:underline}
+.devo a.evo-item:focus-visible,.obtain-card a.evo-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

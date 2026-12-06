@@ -1,0 +1,166 @@
+/* V6 startup: hydrate the required catalogues, mount secondary sections on demand. */
+(() => {
+  'use strict';
+  const base = new URL('.', document.currentScript.src);
+  const revision = 'refactor55';
+  const status = document.getElementById('bb2-data-status');
+  let en = false;
+  // The manifest is always refreshed; immutable resource URLs use its hashes.
+  // Concurrent requests for the same resource share one promise.
+  const store = window.BB2Core.createDataStore(base);
+  window.BB2_DATA = store;
+  const lazy = new Set(['trainers','venues','key-items','level-caps','natures']);
+  const loaded = new Set(), pending = new Map(), hooks = new Map(), mountErrors=new Map();
+  let manifest, resolveBoot, rejectBoot;
+  const booted = new Promise((resolve,reject)=>{resolveBoot=resolve;rejectBoot=reject;});
+  // No unhandled rejection when startup fails before a lazy section is requested.
+  booted.catch(()=>{});
+  function onMount(id,fn) {
+    if (!hooks.has(id)) hooks.set(id,[]);
+    hooks.get(id).push(fn);
+  }
+  function showState(id,error,reload=false) {
+    const target=document.getElementById(id);
+    target.setAttribute('aria-busy',String(!error));
+    const box=document.createElement('div');box.className='bb2-lazy-status';
+    box.setAttribute('role',error?'alert':'status');
+    box.textContent=error
+      ? BB2_I18N.t("loading.unable_to_load_this_section")
+      : BB2_I18N.t("loading.loading");
+    if(error){
+      const retry=document.createElement('button');retry.type='button';
+      retry.textContent=BB2_I18N.t("loading.retry");
+      retry.addEventListener('click',()=>reload?location.reload():ensure(id).catch(()=>{}));
+      box.append(retry);
+    }
+    target.replaceChildren(box);
+  }
+  function ensure(id) {
+    if(!lazy.has(id)||loaded.has(id))return Promise.resolve();
+    if(mountErrors.has(id))return Promise.reject(mountErrors.get(id));
+    if(pending.has(id))return pending.get(id);
+    let mounting=false;
+    const task=booted.then(async()=>{
+      showState(id,false);
+      const usesTrainerCatalogue=id==='trainers'||id==='venues';
+      const [html,patches,trainerCatalogue]=await Promise.all([
+        store.entry(manifest.sections[id],'text'),
+        en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
+        usesTrainerCatalogue ? store.entry(manifest.data.trainersGame) : null
+      ]);
+      const target=document.getElementById(id);
+      mounting=true;
+      if(patches)Object.assign(window.BB2_EN.patches,patches);
+      target.innerHTML=html;
+      const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id]):null;
+      window.BB2_translateScope(target);
+      if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,BB2Core.getDex());
+      for(const fn of hooks.get(id)||[]) await fn(target);
+      loaded.add(id);
+      target.removeAttribute('aria-busy');
+      target.dataset.bb2Loaded='true';
+      // Restore saved horizontal scroll after content is present.
+      try{const x=+localStorage.getItem('scroll:'+id);if(x&&!target.hidden)target.scrollLeft=x;}catch{}
+      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new CustomEvent('bb2:section-ready',{detail:{id}}));
+    }).catch(error=>{
+      console.error('[BB2 section '+id+']',error);
+      if(mounting)mountErrors.set(id,error);
+      showState(id,true,mounting);
+      throw error;
+    }).finally(()=>pending.delete(id));
+    pending.set(id,task);
+    return task;
+  }
+  window.BB2Lazy=Object.freeze({ensure,onMount,isLoaded:id=>!lazy.has(id)||loaded.has(id),isLazy:id=>lazy.has(id)});
+  function domReady() {
+    return document.readyState === 'loading'
+      ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}))
+      : Promise.resolve();
+  }
+  function execute(original) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      for (const attr of original.attributes) script.setAttribute(attr.name, attr.value);
+      if (original.hasAttribute('src')) {
+        script.async = false;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Script unavailable: '+script.getAttribute('src')));
+        document.body.append(script);
+      } else {
+        script.textContent = original.textContent;
+        document.body.append(script);
+        resolve();
+      }
+    });
+  }
+  async function boot() {
+    if (location.protocol === 'file:') {
+      throw new Error(BB2_I18N.t("loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t"));
+    }
+    status.textContent = BB2_I18N.t("loading.loading_documentation");
+    manifest = await store.load('data/manifest.json', 'json', {fresh:true});
+    if (manifest.schema !== 1 || manifest.revision !== revision) throw new Error('Incompatible data manifest');
+    await BB2_I18N.load(store,manifest.data.languages);
+    en=BB2_I18N.usesEnglishData;
+    const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
+    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue] = await Promise.all([
+      Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
+      store.entry(manifest.data.dexGame),
+      store.entry(manifest.data.dexFr),
+      en ? store.entry(manifest.data.dexEn) : Promise.resolve(null),
+      BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : Promise.resolve(null),
+      store.entry(manifest.data.exploreZones),
+      en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null),
+      store.entry(manifest.data.wildGame),
+      store.entry(manifest.data.itemsGame)
+    ]);
+    window.BB2_ITEMS_GAME=itemsCatalogue;
+    window.BB2_ITEMS_MANIFEST=manifest.sections;
+    const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
+    await domReady();
+    for (const [id, html] of fragments) {
+      const target = document.getElementById(id);
+      if (!target || target.tagName !== 'MAIN') throw new Error('Missing section: '+id);
+      target.innerHTML = html;
+    }
+    const wildPlan=BB2WildCatalogue.prepare(document.getElementById('wild'),wildCatalogue,manifest,game);
+    BB2WildCatalogue.render(wildPlan);
+    const dexNode = document.getElementById('dexdata');
+    if (!dexNode || !Array.isArray(dex.mons) || !Array.isArray(zones)) throw new Error('Invalid catalogues');
+    window.BB2_DEX = dex;
+    dexNode.textContent = JSON.stringify(dex);
+    window.BB2_EXPLORE_ZONES = zones;
+    if (english) {
+      english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
+      english.dex=dex;
+      window.BB2_EN = english;
+    }
+    const template = document.getElementById('bb2-boot-scripts');
+    const startup = Array.from(template.content.querySelectorAll('script'));
+    template.remove();
+    for (const script of startup) await execute(script);
+    resolveBoot();
+    window.dispatchEvent(new Event('bb2:ready'));
+    document.documentElement.dataset.bb2Ready = 'true';
+    status.remove();
+    return true;
+  }
+  window.BB2_DATA_READY = boot().catch(error => {
+    rejectBoot(error);
+    console.error('[BB2 data loader]', error);
+    status.setAttribute('role','alert');
+    status.replaceChildren();
+    const body = document.createElement('div');
+    body.textContent = BB2_I18N.t("loading.unable_to_load_the_documentation") + error.message;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = BB2_I18N.t("loading.retry");
+    button.style.cssText = 'display:block;margin:16px auto;padding:8px 16px;cursor:pointer';
+    button.addEventListener('click', () => location.reload());
+    body.append(button);
+    status.append(body);
+    document.documentElement.dataset.bb2Ready = 'error';
+    return false;
+  });
+})();

@@ -1,0 +1,30 @@
+# Documentation rework
+
+## Rework — release candidate (V6)
+
+### Player-facing improvements
+- Shared FR/EN documentation, with stable local progression, read-only save import and Auto-Sync support on compatible browsers.
+- Reduced startup data through section-level lazy loading and cached resources.
+- ROM v1.0.9-backed Pokédex catalogue: 1,317 species/form entries, shared moves and abilities; battle-form overrides preserved.
+- ROM-backed explicit movesets for 492 trainer teams and 119 facility teams; 79 Pokémon movesets corrected, including Albert's Klefki.
+- ROM-backed wild encounter catalogue for all 161 documented areas; 3,390 encounter rows and 212/219 ROM tables associated.
+- All 126 TMs/HMs associated; 420/439 items mapped to ROM IDs.
+- Dedicated Move Tutors page: 60 shard moves and 12,181 compatibility entries.
+- Responsive Pokédex and Move Tutors layouts.
+- Corrected chain-hunting setup instructions and added a favicon.
+
+### Development
+- Externalized datasets, modular JavaScript/CSS and versioned data loading.
+- Shared parsed Pokédex catalogue for multiple modules, fingerprinted static assets and ordered startup preloads.
+- Improved ROM extractor, snapshot integrity, reproducible conversion and discrepancy audits.
+- Translation workspaces for Italian and Spanish (15,502 review entries per language); IT/ES remain disabled.
+- Removed obsolete duplicate data scripts and installers, preserving historical item references.
+- Added release validation, asset version generator and contributor instructions.
+
+### Pending data review
+- Unmatched trainer variants and facility pools, direct ROM trainer locations.
+- 5,049 additional TM flags, special Move Tutors and unresolved evolution conditions.
+- Fishing slot probabilities, Hidden Grotto level bounds and unassociated wild tables.
+- Italian and Spanish translation review and integration after the merge.
+
+No save format or progression-key migration is required. Review on the original public URL after publishing; local test origins have separate browser storage.

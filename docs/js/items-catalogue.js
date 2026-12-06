@@ -1,0 +1,128 @@
+/* V5.5: verified machine identities and shard-tutor catalogue.
+ * Existing item cards, translations and acquisition/progression keys stay intact. */
+(() => {
+ 'use strict';
+ const C=window.BB2_ITEMS_GAME, D=BB2Core.getDex();
+ const translate=BB2_I18N.t;
+ const T=(key,params)=>translate('tutors.'+key,params);
+ const must=(ok,why)=>{if(!ok)throw Error('Items catalogue: '+why);};
+ must(C?.schema===1,'invalid schema');
+ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const byKey=new Map(D.mons.map(m=>[m.k,m]));
+ const byMove=new Map(), compat=new Map();
+ for(const group of C.groups)for(const m of group.moves){
+  must(!byMove.has(m.moveId)&&D.moves[m.moveId],'invalid tutor move');
+  byMove.set(m.moveId,{...m,color:group.color});compat.set(m.moveId,[]);
+ }
+ for(const [key,ids] of Object.entries(C.monTutors)){
+  must(byKey.has(key),'unknown Pokemon '+key);
+  for(const id of ids){must(compat.has(id),'unknown tutor '+id);compat.get(id).push(key);}
+ }
+ const machines=new Map(C.machines.map(m=>[m.code,m]));
+ must(machines.size===126,'machine count');
+ function bindMachines(){
+  must(C.fragmentHashes.tms===BB2_ITEMS_MANIFEST.tms.sha256,'TM reference mismatch');
+  const rows=document.querySelectorAll('#tms .tm-row');must(rows.length===machines.size,'TM row count');
+  for(const row of rows){
+   const code=row.dataset.code.replace(/^CT/,'TM').replace(/^CS/,'HM'),m=machines.get(code);
+   must(m&&D.moves[m.moveId],'unknown machine '+code);
+   row.dataset.romItemId=String(m.itemId);row.dataset.romMoveId=String(m.moveId);
+   // Preserve the historic source and code markup; move name/type now come from the shared catalogue.
+   const heading=row.querySelector('.tm-name b'),name=heading.textContent;
+   const prefix=name.match(/^\S+/)?.[0]||row.dataset.code;
+   heading.textContent=prefix+' '+D.moves[m.moveId][0];
+   row.querySelector('.tm-name > span').textContent=D.types[D.moves[m.moveId][1]];
+  }
+ }
+ function bindItems(root){
+  must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
+  const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
+  C.items.forEach((m,i)=>{
+   must(m.index===i,'item order');
+   if(m.itemId!==null)rows[i].dataset.romItemId=String(m.itemId);
+   else rows[i].dataset.romItemStatus='unresolved';
+  });
+ }
+ // Existing evolution links and item search work against the original DOM.
+ bindMachines();BB2Lazy.onMount('key-items',bindItems);
+ function listFor(key){return (C.monTutors[key]||[]).map(id=>[byMove.get(id),id]);}
+ window.BB2ItemCatalogue=Object.freeze({
+  tutorsFor:key=>listFor(key).map(([m,id])=>[T(m.color)+' · '+m.cost,id]),
+  getMachine:code=>machines.get(code),
+  compatibleKeys:id=>[...(compat.get(id)||[])]
+ });
+ const root=document.getElementById('tutors'),tab=document.querySelector('[data-tab=tutors]');
+ // Keep the number element and change only the label.
+ if(tab.firstChild?.nodeType===3)tab.firstChild.nodeValue=T('title');
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+ const h=el('h2','',T('title')),note=el('p','tutor-note',T('note'));
+ const controls=el('div','tutor-controls');
+ const input=el('input');input.type='search';input.placeholder=T('search');input.setAttribute('aria-label',T('search'));
+ const filter=el('select');filter.setAttribute('aria-label',T('all'));
+ filter.append(new Option(T('all'),''));
+ for(const g of C.groups)filter.append(new Option(T(g.color),g.color));
+ const count=el('span','tutor-count');count.setAttribute('role','status');
+ controls.append(input,filter,count);
+ const listing=el('div','tutor-list'),empty=el('p','tutor-note',T('empty'));empty.hidden=true;
+ root.append(h,note,controls,listing,empty);
+ const rendered=[];
+ function appendPokemon(list,id,tokens){
+  const keys=compat.get(id)||[];
+  const matching=keys.filter(k=>{const mon=byKey.get(k);return tokens.every(t=>norm([mon.n,mon.frName,mon.enName].filter(Boolean).join(' ')).includes(t));});
+  list.replaceChildren();
+  for(const k of matching){
+   const a=el('a','',byKey.get(k).n);a.href='#dex/'+k;
+   // Hash navigation reuses the existing Pokédex deep-link handler.
+   list.append(a);
+  }
+  return matching.length;
+ }
+ for(const g of C.groups){
+  const group=el('section','tutor-group'),title=el('h3','',T(g.color)+' — '+T('location.'+g.color));
+  group.append(title);listing.append(group);
+  const cards=[];
+  for(const m of g.moves){
+   const v=D.moves[m.moveId],card=el('article','tutor-card'),head=el('div','tutor-card-head');
+   const name=el('b','',v[0]),type=el('span','type',D.types[v[1]]);type.style.setProperty('--t',D.colours[v[1]]);
+   const cost=el('span','tutor-cost',T('cost')+' : '+m.cost);
+   head.append(name,type,cost);
+   const detail=el('details'),summary=el('summary','',T('compatible',{count:compat.get(m.moveId).length})),list=el('div','tutor-pokemon');
+   detail.append(summary,list);card.append(head,detail);group.append(card);
+   const row={card,detail,summary,list,id:m.moveId,search:norm([v[0],T(g.color),T('location.'+g.color)].join(' ')),tokens:[]};
+   detail.addEventListener('toggle',()=>{if(detail.open)appendPokemon(list,row.id,row.tokens);else list.replaceChildren();});
+   cards.push(row);
+  }
+  rendered.push({group,color:g.color,cards});
+ }
+ function update(){
+  const tokens=norm(input.value.trim()).split(/\s+/).filter(Boolean);let n=0;
+  for(const g of rendered){
+   let any=false;
+   for(const r of g.cards){
+    const direct=tokens.every(t=>r.search.includes(t));
+    const remaining=tokens.filter(t=>!r.search.includes(t));
+    const hit=direct?compat.get(r.id).length:compat.get(r.id).filter(k=>remaining.every(t=>norm([byKey.get(k).n,byKey.get(k).frName,byKey.get(k).enName].filter(Boolean).join(' ')).includes(t))).length;
+    r.tokens=direct?[]:remaining;
+    const visible=(!filter.value||filter.value===g.color)&&(direct||hit>0);
+    r.card.hidden=!visible;
+    r.summary.textContent=T('compatible',{count:hit});
+    if(r.detail.open&&visible)appendPokemon(r.list,r.id,r.tokens);
+    if(visible){n++;any=true;}
+   }
+   g.group.hidden=!any;
+  }
+  count.textContent=T('count',{count:n,total:byMove.size});empty.hidden=n!==0;
+ }
+ input.addEventListener('input',update);filter.addEventListener('change',update);update();
+ // Clicking a compatible Pokemon uses the existing Dex detail renderer; no page reload.
+ root.addEventListener('click',ev=>{
+  const a=ev.target.closest('.tutor-pokemon a');if(!a)return;
+  const key=a.getAttribute('href').slice(5),row=document.querySelector('.dextable tr[data-k="'+key+'"]');
+  if(!row)return;
+  ev.preventDefault();window.bb2Profile?.resetFilter();
+  const q=document.getElementById('dexq');if(q){q.value='';q.dispatchEvent(new Event('input'));}
+  document.querySelector('[data-tab=dex]').click();
+  if(row.getAttribute('aria-expanded')!=='true')row.click();
+  row.scrollIntoView({block:'center'});
+ });
+})();

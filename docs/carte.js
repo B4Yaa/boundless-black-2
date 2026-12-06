@@ -4,16 +4,8 @@
 'use strict';
 const panel=document.getElementById('carte'),wild=document.getElementById('wild'),api=window.bb2ExploreProgress,base=window.BB2_EXPLORE_ZONES;
 if(!panel||!wild||!api?.open||!base)return;
-const EN=window.BB2_LANG==='en';
-const DICT={'Carte':'Map','Profil':'Profile','Unys':'Unova','Région':'Region','En cours de développement':'In development','Rechercher un lieu, un Pokémon, un Dresseur, un objet ou une CT':'Search a place, Pokémon, Trainer, item or TM',
- 'Recherche sur la carte':'Map search','Voir la zone':'View the area','← Retour à la carte':'← Back to the map','Secteur':'Sector',
- 'Après la Ligue':'After the League','Pas de Pokémon sauvages ni de fiche pour ce lieu.':'No wild Pokémon or area sheet for this place.',
- 'Dresseur':'Trainer','Dresseurs':'Trainers','Dresseurs battus':'Trainers defeated','objet':'item','objets':'items','CT':'TM','Lieu':'Place','Objet':'Item',
- 'Zone terminée':'Area complete','Zone commencée':'Area started','Ville visitée':'Town visited','Hors carte':'Off the map','Aucun résultat.':'No result.',
- 'lieu':'place','lieux':'places','Johto · carte à venir':'Johto · map coming soon','objectifs':'objectives','secteurs terminés':'sectors complete',
- 'Survolez un lieu pour voir ce qu’on y trouve, cliquez pour ouvrir sa fiche. Sur téléphone : touchez une fois pour l’aperçu.':
- 'Hover a place to see what it holds, click to open its sheet. On a phone: tap once for the preview.'};
-const T=s=>EN&&Object.hasOwn(DICT,s)?DICT[s]:s;
+const EN=BB2_I18N.usesEnglishData;
+const T=s=>BB2_I18N.mapText(s);
 // Libellé du lien « Carte » de l'en-tête.
 if(EN){const b=document.querySelector('[data-tab="carte"]');if(b?.firstChild)b.firstChild.nodeValue=T('Carte');const p=document.querySelector('.site-links [data-page="profile"]');if(p)p.textContent=T('Profil');}
 
@@ -33,7 +25,7 @@ const mons=routes.map(r=>{const m=new Map();
   if(name&&!m.has(name))m.set(name,{name,src:li.querySelector('.icon img')?.getAttribute('src')});}
  return[...m.values()];});
 
-for(const p of PLACES){p.name=EN?p.en:p.fr;p.zi=p.z.map(id=>index.get(id)).filter(i=>i!==undefined);}
+for(const p of PLACES){p.name=BB2_I18N.domain('locations',p.en,p.fr);p.zi=p.z.map(id=>index.get(id)).filter(i=>i!==undefined);}
 // Johto n'a pas encore de carte : ses zones restent trouvables par la recherche, regroupées par nom.
 const placed=new Set(PLACES.flatMap(p=>p.zi)),johto=new Map();
 base.forEach((d,i)=>{if(placed.has(i))return;const n=data[i].name;if(!johto.has(n))johto.set(n,{name:n,t:'johto',f:[],zi:[]});johto.get(n).zi.push(i);});
@@ -82,7 +74,7 @@ const status=el('p','cx-status');status.setAttribute('role','status');status.set
 const results=el('ul','cx-results');results.hidden=true;
 search.append(input,status,results);
 const scroller=el('div','cx-scroll'),map=el('div','cx-map'),img=el('img');
-img.src='img/carte/unys.png';img.alt=EN?'Map of Unova':'Carte d’Unys';img.width=256;img.height=168;img.decoding='async';
+img.src='img/carte/unys.png';img.alt=BB2_I18N.t("map.map_of_unova");img.width=256;img.height=168;img.decoding='async';
 const svg=svgEl('svg',{viewBox:'0 0 256 168'});
 map.append(img,svg);scroller.append(map);mapbox.append(scroller);
 const order={route:0,lieu:1,ville:2};
@@ -135,7 +127,7 @@ function fill(p){
   for(const m of [...seen.values()].slice(0,12)){const a=el('img');a.src=m.src;a.alt=m.name;a.title=m.name;a.loading='lazy';row.append(a);}
   if(seen.size>12)row.append(el('span','cx-more','+'+(seen.size-12)));tip.append(row);}
  const count=c=>new Set(p.zi.flatMap(i=>data[i][c].map(x=>x.key))).size;
- const parts=[[count('trainers'),T('Dresseur'),T('Dresseurs')],[count('items'),T('objet'),T('objets')],[count('tms'),T('CT'),EN?'TMs':'CT']].filter(x=>x[0]).map(x=>pl(...x));
+ const parts=[[count('trainers'),T('Dresseur'),T('Dresseurs')],[count('items'),T('objet'),T('objets')],[count('tms'),T('CT'),BB2_I18N.t("map.tms")]].filter(x=>x[0]).map(x=>pl(...x));
  // Dresseurs battus : cochés à la main ou lus dans la sauvegarde importée (explore-zones.js).
  const tk=[...new Set(p.zi.flatMap(i=>data[i].trainers.map(x=>x.key)))],beaten=tk.filter(k=>api.isDone?.(k)).length;
  if(beaten&&parts.length&&count('trainers'))parts[0]=beaten+' / '+tk.length+' '+T('Dresseurs battus');
@@ -193,9 +185,9 @@ addEventListener('resize',()=>{if(!tip.hidden)position();});
 
 // --- Ouverture d'une fiche et retour ---
 let fromMap=false,back=null;
-function openZone(i){
+async function openZone(i){
  back=anchor||back;hide();fromMap=true;
- show('wild');api.open(i);
+ show('wild');if(!await api.open(i)){fromMap=false;return;}
  const b=document.querySelector('#explore-zone .ex-top button');if(b)b.textContent=T('← Retour à la carte');
 }
 // Un onglet choisi pendant la fiche l'emporte sur le retour à la carte.

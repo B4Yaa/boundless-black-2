@@ -1,0 +1,3 @@
+/* Deferred section loading status, scoped to the guide. */
+.bb2-lazy-status{box-sizing:border-box;min-height:180px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;color:var(--muted,#a1aabc);text-align:center}
+.bb2-lazy-status button{font:inherit;color:inherit;background:var(--card,#242833);border:1px solid var(--line,#495364);border-radius:8px;padding:8px 14px;cursor:pointer}

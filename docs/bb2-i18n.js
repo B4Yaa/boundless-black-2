@@ -1,26 +1,67 @@
-/* Shared language preference. The save and progress keys are language-independent. */
+/* V4 language registry, keyed messages and legacy FR/EN catalogue adapter.
+ * Language selection never changes save/progress keys. Third-party packs inherit English.
+ */
 (function(){
  'use strict';
  const KEY='bb2-language-v1';
- const url=new URL(location.href);
- // First visit: French for French-language browsers, English otherwise.
- const browserLanguage=(navigator.language||navigator.languages?.[0]||'').trim();
- let lang=/^fr(?:-|$)/i.test(browserLanguage)?'fr':'en';
- // An explicit choice always takes priority over browser detection.
- try {
-  const saved=localStorage.getItem(KEY);
-  if(saved==='fr'||saved==='en')lang=saved;
- } catch {}
- const explicit=url.searchParams.get('lang');
- if(explicit==='fr'||explicit==='en'){lang=explicit;try{localStorage.setItem(KEY,lang);}catch{}}
- window.BB2_LANG=lang==='en'?'en':'fr';
- window.BB2_T=function(text){
-  if(window.BB2_LANG!=='en'||typeof text!=='string')return text;
-  const dict=window.BB2_EN?.ui;
-  return dict&&Object.prototype.hasOwnProperty.call(dict,text)?dict[text]:text;
+ const own=(obj,key)=>obj!=null&&Object.prototype.hasOwnProperty.call(obj,key);
+ const lookup=(obj,key,fallback)=>own(obj,key)&&typeof obj[key]==='string'?obj[key]:fallback;
+ const initialBrowser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
+ let registry, current={id:initialBrowser==='fr'?'fr':'en',locale:initialBrowser==='fr'?'fr-FR':'en-GB',base:initialBrowser==='fr'?'fr':'en'};
+ let basePack={}, pack={};
+ const missing=new Set();
+ const startup={
+  'loading.retry':['Réessayer','Retry'],
+  'loading.unable_to_load_the_documentation':['Impossible de charger la documentation. ','Unable to load the documentation. '],
+  'loading.loading_documentation':['Chargement de la documentation…','Loading documentation…'],
+  'loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t':['Ouvrez la documentation via HTTP : node tools/serve-local.mjs depuis le dépôt.','Open the documentation via HTTP: node tools/serve-local.mjs from the repository.']
  };
+ window.BB2_LANG=current.id;
+ function selectLanguage(config){
+  if(config.schema!==1||!Array.isArray(config.languages))throw Error('Invalid language registry');
+  const enabled=config.languages.filter(l=>l.enabled===true);
+  if(new Set(config.languages.map(l=>l.id)).size!==config.languages.length||
+     !enabled.some(l=>l.id===config.default)||!enabled.some(l=>l.id==='fr')||!enabled.some(l=>l.id==='en'))throw Error('Invalid language registry');
+  for(const l of enabled){
+   if(!/^[a-z]{2}(?:-[a-zA-Z0-9]+)*$/.test(l.id)||!['fr','en'].includes(l.base)||!l.ui)throw Error('Invalid language: '+l.id);
+   Intl.getCanonicalLocales(l.locale);
+  }
+  registry=config;
+  const url=new URL(location.href);
+  let saved;try{saved=localStorage.getItem(KEY);}catch{}
+  const explicit=url.searchParams.get('lang');
+  current=[explicit,saved,initialBrowser,config.default].map(id=>enabled.find(l=>l.id===id)).find(Boolean);
+  if(explicit===current.id){try{localStorage.setItem(KEY,current.id);}catch{}}
+  window.BB2_LANG=current.id;
+  return current;
+ }
+ async function load(store,entry){
+  selectLanguage(await store.entry(entry));
+  const base=registry.languages.find(l=>l.id===current.base);
+  basePack=await store.entry(base.ui);
+  pack=current.id===base.id?basePack:await store.entry(current.ui);
+  if(!basePack.messages||!pack.messages)throw Error('Invalid UI dictionary: '+current.id);
+ }
+ function t(key,params={}){
+  const fallback=lookup(basePack.messages,key,startup[key]?.[current.base==='en'?1:0]??key);
+  if(!own(pack.messages,key)&&current.id!==current.base)missing.add('messages:'+key);
+  const text=lookup(pack.messages,key,fallback);
+  return text.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g,(all,k)=>own(params,k)?String(params[k]):all);
+ }
+ function domain(category,english,french=english){
+  if(current.base==='fr')return french;
+  return lookup(pack.domains?.[category],english,english);
+ }
+ function mapText(fr){
+  return lookup(pack.map,fr,lookup(basePack.map,fr,fr));
+ }
+ function legacy(text){
+  if(typeof text!=='string')return text;
+  if(current.base==='fr')return lookup(pack.ui,text,text);
+  return lookup(pack.ui,text,lookup(window.BB2_EN?.ui,text,text));
+ }
  function changeLanguage(value){
-  if(value!=='en'&&value!=='fr')return;
+  if(!registry?.languages.some(l=>l.id===value&&l.enabled))return;
   try { localStorage.setItem(KEY,value); } catch {}
   const next=new URL(location.href);
   if(next.searchParams.has('lang')){
@@ -28,36 +69,64 @@
    try { history.replaceState(null,'',next.href); location.reload(); return; } catch {}
    location.href=next.href;return;
   }
-  try {
-   if(localStorage.getItem(KEY)===value){location.reload();return;}
-  } catch {}
+  try { if(localStorage.getItem(KEY)===value){location.reload();return;} } catch {}
   next.searchParams.set('lang',value);location.href=next.href;
  }
- window.BB2_applyLanguage=function(){
-  let en=window.BB2_LANG==='en'&&window.BB2_EN;
-  if(window.BB2_LANG==='en'&&!en){
-   console.warn('BB2: English language data could not be loaded.');
-   window.BB2_LANG='fr';
-  }
-  document.documentElement.lang=window.BB2_LANG;
-  if(en){
-   for(const node of document.querySelectorAll('[data-bb2-i18n]')){
-    const fields=en.patches[Number(node.dataset.bb2I18n)];
-    if(!fields)continue;
-    for(const [field,value] of Object.entries(fields)){
-     if(field==='text'){
-      if(node.firstChild?.nodeType===Node.TEXT_NODE)node.firstChild.nodeValue=value;
-      else node.insertBefore(document.createTextNode(value),node.firstChild);
-     }else if(field==='tail'){
-      if(node.nextSibling?.nodeType===Node.TEXT_NODE)node.nextSibling.nodeValue=value;
-      else node.parentNode?.insertBefore(document.createTextNode(value),node.nextSibling);
-     }else node.setAttribute(field,value);
-    }
+ function overlayPatches(base,overlay){
+  // Sparse, reviewed translations. Preserve the existing slot and attribute schema.
+  if(!overlay)return base;
+  for(const [id,fields] of Object.entries(overlay)){
+   if(!own(base,id)||!fields||typeof fields!=='object'||Array.isArray(fields))throw Error('Unknown translation slot: '+id);
+   for(const [field,value] of Object.entries(fields)){
+    if(!own(base[id],field)||typeof value!=='string')throw Error('Invalid translation field: '+id+'/'+field);
+    base[id][field]=value;
    }
-   const dex=document.getElementById('dexdata');
-   if(dex&&en.dex)dex.textContent=JSON.stringify(en.dex);
   }
+  return base;
+ }
+ async function sectionPatches(store,id,base){
+  const entry=current.sections?.[id];
+  return entry?overlayPatches(base,await store.entry(entry)):base;
+ }
+ function translateScope(scope){
+  if(current.base!=='en')return;
+  const data=window.BB2_EN;
+  if(!data)throw Error('Missing base language catalogue');
+  for(const node of scope.querySelectorAll('[data-bb2-i18n]')){
+   const fields=data.patches[Number(node.dataset.bb2I18n)];
+   if(!fields)continue;
+   for(const [field,value] of Object.entries(fields)){
+    if(field==='text'){
+     if(node.firstChild?.nodeType===Node.TEXT_NODE)node.firstChild.nodeValue=value;
+     else node.insertBefore(document.createTextNode(value),node.firstChild);
+    }else if(field==='tail'){
+     if(node.nextSibling?.nodeType===Node.TEXT_NODE)node.nextSibling.nodeValue=value;
+     else node.parentNode?.insertBefore(document.createTextNode(value),node.nextSibling);
+    }else node.setAttribute(field,value);
+   }
+  }
+ }
+ function applyLanguage(){
+  translateScope(document);
+  document.documentElement.lang=current.id;
+  const dex=document.getElementById('dexdata');
+  if(current.base==='en'&&dex&&window.BB2_EN?.dex&&window.BB2_DEX!==window.BB2_EN.dex)dex.textContent=JSON.stringify(window.BB2_EN.dex);
+  if(dex&&window.BB2DexCatalogue)window.BB2DexCatalogue.syncRows(document,BB2Core.getDex());
   const select=document.getElementById('bb2-language');
-  if(select){select.value=window.BB2_LANG;select.addEventListener('change',()=>changeLanguage(select.value));}
- };
+  if(select){
+   select.replaceChildren(...registry.languages.filter(l=>l.enabled).map(l=>{
+    const option=document.createElement('option');option.value=l.id;option.textContent=l.label;option.title=l.name;return option;
+   }));
+   select.value=current.id;select.addEventListener('change',()=>changeLanguage(select.value));
+  }
+ }
+ window.BB2_I18N=Object.freeze({
+  load,t,domain,mapText,sectionPatches,
+  get catalogueEntry(){return current.catalogue??null;},
+  get locale(){return current.locale;},get usesEnglishData(){return current.base==='en';},
+  get missing(){return [...missing];}
+ });
+ window.BB2_T=legacy;
+ window.BB2_translateScope=translateScope;
+ window.BB2_applyLanguage=applyLanguage;
 })();

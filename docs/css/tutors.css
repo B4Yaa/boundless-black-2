@@ -1,0 +1,34 @@
+/* V5.5.1: independent responsive layouts for tutors and Dex learnsets. */
+#tutors:not([hidden]){
+ display:block; width:100%; min-width:0; margin:0; padding:16px;
+ overflow:visible; scroll-snap-type:none; box-sizing:border-box
+}
+#tutors>h2{margin:0 0 6px;font-size:22px}
+#tutors .tutor-note,#tutors .tutor-count{color:var(--muted);font-size:13px;line-height:1.55}
+#tutors .tutor-note{margin:0 0 12px}
+#tutors .tutor-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+#tutors input,#tutors select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+#tutors input{flex:1 1 270px;max-width:520px}
+#tutors select{flex:0 1 auto;max-width:100%}
+#tutors .tutor-count{white-space:nowrap}
+#tutors .tutor-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:start;width:100%;min-width:0}
+#tutors .tutor-group{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;min-width:0}
+#tutors h3{margin:0 0 8px;overflow-wrap:anywhere}
+#tutors .tutor-card{padding:9px 0;border-top:1px solid var(--line)}
+#tutors .tutor-card-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tutors .tutor-cost{margin-left:auto;color:var(--muted);font-size:13px}
+#tutors details{margin-top:5px;font-size:13px}#tutors summary{cursor:pointer;color:var(--muted)}
+#tutors .tutor-pokemon{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+#tutors .tutor-pokemon a{padding:3px 6px;border:1px solid var(--line);border-radius:5px;color:inherit;max-width:100%;overflow-wrap:anywhere}
+#tutors [hidden]{display:none!important}
+.dexd .dex-move-columns{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;align-items:start}
+.dexd .dex-move-column{min-width:0;display:flex;flex-direction:column;gap:16px}
+.dexd .dex-move-column .dmoves{max-width:none}
+@media(min-width:1280px){
+ .dexd .dex-move-columns:not(.dex-move-single){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #tutors:not([hidden]){padding:8px 0}
+ #tutors input{flex-basis:100%;max-width:none;width:100%}
+ #tutors .tutor-group{padding:12px}
+}

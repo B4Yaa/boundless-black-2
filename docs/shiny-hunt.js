@@ -1,9 +1,9 @@
 /* BB2 Shiny Hunt V2.2 — independent of the save reader and exploration storage. */
 (()=>{
 'use strict';
-const KEY='bb2-shiny-hunt-v1', en=window.BB2_LANG==='en', t=(fr,eng)=>en?eng:fr;
+const KEY='bb2-shiny-hunt-v1';
 const base=new URL('.',document.currentScript?.src||location.href);
-const fmt=n=>n.toLocaleString(en?'en-GB':'fr-FR');
+const fmt=n=>n.toLocaleString(BB2_I18N.locale);
 const cap=n=>Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Number.isSafeInteger(n)?n:0));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
@@ -11,7 +11,7 @@ const btn=(text,cls='bb2-sh-btn')=>{const b=el('button',cls,text);b.type='button
 function init(){
  const root=document.getElementById('pf-root'), dex=document.getElementById('dexdata');
  if(!root||!dex||!root.querySelector('.pf-heading')||document.getElementById('bb2-sh-dialog'))return false;
- const mons=JSON.parse(dex.textContent).mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
+ const mons=BB2Core.getDex().mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
  if(!Array.isArray(mons)||!mons.length)throw new Error('Pokédex catalogue unavailable');
  const entries=mons.map(m=>({key:m.k,name:m.n,num:m.d,terms:norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,m.d,'#'+m.d].filter(Boolean).join(' '))}));
  const byKey=new Map(entries.map(m=>[m.key,m]));
@@ -45,55 +45,55 @@ function init(){
 
  const modal=el('dialog','bb2-sh-dialog');modal.id='bb2-sh-dialog';modal.setAttribute('aria-labelledby','bb2-sh-title');
  const inner=el('div','bb2-sh-inner'), top=el('div','bb2-sh-top'), title=el('h2','', '✦ Shiny Hunt');title.id='bb2-sh-title';
- const close=btn('×','bb2-sh-close');close.setAttribute('aria-label',t('Fermer','Close'));const tools=el('div','bb2-sh-top-tools'), help=btn(t('Comment faire ?','How to set up?')), history=btn(t('Historique','History'));
+ const close=btn('×','bb2-sh-close');close.setAttribute('aria-label',BB2_I18N.t("hunt.close"));const tools=el('div','bb2-sh-top-tools'), help=btn(BB2_I18N.t("hunt.how_to_set_up")), history=btn(BB2_I18N.t("hunt.history"));
  help.setAttribute('aria-expanded','false');history.setAttribute('aria-expanded','false');
  tools.append(help,history,close);top.append(title,tools);inner.append(top);
- const searchWrap=el('div','bb2-sh-search'), search=el('input','bb2-sh-input');search.type='search';search.placeholder=t('Rechercher un Pokémon…','Search for a Pokémon…');search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);
+ const searchWrap=el('div','bb2-sh-search'), search=el('input','bb2-sh-input');search.type='search';search.placeholder=BB2_I18N.t("hunt.search_for_a_pokemon");search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);
  search.setAttribute('aria-controls','bb2-sh-results');
  const results=el('div','bb2-sh-results');results.id='bb2-sh-results';results.hidden=true;
  searchWrap.append(search,results);inner.append(searchWrap);
  const display=el('section','bb2-sh-display'), art=el('div','bb2-sh-art'), sprite=el('img','bb2-sh-sprite'), placeholder=el('span','bb2-sh-placeholder','✦');
  sprite.alt='';sprite.hidden=true;art.append(sprite,placeholder);
  const monName=el('strong','bb2-sh-name'), spriteNote=el('small','bb2-sh-sprite-note');spriteNote.hidden=true;
- const counterLabel=el('span','bb2-sh-muted',t('Rencontres','Encounters')), count=el('output','bb2-sh-count');count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
- const actions=el('div','bb2-sh-actions'), minus=btn('−1'), plus=btn('+1','bb2-sh-btn bb2-sh-primary'), later=btn(t('Plus tard','Later'));
- const got=btn(t('✦ Shiny capturé !','✦ Got it!'),'bb2-sh-btn bb2-sh-got');
+ const counterLabel=el('span','bb2-sh-muted',BB2_I18N.t("hunt.encounters_ee9316")), count=el('output','bb2-sh-count');count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+ const actions=el('div','bb2-sh-actions'), minus=btn('−1'), plus=btn('+1','bb2-sh-btn bb2-sh-primary'), later=btn(BB2_I18N.t("hunt.later"));
+ const got=btn(BB2_I18N.t("hunt.got_it"),'bb2-sh-btn bb2-sh-got');
  actions.append(minus,plus,later);display.append(art,monName,spriteNote,counterLabel,count,actions,got);inner.append(display);
- const settings=el('div','bb2-sh-settings'), stepRow=el('div','bb2-sh-row',t('Rencontres par appui','Encounters per press')), step=el('input','bb2-sh-input bb2-sh-step');step.type='number';step.min='1';step.max='999';step.step='1';step.value=String(s.step);const stepBox=el('div','bb2-sh-stepbox'), arrows=el('div','bb2-sh-arrows'), up=btn('','bb2-sh-arrow bb2-sh-up'), down=btn('','bb2-sh-arrow bb2-sh-down');
- up.setAttribute('aria-label',t('Augmenter','Increase'));down.setAttribute('aria-label',t('Diminuer','Decrease'));
- step.setAttribute('aria-label',t('Rencontres par appui','Encounters per press'));arrows.append(up,down);stepBox.append(step,arrows);stepRow.append(stepBox);settings.append(stepRow);
- const keyRow=el('div','bb2-sh-row'), keyLabel=el('span','',t('Clavier','Keyboard')), keyBind=btn(''), keyClear=btn('×','bb2-sh-btn bb2-sh-clear');
- keyClear.setAttribute('aria-label',t('Supprimer le bind clavier','Clear keyboard binding'));keyRow.append(keyLabel,keyBind,keyClear);
- const padRow=el('div','bb2-sh-row'), padLabel=el('span','',t('Manette','Controller')), padBind=btn(''), padClear=btn('×','bb2-sh-btn bb2-sh-clear');
- padClear.setAttribute('aria-label',t('Supprimer le bind manette','Clear controller binding'));padRow.append(padLabel,padBind,padClear);
+ const settings=el('div','bb2-sh-settings'), stepRow=el('div','bb2-sh-row',BB2_I18N.t("hunt.encounters_per_press")), step=el('input','bb2-sh-input bb2-sh-step');step.type='number';step.min='1';step.max='999';step.step='1';step.value=String(s.step);const stepBox=el('div','bb2-sh-stepbox'), arrows=el('div','bb2-sh-arrows'), up=btn('','bb2-sh-arrow bb2-sh-up'), down=btn('','bb2-sh-arrow bb2-sh-down');
+ up.setAttribute('aria-label',BB2_I18N.t("hunt.increase"));down.setAttribute('aria-label',BB2_I18N.t("hunt.decrease"));
+ step.setAttribute('aria-label',BB2_I18N.t("hunt.encounters_per_press"));arrows.append(up,down);stepBox.append(step,arrows);stepRow.append(stepBox);settings.append(stepRow);
+ const keyRow=el('div','bb2-sh-row'), keyLabel=el('span','',BB2_I18N.t("hunt.keyboard")), keyBind=btn(''), keyClear=btn('×','bb2-sh-btn bb2-sh-clear');
+ keyClear.setAttribute('aria-label',BB2_I18N.t("hunt.clear_keyboard_binding"));keyRow.append(keyLabel,keyBind,keyClear);
+ const padRow=el('div','bb2-sh-row'), padLabel=el('span','',BB2_I18N.t("hunt.controller")), padBind=btn(''), padClear=btn('×','bb2-sh-btn bb2-sh-clear');
+ padClear.setAttribute('aria-label',BB2_I18N.t("hunt.clear_controller_binding"));padRow.append(padLabel,padBind,padClear);
  const pause=btn('','bb2-sh-btn bb2-sh-pause'), hint=el('p','bb2-sh-hint'), connection=el('small','bb2-sh-muted'), warning=el('small','bb2-sh-warning');
  warning.hidden=true;
  settings.append(keyRow,padRow,connection,pause,hint,warning);inner.append(settings);
- const secondary=el('section','bb2-sh-secondary'), back=btn(t('← Retour au compteur','← Back to counter')), panelTitle=el('h3'), panelBody=el('div','bb2-sh-panel-body');
+ const secondary=el('section','bb2-sh-secondary'), back=btn(BB2_I18N.t("hunt.back_to_counter")), panelTitle=el('h3'), panelBody=el('div','bb2-sh-panel-body');
  secondary.hidden=true;secondary.append(back,panelTitle,panelBody);inner.append(secondary);
  modal.append(inner);document.body.append(modal);
  let panel=null;
  const helpText=[
-  [t('Chasse par reset','Reset hunting'),t('Dans DeSmuME, activez Config → Background Input. Désactivez Background Pause si nécessaire. Activez View → Window Size → Always On Top (Afficher → Taille de la fenêtre → Toujours au premier plan).','In DeSmuME, enable Config → Background Input. Disable Background Pause if necessary. Enable View → Window Size → Always On Top.')],
-  [t('Configurer le raccourci','Set up the shortcut'),t('Attribuez la même touche de reset dans l’émulateur et dans le compteur, au clavier ou à la manette. Gardez la documentation active au premier plan et l’émulateur visible par-dessus. Réglez le nombre de rencontres par appui selon le nombre de jeux lancés.','Assign the same reset key or controller button in your emulator and this tracker. Keep the documentation focused and the emulator visible above it. Set encounters per press to match the number of games running.')],
-  [t('Chasse par chaîne','Chain hunting'),t('Pour une chaîne, désactivez de préférence Background Input et mettez les raccourcis du compteur en pause. Réglez les rencontres par appui sur 1 et comptez chaque rencontre manuellement (+1). Gardez Always On Top si vous n’avez pas de deuxième écran pour le compteur.','For chain hunting, preferably disable Background Input and pause tracker shortcuts. Set encounters per press to 1 and count each encounter manually (+1). Keep Always On Top if you do not have a second screen for the counter.')],
-  [t('Shiny capturé','Shiny caught'),t('Confirmez la capture avec « Shiny capturé ! », puis sauvegardez en jeu. La prochaine lecture complète d’une sauvegarde récente confirmera ou retirera la déclaration provisoire dans le Profil.','Confirm the catch using “Got it!”, then save in-game. The next complete read of a recent save will verify or remove the provisional declaration from your profile.')]
+  [BB2_I18N.t("hunt.reset_hunting"),BB2_I18N.t("hunt.in_desmume_enable_config_background_input_disable_background_paus")],
+  [BB2_I18N.t("hunt.set_up_the_shortcut"),BB2_I18N.t("hunt.assign_the_same_reset_key_or_controller_button_in_your_emulator_a")],
+  [BB2_I18N.t("hunt.chain_hunting"),BB2_I18N.t("hunt.for_chain_hunting_preferably_disable_background_input_and_pause_t")],
+  [BB2_I18N.t("hunt.shiny_caught"),BB2_I18N.t("hunt.confirm_the_catch_using_got_it_then_save_in_game_the_next_complet")]
  ];
  function renderHistory(){
   panelBody.replaceChildren();
-  if(!s.history.length){panelBody.append(el('p','bb2-sh-muted',t('Aucune chasse enregistrée.','No saved hunts.')));return;}
+  if(!s.history.length){panelBody.append(el('p','bb2-sh-muted',BB2_I18N.t("hunt.no_saved_hunts")));return;}
   for(const h of [...s.history].reverse()){
    const m=byKey.get(h.key);if(!m)continue;
    const row=el('div','bb2-sh-history-row'), img=el('img','bb2-sh-history-sprite'), info=el('div','bb2-sh-history-info'), badge=el('small','bb2-sh-history-status');
    img.alt=m.name;img.src=new URL('img/shiny/'+m.key+'.png',base).href;img.addEventListener('error',()=>{img.hidden=true;});
    const status=h.kind==='paused'?'paused':window.bb2Profile?.getHuntShinyStatus?.(h.id)||'unverified';
-   const labels={paused:t('En pause','On hold'),pending:t('En attente de sauvegarde','Awaiting save'),confirmed:t('Confirmé par la sauvegarde','Save verified'),rejected:t('Non confirmé par la sauvegarde','Not found in save'),unverified:t('Non vérifié','Unverified')};
+   const labels={paused:BB2_I18N.t("hunt.on_hold"),pending:BB2_I18N.t("hunt.awaiting_save"),confirmed:BB2_I18N.t("hunt.save_verified"),rejected:BB2_I18N.t("hunt.not_found_in_save"),unverified:BB2_I18N.t("hunt.unverified")};
    badge.dataset.status=status;badge.textContent=labels[status]||labels.unverified;
-   const date=new Intl.DateTimeFormat(en?'en-GB':'fr-FR',{dateStyle:'short',timeStyle:'short'}).format(new Date(h.at));
-   info.append(el('strong','',m.name),el('small','bb2-sh-muted',fmt(h.count)+' '+t('rencontres','encounters')+(h.legacy?'':' · '+date)),badge);
+   const date=new Intl.DateTimeFormat(BB2_I18N.locale,{dateStyle:'short',timeStyle:'short'}).format(new Date(h.at));
+   info.append(el('strong','',m.name),el('small','bb2-sh-muted',fmt(h.count)+' '+BB2_I18N.t("hunt.encounters")+(h.legacy?'':' · '+date)),badge);
    row.append(img,info);
    if(h.kind==='paused'){
-    const resume=btn(t('Continuer','Resume'),'bb2-sh-btn bb2-sh-resume');
+    const resume=btn(BB2_I18N.t("hunt.resume"),'bb2-sh-btn bb2-sh-resume');
     resume.addEventListener('click',()=>{select(m);showPanel(null);});
     row.append(resume);
    }
@@ -104,9 +104,9 @@ function init(){
   cancelCapture();panel=which;secondary.hidden=!which;searchWrap.hidden=display.hidden=settings.hidden=!!which;
   help.setAttribute('aria-expanded',String(which==='help'));history.setAttribute('aria-expanded',String(which==='history'));
   if(which==='help'){
-   panelTitle.textContent=t('Comment faire ?','How to set up?');panelBody.replaceChildren();
+   panelTitle.textContent=BB2_I18N.t("hunt.how_to_set_up");panelBody.replaceChildren();
    for(const [heading,body] of helpText){const section=el('div','bb2-sh-guide-section');section.append(el('strong','',heading),el('p','',body));panelBody.append(section);}
-  }else if(which==='history'){panelTitle.textContent=t('Historique des chasses','Hunt history');renderHistory();}
+  }else if(which==='history'){panelTitle.textContent=BB2_I18N.t("hunt.hunt_history");renderHistory();}
   if(which)back.focus();else close.focus();
   if(modal.open&&s.position&&!s.size)restoreSize();
  }
@@ -178,13 +178,13 @@ function init(){
  window.addEventListener('resize',()=>{if(modal.open&&(s.size||s.position))restoreSize();});
  function save(){
   try{localStorage.setItem(KEY,JSON.stringify(s));storageOK=true;}catch{storageOK=false;}
-  warning.hidden=storageOK;warning.textContent=t('Stockage local indisponible : la chasse ne sera pas conservée.','Local storage unavailable: this hunt will not be saved.');
+  warning.hidden=storageOK;warning.textContent=BB2_I18N.t("hunt.local_storage_unavailable_this_hunt_will_not_be_saved");
  }
  function current(){return s.target?s.counts[s.target]||0:0;}
  function renderCount(){count.textContent=fmt(current());plus.textContent='+'+s.step;minus.disabled=!s.target||current()===0;plus.disabled=!s.target;later.disabled=!s.target;got.disabled=!s.target;up.disabled=s.step>=999;down.disabled=s.step<=1;}
  function add(delta){if(!s.target)return;s.counts[s.target]=cap(Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,current()+delta)));save();renderCount();}
  function renderTarget(){
-  const m=byKey.get(s.target);monName.textContent=m?.name||t('Choisissez un Pokémon','Choose a Pokémon');
+  const m=byKey.get(s.target);monName.textContent=m?.name||BB2_I18N.t("hunt.choose_a_pokemon");
   sprite.hidden=true;placeholder.hidden=false;spriteNote.hidden=true;
   if(m){
    sprite.alt=m.name+' shiny';sprite.src=new URL('img/shiny/'+m.key+'.png',base).href;
@@ -192,7 +192,7 @@ function init(){
   renderCount();
  }
  sprite.addEventListener('load',()=>{if(s.target){sprite.hidden=false;placeholder.hidden=true;spriteNote.hidden=true;}});
- sprite.addEventListener('error',()=>{if(!s.target)return;sprite.hidden=true;placeholder.hidden=false;spriteNote.hidden=false;spriteNote.textContent=t('Sprite shiny indisponible pour cette forme.','Shiny sprite unavailable for this form.');});
+ sprite.addEventListener('error',()=>{if(!s.target)return;sprite.hidden=true;placeholder.hidden=false;spriteNote.hidden=false;spriteNote.textContent=BB2_I18N.t("hunt.shiny_sprite_unavailable_for_this_form");});
  function huntId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
  function parkTarget(){
   if(!s.target)return;
@@ -216,7 +216,7 @@ function init(){
  function suggestions(){
   const q=norm(search.value), matches=q?entries.filter(m=>q.split(/\s+/).every(w=>m.terms.includes(w))).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))).slice(0,15):[];
   results.replaceChildren();
-  if(q&&!matches.length)results.append(el('span','bb2-sh-no-results',t('Aucun Pokémon trouvé','No Pokémon found')));
+  if(q&&!matches.length)results.append(el('span','bb2-sh-no-results',BB2_I18N.t("hunt.no_pokemon_found")));
   for(const m of matches){const b=btn(m.name+' · #'+m.num,'bb2-sh-result');b.addEventListener('click',()=>select(m));results.append(b);}
   results.hidden=!q;return matches;
  }
@@ -234,20 +234,20 @@ function init(){
  up.addEventListener('click',()=>changeStep(s.step+1));down.addEventListener('click',()=>changeStep(s.step-1));
  got.addEventListener('click',()=>{
   const m=byKey.get(s.target);if(!m)return;
-  if(!confirm(t('Avez-vous réellement capturé le shiny '+m.name+' ?','Did you catch shiny '+m.name+'?')))return;
+  if(!confirm(BB2_I18N.t('hunt.confirm',{name:m.name})))return;
   const id=huntId();
   const h={id,key:m.key,count:current(),at:Date.now()};
   const api=window.bb2Profile;
-  if(typeof api?.declareHuntShiny!=='function'){alert(t('Le module Profil n’est pas à jour. Actualisez la page avant de valider la capture.','Profile module is outdated. Refresh the page before confirming the catch.'));return;}
+  if(typeof api?.declareHuntShiny!=='function'){alert(BB2_I18N.t("hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the"));return;}
   if(api.declareHuntShiny(m.key,id)!=='pending')return;
   s.history.push(h);delete s.counts[m.key];s.target=null;search.value='';results.hidden=true;cancelCapture();save();renderTarget();
  });
  function renderBinds(){
-  keyBind.textContent=capture==='key'?t('Appuyez…','Press a key…'):s.key?.label||t('Définir','Bind');
-  padBind.textContent=capture==='pad'?t('Appuyez…','Press a button…'):s.pad?t('Bouton ','Button ')+s.pad.button:t('Définir','Bind');
+  keyBind.textContent=capture==='key'?BB2_I18N.t("hunt.press_a_key"):s.key?.label||BB2_I18N.t("hunt.bind");
+  padBind.textContent=capture==='pad'?BB2_I18N.t("hunt.press_a_button"):s.pad?BB2_I18N.t("hunt.button")+s.pad.button:BB2_I18N.t("hunt.bind");
   padBind.title=s.pad?.id||'';
   keyClear.disabled=!s.key;padClear.disabled=!s.pad;
-  pause.textContent=s.paused?t('▶ Reprendre les raccourcis','▶ Resume shortcuts'):t('Ⅱ Mettre les raccourcis en pause','Ⅱ Pause shortcuts');
+  pause.textContent=s.paused?BB2_I18N.t("hunt.resume_shortcuts"):BB2_I18N.t("hunt.ii_pause_shortcuts");
   pause.setAttribute('aria-pressed',String(s.paused));
   hint.textContent='';hint.hidden=true;
  }
@@ -284,7 +284,7 @@ function init(){
  function tick(){
   if(!modal.open)return;
   const connected=pads(), active=eligible();
-  connection.textContent=connected.length?t('Manette détectée','Controller detected'):t('Appuyez sur une touche de la manette pour la détecter.','Press a controller button to detect it.');
+  connection.textContent=connected.length?BB2_I18N.t("hunt.controller_detected"):BB2_I18N.t("hunt.press_a_controller_button_to_detect_it");
   const next=new Map(), edges=[];
   for(const pad of connected){
    const key=pad.index+'|'+pad.id, now=Array.from(pad.buttons,b=>!!b.pressed||b.value>=0.65), before=prevPads.get(key);
