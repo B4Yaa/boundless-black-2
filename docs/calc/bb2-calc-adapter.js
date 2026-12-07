@@ -268,7 +268,7 @@
       speciesList.push(rec);
     }
 
-    // 2b. Build Mega / Primal / Ultra Evolution mappings (all 99 forms in BB2!)
+    // 2b. Build Mega / Primal / Ultra / Gigantamax Evolution mappings (all Mega-like forms in BB2!)
     const megasByBase = new Map();
     const baseKeyByMega = new Map();
     const PRIMAL_WEATHER_BY_ABILITY = {
@@ -277,18 +277,29 @@
       'Delta Stream': 'Strong Winds',
     };
     for (const rec of speciesList) {
-      if (/\b(Mega|Primal|Ultra)\b/i.test(rec.enName)) {
-        const baseKey = rec.k.split('-')[0] + '-0';
+      if (/\b(Mega|Primal|Ultra|Gigantamax)\b/i.test(rec.enName)) {
+        const spNum = rec.k.split('-')[0];
+        let baseKey = spNum + '-0';
+        // Special case: Gigantamax Rapid Strike Urshifu evolves from Rapid Strike Urshifu (962-1)
+        if (/Gigantamax Rapid Strike Urshifu/i.test(rec.enName) && monByKey.has(spNum + '-1')) {
+          baseKey = spNum + '-1';
+        }
         if (monByKey.has(baseKey)) {
           if (!megasByBase.has(baseKey)) megasByBase.set(baseKey, []);
-          const kind = /\bPrimal\b/i.test(rec.enName) ? 'primal' : /\bUltra\b/i.test(rec.enName) ? 'ultra' : 'mega';
+          const kind = /\bPrimal\b/i.test(rec.enName)
+            ? 'primal'
+            : /\bUltra\b/i.test(rec.enName)
+              ? 'ultra'
+              : /\bGigantamax\b/i.test(rec.enName)
+                ? 'gmax'
+                : 'mega';
           const suffixMatch = rec.enName.match(/\s([XYZ])$/);
           megasByBase.get(baseKey).push({
             key: rec.k,
             enName: rec.enName,
             locName: rec.locName,
             kind,
-            variantTag: suffixMatch ? suffixMatch[1] : '',
+            variantTag: suffixMatch ? suffixMatch[1] : (kind === 'gmax' ? 'Gmax' : ''),
           });
           baseKeyByMega.set(rec.k, baseKey);
         }
@@ -1098,6 +1109,21 @@
     }
 
     // 6. Builders for BB2CalcEngine
+    const ABILITY_ENGINE_ALIASES = {
+      Compoundeyes: 'Compound Eyes',
+      Lightningrod: 'Lightning Rod',
+    };
+
+    function toEngineAbilityName(abilityEn, monRec) {
+      if (!abilityEn) return undefined;
+      if (ABILITY_ENGINE_ALIASES[abilityEn]) return ABILITY_ENGINE_ALIASES[abilityEn];
+      if (abilityEn === 'As One') {
+        if (monRec && /Shadow/i.test(monRec.enName)) return 'As One (Spectrier)';
+        return 'As One (Glastrier)';
+      }
+      return abilityEn;
+    }
+
     function buildCalcPokemon(state) {
       const monRec = monByKey.get(state.key) || speciesList[0];
       const ivs = state.ivs || [31, 31, 31, 31, 31, 31];
@@ -1106,7 +1132,7 @@
       const opts = {
         level: Math.max(1, Math.min(100, Number(state.level) || 50)),
         nature: NATURES.includes(state.nature) ? state.nature : 'Hardy',
-        ability: state.ability || undefined,
+        ability: toEngineAbilityName(state.ability, monRec),
         item: state.item || undefined,
         status: state.status || undefined,
         ivs: { hp: ivs[0], atk: ivs[1], def: ivs[2], spa: ivs[3], spd: ivs[4], spe: ivs[5] },
@@ -1195,7 +1221,7 @@
       const ab = calcPoke.ability || '';
       const w = field.weather || '';
       const t = field.terrain || '';
-      if ((ab === 'Swift Swim' || ab === 'Swift Flow') && (w === 'Rain' || w === 'Heavy Rain')) spe *= 2;
+      if ((ab === 'Swift Swim' || ab === 'Swift Flow' || ab === 'Rapid Flow') && (w === 'Rain' || w === 'Heavy Rain')) spe *= 2;
       if (ab === 'Chlorophyll' && (w === 'Sun' || w === 'Harsh Sunshine')) spe *= 2;
       if (ab === 'Sand Rush' && w === 'Sand') spe *= 2;
       if (ab === 'Slush Rush' && (w === 'Hail' || w === 'Snow')) spe *= 2;

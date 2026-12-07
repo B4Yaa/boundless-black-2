@@ -512,7 +512,30 @@ var SS = SM.concat([
     "Gourmand",
     "Patient",
     "Contagious",
-    "Illumination"
+    "Illumination",
+    // Boundless Black 2: Legends Z-A & Custom abilities
+    "Mind's Eye",
+    "Piercing Drill",
+    "Dragonize",
+    "Mega Sol",
+    "Spicy Spray",
+    "Eelevate",
+    "Fire Mane",
+    "Aura Guard",
+    "Canopy",
+    "Deadeye",
+    "Boiler",
+    "Quicksand",
+    "Stun Shock",
+    "One Blow",
+    "Rapid Flow",
+    "Soul Engine",
+    "Underdog",
+    "Molten Core",
+    "Thunder Fist",
+    "Storm Commander",
+    "Nihil Core",
+    "Endless Nightmare"
 ]);
 var SV = SS.concat([
     'Anger Shell',
@@ -20889,10 +20912,15 @@ function getEndOfTurn(gen, attacker, defender, move, field) {
         }
     }
     else if ((defender.hasStatus('slp') || defender.hasAbility('Comatose')) &&
-        attacker.hasAbility('Bad Dreams') && !blocksIndirect(defender, 12) &&
+        attacker.hasAbility('Bad Dreams', 'Endless Nightmare') && !blocksIndirect(defender, 12) &&
         !defender.hasAbility('Magic Guard')) {
         damage -= Math.floor(defender.maxHP() / 8);
-        texts.push('Bad Dreams');
+        texts.push(attacker.ability);
+    }
+    else if (attacker.hasAbility('Endless Nightmare') && !blocksIndirect(defender, 12) &&
+        !defender.hasAbility('Magic Guard')) {
+        damage -= Math.floor(defender.maxHP() / 16);
+        texts.push('Endless Nightmare');
     }
     if (!defender.hasAbility('Magic Guard') && !blocksIndirect(defender, 3) && isTrappingMove(move) && gen.num > 1) {
         if (attacker.hasItem('Binding Band')) {
@@ -21334,8 +21362,7 @@ var EV_ITEMS = [
     'Power Weight',
 ];
 function hasLevitateEffect(ability) {
-    return ability === 'Levitate' || (ability === 'Eelevate' && typeof TITLE === 'string' &&
-        (TITLE === 'Hardlove Gold' || TITLE === 'Emerald Blitz'));
+    return ability === 'Levitate' || ability === 'Eelevate';
 }
 exports.hasLevitateEffect = hasLevitateEffect;
 function isGrounded(pokemon, field) {
@@ -21452,7 +21479,7 @@ function getFinalSpeed(gen, pokemon, field, side, extraMods, ignoresParalysis) {
     if ((pokemon.hasAbility('Unburden') && pokemon.abilityOn) ||
         (pokemon.hasAbility('Chlorophyll') && weather.includes('Sun')) ||
         (pokemon.hasAbility('Sand Rush') && weather === 'Sand') ||
-        (pokemon.hasAbility('Swift Swim') && weather.includes('Rain')) ||
+        (pokemon.hasAbility('Swift Swim', 'Rapid Flow') && weather.includes('Rain')) ||
         (pokemon.hasAbility('Slush Rush') && ['Hail', 'Snow'].includes(weather)) ||
         (pokemon.hasAbility('Surge Surfer') && (blitz
             ? field.hasWeather('Rain', 'Heavy Rain') && !pokemon.hasItem('Utility Umbrella')
@@ -21583,7 +21610,7 @@ function getMoveEffectiveness(gen, move, type, isGhostRevealed, isGravity, isRin
 }
 exports.getMoveEffectiveness = getMoveEffectiveness;
 function checkAirLock(pokemon, field) {
-    if (pokemon.hasAbility('Air Lock', 'Cloud Nine')) {
+    if (pokemon.hasAbility('Air Lock', 'Cloud Nine', 'Canopy')) {
         field.weather = undefined;
     }
 }
@@ -25478,6 +25505,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
     var isAerilate = false;
     var isPixilate = false;
     var isRefrigerate = false;
+    var isDragonize = false;
     var isNormalize = false;
     var isMoisturize = false;
     var isGalvanize = false;
@@ -27502,7 +27530,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
 
 
     var breaksProtect = move.breaksProtect || move.isZ || attacker.isDynamaxed ||
-        (attacker.hasAbility('Unseen Fist') && move.flags.contact);
+        (attacker.hasAbility('Unseen Fist', 'One Blow', 'Rapid Flow', 'Piercing Drill') && move.flags.contact);
     breaksProtect = (0, romhack_helpers_1.applyValueHooks)(profile, "breaksProtect", ctx, breaksProtect);
     if (field.defenderSide.isProtected && !breaksProtect) {
         desc.isProtected = true;
@@ -27641,6 +27669,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     var isAerilate = false;
     var isPixilate = false;
     var isRefrigerate = false;
+    var isDragonize = false;
     var isGalvanize = false;
     var isLiquidVoice = false;
     var isNormalize = false;
@@ -27662,10 +27691,13 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         else if ((isRefrigerate = attacker.hasAbility('Refrigerate') && normal)) {
             type = 'Ice';
         }
+        else if ((isDragonize = attacker.hasAbility('Dragonize') && normal)) {
+            type = 'Dragon';
+        }
         else if ((isNormalize = attacker.hasAbility('Normalize'))) {
             type = 'Normal';
         }
-        if (isGalvanize || isPixilate || isRefrigerate || isAerilate || isNormalize) {
+        if (isGalvanize || isPixilate || isRefrigerate || isAerilate || isDragonize || isNormalize) {
             desc.attackerAbility = attacker.ability;
             hasAteAbilityTypeChange = true;
         }
@@ -27699,9 +27731,23 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     var type2Effectiveness = defender.types[1]
         ? (0, util_2.getMoveEffectiveness)(gen, move, defender.types[1], isGhostRevealed, field.isGravity, isRingTarget, isBoneZone, isCorrosion, false, profile, ctx)
         : 1;
+    if (attacker.hasAbility('Nihil Core') && move.hasType('Dragon')) {
+        if (defender.types[0] === 'Fairy' && type1Effectiveness === 0) {
+            type1Effectiveness = 1;
+            desc.attackerAbility = attacker.ability;
+        }
+        if (defender.types[1] === 'Fairy' && type2Effectiveness === 0) {
+            type2Effectiveness = 1;
+            desc.attackerAbility = attacker.ability;
+        }
+    }
     var typeEffectiveness = type1Effectiveness * type2Effectiveness;
     if (defender.teraType && defender.teraType !== 'Stellar') {
         typeEffectiveness = (0, util_2.getMoveEffectiveness)(gen, move, defender.teraType, isGhostRevealed, field.isGravity, isRingTarget, isBoneZone, isCorrosion, false, profile, ctx);
+        if (attacker.hasAbility('Nihil Core') && move.hasType('Dragon') && defender.teraType === 'Fairy' && typeEffectiveness === 0) {
+            typeEffectiveness = 1;
+            desc.attackerAbility = attacker.ability;
+        }
     }
     if (typeEffectiveness === 0 && move.hasType('Ground') &&
         defender.hasItem('Iron Ball') && !defender.hasAbility('Klutz')) {
@@ -27748,11 +27794,11 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if ((defender.hasAbility('Wonder Guard') && typeEffectiveness <= 1) ||
         (move.hasType('Grass') && defender.hasAbility('Sap Sipper')) ||
         (move.hasType('Ice') && defender.hasAbility('Ice Eater')) ||
-        (move.hasType('Fire') && defender.hasAbility('Flash Fire', 'Well-Baked Body')) ||
-        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Storm Drain', 'Water Absorb', 'Evaporate')) ||
+        (move.hasType('Fire') && defender.hasAbility('Flash Fire', 'Well-Baked Body', 'Molten Core')) ||
+        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Storm Drain', 'Water Absorb', 'Evaporate', 'Storm Commander')) ||
         (move.hasType('Rock') && defender.hasAbility('Mountaineer')) ||
         (move.hasType('Electric') &&
-            defender.hasAbility('Lightning Rod', 'Motor Drive', 'Volt Absorb')) ||
+            defender.hasAbility('Lightning Rod', 'Motor Drive', 'Volt Absorb', 'Thunder Fist')) ||
         (move.hasType('Ground') &&
             !field.isGravity && !move.named('Thousand Arrows') &&
             !defender.hasItem('Iron Ball') && (0, util_2.hasLevitateEffect)(defender.ability) &&
@@ -27760,7 +27806,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         (move.flags.bullet && defender.hasAbility('Bulletproof')) ||
         (move.flags.sound && !move.named('Clangorous Soul') && defender.hasAbility('Soundproof')) ||
         (move.priority > 0 && defender.hasAbility('Queenly Majesty', 'Dazzling', 'Armor Tail')) ||
-        (move.hasType('Ground') && defender.hasAbility('Earth Eater')) ||
+        (move.hasType('Ground') && defender.hasAbility('Earth Eater', 'Molten Core')) ||
         (move.flags.wind && defender.hasAbility('Wind Rider'))) {
         desc.defenderAbility = defender.ability;
         return result;
@@ -27868,9 +27914,12 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     var finalMods = calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, isCritical, typeEffectiveness, 0, profile, ctx);
     var protect = false;
     if (field.defenderSide.isProtected &&
-        (attacker.isDynamaxed || (move.isZ && attacker.item && attacker.item.includes(' Z')))) {
+        (attacker.isDynamaxed || (move.isZ && attacker.item && attacker.item.includes(' Z')) ||
+            (attacker.hasAbility('Piercing Drill') && move.flags.contact))) {
         protect = true;
         desc.isProtected = true;
+        if (attacker.hasAbility('Piercing Drill'))
+            desc.attackerAbility = attacker.ability;
     }
     var finalMod = (0, util_2.chainMods)(finalMods, 41, 131072);
     ctx.state.finalMod = finalMod;
@@ -27921,7 +27970,7 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
             var newAttack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical, profile, ctx);
             var newDefense = calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCritical, profile, ctx);
             hasAteAbilityTypeChange = hasAteAbilityTypeChange &&
-                attacker.hasAbility('Aerilate', 'Galvanize', 'Pixilate', 'Refrigerate', 'Normalize');
+                attacker.hasAbility('Aerilate', 'Galvanize', 'Pixilate', 'Refrigerate', 'Dragonize', 'Normalize');
             if (move.timesUsed > 1) {
                 preStellarStabMod = (0, util_2.getStabMod)(attacker, move, desc);
                 typeEffectiveness = turn2typeEffectiveness;
@@ -28348,9 +28397,18 @@ function calculateBPModsSMSSSV(gen, attacker, defender, move, field, desc, baseP
             field.hasWeather('Sand') && move.hasType('Rock', 'Ground', 'Steel')) ||
         (attacker.hasAbility('Analytic') &&
             (turnOrder !== 'first' || field.defenderSide.isSwitching === 'out')) ||
-        (attacker.hasAbility('Tough Claws') && move.flags.contact) ||
-        (attacker.hasAbility('Punk Rock') && move.flags.sound) ||
-        (attacker.hasAbility('Iron Fist') && move.flags.punch) ||
+        (attacker.hasAbility('Tough Claws', 'One Blow') && move.flags.contact) ||
+        (attacker.hasAbility('Punk Rock', 'Stun Shock') && move.flags.sound) ||
+        (attacker.hasAbility('Iron Fist', 'Thunder Fist') && move.flags.punch) ||
+        (attacker.hasAbility('Storm Commander') && field.hasWeather('Rain', 'Heavy Rain') && move.hasType('Water', 'Dragon')) ||
+        (attacker.hasAbility('Underdog') && (function () {
+            var aS = attacker.species && attacker.species.baseStats;
+            var dS = defender.species && defender.species.baseStats;
+            if (!aS || !dS) return false;
+            var aBst = (aS.hp || 0) + (aS.atk || 0) + (aS.def || 0) + (aS.spa || 0) + (aS.spd || 0) + (aS.spe || 0);
+            var dBst = (dS.hp || 0) + (dS.atk || 0) + (dS.def || 0) + (dS.spa || 0) + (dS.spd || 0) + (dS.spe || 0);
+            return dBst > aBst;
+        })()) ||
         (attacker.hasAbility('Striker') && move.flags.kick) ||
         (attacker.hasAbility('Illusion') && attacker.abilityOn) ||
         (attacker.hasAbility("Emperor's Prescence") && move.hasType( 'Water', 'Steel'))) {
@@ -28537,9 +28595,13 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc, profi
         atMods.push(6144);
         desc.attackerAbility = attacker.ability;
     }
-    else if (attacker.hasAbility('Flash Fire') && attacker.abilityOn && move.hasType('Fire')) {
+    else if (attacker.hasAbility('Flash Fire', 'Molten Core') && attacker.abilityOn && move.hasType('Fire')) {
         atMods.push(6144);
-        desc.attackerAbility = 'Flash Fire';
+        desc.attackerAbility = attacker.ability;
+    }
+    else if (attacker.hasAbility('Fire Mane') && move.hasType('Fire')) {
+        atMods.push(5325);
+        desc.attackerAbility = attacker.ability;
     }
     else if ((attacker.hasAbility('Steelworker') && move.hasType('Steel')) ||
         (attacker.hasAbility('Dragon\'s Maw') && move.hasType('Dragon')) ||
@@ -28642,7 +28704,8 @@ function calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCr
         move.ignoreDefensive) {
         defense = defender.rawStats[defenseStat];
     }
-    else if (attacker.hasAbility('Unaware') || move.name === 'Nihil Light') {
+    else if (attacker.hasAbility('Unaware') || move.name === 'Nihil Light' ||
+        (attacker.hasAbility('Nihil Core') && move.hasType('Dragon'))) {
         defense = defender.rawStats[defenseStat];
         desc.attackerAbility = attacker.ability;
     }
@@ -28743,13 +28806,19 @@ function calculateBaseDamageSMSSSV(gen, attacker, defender, basePower, attack, d
         desc.weather = field.weather;
     }
     else if (!defender.hasItem('Utility Umbrella')) {
-        if ((field.hasWeather('Sun', 'Harsh Sunshine') && move.hasType('Fire')) ||
+        if ((attacker.hasAbility('Mega Sol') && move.hasType('Fire')) ||
+            (field.hasWeather('Sun', 'Harsh Sunshine') && move.hasType('Fire')) ||
             (field.hasWeather('Rain', 'Heavy Rain') && move.hasType('Water'))) {
             baseDamage = (0, util_2.pokeRound)((0, util_2.OF32)(baseDamage * 6144) / 4096);
-            desc.weather = field.weather;
+            if (attacker.hasAbility('Mega Sol') && move.hasType('Fire') && !field.hasWeather('Sun', 'Harsh Sunshine')) {
+                desc.attackerAbility = attacker.ability;
+            }
+            else {
+                desc.weather = field.weather;
+            }
         }
-        else if ((field.hasWeather('Sun') && move.hasType('Water')) ||
-            (field.hasWeather('Rain') && move.hasType('Fire'))) {
+        else if ((field.hasWeather('Sun') && move.hasType('Water') && !attacker.hasAbility('Mega Sol')) ||
+            (field.hasWeather('Rain') && move.hasType('Fire') && !attacker.hasAbility('Mega Sol'))) {
             baseDamage = (0, util_2.pokeRound)((0, util_2.OF32)(baseDamage * 2048) / 4096);
             desc.weather = field.weather;
         }
@@ -28790,7 +28859,7 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
         finalMods.push(4915);
         desc.attackerAbility = attacker.ability;
     }
-    else if (attacker.hasAbility('Sniper') && isCritical) {
+    else if (attacker.hasAbility('Sniper', 'Deadeye') && isCritical) {
         finalMods.push(6144);
         desc.attackerAbility = attacker.ability;
     }
@@ -28812,7 +28881,7 @@ function calculateFinalModsSMSSSV(gen, attacker, defender, move, field, desc, is
         finalMods.push(2048);
         desc.defenderAbility = defender.ability;
     }
-    if (defender.hasAbility('Fluffy') && move.flags.contact && !attacker.hasAbility('Long Reach') && !attacker.hasItem('Punching Glove')) {
+    if (defender.hasAbility('Fluffy', 'Aura Guard') && move.flags.contact && !attacker.hasAbility('Long Reach') && !attacker.hasItem('Punching Glove')) {
         finalMods.push(2048);
         desc.defenderAbility = defender.ability;
     }
@@ -29066,6 +29135,7 @@ function calculateSMSSSVVanilla(gen, attacker, defender, move, field) {
         var isAerilate = false;
         var isPixilate = false;
         var isRefrigerate = false;
+    var isDragonize = false;
         var isGalvanize = false;
         var isLiquidVoice = false;
         var isNormalize = false;
