@@ -515,6 +515,32 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
 }
 .tr-zones .trainer > .who .bb2-tracker-hint:empty { display: none; }
 
+/* Battle Field Effect badges (localized via ui.json field.*) */
+.tr-badge.fieldb {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, .15);
+  background: #2b3242;
+  color: #e6e8ec;
+}
+.tr-badge.fieldb.field-sun { background: #6b3d10; color: #ffdca8; border-color: #d9822b; }
+.tr-badge.fieldb.field-rain { background: #143d6b; color: #b8e0ff; border-color: #3d95f5; }
+.tr-badge.fieldb.field-sandstorm { background: #594418; color: #f7df9c; border-color: #c79a3b; }
+.tr-badge.fieldb.field-hail,
+.tr-badge.fieldb.field-snow { background: #16485c; color: #c7f4ff; border-color: #4dc8e8; }
+.tr-badge.fieldb.field-electric_terrain { background: #5c4c0c; color: #fff099; border-color: #e6c229; }
+.tr-badge.fieldb.field-grassy_terrain { background: #194d2c; color: #b5f5cb; border-color: #38b366; }
+.tr-badge.fieldb.field-misty_terrain { background: #59264b; color: #ffd1f2; border-color: #d96bb8; }
+.tr-badge.fieldb.field-psychic_terrain { background: #5c1c42; color: #ffc7e8; border-color: #e04d9f; }
+.tr-badge.fieldb.field-trick_room { background: #3f2269; color: #e2c9ff; border-color: #9b66e8; }
+.tr-badge.fieldb.field-gravity { background: #26295c; color: #ccd1ff; border-color: #6b74e0; }
+.tr-badge.fieldb.field-tailwind { background: #164a4d; color: #b8f7fa; border-color: #3ec4cc; }
+
 /* Defeated trainer accordion ("chiuso a libretto") — instant in both #trainers and #explore-zone */
 .tr-zones .trainer.bb2-tracker-done:not(.is-expanded) > .party-grid,
 .tr-zones .trainer.is-done:not(.is-expanded) > .party-grid,
@@ -788,6 +814,37 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   text-align: center;
 }
 .tr-empty[hidden] { display: none !important; }
+
+.tr-calc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  background: rgba(43, 108, 212, .18);
+  border: 1px solid rgba(90, 169, 255, .45);
+  color: #9ec5ff;
+  text-decoration: none;
+  flex: 0 0 24px;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.tr-calc-btn:hover {
+  background: var(--fill, #2b6cd4);
+  border-color: var(--accent, #5aa9ff);
+  color: #fff;
+}
+.tr-zones .trainer > .who .tr-calc-btn,
+#explore-zone .trainer > .who .tr-calc-btn {
+  margin-left: auto;
+}
+.tr-zones .trainer > .who .vchips ~ .tr-calc-btn,
+.tr-zones .trainer > .who .bb2-tracker-cell ~ .tr-calc-btn,
+#explore-zone .trainer > .who .vchips ~ .tr-calc-btn {
+  margin-left: 0;
+}
 
 @media (max-width: 860px) {
   .tr-tgrid { grid-template-columns: 1fr; }

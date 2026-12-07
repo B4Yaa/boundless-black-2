@@ -630,6 +630,16 @@ main#venues.tr-hide-iv.tr-hide-ev.tr-hide-tot .tr-stbl { display: none; }
   text-align: center;
 }
 
+main#venues .trainer .who .tr-calc-btn {
+  margin-left: auto;
+}
+main#venues .trainer .who .vchips ~ .tr-calc-btn {
+  margin-left: 0;
+}
+main#venues details.trainer.vn-pool > summary.who::after {
+  margin-left: 4px;
+}
+
 @media (max-width: 860px) {
   main#venues > section.place.venue,
   main#venues > section.place.venue > [data-tier-only] {

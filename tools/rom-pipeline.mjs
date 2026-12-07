@@ -9,13 +9,6 @@ export const inputs = ['pokedex_and_moves.json','trainers_unified.json','wild_an
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(here);
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
-// Generated candidate JSON and tracked guide references have canonical LF bytes.
-// Preserve every other byte, including UTF-8 bytes and any BOM. Never use this
-// for raw extractor exports: their source manifest must match exact bytes.
-export function readCanonicalText(file) {
-  const b=fs.readFileSync(file);
-  return Buffer.from(b.toString('latin1').replace(/\r\n/g,'\n'),'latin1');
-}
 const read = f => JSON.parse(fs.readFileSync(f,'utf8').replace(/^\uFEFF/,''));
 const eq = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const has = (o,k) => Object.hasOwn(o,k);
@@ -82,7 +75,7 @@ export function build(inputDir,repo,outDir) {
   assert(frByKey.size===enByKey.size && [...frByKey.keys()].every(k=>enByKey.has(k)),'FR/EN keys differ');
   assert(Array.isArray(zones),'Zone dataset must be an array');
   keyed(zones,'id','zones');
-  const docHashes=Object.fromEntries([docPath,enPath,zonePath].map(f=>[f,sha(readCanonicalText(path.join(repo,f)))]));
+  const docHashes=Object.fromEntries([docPath,enPath,zonePath].map(f=>[f,sha(fs.readFileSync(path.join(repo,f)))]));
   const issues={};
   function issue(kind,detail) {(issues[kind]??=[]).push(detail);}
   const mappings=[];
@@ -299,7 +292,7 @@ export function verify(dir){
   assert.equal(m.schema,SCHEMA);assert.equal(m.status,'candidate-only');
   const expected=['species.json','moves.json','abilities.json','pokedex-mapping.json','move-mapping.json','ability-mapping.json','trainers.json','wild.json','grottos.json','zone-headers.json','tutors-and-tms.json','items-catalog.json','labels.json','tracking-reference.json','report.json'];
   assert.deepEqual(Object.keys(m.files).sort(),expected.sort(),'Manifest files differ');
-  for(const [f,meta] of Object.entries(m.files)){const b=readCanonicalText(path.join(dir,f));assert.equal(b.length,meta.bytes,`${f}: size mismatch`);assert.equal(sha(b),meta.sha256,`${f}: hash mismatch`);JSON.parse(b.toString('utf8'));}
+  for(const [f,meta] of Object.entries(m.files)){const b=fs.readFileSync(path.join(dir,f));assert.equal(b.length,meta.bytes,`${f}: size mismatch`);assert.equal(sha(b),meta.sha256,`${f}: hash mismatch`);JSON.parse(b.toString('utf8'));}
   const r=read(path.join(dir,'report.json'));
   assert.deepEqual(r.sourceHashes,m.sourceHashes);assert.deepEqual(r.docHashes,m.docHashes);
   return m;

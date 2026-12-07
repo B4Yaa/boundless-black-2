@@ -19,9 +19,9 @@ for(const [g,rows] of Object.entries(it.groups)){
  assert(rows.every(r=>r.status!=='approved'),'Shipped translations require human review');
  assert(es.groups[g].every(r=>r.status==='missing'),'Spanish is a blank workspace');
 }
-assert.equal(it.groups.ui.filter(r=>r.targets[0][0]==='messages'&&r.status==='candidate').length,149);
+assert.equal(it.groups.ui.filter(r=>r.targets[0][0]==='messages'&&r.status==='candidate').length,146);
 assert.equal(it.groups.dex.filter(r=>r.targets[0][0]==='pokemon'&&r.status==='candidate').length,1105);
-assert.equal(it.groups.dex.filter(r=>r.targets[0][0]==='moves'&&r.status==='candidate').length,653);
+assert.equal(it.groups.dex.filter(r=>r.targets[0][0]==='moves'&&r.status==='candidate').length,644);
 assert.equal(it.groups.dex.filter(r=>r.targets[0][0]==='abilities'&&r.targets[0][2]==='name'&&r.status==='candidate').length,326);
 for(const g of ['section-core','section-trainers','section-venues','section-key-items','section-level-caps','section-natures']){
  assert(it.groups[g].every(r=>r.targets.every(t=>t[1]!=='data-q')),'Search aliases must not be overwritten');

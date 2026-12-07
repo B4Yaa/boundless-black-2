@@ -1223,19 +1223,6 @@
     "status": "missing"
   },
   {
-    "id": "[\"locations\",\"Various locations\"]",
-    "english": "Various locations",
-    "kind": "location",
-    "targets": [
-      [
-        "locations",
-        "Various locations"
-      ]
-    ],
-    "translation": null,
-    "status": "missing"
-  },
-  {
     "id": "[\"colors\",\"red\"]",
     "english": "red",
     "kind": "color",

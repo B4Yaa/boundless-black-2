@@ -1,6 +1,3 @@
-<<<<<<< Updated upstream
-{"schema":1,"default":"en","languages":[{"id":"fr","label":"FR","name":"Français","locale":"fr-FR","enabled":true,"base":"fr","ui":{"path":"i18n/fr/ui.json","sha256":"08bae6cea9c72eb16483341f1927e1e746515ceba782987677baf127c21eec76"}},{"id":"en","label":"EN","name":"English","locale":"en-GB","enabled":true,"base":"en","ui":{"path":"i18n/en/ui.json","sha256":"ba71bd3d3c392dc4ead9c7118a73029e929102610af4787df549b2199d40be7a"}},{"id":"it","label":"IT","name":"Italiano","locale":"it-IT","enabled":false,"base":"en"},{"id":"es","label":"ES","name":"Español","locale":"es-ES","enabled":false,"base":"en"}]}
-=======
 {
   "schema": 1,
   "default": "en",
@@ -14,7 +11,8 @@
       "base": "fr",
       "ui": {
         "path": "i18n/fr/ui.json",
-        "sha256": "7281b357266b5fbc8f2b61e12cc39e4b3dec0b11b7b83a54e467ba5dd55fd5a3"
+        "sha256": "7de9d61316ad0d0405f1eb4ec9880b6e2a4f2379f1acf84b38b3c89e300efdd8",
+        "bytes": 23337
       }
     },
     {
@@ -26,7 +24,8 @@
       "base": "en",
       "ui": {
         "path": "i18n/en/ui.json",
-        "sha256": "612fe3d422ace1ae3a8c6c8661c4b62f23878190d6d8cdc53130fc4fc2fdb7e3"
+        "sha256": "8cf634ad5db6755295fc0ceab9432caf93d8df43c4dcbab7e9ff30b60f22bc2c",
+        "bytes": 21870
       }
     },
     {
@@ -38,7 +37,8 @@
       "base": "en",
       "ui": {
         "path": "i18n/it/ui.json",
-        "sha256": "c6c77a3148136208bcdc36f8de964eade83463f0a93d07f85c62f416a233d0f1"
+        "sha256": "4b604c2345630c0f8789894aba92995188c30550adf2c2f699bf63bc9c35d302",
+        "bytes": 125156
       },
       "catalogue": {
         "path": "i18n/it/dex.json",
@@ -81,4 +81,3 @@
     }
   ]
 }
->>>>>>> Stashed changes

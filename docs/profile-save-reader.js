@@ -17,7 +17,7 @@ const permutations=[];
  if(!rest.length){permutations.push(prefix);return;}
  for(let i=0;i<rest.length;i++)perm([...prefix,rest[i]],rest.filter((_,j)=>j!==i));
 })([],[0,1,2,3]);
-function pokemon(v,o){
+function pokemon(v,o,isParty){
  const pid=v.getUint32(o,true),checksum=v.getUint16(o+6,true);
  if(!pid&&!checksum)return null;
  if(v.getUint16(o+4,true)!==0)return null;
@@ -33,38 +33,64 @@ function pokemon(v,o){
  const plain=new Uint8Array(128);
  order.forEach((block,i)=>plain.set(raw.subarray(i*32,i*32+32),block*32));
  const d=new DataView(plain.buffer);
- if(d.getUint32(0x30,true)&0x40000000)return null; // unhatched egg
+ const ivWord=d.getUint32(0x30,true);
+ if(ivWord&0x40000000)return null; // unhatched egg
  const id=d.getUint16(0,true);
+ if(!id)return null;
  // Gen V shiny test uses the Pokémon's own original trainer ID and PID.
  const shinyXor=d.getUint16(4,true)^d.getUint16(6,true)^(pid>>>16)^(pid&65535);
- return id?{id,form:plain[0x38]>>>3,shiny:shinyXor<8,heldItem:d.getUint16(2,true)}:null;
+ // Boundless Black 2 ability extension: ASCII 'B2A' at plain[0x3C..0x3E] + high byte at plain[0x3F].
+ const hasB2A=plain[0x3c]===0x42&&plain[0x3d]===0x32&&plain[0x3e]===0x41;
+ const ability=hasB2A?((plain[0x3f]<<8)|plain[0x0d]):plain[0x0d];
+ const form=plain[0x38]>>>3;
+ const nature=plain[0x39];
+ const exp=d.getUint32(0x08,true);
+ // Output stat order: [HP, Atk, Def, SpA, SpD, Spe]
+ const evs=[plain[0x10],plain[0x11],plain[0x12],plain[0x14],plain[0x15],plain[0x13]];
+ const ivs=[ivWord&31,(ivWord>>>5)&31,(ivWord>>>10)&31,(ivWord>>>20)&31,(ivWord>>>25)&31,(ivWord>>>15)&31];
+ const moves=[d.getUint16(0x20,true),d.getUint16(0x22,true),d.getUint16(0x24,true),d.getUint16(0x26,true)].filter(Boolean);
+ let level=null;
+ if(isParty){
+  let bseed=pid;
+  const braw=new Uint8Array(84),br=new DataView(braw.buffer);
+  for(let i=0;i<84;i+=2){
+   bseed=(Math.imul(bseed,0x41c64e6d)+0x6073)>>>0;
+   br.setUint16(i,v.getUint16(o+136+i,true)^(bseed>>>16),true);
+  }
+  level=braw[4];
+ }
+ return {id,form,key:id+'-'+form,shiny:shinyXor<8,heldItem:d.getUint16(2,true),level,exp,nature,ability,ivs,evs,moves};
 }
 function readForms(a,v,b,known){
- const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();let boxes=0,party=false,unrecognized=0;
- const add=o=>{
-  const mon=pokemon(v,o);
+ const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();
+ const partyMons=[],boxMons=[];
+ let boxes=0,party=false,unrecognized=0;
+ const add=(o,isParty,boxIdx,slotIdx)=>{
+  const mon=pokemon(v,o,isParty);
   if(!mon)return;
   if(!known.has(mon.id)){unrecognized++;return;}
   if(mon.heldItem>0&&mon.heldItem<1536)heldItems.add(mon.heldItem);
-  present.add(mon.id+'-'+mon.form);
-  if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.id+'-'+mon.form);}
+  present.add(mon.key);
+  if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.key);}
+  if(isParty)partyMons.push({...mon,slot:slotIdx});
+  else boxMons.push({...mon,box:boxIdx,slot:slotIdx});
  };
  const u16=o=>v.getUint16(o,true);
  if(crc(a,b+0x18e00,0x534)===u16(b+0x19336)&&a[b+0x18e04]<=6){
   party=true;
-  for(let i=0;i<a[b+0x18e04];i++)add(b+0x18e08+i*220);
+  for(let i=0;i<a[b+0x18e04];i++)add(b+0x18e08+i*220,true,-1,i);
  }
- const box=o=>{
+ const box=(o,boxIdx)=>{
   if(crc(a,o,0xff0)!==u16(o+0xff2))return;
   boxes++;
-  for(let j=0;j<30;j++)add(o+j*136);
+  for(let j=0;j<30;j++)add(o+j*136,false,boxIdx,j);
  };
- for(let i=0;i<24;i++)box(b+0x400+i*0x1000);
+ for(let i=0;i<24;i++)box(b+0x400+i*0x1000,i);
  // BB2 extended navigation/storage signature and additional 16 PC blocks.
  // Their location and per-block CRC were verified on the supplied 1.09 save.
  if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
-  for(let i=0;i<16;i++)box(0xeaf00+i*0x1000);
- return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),boxesRead:boxes,partyRead:party,unrecognized};
+  for(let i=0;i<16;i++)box(0xeaf00+i*0x1000,24+i);
+ return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxesRead:boxes,partyRead:party,unrecognized};
 }
 
 // BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
@@ -203,8 +229,7 @@ function readTrainerWins(a,v,slot){
   }
  }
  const eventBit=(offset,index)=>!!(a[offset+(index>>>3)]&(1<<(index&7)));
- // Sprout Tower Li (Jehan), script 1501: reward completion flag 0x3476.
- for(const id of [0x3476,210, 307, 308, 309, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310]){
+ for(const id of [210, 307, 308, 309, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310]){
   if(id<0xc00&&active!==undefined)trainerEventFlags[id]=eventBit(active+0x2025e,id);
   else if(id>=0x3000&&id<0x3400&&ev>=0)trainerEventFlags[id]=eventBit(ev+8,id-0x3000);
   else if(id>=0x3400&&id<0x4000&&rg>=0)trainerEventFlags[id]=eventBit(rg+8,id-0x3400);
@@ -285,7 +310,7 @@ function readTrainerWins(a,v,slot){
  const tm=ev>=0?ev+0x188:-1;
  if(match(tm,'TMHM',0x40))for(let id=1024;id<=1047;id++)
   if(eventBit(tm+8,id-1024))extraTmIds.push(id);
- return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261206-jehan1',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
+ return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261205-boss12',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
 }
 
 // Experimental Shadow Triad tracking, verified on five BB2 FR 1.09 saves.
@@ -420,7 +445,13 @@ function read(input,known){
   });
  }
  if(b!==undefined)Object.assign(result,readForms(a,v,b,known));
- else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
+ else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,partyMons:[],boxMons:[],boxesRead:0,partyRead:false,unrecognized:0});
+ try{
+  const calcSave={trainer:result.trainer,partyMons:result.partyMons,boxMons:result.boxMons,unysBadges:result.unysBadges,johtoBadges:result.johtoBadges,timestamp:Date.now()};
+  root.BB2_LAST_SAVE=calcSave;
+  if(root.localStorage)root.localStorage.setItem('bb2_calc_save_v1',JSON.stringify(calcSave));
+  if(typeof root.dispatchEvent==='function'&&typeof CustomEvent==='function')root.dispatchEvent(new CustomEvent('bb2-save-decoded',{detail:calcSave}));
+ }catch{}
  return result;
 }
 root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-items1'};

@@ -36,14 +36,14 @@
 @media (max-width:520px){.party-grid{grid-template-columns:minmax(0,1fr)}}
 /* FR : tous les onglets visibles sans défilement caché, focus clavier visible, barre non collante sur mobile. */
 .tabs{flex-wrap:wrap}
-.tabs button:focus-visible,.schip:focus-visible,.vchip:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.tabs button:focus-visible,.tabs a:focus-visible,.schip:focus-visible,.vchip:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 @media (max-width:640px){.topbar{position:static}}
 /* FR : onglets regroupés par thème ; sur mobile, un menu déroulant à la place. */
 .tabs{gap:4px 14px}
 .tabgroup{display:flex;align-items:center;gap:4px}
 .tabgroup>span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 8px;white-space:nowrap}
 @media (max-width:1999px){   /* sous 2000 px : un trait entre les groupes à la place des intitulés, la barre tient sur une ligne */
- .tabs{column-gap:8px}.tabs button{padding:7px 9px}
+ .tabs{column-gap:8px}.tabs button,.tabs a{padding:7px 9px}
  .tabgroup>span{display:none}.tabgroup+.tabgroup{border-left:1px solid var(--line);padding-left:8px}}
 .tabselect{display:none}
 @media (max-width:640px){.tabs{display:none}

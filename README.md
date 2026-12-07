@@ -8,7 +8,7 @@ Guide communautaire bilingue (FR/EN) de Boundless Black 2, maintenu par B4Ya et 
 
 - Pokédex: 1,025 species and 292 alternate forms, stats, abilities, evolutions, learnsets and capture locations.
 - 161 exploration areas, wild encounters, trainers, battle facilities, items, TMs/HMs, legendary encounters and secrets.
-- 69 Move Tutor moves: 60 ROM-backed shard moves with costs and 9 special moves with locations and compatibility from Low Priority’s guide.
+- 60 shard Move Tutor moves with costs and compatible Pokémon.
 - Explore Area, interactive map, player profile and read-only `.sav` / `.dsv` import.
 - Automatic trainer/item detection for supported objectives, local progression, shiny hunt counter and history.
 - FR/EN interface with shared progression. Italian and Spanish translation workspaces are ready for review, but neither language is enabled.

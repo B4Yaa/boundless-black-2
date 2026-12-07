@@ -66,12 +66,8 @@
     },
     "languages": {
       "path": "i18n/languages.json",
-<<<<<<< Updated upstream
-      "sha256": "0252239d31f57b9198c8cc6818f96a78b30dbe6b04272b99aeaad0151dcd1b88"
-=======
-      "sha256": "d939ea0964cf0d01e28b9c5520e0fca1ce5359e2e992356d130fa9b33819def4",
-      "bytes": 2217
->>>>>>> Stashed changes
+      "sha256": "4853635fa99a652e34b4820d96189e7f4afd4e0749cac1779bdefd848450aa0e",
+      "bytes": 2290
     },
     "dexGame": {
       "path": "data/dex-game.json",
@@ -91,7 +87,8 @@
     },
     "trainersGame": {
       "path": "data/trainers-game.json",
-      "sha256": "2fc81a4d03afca8c15bd30fbf84efc9b1e20451e16c4f19c5ad61208f901acad"
+      "sha256": "756635ba4b3004ac2b5d6269fffb898cbf3902e57e737ebaed3128d4e2cfd7f6",
+      "bytes": 1049132
     },
     "wildGame": {
       "path": "data/wild-game.json",
@@ -104,13 +101,6 @@
     "specialTutors": {
       "path": "data/special-tutors.json",
       "sha256": "bc10d0b2f7d9fcaa94c3be247a680a6da6b11c89d3d106774360d6dbb54aad2e"
-<<<<<<< Updated upstream
-    },
-    "trainersVerified": {
-      "path": "data/trainers-verified.json",
-      "sha256": "f9407675741cb766e6c3d18f0ca0df496616ebcbe8290abf36f78ab8c780a0d1"
-=======
->>>>>>> Stashed changes
     }
   },
   "lazySections": [

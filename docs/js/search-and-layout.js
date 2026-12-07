@@ -261,7 +261,7 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
  for(const id of ['trainers','venues','key-items','level-caps','natures'])window.BB2Lazy.onMount(id,linkify);
 }
 // Mobile : menu déroulant des onglets, groupé comme la barre.
-{const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label',BB2_I18N.usesEnglishData?'Guide section':'Rubrique du guide');
+{const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label',BB2_I18N.t('navigation.guide_section'));
  for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;
   for(const b of g.querySelectorAll('[data-tab]:not([data-tab="profile"])'))og.append(new Option(b.firstChild.textContent,b.dataset.tab));if(og.children.length)sel.append(og)}   // FR : le Profil est dans l'en-tête, pas dans le menu du guide
  nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click();scrollTo(0,0)});

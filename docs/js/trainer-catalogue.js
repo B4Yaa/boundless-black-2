@@ -1,81 +1,74 @@
-/* ROM moveset audit v2 — all displayed trainer and facility Pokémon.
- * Verify the unchanged historical FR markup before localization; never change
- * card structure, variants, levels, held items or tracker IDs.
+/* V5.3 — render verified ROM movesets in the existing trainer cards.
+ * Enhanced with V6-native QoL vertical UI, Region/Chapter/Mode/Starter/Search/Boss/Tracker filters,
+ * Width/Grid(Mosaic)/Party(1-2-3-6)/Stats(IV-EV-Tot) controls, instant accordion collapse, and Explore Zone sync.
  */
 (() => {
- 'use strict';
- const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim();
- const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const must=(ok,message)=>{if(!ok)throw Error('Trainer catalogue: '+message);};
- function prepare(root,id,catalogue,fragment,translation){
-  const section=catalogue?.sections?.[id];
-  must(catalogue?.schema===2&&section,'unsupported section '+id);
-  must(section.fragmentSha256===fragment.sha256&&section.translationSha256===translation.sha256,'source revision mismatch');
-  const articles=[...root.querySelectorAll('article.trainer')];
-  must(articles.length===section.articleCount,'article count mismatch');
-  const plan=[],seen=new Set();
-  for(const entry of section.grids){
-   const key=entry.article+':'+entry.grid;
-   must(!seen.has(key),'duplicate grid '+key);seen.add(key);
-   const grid=articles[entry.article]?.querySelectorAll('.party-grid')[entry.grid];
-   must(grid,'unexpected grid '+key);
-   const pokes=[...grid.querySelectorAll('.poke')];
-   must(pokes.length===entry.members.length,'party size mismatch '+key);
-   for(const [slot,row] of entry.members.entries()){
-    const [label,levelText,rawLevel,delta,variant,oldNames,oldIds,ids,source,identity]=row;
-    const poke=pokes[slot],name=poke.querySelector('.pname'),level=poke.querySelector('.plv');
-    must(name&&level,'missing member '+key+':'+slot);
-    const copy=name.cloneNode(true);copy.querySelector('.plv')?.remove();
-    const variantNode=poke.closest('.vcard');
-    must(norm(copy.textContent)===label&&norm(level.textContent)===levelText&&
-     (level.getAttribute('data-lv')===null||Number(level.dataset.lv)===rawLevel)&&
-     level.getAttribute('data-dl')===delta&&(variantNode?.getAttribute('data-v')??null)===variant,
-     'identity, variant or level mismatch '+key+':'+slot);
-    const list=poke.querySelector('.pmoves'),old=[...(list?.querySelectorAll('li')??[])].map(li=>norm(li.textContent));
-    must(same(old,oldNames),'legacy moves mismatch '+key+':'+slot);
-    must(['explicit-rom-slots','facility-explicit','level-up-derived'].includes(source)&&Array.isArray(ids)&&ids.length>0&&ids.length<=4&&ids.every(n=>Number.isSafeInteger(n)&&n>0),'invalid slots '+key+':'+slot);
-    if(source==='level-up-derived')must(same(oldIds,ids),'derived moves disagree '+key+':'+slot);
-    else must(list,'missing move list '+key+':'+slot);
-    plan.push({poke,list,oldIds,ids,source,identity});
-   }
+  'use strict';
+
+  const norm = (s) => String(s ?? '').normalize('NFC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const must = (ok, message) => { if (!ok) throw Error('Trainer catalogue: ' + message); };
+
+  // Keep per-element metadata for live stat recalculation on Mode change (no global DOM mutation leaks)
+  const POKE_META = new WeakMap();
+
+  // 25 Natures in official Gen III-IX index order (0..24)
+  // Stat indices: 1=Atk, 2=Def, 3=SpA, 4=SpD, 5=Spe
+  const NATURES = [
+    { key: 'trainers.nat_hardy', en: 'Hardy', fr: 'Hardi', it: 'Ardita', up: 0, down: 0 },
+    { key: 'trainers.nat_lonely', en: 'Lonely', fr: 'Solo', it: 'Schiva', up: 1, down: 2 },
+    { key: 'trainers.nat_brave', en: 'Brave', fr: 'Brave', it: 'Audace', up: 1, down: 5 },
+    { key: 'trainers.nat_adamant', en: 'Adamant', fr: 'Rigide', it: 'Decisa', up: 1, down: 3 },
+    { key: 'trainers.nat_naughty', en: 'Naughty', fr: 'Mauvais', it: 'Birbona', up: 1, down: 4 },
+    { key: 'trainers.nat_bold', en: 'Bold', fr: 'Assuré', it: 'Sicura', up: 2, down: 1 },
+    { key: 'trainers.nat_docile', en: 'Docile', fr: 'Docile', it: 'Docile', up: 0, down: 0 },
+    { key: 'trainers.nat_relaxed', en: 'Relaxed', fr: 'Relax', it: 'Placida', up: 2, down: 5 },
+    { key: 'trainers.nat_impish', en: 'Impish', fr: 'Malin', it: 'Scaltra', up: 2, down: 3 },
+    { key: 'trainers.nat_lax', en: 'Lax', fr: 'Lâche', it: 'Fiacca', up: 2, down: 4 },
+    { key: 'trainers.nat_timid', en: 'Timid', fr: 'Timide', it: 'Timida', up: 5, down: 1 },
+    { key: 'trainers.nat_hasty', en: 'Hasty', fr: 'Pressé', it: 'Lesta', up: 5, down: 2 },
+    { key: 'trainers.nat_serious', en: 'Serious', fr: 'Sérieux', it: 'Seria', up: 0, down: 0 },
+    { key: 'trainers.nat_jolly', en: 'Jolly', fr: 'Jovial', it: 'Allegra', up: 5, down: 3 },
+    { key: 'trainers.nat_naive', en: 'Naive', fr: 'Naïf', it: 'Ingenua', up: 5, down: 4 },
+    { key: 'trainers.nat_modest', en: 'Modest', fr: 'Modeste', it: 'Modesta', up: 3, down: 1 },
+    { key: 'trainers.nat_mild', en: 'Mild', fr: 'Doux', it: 'Mite', up: 3, down: 2 },
+    { key: 'trainers.nat_quiet', en: 'Quiet', fr: 'Discret', it: 'Quieta', up: 3, down: 5 },
+    { key: 'trainers.nat_bashful', en: 'Bashful', fr: 'Pudique', it: 'Ritrosa', up: 0, down: 0 },
+    { key: 'trainers.nat_rash', en: 'Rash', fr: 'Foufou', it: 'Ardente', up: 3, down: 4 },
+    { key: 'trainers.nat_calm', en: 'Calm', fr: 'Calme', it: 'Calma', up: 4, down: 1 },
+    { key: 'trainers.nat_gentle', en: 'Gentle', fr: 'Gentil', it: 'Gentile', up: 4, down: 2 },
+    { key: 'trainers.nat_sassy', en: 'Sassy', fr: 'Malpoli', it: 'Vivace', up: 4, down: 5 },
+    { key: 'trainers.nat_careful', en: 'Careful', fr: 'Prudent', it: 'Cauta', up: 4, down: 3 },
+    { key: 'trainers.nat_quirky', en: 'Quirky', fr: 'Bizarre', it: 'Furba', up: 0, down: 0 },
+  ];
+
+  const NAT_LOOKUP = new Map();
+  NATURES.forEach((n) => {
+    NAT_LOOKUP.set(n.en.toLowerCase(), n);
+    NAT_LOOKUP.set(n.fr.toLowerCase(), n);
+    NAT_LOOKUP.set(n.it.toLowerCase(), n);
+  });
+
+  function calcHp(b, iv, ev, lv) {
+    return b === 1 ? 1 : Math.floor(((2 * b + iv + Math.floor(ev / 4)) * lv) / 100) + lv + 10;
   }
-  must(seen.size===root.querySelectorAll('article.trainer .party-grid').length&&plan.length===root.querySelectorAll('article.trainer .party-grid .poke').length,'incomplete catalogue coverage');
-  return {plan,extra:catalogue.extraMoves};
- }
- function render(prepared,dex){
-  const {plan,extra}=prepared;
-  const en=window.BB2_I18N.usesEnglishData;
-  function label(id){
-   const v=dex.moves[id],fallback=extra[id];
-   if(v)return [v[0],v[1]];
-   if(fallback)return [en?fallback.en:fallback.fr,fallback.type];
-   throw Error('Trainer catalogue: missing localized move '+id);
+
+  function calcStat(b, iv, ev, lv, mult) {
+    const raw = Math.floor(((2 * b + iv + Math.floor(ev / 4)) * lv) / 100) + 5;
+    if (mult > 1) return Math.floor((raw * 11) / 10);
+    if (mult < 1) return Math.floor((raw * 9) / 10);
+    return raw;
   }
-  for(const {ids,source} of plan)if(source!=='level-up-derived')for(const id of ids){
-   const [name,type]=label(id);must(typeof name==='string'&&dex.types[type]&&dex.colours[type],'invalid localized move '+id);
+
+  function T(key, params) {
+    return window.BB2_I18N ? window.BB2_I18N.t(key, params) : key;
   }
-  for(const {poke,list,oldIds,ids,source,identity} of plan){
-   const [trainerIds,species,form,romSlot]=identity;
-   if(romSlot!==null)poke.dataset.romPartySlot=String(romSlot);
-   if(trainerIds.length===1)poke.dataset.romTrainerId=String(trainerIds[0]);
-   // Multiple matching records may agree on moves without sharing a trainer ID.
-   poke.dataset.romSpeciesId=String(species);poke.dataset.romForm=String(form);
-   poke.dataset.romMovesSource=source;
-   poke.dataset.romMovesStatus=source==='level-up-derived'?'preserved-derived':same(oldIds,ids)?'same':'different';
-   if(source==='level-up-derived')continue;
-   const doc=poke.ownerDocument;
-   const nodes=ids.map(id=>{
-    const [name,type]=label(id);
-    const li=doc.createElement('li');li.dataset.romMoveId=String(id);
-    const dot=doc.createElement('span');dot.className='dot';dot.style.setProperty('--t',dex.colours[type]);dot.title=dex.types[type];
-    li.append(dot,doc.createTextNode(name));return li;
-   });
-   list.replaceChildren(...nodes);
+
+  function currentMode() {
+    const btn = document.querySelector('#tr-modeBar [aria-pressed="true"], [data-mode-pick][aria-pressed="true"]');
+    if (btn) return btn.dataset.md || btn.dataset.modePick || 'normal';
+    try { return localStorage.getItem('mode') || 'normal'; } catch { return 'normal'; }
   }
-<<<<<<< Updated upstream
- }
- window.BB2TrainerCatalogue=Object.freeze({prepare,render});
-=======
 
   function getEffectiveLevel(poke, meta) {
     const lvEl = poke.querySelector('.plv');
@@ -173,7 +166,7 @@
           must(list && m.movesSource === 'explicit-rom-slots' && Array.isArray(m.moveSlots) && m.moveSlots.length === 4 &&
             same(m.moveSlots.filter(Boolean), m.moveIds), 'invalid explicit slots ' + key + ':' + slot);
         }
-        plan.push({ poke, list, member: m, trainerId: party.trainerId });
+        plan.push({ poke, list, member: m, trainerId: party.trainerId, fieldEffects: party.fieldEffects || null });
       }
     }
     return plan;
@@ -190,7 +183,29 @@
     const planByPoke = new Map();
     for (const entry of plan) planByPoke.set(entry.poke, entry.member);
 
-    for (const { poke, list, member: m, trainerId } of plan) {
+    const fieldRendered = new WeakSet();
+    for (const { poke, list, member: m, trainerId, fieldEffects } of plan) {
+      if (Array.isArray(fieldEffects) && fieldEffects.length) {
+        const card = poke.closest('article.trainer');
+        if (card && !fieldRendered.has(card)) {
+          fieldRendered.add(card);
+          card.dataset.fieldEffects = fieldEffects.join(' ');
+          const who = card.querySelector(':scope > .who');
+          if (who) {
+            const doc = card.ownerDocument;
+            const anchor = who.querySelector('.tname');
+            for (const fx of fieldEffects) {
+              if (who.querySelector(`.tr-badge.fieldb[data-field="${fx}"]`)) continue;
+              const b = doc.createElement('span');
+              b.className = `tr-badge fieldb field-${fx}`;
+              b.dataset.field = fx;
+              b.textContent = T('field.' + fx);
+              if (anchor) anchor.after(b);
+              else who.appendChild(b);
+            }
+          }
+        }
+      }
       poke.dataset.romTrainerId = String(trainerId); poke.dataset.romPartySlot = String(m.slot);
       poke.dataset.romSpeciesId = String(m.speciesId); poke.dataset.romForm = String(m.form);
       poke.dataset.romMovesStatus = m.status;
@@ -637,6 +652,59 @@
     return bar;
   }
 
+  const CALC_BOUND = new WeakSet();
+
+  function buildCalcUrl(card) {
+    const src = card.dataset.calcSrc || 'trainers';
+    const art = card.dataset.calcArt || '0';
+    const activeVchip = card.querySelector('.vchip[aria-pressed="true"]');
+    let varIdx = '0';
+    if (activeVchip) {
+      varIdx = activeVchip.dataset.pick ?? '0';
+    } else if (card.hasAttribute('data-by-starter')) {
+      const visV = card.querySelector('[data-v]:not([hidden])');
+      varIdx = visV ? (visV.dataset.v ?? st.st ?? '0') : (st.st ?? '0');
+    }
+    const diff = currentMode();
+    const lang = window.BB2_I18N?.lang || 'fr';
+    return (
+      'calc/index.html?src=' + encodeURIComponent(src) +
+      '&art=' + encodeURIComponent(art) +
+      '&var=' + encodeURIComponent(varIdx) +
+      '&diff=' + encodeURIComponent(diff) +
+      '&lang=' + encodeURIComponent(lang)
+    );
+  }
+
+  function attachCalcButton(card, src, artIdx) {
+    if (!card) return;
+    if (src !== undefined) card.dataset.calcSrc = src;
+    if (artIdx !== undefined) card.dataset.calcArt = String(artIdx);
+    const who = card.querySelector(':scope > .who');
+    if (!who) return;
+    let btn = who.querySelector(':scope > .tr-calc-btn');
+    if (!btn) {
+      btn = card.ownerDocument.createElement('a');
+      btn.className = 'tr-calc-btn';
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.title = T('calc.open_in_calc');
+      btn.setAttribute('aria-label', T('calc.open_in_calc'));
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="8.01" y2="19"/><line x1="12" y1="19" x2="16" y2="19"/></svg>';
+      const fold = who.querySelector(':scope > .tr-fold-btn');
+      if (fold) who.insertBefore(btn, fold);
+      else who.appendChild(btn);
+    }
+    btn.href = buildCalcUrl(card);
+    if (!CALC_BOUND.has(btn)) {
+      CALC_BOUND.add(btn);
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        btn.href = buildCalcUrl(card);
+      });
+    }
+  }
+
   function attachFoldControls(card) {
     const who = card.querySelector(':scope > .who');
     if (!who || who.querySelector('.tr-fold-btn')) return;
@@ -661,6 +729,7 @@
   function enhanceExploreCard(cardWrap) {
     const trainerEl = cardWrap.querySelector('.trainer');
     if (!trainerEl) return;
+    attachCalcButton(trainerEl);
     attachFoldControls(trainerEl);
     // Attach POKEMON meta from original if cloned (WeakMap doesn't copy on cloneNode) -> recalculate works via .tr-stbl in place!
     cardWrap.addEventListener('click', (ev) => {
@@ -1011,6 +1080,7 @@
     zonesBox.appendChild(topCapLine);
 
     // Move existing .place elements into .tr-zones, wrapping trainers in .tr-tgrid and adding cap badges/dividers
+    let globalArtIdx = 0;
     for (const zr of placeRecords) {
       if (zr.h2 && window.BB2_I18N?.domain) {
         const tn = [...zr.h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
@@ -1056,6 +1126,7 @@
             tname.after(b);
           }
         }
+        attachCalcButton(c.el, 'trainers', globalArtIdx++);
         attachFoldControls(c.el);
         tgrid.appendChild(c.el);
       }
@@ -1501,6 +1572,12 @@
       applyVenuePartyCols(det);
     }
 
+    // Record each venue article.trainer's original sequential index BEFORE pool cards are converted to <details>
+    [...root.querySelectorAll('article.trainer')].forEach((card, idx) => {
+      card.dataset.calcSrc = 'venues';
+      card.dataset.calcArt = String(idx);
+    });
+
     // Upgrade pool trainer cards (.ssets) into collapsible <details class="trainer vn-pool"> accordions
     sections.forEach((sec) => {
       sec.querySelectorAll('article.trainer').forEach((card) => {
@@ -1577,6 +1654,10 @@
 
         card.replaceWith(det);
       });
+    });
+
+    root.querySelectorAll('.trainer').forEach((card) => {
+      attachCalcButton(card, 'venues', card.dataset.calcArt);
     });
 
     const venueBtns = sections.map((sec, i) => {
@@ -1954,5 +2035,4 @@
   }
 
   window.bb2Venues = Object.freeze({ mount: mountVenues });
->>>>>>> Stashed changes
 })();

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boundless Black 2 — Damage Calculator & Gen 5 AI</title>
+  <link rel="icon" type="image/png" href="../img/ae391b597d2758a3.png">
+  <link rel="stylesheet" href="calc-app.css">
+</head>
+<body>
+  <header class="c-top">
+    <a class="c-brand" href="../index.html">Boundless Black 2 <span>· Calc</span></a>
+    <div class="c-nav">
+      <a class="c-link" id="c-back-wiki" href="../index.html">← Wiki</a>
+      <a class="c-link" id="c-go-profile" href="../index.html#profile">Profile</a>
+      <label class="c-btn" id="c-direct-sav-lbl">
+        <span id="c-direct-sav-txt">.sav / .dsv</span>
+        <input type="file" id="c-direct-sav" accept=".sav,.dsv" hidden>
+      </label>
+      <button type="button" class="c-btn c-vtog" id="c-viz-toggle" aria-expanded="false">⚙ Visualization</button>
+      <select id="c-lang" class="c-select" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="it">IT</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="c-viz-drawer" id="c-viz-drawer" hidden></div>
+
+  <main class="c-wrap" id="c-root">
+    <div class="c-status-msg" id="c-loading">…</div>
+  </main>
+
+  <footer class="c-foot">
+    Implementations &amp; Boundless Black 2 adaptations by <strong>Low priority</strong>, using the <a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a> base.
+  </footer>
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bb2_lang') || 'en';
+      var l = q.toLowerCase();
+      var msgs = {
+        it: 'Caricamento dati ROM di Boundless Black 2…',
+        fr: 'Chargement des données ROM de Boundless Black 2…',
+        en: 'Loading Boundless Black 2 ROM data…'
+      };
+      var el = document.getElementById('c-loading');
+      if (el) el.textContent = msgs[l] || msgs.en;
+    })();
+  </script>
+
+  <datalist id="dl-species"></datalist>
+  <datalist id="dl-moves"></datalist>
+  <datalist id="dl-abilities"></datalist>
+  <datalist id="dl-items"></datalist>
+
+  <script src="../profile-save-reader.js"></script>
+  <script src="bb2-calc-engine.js"></script>
+  <script src="bb2-calc-adapter.js"></script>
+  <script src="bb2-gen5-ai.js"></script>
+  <script src="bb2-calc-app.js"></script>
+</body>
+</html>
