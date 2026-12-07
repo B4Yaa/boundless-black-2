@@ -1,0 +1,26 @@
+/* FR : overlay OBS (overlay.html). Fond transparent ; contour noir sur le texte pour rester lisible sur n'importe quel jeu. */
+html,body{background:transparent;margin:0;padding:0}
+body{font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+ text-shadow:0 0 3px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.ov{display:inline-flex;flex-direction:column;gap:10px;padding:8px}
+.ov-team{display:flex;gap:12px}
+.ov-mon{margin:0;width:104px;display:grid;justify-items:center;gap:2px;text-align:center}
+.ov-pic{width:80px;height:80px;display:grid;place-items:center}
+.ov-pic img{width:80px;height:80px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 2px #000)}
+.ov-mon figcaption{display:grid;justify-items:center;gap:1px}
+.ov-name{font-size:14px;max-width:104px;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ov-line{display:flex;gap:5px;font-size:13px}
+.ov-gender.is-m{color:#7cc0ff}.ov-gender.is-f{color:#ff9cc0}
+.ov-shiny{color:#ffd65a}
+.ov-badges{display:grid;gap:4px}
+.ov-badge-row{display:flex;gap:4px}
+.ov-badge{width:32px;height:32px;filter:drop-shadow(0 0 2px #000)}
+.ov-badge.is-off{filter:grayscale(1) brightness(.6);opacity:.35}
+.ov-empty{margin:0;font-size:14px;font-weight:600;opacity:.85}
+/* layout=column : les 6 Pokémon les uns sous les autres, pour un côté de l'écran. */
+.ov.is-column .ov-team{flex-direction:column;gap:6px}
+.ov.is-column .ov-mon{width:auto;grid-template-columns:64px auto;justify-items:start;align-items:center;text-align:left;column-gap:8px}
+.ov.is-column .ov-pic,.ov.is-column .ov-pic img{width:64px;height:64px}
+.ov.is-column .ov-mon figcaption{justify-items:start}
+.ov.is-column .ov-badges{grid-template-columns:repeat(2,auto);gap:4px 10px}
+.ov.is-column .ov-badge-row{display:grid;grid-template-columns:repeat(4,32px)}

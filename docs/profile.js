@@ -281,7 +281,7 @@ function isTrainerDefeated(key){
  return Array.isArray(ids)&&ids.includes(entry.id);
 }
 
-window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null};
+window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:103,forms:292,leagues:2
 });
@@ -429,26 +429,27 @@ for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['see
   statGrid.append(card);stats[id]={n,sub};
 }
 root.append(statGrid);
+// Badge images: js/badges.js (also used by the OBS overlay).
 const badgeDefs={
  u:[
-  [BB2_T("Basique"),BB2_T("Tcheren"),'img/badges/unys/basique.png'],
-  [BB2_T("Toxique"),BB2_T("Strykna"),'img/badges/unys/toxique.png'],
-  [BB2_T("Élytre"),BB2_T("Artie"),'img/badges/unys/elytre.png'],
-  [BB2_T("Volt"),BB2_T("Inezia"),'img/badges/unys/volt.png'],
-  [BB2_T("Sismique"),BB2_T("Bardane"),'img/badges/unys/sismique.png'],
-  ['Jet',BB2_T("Carolina"),'img/badges/unys/jet.png'],
-  [BB2_T("Mythe"),BB2_T("Watson"),'img/badges/unys/mythe.png'],
-  [BB2_T("Vague"),BB2_T("Amana"),'img/badges/unys/vague.png']
+  [BB2_T("Basique"),BB2_T("Tcheren")],
+  [BB2_T("Toxique"),BB2_T("Strykna")],
+  [BB2_T("Élytre"),BB2_T("Artie")],
+  [BB2_T("Volt"),BB2_T("Inezia")],
+  [BB2_T("Sismique"),BB2_T("Bardane")],
+  ['Jet',BB2_T("Carolina")],
+  [BB2_T("Mythe"),BB2_T("Watson")],
+  [BB2_T("Vague"),BB2_T("Amana")]
  ],
  j:[
-  [BB2_T("Zéphyr"),BB2_T("Albert"),'img/badges/johto/zephyr.png'],
-  [BB2_T("Essaim"),BB2_T("Hector"),'img/badges/johto/essaim.png'],
-  [BB2_T("Plaine"),BB2_T("Blanche"),'img/badges/johto/plaine.png'],
-  [BB2_T("Brume"),BB2_T("Mortimer"),'img/badges/johto/brume.png'],
-  [BB2_T("Choc"),'Chuck','img/badges/johto/choc.png'],
-  [BB2_T("Minéral"),'Jasmine','img/badges/johto/mineral.png'],
-  ['Glacier',BB2_T("Frédo"),'img/badges/johto/glacier.png'],
-  [BB2_T("Lever"),BB2_T("Sandra"),'img/badges/johto/lever.png']
+  [BB2_T("Zéphyr"),BB2_T("Albert")],
+  [BB2_T("Essaim"),BB2_T("Hector")],
+  [BB2_T("Plaine"),BB2_T("Blanche")],
+  [BB2_T("Brume"),BB2_T("Mortimer")],
+  [BB2_T("Choc"),'Chuck'],
+  [BB2_T("Minéral"),'Jasmine'],
+  ['Glacier',BB2_T("Frédo")],
+  [BB2_T("Lever"),BB2_T("Sandra")]
  ]
 };
 // Two-state badge tracking; validated save masks override manual selections.
@@ -469,7 +470,7 @@ for(const [region,regionName] of [['u',BB2_T("Unys")],['j','Johto']]){
  const group=el('div','pf-badge-region'),head=el('div','pf-badge-head'),total=el('span','pf-muted');
  head.append(el('h3','',regionName),total);group.append(head);
  const grid=el('div','pf-badge-grid');
- badgeDefs[region].forEach(([name,leader,src],i)=>{
+ badgeDefs[region].forEach(([name,leader],i)=>{const src=BB2_BADGE_IMAGES[region][i];
   const id=region+i,b=button('','pf-badge-tile'),
         emblem=el('span','pf-badge-emblem'),
         img=el('img'),

@@ -24,7 +24,7 @@ const order = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1].spl
 const expected = [
   'js/language-init.js','js/items-catalogue.js','js/tms.js','js/pokedex.js','js/natures.js',
   'js/navigation.js','js/search-and-layout.js','js/pokemon-locations.js','js/evolution-items.js',
-  'item-auto.js','explore-zones.js','carte.js','profile-save-reader.js',
+  'item-auto.js','explore-zones.js','carte.js','profile-save-reader.js','js/badges.js',
   'profile.js','bb2-ui-extras.js','team.js','shiny-hunt.js','js/core.js','bb2-i18n.js','js/dex-catalogue.js','js/trainer-catalogue.js','js/wild-catalogue.js','data-loader.js'
 ];
 assert.deepEqual(order,expected,'Unexpected boot order');

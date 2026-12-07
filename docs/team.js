@@ -76,7 +76,31 @@ function page(list,imported){
  }
  const grid=el('div','tm-grid');
  for(const m of list)grid.append(monCard(m));
- wrap.append(grid);
+ wrap.append(grid,obsBar(list));
+}
+
+// Overlay OBS (overlay.html) : l'équipe et les badges voyagent dans le fragment du lien, jamais envoyé au serveur.
+// Format v1 : {v,l:langue,p:[{n:surnom sinon nom d'espèce dans la langue du site,l:niveau,s:chromatique,g:0 mâle|1 femelle|2 sans,i:image}],b:[masque Unys,masque Johto]}.
+function obsLink(list){
+ const masks=window.bb2Profile?.getBadgeMasks?.()||{u:0,j:0};
+ const data={v:1,l:EN?'en':'fr',p:list.slice(0,6).map(m=>({n:String(m.nickname||species(m.key)?.n||'').slice(0,24),l:m.level,s:m.shiny?1:0,g:m.gender===0||m.gender===1?m.gender:2,i:sprite(m)})),b:[masks.u,masks.j]};
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ const b64=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return new URL('overlay.html#d='+b64,document.baseURI).href;
+}
+function obsBar(list){
+ const bar=el('div','tm-obs'),btn=el('button','tm-btn',t('obs_link')),status=el('span','tm-obs-status');
+ btn.type='button';status.setAttribute('role','status');
+ btn.addEventListener('click',async()=>{
+  const link=obsLink(list);
+  try{await navigator.clipboard.writeText(link);status.textContent=t('obs_copied');}
+  catch{   // presse-papiers refusé : le lien reste à copier à la main
+   const box=el('input','tm-obs-link');box.readOnly=true;box.value=link;box.setAttribute('aria-label',t('obs_link'));
+   status.replaceChildren(t('obs_copy_manual')+' ',box);box.select();
+  }
+ });
+ bar.append(btn,status,el('p','tm-obs-note',t('obs_note')));
+ return bar;
 }
 
 function typeChip(i){const c=el('span','type',dex.types[i]);c.style.setProperty('--t',dex.colours[i]);return c;}

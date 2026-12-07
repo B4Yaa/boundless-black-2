@@ -2632,6 +2632,76 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"team.obs_link\"]",
+    "english": "Link for OBS",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_link"
+      ]
+    ],
+    "french": "Lien pour OBS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_copied\"]",
+    "english": "Link copied",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_copied"
+      ]
+    ],
+    "french": "Lien copié",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_copy_manual\"]",
+    "english": "Copy this link:",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_copy_manual"
+      ]
+    ],
+    "french": "Copiez ce lien :",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_note\"]",
+    "english": "In OBS: Sources → Browser, paste the link. It is not live: after importing a new save, click here again and replace the address in OBS.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_note"
+      ]
+    ],
+    "french": "Dans OBS : Sources → Navigateur, collez le lien. Ce n'est pas en direct : après un nouvel import de sauvegarde, recliquez ici et remplacez l'adresse dans OBS.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_no_data\"]",
+    "english": "Generate the link from the site's Team page.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_no_data"
+      ]
+    ],
+    "french": "Générez le lien depuis la page Équipe du site.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",
