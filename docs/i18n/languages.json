@@ -1,1 +1,84 @@
+<<<<<<< Updated upstream
 {"schema":1,"default":"en","languages":[{"id":"fr","label":"FR","name":"Français","locale":"fr-FR","enabled":true,"base":"fr","ui":{"path":"i18n/fr/ui.json","sha256":"08bae6cea9c72eb16483341f1927e1e746515ceba782987677baf127c21eec76"}},{"id":"en","label":"EN","name":"English","locale":"en-GB","enabled":true,"base":"en","ui":{"path":"i18n/en/ui.json","sha256":"ba71bd3d3c392dc4ead9c7118a73029e929102610af4787df549b2199d40be7a"}},{"id":"it","label":"IT","name":"Italiano","locale":"it-IT","enabled":false,"base":"en"},{"id":"es","label":"ES","name":"Español","locale":"es-ES","enabled":false,"base":"en"}]}
+=======
+{
+  "schema": 1,
+  "default": "en",
+  "languages": [
+    {
+      "id": "fr",
+      "label": "FR",
+      "name": "Français",
+      "locale": "fr-FR",
+      "enabled": true,
+      "base": "fr",
+      "ui": {
+        "path": "i18n/fr/ui.json",
+        "sha256": "7281b357266b5fbc8f2b61e12cc39e4b3dec0b11b7b83a54e467ba5dd55fd5a3"
+      }
+    },
+    {
+      "id": "en",
+      "label": "EN",
+      "name": "English",
+      "locale": "en-GB",
+      "enabled": true,
+      "base": "en",
+      "ui": {
+        "path": "i18n/en/ui.json",
+        "sha256": "612fe3d422ace1ae3a8c6c8661c4b62f23878190d6d8cdc53130fc4fc2fdb7e3"
+      }
+    },
+    {
+      "id": "it",
+      "label": "IT",
+      "name": "Italiano",
+      "locale": "it-IT",
+      "enabled": true,
+      "base": "en",
+      "ui": {
+        "path": "i18n/it/ui.json",
+        "sha256": "c6c77a3148136208bcdc36f8de964eade83463f0a93d07f85c62f416a233d0f1"
+      },
+      "catalogue": {
+        "path": "i18n/it/dex.json",
+        "sha256": "b95cff85fae7fd8046be9f6e95694fc99e1a92707249c69b62e92d14ae3b18a6"
+      },
+      "sections": {
+        "core": {
+          "path": "i18n/it/core.json",
+          "sha256": "78f021db6b124bc696dcdd9c822709f2a110e433ada010dd3fe4326542bd913b"
+        },
+        "trainers": {
+          "path": "i18n/it/trainers.json",
+          "sha256": "f24dbf95a44e2ba7658d4d3a2ff2ef4fe5d0f66c3d9dde40fcf2cdb2e7096f8f"
+        },
+        "venues": {
+          "path": "i18n/it/venues.json",
+          "sha256": "38c2f9961baa01bf9c80d80f352c6eedb2d85cfc334a528a99907c3ed3b156c2"
+        },
+        "key-items": {
+          "path": "i18n/it/key-items.json",
+          "sha256": "2ab30a6d1251e3e813a9a556b699c2c8f10ce62e0f5cf2ab5fa9208f22fadcad"
+        },
+        "level-caps": {
+          "path": "i18n/it/level-caps.json",
+          "sha256": "2b4fba62de747df4a53acf66c61d154bf13a767449689fff187424d1af21164d"
+        },
+        "natures": {
+          "path": "i18n/it/natures.json",
+          "sha256": "7d5ec0b805b8f46d3646b4e0d177ddf418edce08f4ad1d2c2eed1eed35c503c9"
+        }
+      }
+    },
+    {
+      "id": "es",
+      "label": "ES",
+      "name": "Español",
+      "locale": "es-ES",
+      "enabled": false,
+      "base": "en"
+    }
+  ]
+}
+>>>>>>> Stashed changes

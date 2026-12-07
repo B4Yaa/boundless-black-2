@@ -49,6 +49,534 @@
     small.after(lv.ownerDocument.createTextNode(' '+display));
    }
   }
+<<<<<<< Updated upstream
  }
  window.BB2WildCatalogue=Object.freeze({prepare,render});
+=======
+
+  window.BB2WildCatalogue = Object.freeze({ prepare, render });
+
+  // ================= V6 Wild Pokémon QoL Graphic Port =================
+  const STORAGE_KEY = 'bb2_wild_state_v2';
+  const SEASON_COLORS = ['#3fa129', '#e62829', '#ff8000', '#3dcef3'];
+
+  const T = (key, params) => (window.BB2_I18N ? window.BB2_I18N.t(key, params) : key);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const normPlain = (s) => norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function setMethodHeadingText(h3, text) {
+    if (!h3) return;
+    let span = h3.querySelector(':scope > .wl-mtitle');
+    if (!span) {
+      const hlv = h3.querySelector(':scope > .wl-hlv');
+      span = h3.ownerDocument.createElement('span');
+      span.className = 'wl-mtitle';
+      while (h3.firstChild && h3.firstChild !== hlv) span.appendChild(h3.firstChild);
+      if (hlv) h3.insertBefore(span, hlv);
+      else h3.appendChild(span);
+    }
+    span.textContent = text;
+  }
+
+  function mergeSameMethods(methodsWrap) {
+    if (!methodsWrap) return;
+    let curGroup = [];
+    const groups = [curGroup];
+    for (const child of methodsWrap.children) {
+      if (child.classList.contains('season')) {
+        curGroup = [];
+        groups.push(curGroup);
+      } else if (child.classList.contains('method')) {
+        curGroup.push(child);
+      }
+    }
+
+    for (const group of groups) {
+      const nonSame = [];
+      for (const m of group) {
+        if (m.dataset.wlMerged === '1') {
+          m.hidden = true;
+          continue;
+        }
+        const sameEl = m.querySelector(':scope > .same');
+        if (!sameEl) {
+          if (m.querySelector('ol > li')) nonSame.push(m);
+          continue;
+        }
+        const sameKey = normPlain(sameEl.dataset.bb2Fr || sameEl.textContent);
+        const want = (sameKey.includes('hautes herbes') || sameKey.includes('grass') || sameKey.includes('erba')) ? 'hautes herbes'
+          : sameKey.includes('surf') ? 'surf'
+          : (sameKey.includes('peche') || sameKey.includes('fishing') || sameKey.includes('pesca')) ? 'peche' : '';
+        const target = nonSame.slice().reverse().find((cand) => {
+          const ch3 = cand.querySelector(':scope > h3');
+          const ck = normPlain(ch3?.dataset.bb2Fr || ch3?.textContent || '');
+          return ck === want || (want === 'hautes herbes' && (ck === 'grass' || ck === 'erba')) || (want === 'peche' && (ck === 'fishing' || ck === 'pesca'));
+        }) || nonSame.at(-1);
+
+        const srcTitle = norm(m.querySelector(':scope > h3')?.textContent || '');
+        if (target && srcTitle) {
+          const th3 = target.querySelector(':scope > h3');
+          const baseTitle = th3?.querySelector('.wl-mtitle')?.textContent || norm(th3?.textContent || '');
+          if (baseTitle && !baseTitle.toLowerCase().includes(srcTitle.toLowerCase())) {
+            setMethodHeadingText(th3, `${baseTitle} - ${srcTitle}`);
+          }
+          m.dataset.wlMerged = '1';
+          m.hidden = true;
+        }
+      }
+    }
+  }
+
+  function seasonNames() {
+    return [T('wild.spring'), T('wild.summer'), T('wild.autumn'), T('wild.winter')];
+  }
+
+  function oddsClass(txt) {
+    const v = parseFloat(String(txt || '').replace(',', '.'));
+    if (Number.isNaN(v)) return '';
+    return v >= 20 ? 'wl-o-hi' : v >= 10 ? 'wl-o-md' : v >= 4 ? 'wl-o-lo' : 'wl-o-vl';
+  }
+
+  function enhanceMethodEl(methodEl, seasonFilter = 'all') {
+    const ol = methodEl.querySelector('ol');
+    if (!ol) return;
+    const rows = [...ol.querySelectorAll(':scope > li')];
+    const visRows = rows.filter((r) => !r.hidden);
+    const sNames = seasonNames();
+
+    for (const r of rows) {
+      const oddsEl = r.querySelector('.odds');
+      if (oddsEl) {
+        oddsEl.classList.remove('wl-o-hi', 'wl-o-md', 'wl-o-lo', 'wl-o-vl');
+        const oc = oddsClass(oddsEl.textContent);
+        if (oc) oddsEl.classList.add(oc);
+      }
+
+      // Season pills when partial season and filter is 'all'
+      let pills = r.querySelector('.wl-season-pills');
+      if (r.dataset.seasons) {
+        const sArr = r.dataset.seasons.split(/\s+/).filter(Boolean);
+        if (sArr.length > 0 && sArr.length < 4 && seasonFilter === 'all') {
+          if (!pills) {
+            pills = r.ownerDocument.createElement('span');
+            pills.className = 'wl-season-pills';
+            pills.innerHTML = sArr.map((idx) => {
+              const j = Number(idx);
+              return `<span class="wl-season-pill" style="--t:${SEASON_COLORS[j] || '#666'}">${esc(sNames[j] || idx)}</span>`;
+            }).join('');
+            const lvEl = r.querySelector('.lv');
+            if (lvEl) r.insertBefore(pills, lvEl);
+            else r.appendChild(pills);
+          }
+          pills.hidden = false;
+        } else if (pills) {
+          pills.hidden = true;
+        }
+      }
+      r.classList.remove('wl-sepl', 'wl-sepo', 'wl-same-lv');
+    }
+
+    const h3 = methodEl.querySelector(':scope > h3');
+    let hlv = h3?.querySelector('.wl-hlv');
+    if (!visRows.length) {
+      if (hlv) hlv.remove();
+      ol.classList.remove('wl-onelv');
+      return;
+    }
+
+    const lvVals = visRows.map((r) => norm(r.querySelector('.lv')?.textContent || ''));
+    const allSameLv = visRows.length > 1 && lvVals[0] && lvVals.every((v) => v === lvVals[0]);
+
+    if (allSameLv && h3) {
+      ol.classList.add('wl-onelv');
+      if (!hlv) {
+        hlv = h3.ownerDocument.createElement('span');
+        hlv.className = 'wl-hlv';
+        h3.appendChild(hlv);
+      }
+      hlv.textContent = lvVals[0];
+    } else {
+      ol.classList.remove('wl-onelv');
+      if (hlv) hlv.remove();
+    }
+
+    visRows.forEach((r, idx) => {
+      if (idx === 0) return;
+      const prevLv = lvVals[idx - 1];
+      const curLv = lvVals[idx];
+      const prevOdds = norm(visRows[idx - 1].querySelector('.odds')?.textContent || '');
+      const curOdds = norm(r.querySelector('.odds')?.textContent || '');
+      if (!allSameLv && curLv !== prevLv) {
+        r.classList.add('wl-sepl');
+      } else {
+        if (!allSameLv && curLv === prevLv) r.classList.add('wl-same-lv');
+        if (curOdds !== prevOdds) r.classList.add('wl-sepo');
+      }
+    });
+  }
+
+  function enhanceExploreWild(methodsContainer) {
+    if (!methodsContainer) return;
+    mergeSameMethods(methodsContainer);
+    methodsContainer.querySelectorAll('.method').forEach((m) => {
+      if (m.dataset.wlMerged === '1') { m.hidden = true; return; }
+      enhanceMethodEl(m, 'all');
+    });
+  }
+
+  const st = {
+    reg: 'all',
+    story: 'all',
+    season: 'all',
+    q: '',
+    filtersOpen: false,
+    vizOpen: false,
+    width: 'default',
+    wlayout: 'auto',
+  };
+
+  try {
+    const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (sv && typeof sv === 'object') {
+      if (sv.reg) st.reg = sv.reg;
+      if (sv.story) st.story = sv.story;
+      if (sv.season) st.season = sv.season;
+      if (typeof sv.filtersOpen === 'boolean') st.filtersOpen = sv.filtersOpen;
+      if (sv.width) st.width = sv.width;
+      if (sv.wlayout) st.wlayout = sv.wlayout;
+    }
+  } catch {}
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        reg: st.reg,
+        story: st.story,
+        season: st.season,
+        filtersOpen: st.filtersOpen,
+        width: st.width,
+        wlayout: st.wlayout,
+      }));
+    } catch {}
+  }
+
+  let uiRefs = null;
+  let routeRecords = [];
+  let mounted = false;
+
+  function syncBars() {
+    if (!uiRefs) return;
+    uiRefs.sticky.querySelectorAll('button[data-w-width]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wWidth === st.width)));
+    uiRefs.sticky.querySelectorAll('button[data-w-layout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wLayout === st.wlayout)));
+    uiRefs.sticky.querySelectorAll('button[data-w-reg]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wReg === st.reg)));
+    uiRefs.sticky.querySelectorAll('button[data-w-story]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wStory === st.story)));
+    uiRefs.sticky.querySelectorAll('button[data-w-season]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wSeason === st.season)));
+    uiRefs.fdrawer.hidden = !st.filtersOpen;
+    uiRefs.ftog.setAttribute('aria-pressed', String(st.filtersOpen));
+    uiRefs.ftog.textContent = T('trainers.filters') + ' ' + (st.filtersOpen ? '▾' : '▸');
+    uiRefs.vdrawer.hidden = !st.vizOpen;
+    uiRefs.vtog.setAttribute('aria-pressed', String(st.vizOpen));
+    uiRefs.vtog.textContent = '⚙ ' + T('ui.visualization') + ' ' + (st.vizOpen ? '▾' : '▸');
+
+    const root = document.getElementById('wild');
+    if (root) {
+      root.classList.toggle('wl-w-wide', st.width === 'wide');
+      root.classList.toggle('wl-w-full', st.width === 'full');
+    }
+    uiRefs.mod.setAttribute('data-wlayout', st.wlayout);
+  }
+
+  function applyFilters() {
+    if (!uiRefs) return;
+    const w = st.q.trim().toLowerCase();
+
+    let visibleCount = 0;
+    for (const rr of routeRecords) {
+      // Region & Story filter
+      const regOk = st.reg === 'all' || rr.region === st.reg;
+      let storyOk = true;
+      if (st.story !== 'all' && rr.region === 'unova') {
+        storyOk = rr.phases.includes(st.story);
+      } else if (st.story !== 'all' && rr.region === 'johto' && st.reg === 'all') {
+        storyOk = st.story === 'post';
+      }
+
+      if (!regOk || !storyOk) {
+        rr.el.hidden = true;
+        continue;
+      }
+
+      const zoneHit = !w || rr.zoneText.includes(w);
+      let anyMethodVis = false;
+
+      // Filter methods & season rows
+      if (rr.methodsWrap) {
+        rr.methodsWrap.hidden = false;
+        for (const m of rr.methods) {
+          if (m.dataset.wlMerged === '1') {
+            m.hidden = true;
+            continue;
+          }
+          // Season visibility on method itself
+          const mSeasons = m.dataset.seasons ? m.dataset.seasons.split(/\s+/).filter(Boolean) : null;
+          if (mSeasons && st.season !== 'all' && !mSeasons.includes(st.season)) {
+            m.hidden = true;
+            continue;
+          }
+          const rows = [...m.querySelectorAll('ol > li')];
+          const methodTitleHit = zoneHit || (m.querySelector('h3')?.textContent || '').toLowerCase().includes(w);
+          let anyRowVis = false;
+          for (const li of rows) {
+            const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
+            const seasonOk = !rSeasons || st.season === 'all' || rSeasons.includes(st.season);
+            const nameTxt = (li.querySelector('.name')?.textContent || '').toLowerCase();
+            const searchOk = methodTitleHit || nameTxt.includes(w);
+            li.hidden = !(seasonOk && searchOk);
+            li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameTxt.includes(w)));
+            if (!li.hidden) anyRowVis = true;
+          }
+          // Handle ".same" reference methods (no ol > li)
+          if (!rows.length) {
+            m.hidden = !methodTitleHit;
+            if (!m.hidden) anyMethodVis = true;
+          } else {
+            m.hidden = !anyRowVis;
+            if (anyRowVis) {
+              enhanceMethodEl(m, st.season);
+              anyMethodVis = true;
+            }
+          }
+        }
+        // Season headers inside .methods
+        rr.methodsWrap.querySelectorAll(':scope > .season').forEach((sh) => {
+          const sArr = sh.dataset.seasons ? sh.dataset.seasons.split(/\s+/).filter(Boolean) : null;
+          sh.hidden = Boolean(sArr && st.season !== 'all' && !sArr.includes(st.season));
+        });
+      }
+
+      rr.el.hidden = !anyMethodVis;
+      if (!rr.el.hidden) visibleCount++;
+    }
+
+    uiRefs.emptyMsg.hidden = visibleCount > 0;
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  function setupTopbarOffset() {
+    const topEl = document.querySelector('.topbar');
+    if (!topEl) return;
+    const upd = () => document.documentElement.style.setProperty('--wl-top-h', topEl.offsetHeight + 'px');
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(upd).observe(topEl);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+
+  function mount() {
+    const root = document.getElementById('wild');
+    if (!root || mounted) return;
+    const rawRoutes = [...root.querySelectorAll(':scope > section.route')];
+    if (!rawRoutes.length) return;
+    mounted = true;
+
+    const en = !!window.BB2_I18N?.usesEnglishData;
+    const exploreData = (en && window.BB2_EN?.zones) ? window.BB2_EN.zones : (window.BB2_EXPLORE_ZONES || []);
+
+    const mod = document.createElement('div');
+    mod.className = 'wl-mod';
+    mod.innerHTML = `
+      <div class="wl-sticky" id="wl-sticky">
+        <div class="wl-toolbar">
+          <input type="search" class="wl-qbox" id="wl-q" placeholder="${esc(T('wild.search_placeholder'))}" autocomplete="off">
+          <div class="wl-bar" id="wl-regBar">
+            <span>${esc(T('trainers.region'))}</span>
+            <button type="button" class="wl-chip" data-w-reg="all">${esc(T('trainers.all'))}</button>
+            <button type="button" class="wl-chip" data-w-reg="unova">${esc(T('trainers.region_unova'))}</button>
+            <button type="button" class="wl-chip" data-w-reg="johto">${esc(T('trainers.region_johto'))}</button>
+          </div>
+          <div class="wl-toggles">
+            <button type="button" class="wl-ftog" id="wl-ftog" aria-pressed="false">${esc(T('trainers.filters'))} ▸</button>
+            <button type="button" class="wl-vtog" id="wl-vtog" aria-pressed="false">⚙ ${esc(T('ui.visualization'))} ▸</button>
+          </div>
+        </div>
+        <div class="wl-fdrawer" id="wl-fdrawer" hidden>
+          <div class="wl-drawer-head">
+            <span>${esc(T('trainers.filters'))}</span>
+            <button type="button" class="wl-drawer-close" data-w-close="f">✕</button>
+          </div>
+          <div class="wl-row">
+            <span class="wl-row-lbl">${esc(T('wild.story'))}</span>
+            <div class="wl-row-chips" id="wl-storyBar">
+              <button type="button" class="wl-chip" data-w-story="all">${esc(T('trainers.all'))}</button>
+              <button type="button" class="wl-chip" data-w-story="pre">${esc(T('wild.pre_league'))}</button>
+              <button type="button" class="wl-chip" data-w-story="post">${esc(T('wild.post_league'))}</button>
+            </div>
+          </div>
+          <div class="wl-row">
+            <span class="wl-row-lbl">${esc(T('wild.season'))}</span>
+            <div class="wl-row-chips" id="wl-seasonBar">
+              <button type="button" class="wl-chip" data-w-season="all">${esc(T('trainers.all'))}</button>
+              <button type="button" class="wl-chip" data-w-season="0">${esc(T('wild.spring'))}</button>
+              <button type="button" class="wl-chip" data-w-season="1">${esc(T('wild.summer'))}</button>
+              <button type="button" class="wl-chip" data-w-season="2">${esc(T('wild.autumn'))}</button>
+              <button type="button" class="wl-chip" data-w-season="3">${esc(T('wild.winter'))}</button>
+            </div>
+          </div>
+        </div>
+        <div class="wl-vdrawer" id="wl-vdrawer" hidden>
+          <div class="wl-drawer-head">
+            <span>${esc(T('ui.visualization'))}</span>
+            <button type="button" class="wl-drawer-close" data-w-close="v">✕</button>
+          </div>
+          <div class="wl-row">
+            <span class="wl-row-lbl">${esc(T('trainers.width'))}</span>
+            <div class="wl-row-chips">
+              <button type="button" class="wl-chip" data-w-width="default">${esc(T('trainers.normal'))}</button>
+              <button type="button" class="wl-chip" data-w-width="wide">${esc(T('trainers.wide'))}</button>
+              <button type="button" class="wl-chip" data-w-width="full">${esc(T('trainers.full'))}</button>
+            </div>
+          </div>
+          <div class="wl-row">
+            <span class="wl-row-lbl">${esc(T('trainers.grid'))}</span>
+            <div class="wl-row-chips">
+              <button type="button" class="wl-chip" data-w-layout="mosaic">${esc(T('trainers.mosaic'))}</button>
+              <button type="button" class="wl-chip" data-w-layout="auto">${esc(T('trainers.adaptive'))}</button>
+              <button type="button" class="wl-chip" data-w-layout="1">${esc(T('trainers.col_1'))}</button>
+              <button type="button" class="wl-chip" data-w-layout="2">${esc(T('trainers.col_2'))}</button>
+              <button type="button" class="wl-chip" data-w-layout="3">${esc(T('trainers.col_3'))}</button>
+              <button type="button" class="wl-chip" data-w-layout="4">${esc(T('trainers.col_4'))}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wl-zones" id="wl-zones"></div>
+    `;
+
+    const zonesBox = mod.querySelector('#wl-zones');
+    routeRecords = rawRoutes.map((routeEl, idx) => {
+      const ph = (routeEl.dataset.phase || '').split(/\s+/).filter(Boolean);
+      const region = ph.includes('johto') ? 'johto' : 'unova';
+      const ez = exploreData[idx];
+
+      // Translate unslotted identical FR/EN route headings (e.g. "Route 20") via domains.locations
+      const h2 = routeEl.querySelector('header h2');
+      if (h2 && window.BB2_I18N?.domain) {
+        const tn = [...h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
+        if (tn) {
+          const orig = norm(tn.nodeValue);
+          const tr = window.BB2_I18N.domain('locations', orig, orig);
+          if (tr && tr !== orig) tn.nodeValue = tr;
+        }
+      }
+      if (ez && ez.parts > 1 && h2 && !h2.querySelector('.wl-sector')) {
+        const badge = document.createElement('small');
+        badge.className = 'wl-sector';
+        badge.textContent = `${ez.part}/${ez.parts}`;
+        h2.appendChild(badge);
+      }
+
+      const methodsWrap = routeEl.querySelector(':scope > .methods');
+      mergeSameMethods(methodsWrap);
+      zonesBox.appendChild(routeEl);
+      return {
+        el: routeEl,
+        idx,
+        region,
+        phases: ph,
+        zoneText: norm(h2?.textContent || '').toLowerCase(),
+        methodsWrap,
+        methods: [...routeEl.querySelectorAll('.method')],
+      };
+    });
+
+    const emptyMsg = document.createElement('p');
+    emptyMsg.className = 'wl-empty';
+    emptyMsg.textContent = T('wild.empty');
+    emptyMsg.hidden = true;
+    zonesBox.appendChild(emptyMsg);
+
+    root.replaceChildren(mod);
+
+    uiRefs = {
+      mod,
+      sticky: mod.querySelector('#wl-sticky'),
+      ftog: mod.querySelector('#wl-ftog'),
+      vtog: mod.querySelector('#wl-vtog'),
+      fdrawer: mod.querySelector('#wl-fdrawer'),
+      vdrawer: mod.querySelector('#wl-vdrawer'),
+      q: mod.querySelector('#wl-q'),
+      zones: zonesBox,
+      emptyMsg,
+    };
+
+    setupTopbarOffset();
+
+    uiRefs.ftog.addEventListener('click', () => {
+      st.filtersOpen = !st.filtersOpen;
+      if (st.filtersOpen) st.vizOpen = false;
+      saveState();
+      syncBars();
+    });
+
+    uiRefs.vtog.addEventListener('click', () => {
+      st.vizOpen = !st.vizOpen;
+      if (st.vizOpen) st.filtersOpen = false;
+      syncBars();
+    });
+
+    uiRefs.sticky.addEventListener('click', (ev) => {
+      const cBtn = ev.target.closest('[data-w-close]');
+      if (cBtn) {
+        if (cBtn.dataset.wClose === 'f') { st.filtersOpen = false; saveState(); }
+        if (cBtn.dataset.wClose === 'v') st.vizOpen = false;
+        syncBars();
+        return;
+      }
+      const wBtn = ev.target.closest('button[data-w-width]');
+      if (wBtn) { st.width = wBtn.dataset.wWidth; saveState(); syncBars(); return; }
+      const lBtn = ev.target.closest('button[data-w-layout]');
+      if (lBtn) { st.wlayout = lBtn.dataset.wLayout; saveState(); syncBars(); return; }
+      const rBtn = ev.target.closest('button[data-w-reg]');
+      if (rBtn) { st.reg = rBtn.dataset.wReg; saveState(); syncBars(); applyFilters(); scrollTo(0, 0); return; }
+      const stBtn = ev.target.closest('button[data-w-story]');
+      if (stBtn) { st.story = stBtn.dataset.wStory; saveState(); syncBars(); applyFilters(); scrollTo(0, 0); return; }
+      const sBtn = ev.target.closest('button[data-w-season]');
+      if (sBtn) { st.season = sBtn.dataset.wSeason; saveState(); syncBars(); applyFilters(); }
+    });
+
+    let qTimer;
+    uiRefs.q.addEventListener('input', () => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => {
+        st.q = uiRefs.q.value;
+        applyFilters();
+      }, 120);
+    });
+
+    // Bridge Pokédex "Where to find" deep links that write into #search-q-wild
+    const legacySearch = document.getElementById('search-q-wild');
+    if (legacySearch) {
+      legacySearch.addEventListener('input', () => {
+        const val = legacySearch.value.trim();
+        if (!val) return;
+        st.reg = 'all';
+        st.story = 'all';
+        st.season = 'all';
+        st.q = val;
+        uiRefs.q.value = val;
+        syncBars();
+        applyFilters();
+      });
+    }
+
+    syncBars();
+    applyFilters();
+  }
+
+  window.bb2Wild = Object.freeze({
+    mount,
+    enhanceExploreWild,
+  });
+
+  window.addEventListener('bb2:ready', mount);
+>>>>>>> Stashed changes
 })();

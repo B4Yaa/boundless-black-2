@@ -1,0 +1,644 @@
+/* Venues QoL vertical layout & toolbar (native V6 fragments/venues.html + trainers-game.json) */
+
+main#venues:not([hidden]) {
+  display: block !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  scroll-snap-type: none !important;
+  max-width: var(--vn-max-w, 1220px);
+  margin: 0 auto;
+  padding: 10px 16px 56px !important;
+  width: 100%;
+  box-sizing: border-box;
+  transition: max-width .15s ease;
+}
+
+main#venues.vn-w-wide { --vn-max-w: 1620px; }
+main#venues.vn-w-full { --vn-max-w: 100%; }
+
+main#venues {
+  --vn-bg: var(--bg, #15171c);
+  --vn-card: var(--card, #1f232b);
+  --vn-ink: var(--ink, #e6e8ec);
+  --vn-muted: var(--muted, #9aa3b2);
+  --vn-line: var(--line, #2e3440);
+  --vn-head: var(--head, #262b35);
+  --vn-head-ink: var(--head-ink, #f2f4f7);
+  --vn-soft: var(--soft, #262b34);
+  --vn-pic: var(--pic, #2a2f38);
+  --vn-accent: var(--accent, #5aa9ff);
+  --vn-fill: var(--fill, #2b6cd4);
+  --vn-rare: var(--rare, #45361a);
+  --vn-rare-ink: var(--rare-ink, #f0d49a);
+}
+
+main#venues * { box-sizing: border-box; }
+
+/* Sticky Filter Header */
+.vn-sticky {
+  position: sticky;
+  top: var(--vn-top-h, 0px);
+  z-index: 6;
+  background: var(--vn-bg);
+  padding: 10px 0 8px;
+  margin: -10px 0 14px;
+  border-bottom: 1px solid var(--vn-line);
+}
+
+.vn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 0;
+}
+
+.vn-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.vn-ftog,
+.vn-vtog {
+  all: unset;
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  background: var(--vn-card);
+  border: 1px solid var(--vn-line);
+  color: var(--vn-ink);
+  white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.vn-ftog:hover { border-color: var(--vn-accent); }
+.vn-ftog[aria-pressed="true"] {
+  background: var(--vn-fill);
+  border-color: #3d7fe8;
+  color: #fff;
+}
+.vn-vtog { color: #d4bfff; }
+.vn-vtog:hover { border-color: #8b68cc; }
+.vn-vtog[aria-pressed="true"] {
+  background: #5a3d8f;
+  border-color: #7c59bd;
+  color: #fff;
+}
+
+.vn-qbox {
+  flex: 1 1 210px;
+  max-width: 340px;
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--vn-line);
+  background: var(--vn-card);
+  color: var(--vn-ink);
+}
+.vn-qbox:focus { outline: none; border-color: var(--vn-accent); }
+
+/* Option A Popover Drawers */
+.vn-fdrawer,
+.vn-vdrawer {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vn-fdrawer {
+  background: #191d24;
+  border: 1px solid rgba(90, 169, 255, .42);
+}
+.vn-vdrawer {
+  background: #1b1926;
+  border: 1px solid rgba(139, 104, 204, .45);
+}
+.vn-fdrawer[hidden],
+.vn-vdrawer[hidden] { display: none !important; }
+
+.vn-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.vn-fdrawer .vn-drawer-head { color: #7cb8ff; }
+.vn-vdrawer .vn-drawer-head { color: #d4bfff; }
+.vn-drawer-close {
+  all: unset;
+  cursor: pointer;
+  color: var(--vn-muted);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0 4px;
+}
+.vn-drawer-close:hover { color: #fff; }
+
+.vn-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+.vn-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.vn-row-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--vn-muted);
+}
+.vn-row-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.vn-vdrawer .vn-chip[aria-pressed="true"] {
+  background: #5a3d8f;
+  color: #fff;
+}
+
+.vn-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.vn-filters[hidden] { display: none !important; }
+
+.vn-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--vn-card);
+  border: 1px solid var(--vn-line);
+  padding: 4px 7px;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+.vn-bar[hidden] { display: none !important; }
+.vn-bar > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--vn-muted);
+  margin: 0 6px 0 4px;
+}
+
+.vn-chip {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--vn-ink);
+  opacity: .84;
+  white-space: nowrap;
+  transition: background .12s, opacity .12s;
+}
+.vn-chip:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, .06);
+}
+.vn-chip[aria-pressed="true"] {
+  background: var(--vn-fill);
+  color: #fff;
+  opacity: 1;
+}
+
+/* Native Venue Section -> Vertical Grid Container */
+main#venues > section.place.venue {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: none !important;
+  scroll-snap-align: none !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+main#venues > section.place.venue[hidden] {
+  display: none !important;
+}
+
+/* Nested [data-tier-only] wrappers inherit the same trainer grid */
+main#venues > section.place.venue > [data-tier-only] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+main#venues > section.place.venue > [data-tier-only][hidden] {
+  display: none !important;
+}
+
+/* Grid Layout Variants */
+main#venues[data-vlayout="1"] > section.place.venue,
+main#venues[data-vlayout="1"] > section.place.venue > [data-tier-only] {
+  grid-template-columns: 1fr !important;
+}
+main#venues[data-vlayout="2"] > section.place.venue,
+main#venues[data-vlayout="2"] > section.place.venue > [data-tier-only] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+main#venues[data-vlayout="3"] > section.place.venue,
+main#venues[data-vlayout="3"] > section.place.venue > [data-tier-only] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+main#venues[data-vlayout="4"] > section.place.venue,
+main#venues[data-vlayout="4"] > section.place.venue > [data-tier-only] {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+main#venues[data-vlayout="auto"] > section.place.venue,
+main#venues[data-vlayout="auto"] > section.place.venue > [data-tier-only] {
+  grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)) !important;
+}
+main#venues[data-vlayout="mosaic"] > section.place.venue,
+main#venues[data-vlayout="mosaic"] > section.place.venue > [data-tier-only] {
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)) !important;
+  grid-auto-flow: dense;
+  align-items: start;
+}
+main#venues[data-vlayout="mosaic"] > section.place.venue > [data-tier-only]:not(:has(.subway)):not(:has(.vn-pool)) {
+  display: block !important;
+  column-width: 380px;
+  column-gap: 12px;
+}
+main#venues[data-vlayout="mosaic"] > section.place.venue > [data-tier-only]:not(:has(.subway)):not(:has(.vn-pool)) > .trainer {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-block;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+}
+main#venues[data-vlayout="mosaic"] > section.place.venue > [data-tier-only]:not(:has(.subway)):not(:has(.vn-pool)) > .trainer[hidden] {
+  display: none !important;
+}
+
+/* Full-width elements inside venue grid */
+main#venues > section.place.venue > h2,
+main#venues > section.place.venue > .week,
+main#venues > section.place.venue > .tierbar,
+main#venues section.place.venue h3.sport,
+main#venues section.place.venue .subway,
+main#venues section.place.venue .vn-empty,
+main#venues section.place.venue .trainer.vn-pool {
+  grid-column: 1 / -1;
+}
+
+/* Venue Title */
+main#venues > section.place.venue > h2 {
+  position: static !important;
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--vn-head);
+  color: var(--vn-head-ink);
+  border: 1px solid var(--vn-line);
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Weekly Schedule */
+main#venues .week {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+main#venues .week .day {
+  background: var(--vn-card);
+  border: 1px solid var(--vn-line);
+  border-radius: 10px;
+  padding: 7px 8px;
+  text-align: center;
+}
+main#venues .week .day b {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--vn-muted);
+}
+main#venues .week .day span {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* Hide native in-section tierbar (mirrored inside Option A Filters drawer) */
+main#venues .tierbar {
+  display: none !important;
+}
+main#venues .tierbar > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--vn-muted);
+  margin: 0 7px 0 2px;
+}
+main#venues .tierbar .vchip {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vn-ink);
+  opacity: .84;
+  cursor: pointer;
+  transition: background .12s, opacity .12s;
+}
+main#venues .tierbar .vchip:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, .06);
+}
+main#venues .tierbar .vchip[aria-pressed="true"] {
+  background: var(--vn-fill);
+  border-color: var(--vn-fill);
+  color: #fff;
+  opacity: 1;
+}
+
+/* Sport / Season Sub-Headings */
+main#venues h3.sport {
+  margin: 4px 0 0 !important;
+  padding: 8px 14px;
+  background: var(--vn-head);
+  border: 1px solid var(--vn-line);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--vn-head-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+main#venues h3.sport small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vn-muted);
+}
+
+/* Subway / Black Tower / White Treehollow Info Tables */
+main#venues .subway {
+  background: var(--vn-card);
+  border: 1px solid var(--vn-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+}
+main#venues .subway h3.sport {
+  margin: 0 0 8px !important;
+}
+main#venues .subway h3.sport:not(:first-child) {
+  margin-top: 14px !important;
+}
+main#venues .subway .subtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+main#venues .subway .subtable th,
+main#venues .subway .subtable td {
+  padding: 7px 10px;
+  border-top: 1px solid var(--vn-line);
+  text-align: left;
+}
+main#venues .subway .subtable tr:first-child th {
+  border-top: 0;
+  background: var(--vn-soft);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--vn-muted);
+}
+
+/* Trainer Cards & Pool Accordions inside Venues */
+main#venues .trainer {
+  border: 1px solid var(--vn-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--vn-card);
+  margin: 0 !important;
+  min-width: 0;
+}
+main#venues .trainer[hidden] {
+  display: none !important;
+}
+main#venues .trainer.boss {
+  border-color: var(--vn-accent);
+}
+main#venues .trainer .who {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 12px;
+  background: var(--vn-soft);
+  flex-wrap: wrap;
+}
+main#venues details.trainer.vn-pool > summary.who {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+main#venues details.trainer.vn-pool > summary.who::-webkit-details-marker {
+  display: none;
+}
+main#venues details.trainer.vn-pool > summary.who::after {
+  content: "▸";
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--vn-accent);
+  font-weight: 800;
+  padding: 0 4px;
+}
+main#venues details.trainer.vn-pool[open] > summary.who::after {
+  content: "▾";
+}
+main#venues details.trainer.vn-pool > summary.who .pic {
+  height: 44px;
+  width: 44px;
+  flex: 0 0 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vn-pic);
+}
+main#venues details.trainer.vn-pool > summary.who .pic img {
+  max-width: 42px;
+  max-height: 42px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+main#venues details.trainer.vn-pool > summary.who .tclass {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--vn-muted);
+}
+main#venues details.trainer.vn-pool > summary.who .tclass::after {
+  content: " · ";
+}
+main#venues details.trainer.vn-pool > summary.who .tname {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--vn-ink);
+}
+main#venues .vn-badge {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+main#venues .vn-badge.cap {
+  background: var(--vn-rare);
+  color: var(--vn-rare-ink);
+}
+main#venues .vn-badge.ivb {
+  background: var(--vn-card);
+  color: var(--vn-accent);
+  border: 1px solid var(--vn-line);
+}
+main#venues .vn-badge.cntb {
+  background: #1f3d2c;
+  color: #a8e6bf;
+}
+.vn-foldbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.vn-foldbar[hidden] {
+  display: none !important;
+}
+main#venues .trainer .party-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+main#venues details.trainer.vn-pool .party-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+main#venues .trainer .party-grid[hidden] {
+  display: none !important;
+}
+main#venues .poke[hidden] {
+  display: none !important;
+}
+main#venues .facts .vn-held {
+  background: var(--vn-rare);
+  color: var(--vn-rare-ink);
+  padding: 0 6px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+main#venues[data-vpcols="6"] .poke .top .pic { width: 42px; height: 42px; flex: 0 0 42px; }
+main#venues[data-vpcols="6"] .poke .top .pic img { max-width: 40px; max-height: 40px; }
+main#venues[data-vpcols="6"] .pmoves { grid-template-columns: 1fr; }
+main#venues[data-vpcols="6"] .tr-stbl { font-size: 10px; }
+main#venues[data-vpcols="6"] .tr-stbl th,
+main#venues[data-vpcols="6"] .tr-stbl td { padding: 2px 2px; }
+
+/* Pool details (Who / Sets in Battle Subway, Black City, White Forest) */
+main#venues details.snames {
+  padding: 6px 12px;
+  border-top: 1px solid var(--vn-line);
+  font-size: 12.5px;
+  color: var(--vn-muted);
+  background: var(--vn-bg);
+}
+main#venues details.snames summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--vn-ink);
+}
+main#venues details.snames p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+main#venues .ssets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--vn-line);
+}
+main#venues .sset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--vn-bg);
+  border: 1px solid var(--vn-line);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Stat row visibility toggles (shared with trainers-module.css .tr-stbl) */
+main#venues.tr-hide-iv .tr-stbl .tr-row-iv { display: none; }
+main#venues.tr-hide-ev .tr-stbl .tr-row-ev { display: none; }
+main#venues.tr-hide-tot .tr-stbl .tr-row-tot { display: none; }
+main#venues.tr-hide-iv.tr-hide-ev.tr-hide-tot .tr-stbl { display: none; }
+
+.vn-empty {
+  color: var(--vn-muted);
+  font-weight: 600;
+  padding: 28px 8px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  main#venues > section.place.venue,
+  main#venues > section.place.venue > [data-tier-only] {
+    grid-template-columns: 1fr !important;
+  }
+  main#venues article.trainer .party-grid {
+    grid-template-columns: 1fr !important;
+  }
+  main#venues .week {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

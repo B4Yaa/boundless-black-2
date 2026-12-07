@@ -116,6 +116,8 @@
       store.entry(manifest.data.itemsGame),
       store.entry(manifest.data.specialTutors)
     ]);
+    if (specialTutors?.schema !== 1 || specialTutors.rom !== game.source.rom.sha256) throw new Error('Invalid special tutor catalogue');
+    window.BB2_SPECIAL_TUTORS=specialTutors;
     window.BB2_ITEMS_GAME=itemsCatalogue;
     if(specialTutors?.schema!==1||specialTutors.rom!==game.source.rom.sha256)throw Error("Invalid special tutor catalogue");
     window.BB2_SPECIAL_TUTORS=specialTutors;

@@ -66,7 +66,12 @@
     },
     "languages": {
       "path": "i18n/languages.json",
+<<<<<<< Updated upstream
       "sha256": "0252239d31f57b9198c8cc6818f96a78b30dbe6b04272b99aeaad0151dcd1b88"
+=======
+      "sha256": "d939ea0964cf0d01e28b9c5520e0fca1ce5359e2e992356d130fa9b33819def4",
+      "bytes": 2217
+>>>>>>> Stashed changes
     },
     "dexGame": {
       "path": "data/dex-game.json",
@@ -99,10 +104,13 @@
     "specialTutors": {
       "path": "data/special-tutors.json",
       "sha256": "bc10d0b2f7d9fcaa94c3be247a680a6da6b11c89d3d106774360d6dbb54aad2e"
+<<<<<<< Updated upstream
     },
     "trainersVerified": {
       "path": "data/trainers-verified.json",
       "sha256": "f9407675741cb766e6c3d18f0ca0df496616ebcbe8290abf36f78ab8c780a0d1"
+=======
+>>>>>>> Stashed changes
     }
   },
   "lazySections": [
