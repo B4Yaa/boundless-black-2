@@ -2851,6 +2851,132 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"team.obs_demo\"]",
+    "english": "See the options",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_demo"
+      ]
+    ],
+    "french": "Voir les options",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_copy\"]",
+    "english": "Copy this link",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_copy"
+      ]
+    ],
+    "french": "Copier ce lien",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_demo_intro\"]",
+    "english": "Preview with your team, over a fake game background. The overlay background is transparent: in OBS your game shows behind it. Pick a variant and copy its link; you can also use two of them in two separate sources (for example the team in a column and the badges at the bottom).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_demo_intro"
+      ]
+    ],
+    "french": "Aperçu avec ton équipe, sur un faux décor de jeu. Le fond de l'overlay est transparent : dans OBS, ton jeu apparaît derrière. Choisis une variante et copie son lien ; tu peux aussi en mettre deux dans deux sources séparées (par exemple l'équipe en colonne et les badges en bas).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_default\"]",
+    "english": "Team + badges, in a row",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_default"
+      ]
+    ],
+    "french": "Équipe + badges, en ligne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_team\"]",
+    "english": "Team only, in a row",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_team"
+      ]
+    ],
+    "french": "Équipe seule, en ligne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_badges\"]",
+    "english": "Badges only",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_badges"
+      ]
+    ],
+    "french": "Badges seuls",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_column\"]",
+    "english": "Team + badges, in a column",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_column"
+      ]
+    ],
+    "french": "Équipe + badges, en colonne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_team_column\"]",
+    "english": "Team only, in a column",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_team_column"
+      ]
+    ],
+    "french": "Équipe seule, en colonne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_badges_column\"]",
+    "english": "Badges only, in blocks",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_badges_column"
+      ]
+    ],
+    "french": "Badges seuls, en blocs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",

@@ -88,18 +88,43 @@ function obsLink(list){
  const b64=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  return new URL('overlay.html#d='+b64,document.baseURI).href;
 }
+// Copie un lien ; si le presse-papiers est refusé, le lien s'affiche pour être copié à la main.
+async function copyLink(link,status){
+ try{await navigator.clipboard.writeText(link);status.textContent=t('obs_copied');}
+ catch{
+  const box=el('input','tm-obs-link');box.readOnly=true;box.value=link;box.setAttribute('aria-label',t('obs_link'));
+  status.replaceChildren(t('obs_copy_manual')+' ',box);box.select();
+ }
+}
+// Variantes montrées par « Voir les options » : [clé du titre, options du lien, hauteur de l'aperçu].
+const OBS_VARIANTS=[['obs_v_default','',255],['obs_v_team','&show=team',176],['obs_v_badges','&show=badges',100],
+ ['obs_v_column','&layout=column',540],['obs_v_team_column','&show=team&layout=column',462],['obs_v_badges_column','&show=badges&layout=column',100]];
+function obsDemo(list){
+ const box=el('div','tm-obs-demo'),link=obsLink(list);
+ box.append(el('p','tm-obs-note',t('obs_demo_intro')));
+ const rows=el('div','tm-obs-rows'),cols=el('div','tm-obs-cols');
+ for(const [key,opt,h] of OBS_VARIANTS){
+  const card=el('figure','tm-obs-case'),cap=el('figcaption'),copy=el('button','tm-btn',t('obs_copy')),status=el('span','tm-obs-status');
+  copy.type='button';status.setAttribute('role','status');copy.addEventListener('click',()=>copyLink(link+opt,status));
+  cap.append(el('strong','',t(key)),el('code','',opt||'—'),copy,status);
+  const screen=el('div','tm-obs-screen'),frame=el('iframe');
+  frame.src=link+opt;frame.title=t(key);frame.loading='lazy';frame.style.height=h+'px';
+  screen.append(frame);card.append(cap,screen);(opt.includes('column')?cols:rows).append(card);
+ }
+ box.append(rows,cols);
+ return box;
+}
 function obsBar(list){
- const bar=el('div','tm-obs'),btn=el('button','tm-btn',t('obs_link')),status=el('span','tm-obs-status');
- btn.type='button';status.setAttribute('role','status');
- btn.addEventListener('click',async()=>{
-  const link=obsLink(list);
-  try{await navigator.clipboard.writeText(link);status.textContent=t('obs_copied');}
-  catch{   // presse-papiers refusé : le lien reste à copier à la main
-   const box=el('input','tm-obs-link');box.readOnly=true;box.value=link;box.setAttribute('aria-label',t('obs_link'));
-   status.replaceChildren(t('obs_copy_manual')+' ',box);box.select();
-  }
+ const bar=el('div','tm-obs'),btn=el('button','tm-btn',t('obs_link')),demo=el('button','tm-btn tm-btn-soft',t('obs_demo')),status=el('span','tm-obs-status');
+ btn.type=demo.type='button';status.setAttribute('role','status');demo.setAttribute('aria-expanded','false');
+ btn.addEventListener('click',()=>copyLink(obsLink(list),status));
+ let preview=null;
+ demo.addEventListener('click',()=>{
+  const open=demo.getAttribute('aria-expanded')!=='true';demo.setAttribute('aria-expanded',String(open));
+  if(open&&!preview){preview=obsDemo(list);bar.append(preview);}
+  if(preview)preview.hidden=!open;
  });
- bar.append(btn,status,el('p','tm-obs-note',t('obs_note')));
+ bar.append(btn,demo,status,el('p','tm-obs-note',t('obs_note')));
  return bar;
 }
 

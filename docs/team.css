@@ -94,3 +94,17 @@ body:has(#team:not([hidden])) :is(.tabs,.tabselect){display:none}
 .tm-obs-status{font-size:13px;font-weight:700;color:#7fe0a0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tm-obs-link{width:min(520px,80vw);font:inherit;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .tm-obs-note{flex-basis:100%;margin:0;color:var(--muted);font-size:12px}
+/* « Voir les options » : aperçu des variantes de l'overlay sur un faux décor de jeu. */
+.tm-btn-soft{color:var(--ink)}
+.tm-btn[aria-expanded="true"]{border-color:var(--accent)}
+.tm-obs-demo{flex-basis:100%;display:grid;gap:12px;margin-top:4px}
+.tm-obs-demo[hidden]{display:none}
+.tm-obs-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(720px,100%),1fr));gap:12px}
+.tm-obs-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
+.tm-obs-case{margin:0;display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.tm-obs-case figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+.tm-obs-case code{color:var(--accent);font-size:12px}
+.tm-obs-case .tm-btn{padding:4px 9px;font-size:12px}
+.tm-obs-screen{border-radius:8px;overflow:auto;background:linear-gradient(160deg,#4d8a3c,#7fb35a 35%,#d9c27a 60%,#6aa2d8)}
+.tm-obs-screen iframe{display:block;border:0;width:100%;min-width:700px;background:transparent;color-scheme:normal}   /* même schéma que overlay.html : sinon Chrome peint un fond opaque */
+.tm-obs-cols .tm-obs-screen iframe{min-width:0}
