@@ -439,7 +439,15 @@
     "calc.open_in_calc": "Calcolatore",
     "calc.page_title": "Boundless Black 2 — Calcolatore Danni & IA Gen 5",
     "calc.loading_rom": "Caricamento dati ROM di Boundless Black 2…",
-    "calc.error_loading": "Errore durante il caricamento dei dati:"
+    "calc.error_loading": "Errore durante il caricamento dei dati:",
+    "items.cat_key_items": "Strumenti base",
+    "items.excluded": "Esclusi",
+    "items.oval_charm_name": "Ovamuleto",
+    "items.oval_charm_desc": "Ricevuto dalla Prof.ssa Aralia nel suo laboratorio mostrandole 297 Pokémon del Pokédex regionale di Unova catturati.",
+    "items.oval_charm_excluded": "Victini, Keldeo, Meloetta e Genesect",
+    "items.shiny_charm_name": "Cromamuleto",
+    "items.shiny_charm_desc": "Ricevuto dalla Prof.ssa Aralia nel suo laboratorio mostrandole 636 Pokémon del Pokédex catturati.",
+    "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta e Genesect"
   },
   "map": {
     "Carte": "Mappa",

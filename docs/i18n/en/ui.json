@@ -439,7 +439,15 @@
     "calc.open_in_calc": "Calculator",
     "calc.page_title": "Boundless Black 2 — Damage Calculator & Gen 5 AI",
     "calc.loading_rom": "Loading Boundless Black 2 ROM data…",
-    "calc.error_loading": "Error loading data:"
+    "calc.error_loading": "Error loading data:",
+    "items.cat_key_items": "Key Items",
+    "items.excluded": "Excluded",
+    "items.oval_charm_name": "Oval Charm",
+    "items.oval_charm_desc": "Received from Prof. Juniper in her lab after showing her 297 caught Pokémon in the Unova regional Pokédex.",
+    "items.oval_charm_excluded": "Victini, Keldeo, Meloetta, and Genesect",
+    "items.shiny_charm_name": "Shiny Charm",
+    "items.shiny_charm_desc": "Received from Prof. Juniper in her lab after showing her 636 caught Pokémon in the Pokédex.",
+    "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta, and Genesect"
   },
   "map": {
     "Carte": "Map",
