@@ -56,6 +56,7 @@ body:has(:is(#carte,#profile):not([hidden])) :is(.tabs,.tabselect){display:none}
 .cx-key-started::before{background:rgb(242 201 76)}
 .cx-key-town::before{background:rgb(33 132 165);border:2px solid rgb(255 189 49);border-radius:50%;width:9px;height:9px}
 .cx-off{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cx-off[hidden]{display:none}
 .cx-off h3{margin:0 4px 0 0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:100%}
 .cx-chip{font:inherit;font-size:13px;font-weight:650;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
 .cx-chip[data-state="started"]{border-color:rgb(242 201 76)}
