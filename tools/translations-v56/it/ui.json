@@ -2767,6 +2767,20 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"team.details\"]",
+    "english": "Details",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.details"
+      ]
+    ],
+    "french": "Détails",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",

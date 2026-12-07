@@ -20,6 +20,7 @@ const species=k=>mons.get(k)||mons.get(k.split('-')[0]+'-0');
 
 // Noms d'objets, de lieux et de natures (data/team-names.json, versionné par le manifeste) : chargés seulement s'il y a une équipe.
 let names=null,namesLoading=false;
+const opened=new Set();   // cartes dépliées, gardées quand la page se redessine
 function loadNames(){
  if(names||namesLoading||!window.BB2_TEAM_NAMES)return;namesLoading=true;
  BB2_DATA.entry(window.BB2_TEAM_NAMES).then(j=>{if(j?.schema!==1)throw Error('team-names schema');names=j[EN?'en':'fr'];render();})
@@ -98,22 +99,31 @@ function monCard(m){
  fill.style.width=Math.max(0,Math.min(100,m.hp/max*100))+'%';fill.dataset.level=m.hp/max>.5?'ok':m.hp/max>.2?'mid':'low';
  bar.append(fill);hp.append(el('span','',t('stat_hp')),bar,el('span','tm-hpnum',fmt(m.hp)+' / '+fmt(max)));art.append(hp);
 
- // Fiche : talent, objet, nature, Ball, bonheur, Dresseur d'origine, rencontre.
- const dl=el('dl','tm-facts'),row=(k,v,title)=>{const d=el('div');d.append(el('dt','',k));const dd=el('dd');dd.append(v);if(title)dd.title=title;d.append(dd);dl.append(d);};
+ // Résumé (carte fermée) : talent, objet, nature et les 4 capacités.
+ const row=(dl,k,v,title)=>{const d=el('div');d.append(el('dt','',k));const dd=el('dd');dd.append(v);if(title)dd.title=title;d.append(dd);dl.append(d);};
+ const brief=el('dl','tm-facts tm-brief');
  const ab=dex.abilities[m.ability],abv=el('span','',ab?.[0]||'#'+m.ability);
  if(m.hiddenAbility||(sp?.h&&sp.h===m.ability))abv.append(el('small','tm-tag',t('hidden_ability')));
- row(t('ability'),abv,ab?.[1]);
- row(t('item'),m.heldItem?itemName(m.heldItem):t('no_item'));
+ row(brief,t('ability'),abv,ab?.[1]);
+ row(brief,t('item'),m.heldItem?itemName(m.heldItem):t('no_item'));
  const nat=el('span','',names?.natures?.[m.nature]||'#'+m.nature),fx=natureEffect(m.nature);
  if(fx){const lab=i=>t('stat_'+STATS[i]);nat.append(el('small','tm-nat',' +'+lab(fx.up)+' −'+lab(fx.down)));}
- row(t('nature'),nat);
- const bi=ballItem(m.ball);row(t('ball'),bi?itemName(bi):'—');
- row(t('friendship'),fmt(m.friendship)+' / 255');
- if(m.ot)row(t('ot'),m.ot);
+ row(brief,t('nature'),nat);
+ const chips=el('ul','tm-chips');
+ for(const id of m.moves){const d=dex.moves[id],li=el('li','',d?.[0]||'#'+id);if(d)li.style.setProperty('--t',dex.colours[d[1]]);chips.append(li);}
+ art.append(brief,chips);
+
+ // Détails (carte dépliée sur toute la largeur) : fiche complète, capacités détaillées, statistiques.
+ const more=el('details','tm-more'),body=el('div','tm-more-body');more.append(el('summary','',t('details')),body);
+ more.open=opened.has(m.slot);more.addEventListener('toggle',()=>{if(more.open)opened.add(m.slot);else opened.delete(m.slot);});
+ const dl=el('dl','tm-facts');
+ const bi=ballItem(m.ball);row(dl,t('ball'),bi?itemName(bi):'—');
+ row(dl,t('friendship'),fmt(m.friendship)+' / 255');
+ if(m.ot)row(dl,t('ot'),m.ot);
  const place=clean(names?.places?.[m.metLocation]),date=m.metDate?new Date(Date.UTC(...m.metDate.map((v,i)=>i===1?v-1:v))).toLocaleDateString(BB2_I18N.locale,{timeZone:'UTC'}):'';
- row(t('met'),[t('level_short')+' '+m.metLevel,place,date].filter(Boolean).join(' · '));
- if(m.pokerus)row(t('pokerus'),(m.pokerus&15)?t('pokerus_active'):t('pokerus_cured'));
- art.append(dl);
+ row(dl,t('met'),[t('level_short')+' '+m.metLevel,place,date].filter(Boolean).join(' · '));
+ if(m.pokerus)row(dl,t('pokerus'),(m.pokerus&15)?t('pokerus_active'):t('pokerus_cured'));
+ body.append(dl);
 
  // Capacités : type, catégorie, puissance, précision, PP.
  const mv=el('section','tm-moves');mv.append(el('h3','',t('moves')));
@@ -127,7 +137,7 @@ function monCard(m){
    el('span','tm-mnum',power?String(power):'—'),el('span','tm-mnum',acc&&acc<=100?acc+' %':'—'),el('span','tm-mpp',m.pp[i]+' / '+maxPP+' '+t('pp')));
   ul.append(li);
  });
- mv.append(ul);art.append(mv);
+ mv.append(ul);body.append(mv);
 
  // Statistiques : base, IV, EV, valeur (flèches de nature).
  const st=el('section','tm-stats');st.append(el('h3','',t('stats')));
@@ -143,7 +153,8 @@ function monCard(m){
   tr.append(th,el('td','',String(base)),iv,el('td','',String(m.evs[si])),v);tb.append(tr);
  });
  const tr=el('tr','tm-total');tr.append(el('th','',t('total')),...tot.map(n=>el('td','',fmt(n))));tb.append(tr);
- table.append(tb);st.append(table);art.append(st);
+ table.append(tb);st.append(table);body.append(st);
+ art.append(more);
  return art;
 }
 

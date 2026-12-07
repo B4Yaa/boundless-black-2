@@ -25,17 +25,17 @@ body:has(#team:not([hidden])) :is(.tabs,.tabselect){display:none}
 #team[hidden]{display:none!important}
 #team{scroll-margin-top:100vh;display:block;overflow:visible;scroll-snap-type:none}
 #team h1,#team h2,#team h3,#team p{margin:0}
-.tm-wrap{margin:12px 0 30px;display:grid;gap:14px}
+.tm-wrap{margin:8px 0 20px;display:grid;gap:10px}
 .tm-head h1{font-size:clamp(23px,3vw,30px);line-height:1.2}
 .tm-sub{color:var(--muted);margin-top:3px}
 .tm-empty{display:grid;justify-items:center;gap:12px;padding:28px 15px;border:1px solid var(--line);border-radius:15px;text-align:center;color:var(--muted)}
 .tm-btn{color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .tm-btn:hover{border-color:var(--accent)}
-.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px}
-.tm-mon{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:11px;align-content:start;min-width:0}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px}
+.tm-mon{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:9px;align-content:start;min-width:0}
 .tm-top{display:flex;gap:12px;align-items:center}
-.tm-pic{flex:0 0 76px;height:76px;display:grid;place-items:center;border-radius:12px;background:var(--pic)}
-.tm-pic img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}
+.tm-pic{flex:0 0 64px;height:64px;display:grid;place-items:center;border-radius:12px;background:var(--pic)}
+.tm-pic img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}
 .tm-pic:hover{outline:1px solid var(--accent)}
 .tm-id{min-width:0;display:grid;gap:3px}
 .tm-id h2{font-size:18px;line-height:1.25;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -74,14 +74,22 @@ body:has(#team:not([hidden])) :is(.tabs,.tabselect){display:none}
 .tm-bar{width:min(110px,22vw);height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
 .tm-bar i{display:block;height:100%;background:var(--accent)}
 .tm-total th,.tm-total td{border-top:1px solid var(--line);font-weight:800}
-/* Écran large : un Pokémon par ligne, fiche | capacités | statistiques côte à côte. */
-@media(min-width:1440px){
- .tm-grid{grid-template-columns:1fr}
- .tm-mon{grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.95fr);grid-template-areas:"top moves stats" "hp moves stats" "facts moves stats";
-  grid-template-rows:auto auto 1fr;column-gap:26px;padding:14px 18px}
- .tm-top{grid-area:top}.tm-hp{grid-area:hp}.tm-facts{grid-area:facts;align-content:start}
- .tm-moves{grid-area:moves}.tm-stats{grid-area:stats}
- .tm-moves,.tm-stats{padding-left:22px;border-left:1px solid var(--line)}
+/* Six cartes compactes : 3 × 2 sur grand écran, sans défilement ; « Détails » déplie une carte sur toute la largeur. */
+@media(min-width:1100px){.tm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tm-grid{grid-auto-flow:row dense}   /* les cartes suivantes comblent la place laissée par une carte dépliée */
+.tm-mon:has(>.tm-more[open]){grid-column:1/-1}
+.tm-mon:has(>.tm-more[open])>:is(.tm-hp,.tm-brief){max-width:620px}
+.tm-brief{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tm-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tm-chips li{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--soft);border-left:3px solid var(--t,var(--line));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-mon:has(>.tm-more[open]) .tm-chips{display:none}
+.tm-more summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:700;width:max-content}
+.tm-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tm-more-body{display:grid;gap:14px;margin-top:10px}
+.tm-more-body>.tm-facts{align-content:start}
+@media(min-width:1100px){
+ .tm-more-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1fr);gap:26px}
+ .tm-more-body>.tm-moves,.tm-more-body>.tm-stats{padding-left:22px;border-left:1px solid var(--line)}
 }
 @media(max-width:600px){
  .tm-moves li{grid-template-columns:minmax(0,1fr) auto 60px;row-gap:2px}
