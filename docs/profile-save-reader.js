@@ -37,10 +37,30 @@ function pokemon(v,o){
  const id=d.getUint16(0,true);
  // Gen V shiny test uses the Pokémon's own original trainer ID and PID.
  const shinyXor=d.getUint16(4,true)^d.getUint16(6,true)^(pid>>>16)^(pid&65535);
- return id?{id,form:plain[0x38]>>>3,shiny:shinyXor<8,heldItem:d.getUint16(2,true)}:null;
+ return id?{id,form:plain[0x38]>>>3,shiny:shinyXor<8,heldItem:d.getUint16(2,true),pid,plain}:null;
+}
+// Party Pokémon in detail, for the Team page. Offsets are PK5 offsets minus the 8-byte header.
+// BB2 abilities above 255: the low byte stays at 0x15 and, when 0x44..0x47 read "B2A" + 1,
+// 0x43 holds the high byte (checked on the 14 such Pokémon of a 1.09 save).
+function teamMember(v,o,mon){
+ const p=mon.plain,d=new DataView(p.buffer),u16=i=>d.getUint16(i,true);
+ const text=(at,max)=>{let s='';for(let i=0;i<max;i++){const c=u16(at+i*2);if(c===0xffff||!c)break;s+=String.fromCharCode(c);}return s;};
+ // Party-only battle data: 84 bytes after the 136-byte record, encrypted with the PID.
+ const st=new Uint8Array(84),sv=new DataView(st.buffer);let seed=mon.pid;
+ for(let i=0;i<84;i+=2){seed=(Math.imul(seed,0x41c64e6d)+0x6073)>>>0;sv.setUint16(i,v.getUint16(o+136+i,true)^(seed>>>16),true);}
+ const iv=d.getUint32(0x30,true),g=p[0x38],tagged=p[0x3c]===0x42&&p[0x3d]===0x32&&p[0x3e]===0x41&&p[0x3f]===1;
+ return {k:mon.id+'-'+mon.form,shiny:mon.shiny,nickname:iv>>>31?text(0x40,11):null,
+  level:st[4],hp:sv.getUint16(6,true),
+  stats:[8,10,12,14,16,18].map(i=>sv.getUint16(i,true)),   // max HP, Atk, Def, Speed, Sp. Atk, Sp. Def
+  ivs:[0,1,2,3,4,5].map(i=>iv>>>(i*5)&31),evs:[...p.subarray(0x10,0x16)],
+  nature:p[0x39],ability:p[0x0d]|(tagged?p[0x3b]<<8:0),hiddenAbility:!!(p[0x3a]&1),item:mon.heldItem,
+  moves:[0,1,2,3].map(i=>({id:u16(0x20+i*2),pp:p[0x28+i],ppUps:p[0x2c+i]})).filter(m=>m.id),
+  gender:g&4?null:g&2?1:0,friendship:p[0x0c],exp:d.getUint32(0x08,true),
+  ot:text(0x60,8),otGender:p[0x7c]>>>7,ball:p[0x7b],metLevel:p[0x7c]&0x7f,metLocation:u16(0x78),
+  metDate:p[0x73]?[2000+p[0x73],p[0x74],p[0x75]]:null,pokerus:p[0x7a]};
 }
 function readForms(a,v,b,known){
- const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();let boxes=0,party=false,unrecognized=0;
+ const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();let boxes=0,party=false,unrecognized=0;const team=[];
  const add=o=>{
   const mon=pokemon(v,o);
   if(!mon)return;
@@ -52,7 +72,10 @@ function readForms(a,v,b,known){
  const u16=o=>v.getUint16(o,true);
  if(crc(a,b+0x18e00,0x534)===u16(b+0x19336)&&a[b+0x18e04]<=6){
   party=true;
-  for(let i=0;i<a[b+0x18e04];i++)add(b+0x18e08+i*220);
+  for(let i=0;i<a[b+0x18e04];i++){
+   const o=b+0x18e08+i*220,mon=pokemon(v,o);add(o);
+   if(mon&&known.has(mon.id))team.push(teamMember(v,o,mon));
+  }
  }
  const box=o=>{
   if(crc(a,o,0xff0)!==u16(o+0xff2))return;
@@ -64,7 +87,7 @@ function readForms(a,v,b,known){
  // Their location and per-block CRC were verified on the supplied 1.09 save.
  if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
   for(let i=0;i<16;i++)box(0xeaf00+i*0x1000);
- return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),boxesRead:boxes,partyRead:party,unrecognized};
+ return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),boxesRead:boxes,partyRead:party,team:party?team:null,unrecognized};
 }
 
 // BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
@@ -420,7 +443,7 @@ function read(input,known){
   });
  }
  if(b!==undefined)Object.assign(result,readForms(a,v,b,known));
- else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,unrecognized:0});
+ else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,boxesRead:0,partyRead:false,team:null,unrecognized:0});
  return result;
 }
 root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-items1'};

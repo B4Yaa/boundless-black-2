@@ -2142,6 +2142,482 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"team.title\"]",
+    "english": "Team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.title"
+      ]
+    ],
+    "french": "Équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.open\"]",
+    "english": "Open the team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.open"
+      ]
+    ],
+    "french": "Voir l'équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.level_short\"]",
+    "english": "Lv.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.level_short"
+      ]
+    ],
+    "french": "N.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.no_save\"]",
+    "english": "Import your save in the Profile to see your team.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.no_save"
+      ]
+    ],
+    "french": "Importez votre sauvegarde dans le Profil pour voir votre équipe.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.reimport\"]",
+    "english": "Re-import your save in the Profile to show your team.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.reimport"
+      ]
+    ],
+    "french": "Réimportez votre sauvegarde dans le Profil pour afficher l'équipe.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.open_profile\"]",
+    "english": "Open the Profile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.open_profile"
+      ]
+    ],
+    "french": "Ouvrir le Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.view_dex\"]",
+    "english": "View in the Pokédex",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.view_dex"
+      ]
+    ],
+    "french": "Voir dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.male\"]",
+    "english": "Male",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.male"
+      ]
+    ],
+    "french": "Mâle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.female\"]",
+    "english": "Female",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.female"
+      ]
+    ],
+    "french": "Femelle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.shiny\"]",
+    "english": "Shiny",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.shiny"
+      ]
+    ],
+    "french": "Chromatique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_hp\"]",
+    "english": "HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_hp"
+      ]
+    ],
+    "french": "PV",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_atk\"]",
+    "english": "Atk",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_atk"
+      ]
+    ],
+    "french": "Atq",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_def\"]",
+    "english": "Def",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_def"
+      ]
+    ],
+    "french": "Déf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_spa\"]",
+    "english": "SpA",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_spa"
+      ]
+    ],
+    "french": "Atq Spé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_spd\"]",
+    "english": "SpD",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_spd"
+      ]
+    ],
+    "french": "Déf Spé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_spe\"]",
+    "english": "Spe",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_spe"
+      ]
+    ],
+    "french": "Vit",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.ability\"]",
+    "english": "Ability",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.ability"
+      ]
+    ],
+    "french": "Talent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.hidden_ability\"]",
+    "english": "hidden",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.hidden_ability"
+      ]
+    ],
+    "french": "caché",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.item\"]",
+    "english": "Item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.item"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.no_item\"]",
+    "english": "None",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.no_item"
+      ]
+    ],
+    "french": "Aucun",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.nature\"]",
+    "english": "Nature",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.nature"
+      ]
+    ],
+    "french": "Nature",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.ball\"]",
+    "english": "Ball",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.ball"
+      ]
+    ],
+    "french": "Ball",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.friendship\"]",
+    "english": "Friendship",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.friendship"
+      ]
+    ],
+    "french": "Bonheur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.ot\"]",
+    "english": "Trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.ot"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.met\"]",
+    "english": "Met",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.met"
+      ]
+    ],
+    "french": "Rencontre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pokerus\"]",
+    "english": "Pokérus",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pokerus"
+      ]
+    ],
+    "french": "Pokérus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pokerus_active\"]",
+    "english": "Active",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pokerus_active"
+      ]
+    ],
+    "french": "Actif",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pokerus_cured\"]",
+    "english": "Cured",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pokerus_cured"
+      ]
+    ],
+    "french": "Guéri",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.moves\"]",
+    "english": "Moves",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.moves"
+      ]
+    ],
+    "french": "Capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pp\"]",
+    "english": "PP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pp"
+      ]
+    ],
+    "french": "PP",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stats\"]",
+    "english": "Stats",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stats"
+      ]
+    ],
+    "french": "Statistiques",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.base\"]",
+    "english": "Base",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.base"
+      ]
+    ],
+    "french": "Base",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.value\"]",
+    "english": "Value",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.value"
+      ]
+    ],
+    "french": "Valeur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.total\"]",
+    "english": "Total",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.total"
+      ]
+    ],
+    "french": "Total",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",
