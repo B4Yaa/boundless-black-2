@@ -1,5 +1,6 @@
 /* FR : overlay OBS — équipe et badges sur fond transparent.
    Données : fragment #d=<base64url de JSON> écrit par la page Équipe (team.js, obsLink) ; options : show=team,badges et layout=row|column.
+   Mode direct (#live=1&l=fr|en) : fond vert pour le filtre « Clé de couleur » d'OBS, données reçues de l'onglet du site par BroadcastChannel.
    Le lien peut venir de n'importe qui : chaque valeur est vérifiée et le texte n'est inséré qu'avec textContent. */
 (()=>{
 'use strict';
@@ -26,12 +27,14 @@ function clean(d){
  return out;
 }
 
-const data=clean(decode(args.get('d')||''));
+const live=args.get('live')==='1';
+const data=live?null:clean(decode(args.get('d')||''));
 const show=new Set((args.get('show')||'team,badges').split(',').filter(x=>x==='team'||x==='badges'));
 if(!show.size)show.add('team').add('badges');
 root.classList.toggle('is-column',args.get('layout')==='column');
-const lang=data?.lang||(navigator.language?.toLowerCase().startsWith('fr')?'fr':'en');
+const lang=data?.lang||(['fr','en'].includes(args.get('l'))?args.get('l'):null)||(navigator.language?.toLowerCase().startsWith('fr')?'fr':'en');
 document.documentElement.lang=lang;
+document.documentElement.classList.toggle('is-live',live);
 
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const pic=(src,cls)=>{const i=el('img',cls);i.src=src;i.alt='';i.decoding='async';return i;};
@@ -39,6 +42,19 @@ const pic=(src,cls)=>{const i=el('img',cls);i.src=src;i.alt='';i.decoding='async
 // Libellés : clés team.* de i18n/<langue>/ui.json, comme sur le site.
 fetch('i18n/'+lang+'/ui.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(ui=>{
  const t=k=>typeof ui?.messages?.[k]==='string'?ui.messages[k]:'';
+ if(!live){draw(data,t);return;}
+ root.append(el('p','ov-empty',t('team.obs_live_waiting')));
+ const chan=new BroadcastChannel('bb2-overlay');let last='';
+ chan.onmessage=e=>{
+  if(e.data?.type!=='team')return;
+  const s=JSON.stringify(e.data.data),d=clean(e.data.data);
+  if(s!==last&&d){last=s;draw(d,t);}
+ };
+ const hello=()=>chan.postMessage({type:'hello'});hello();setInterval(hello,2000);
+});
+
+function draw(data,t){
+ root.replaceChildren();
  if(!data||(!data.team&&!data.badges)){root.append(el('p','ov-empty',t('team.obs_no_data')));return;}
  if(show.has('team')&&data.team){
   const team=el('div','ov-team');
@@ -64,5 +80,5 @@ fetch('i18n/'+lang+'/ui.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).ca
   }
   root.append(wrap);
  }
-});
+}
 })();

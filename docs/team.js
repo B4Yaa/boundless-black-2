@@ -59,6 +59,7 @@ function render(){
  }
  card.setAttribute('aria-label',t('open')+(list?.length?' : '+list.map(m=>m.nickname||species(m.key)?.n||'?').join(', '):''));
  page(list,imported);
+ live(list);
 }
 
 function page(list,imported){
@@ -81,13 +82,34 @@ function page(list,imported){
 
 // Overlay OBS (overlay.html) : l'équipe et les badges voyagent dans le fragment du lien, jamais envoyé au serveur.
 // Format v1 : {v,l:langue,p:[{n:surnom sinon nom d'espèce dans la langue du site,l:niveau,s:chromatique,g:0 mâle|1 femelle|2 sans,i:image}],b:[masque Unys,masque Johto]}.
-function obsLink(list){
+function obsData(list){
  const masks=window.bb2Profile?.getBadgeMasks?.()||{u:0,j:0};
- const data={v:1,l:EN?'en':'fr',p:list.slice(0,6).map(m=>({n:String(m.nickname||species(m.key)?.n||'').slice(0,24),l:m.level,s:m.shiny?1:0,g:m.gender===0||m.gender===1?m.gender:2,i:sprite(m)})),b:[masks.u,masks.j]};
- const bytes=new TextEncoder().encode(JSON.stringify(data));
+ return {v:1,l:EN?'en':'fr',p:list.slice(0,6).map(m=>({n:String(m.nickname||species(m.key)?.n||'').slice(0,24),l:m.level,s:m.shiny?1:0,g:m.gender===0||m.gender===1?m.gender:2,i:sprite(m)})),b:[masks.u,masks.j]};
+}
+function obsLink(list){
+ const bytes=new TextEncoder().encode(JSON.stringify(obsData(list)));
  const b64=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  return new URL('overlay.html#d='+b64,document.baseURI).href;
 }
+// Overlay en direct (overlay.html#live=1) : la fenêtre demande les données toutes les 2 s sur un BroadcastChannel
+// (même navigateur, même site) ; cet onglet répond et relance aussitôt la lecture de la save, car ses propres minuteurs
+// sont fortement ralentis quand il passe en arrière-plan derrière le jeu.
+const chan=window.BroadcastChannel?new BroadcastChannel('bb2-overlay'):null;
+let liveData=null;
+function live(list){
+ liveData=list?.length?obsData(list):null;
+ if(liveData)chan?.postMessage({type:'team',data:liveData});
+}
+chan?.addEventListener('message',e=>{
+ if(e.data?.type!=='hello')return;
+ if(liveData)chan.postMessage({type:'team',data:liveData});
+ window.bb2Profile?.syncNow?.();
+});
+function openLive(opt,w,h,status){
+ const win=window.open(new URL('overlay.html#live=1&l='+(EN?'en':'fr')+opt,document.baseURI).href,'bb2-overlay'+opt,`popup,width=${w},height=${h}`);
+ if(!win)status.textContent=t('obs_live_blocked');
+}
+const liveSize=(opt,h)=>[opt.includes('column')?380:opt.includes('badges')&&!opt.includes('team')?340:720,h+20];
 // Copie un lien ; si le presse-papiers est refusé, le lien s'affiche pour être copié à la main.
 async function copyLink(link,status){
  try{await navigator.clipboard.writeText(link);status.textContent=t('obs_copied');}
@@ -104,9 +126,10 @@ function obsDemo(list){
  box.append(el('p','tm-obs-note',t('obs_demo_intro')));
  const rows=el('div','tm-obs-rows'),cols=el('div','tm-obs-cols');
  for(const [key,opt,h] of OBS_VARIANTS){
-  const card=el('figure','tm-obs-case'),cap=el('figcaption'),copy=el('button','tm-btn',t('obs_copy')),status=el('span','tm-obs-status');
-  copy.type='button';status.setAttribute('role','status');copy.addEventListener('click',()=>copyLink(link+opt,status));
-  cap.append(el('strong','',t(key)),el('code','',opt||'—'),copy,status);
+  const card=el('figure','tm-obs-case'),cap=el('figcaption'),copy=el('button','tm-btn',t('obs_copy')),go=el('button','tm-btn tm-btn-soft',t('obs_live_open')),status=el('span','tm-obs-status');
+  copy.type=go.type='button';status.setAttribute('role','status');copy.addEventListener('click',()=>copyLink(link+opt,status));
+  go.addEventListener('click',()=>openLive(opt,...liveSize(opt,h),status));
+  cap.append(el('strong','',t(key)),el('code','',opt||'—'),copy,go,status);
   const screen=el('div','tm-obs-screen'),frame=el('iframe');
   frame.src=link+opt;frame.title=t(key);frame.loading='lazy';frame.style.height=h+'px';
   screen.append(frame);card.append(cap,screen);(opt.includes('column')?cols:rows).append(card);
@@ -115,8 +138,9 @@ function obsDemo(list){
  return box;
 }
 function obsBar(list){
- const bar=el('div','tm-obs'),btn=el('button','tm-btn',t('obs_link')),demo=el('button','tm-btn tm-btn-soft',t('obs_demo')),status=el('span','tm-obs-status');
- btn.type=demo.type='button';status.setAttribute('role','status');demo.setAttribute('aria-expanded','false');
+ const bar=el('div','tm-obs'),go=el('button','tm-btn',t('obs_live')),btn=el('button','tm-btn tm-btn-soft',t('obs_link')),demo=el('button','tm-btn tm-btn-soft',t('obs_demo')),status=el('span','tm-obs-status');
+ go.type=btn.type=demo.type='button';
+ go.addEventListener('click',()=>openLive('',...liveSize('',255),status));status.setAttribute('role','status');demo.setAttribute('aria-expanded','false');
  btn.addEventListener('click',()=>copyLink(obsLink(list),status));
  let preview=null;
  demo.addEventListener('click',()=>{
@@ -124,7 +148,7 @@ function obsBar(list){
   if(open&&!preview){preview=obsDemo(list);bar.append(preview);}
   if(preview)preview.hidden=!open;
  });
- bar.append(btn,demo,status,el('p','tm-obs-note',t('obs_note')));
+ bar.append(go,btn,demo,status,el('p','tm-obs-note',t('obs_live_note')),el('p','tm-obs-note',t('obs_note')));
  return bar;
 }
 

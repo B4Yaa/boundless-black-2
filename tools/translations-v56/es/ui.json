@@ -2675,7 +2675,7 @@
   },
   {
     "id": "[\"messages\",\"team.obs_note\"]",
-    "english": "In OBS: Sources → Browser, paste the link. It is not live: after importing a new save, click here again and replace the address in OBS.",
+    "english": "Without automatic sync: “Link for OBS” copies a fixed link. In OBS: Sources → Browser, paste it; after importing a new save, click again and replace the address.",
     "kind": "message",
     "targets": [
       [
@@ -2683,7 +2683,7 @@
         "team.obs_note"
       ]
     ],
-    "french": "Dans OBS : Sources → Navigateur, collez le lien. Ce n'est pas en direct : après un nouvel import de sauvegarde, recliquez ici et remplacez l'adresse dans OBS.",
+    "french": "Sans synchronisation automatique : « Lien pour OBS » copie un lien fixe. Dans OBS : Sources → Navigateur, collez-le ; après un nouvel import de sauvegarde, recliquez et remplacez l'adresse.",
     "translation": null,
     "status": "missing"
   },
@@ -2731,7 +2731,7 @@
   },
   {
     "id": "[\"messages\",\"team.obs_demo_intro\"]",
-    "english": "Preview with your team, over a fake game background. The overlay background is transparent: in OBS your game shows behind it. Pick a variant and copy its link; you can also use two of them in two separate sources (for example the team in a column and the badges at the bottom).",
+    "english": "Preview with your team, over a fake game background. The overlay background is transparent (green when live, removed by OBS): your game shows behind it. Pick a variant: open it live or copy its link; you can also use two of them in two separate sources (for example the team in a column and the badges at the bottom).",
     "kind": "message",
     "targets": [
       [
@@ -2739,7 +2739,7 @@
         "team.obs_demo_intro"
       ]
     ],
-    "french": "Aperçu avec ton équipe, sur un faux décor de jeu. Le fond de l'overlay est transparent : dans OBS, ton jeu apparaît derrière. Choisis une variante et copie son lien ; tu peux aussi en mettre deux dans deux sources séparées (par exemple l'équipe en colonne et les badges en bas).",
+    "french": "Aperçu avec ton équipe, sur un faux décor de jeu. Le fond de l'overlay est transparent (vert en direct, retiré par OBS) : ton jeu apparaît derrière. Choisis une variante : ouvre-la en direct ou copie son lien ; tu peux aussi en mettre deux dans deux sources séparées (par exemple l'équipe en colonne et les badges en bas).",
     "translation": null,
     "status": "missing"
   },
@@ -2824,6 +2824,76 @@
       ]
     ],
     "french": "Badges seuls, en blocs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live\"]",
+    "english": "Live overlay",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live"
+      ]
+    ],
+    "french": "Overlay en direct",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_open\"]",
+    "english": "Open live",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_open"
+      ]
+    ],
+    "french": "Ouvrir en direct",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_note\"]",
+    "english": "Live: turn on “Automatic sync” in the Profile (Chrome or Edge), open the window and keep this tab open; every team or badge change shows up on its own. In OBS: Sources → Window Capture → this window, then the “Color Key” filter (green) removes the background; Alt + drag crops the top bar. Keep the window visible, not minimised (a second screen works well).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_note"
+      ]
+    ],
+    "french": "En direct : activez la « Synchronisation automatique » dans le Profil (Chrome ou Edge), ouvrez la fenêtre et laissez cet onglet ouvert ; chaque changement d'équipe ou de badge s'y affiche seul. Dans OBS : Sources → Capture de fenêtre → cette fenêtre, puis le filtre « Clé de couleur » (vert) retire le fond ; Alt + glisser rogne la barre du haut. Gardez la fenêtre visible, sans la réduire (un second écran convient bien).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_waiting\"]",
+    "english": "Waiting for the BB2 FR site: keep it open with your save imported.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_waiting"
+      ]
+    ],
+    "french": "En attente du site BB2 FR : gardez-le ouvert avec votre sauvegarde importée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_blocked\"]",
+    "english": "Window blocked: allow pop-ups for this site.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_blocked"
+      ]
+    ],
+    "french": "Fenêtre bloquée : autorisez les fenêtres pop-up pour ce site.",
     "translation": null,
     "status": "missing"
   },
