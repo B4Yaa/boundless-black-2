@@ -31,3 +31,5 @@ html.is-live,html.is-live body{background:#00ff00}
 html.is-live body{text-shadow:-2px -1px 0 #000,-2px 0 0 #000,-2px 1px 0 #000,-1px -2px 0 #000,-1px -1px 0 #000,-1px 0 0 #000,-1px 1px 0 #000,-1px 2px 0 #000,0 -2px 0 #000,0 -1px 0 #000,0 1px 0 #000,0 2px 0 #000,1px -2px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,1px 2px 0 #000,2px -1px 0 #000,2px 0 0 #000,2px 1px 0 #000}
 html.is-live .ov-pic img,html.is-live .ov-badge{filter:none}
 html.is-live .ov-badge.is-off{filter:grayscale(1) brightness(.45);opacity:1}
+/* ♀ ♂ ★ : traits trop fins pour l'anneau d'ombres (rendu haché) ; contour tracé sous le symbole à la place. */
+html.is-live .ov-gender,html.is-live .ov-shiny{text-shadow:none;-webkit-text-stroke:4px #000;paint-order:stroke fill;font-weight:900}
