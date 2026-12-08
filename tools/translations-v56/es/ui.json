@@ -1,5 +1,383 @@
 [
   {
+    "id": "[\"messages\",\"shiny_rates.title\"]",
+    "english": "Shiny Rates",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.title"
+      ]
+    ],
+    "french": "Taux de shiny",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.intro\"]",
+    "english": "Shiny encounter rates by DexNav search level and chain, with or without the Shiny Charm.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.intro"
+      ]
+    ],
+    "french": "Probabilités de rencontrer un Pokémon shiny selon le niveau de recherche et la chaîne DexNav, avec ou sans Charme Chroma.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.table\"]",
+    "english": "Shiny rate table",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.table"
+      ]
+    ],
+    "french": "Tableau des probabilités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.situation\"]",
+    "english": "Situation",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.situation"
+      ]
+    ],
+    "french": "Situation",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.without\"]",
+    "english": "No Shiny Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.without"
+      ]
+    ],
+    "french": "Sans Charme Chroma",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.with\"]",
+    "english": "With Shiny Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.with"
+      ]
+    ],
+    "french": "Avec Charme Chroma",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.rolls\"]",
+    "english": "Rolls",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.rolls"
+      ]
+    ],
+    "french": "Tirages",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.egg\"]",
+    "english": "Egg",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.egg"
+      ]
+    ],
+    "french": "Œuf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.item\"]",
+    "english": "Item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.item"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.iv\"]",
+    "english": "31 IVs",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.iv"
+      ]
+    ],
+    "french": "IV à 31",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.prob\"]",
+    "english": "Probability",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.prob"
+      ]
+    ],
+    "french": "Probabilité",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.prob_charm\"]",
+    "english": "Prob. with Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.prob_charm"
+      ]
+    ],
+    "french": "Prob. avec charme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.odds\"]",
+    "english": "Odds",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.odds"
+      ]
+    ],
+    "french": "Taux exact",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.odds_charm\"]",
+    "english": "Odds with Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.odds_charm"
+      ]
+    ],
+    "french": "Taux exact avec charme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.sigma\"]",
+    "english": "2σ (95%)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.sigma"
+      ]
+    ],
+    "french": "2σ (95 %)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.sigma_charm\"]",
+    "english": "2σ (95%) with Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.sigma_charm"
+      ]
+    ],
+    "french": "2σ (95 %) avec charme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.normal\"]",
+    "english": "Normal encounter – no DexNav",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.normal"
+      ]
+    ],
+    "french": "Rencontre normale – sans DexNav",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.search\"]",
+    "english": "Search level {level}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.search"
+      ]
+    ],
+    "french": "Niveau de recherche {level}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.chain\"]",
+    "english": "Search level {level} + chain {chain}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.chain"
+      ]
+    ],
+    "french": "Niveau de recherche {level} + chaîne {chain}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.one_in\"]",
+    "english": "1 in {n}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.one_in"
+      ]
+    ],
+    "french": "1 sur {n}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.parameters\"]",
+    "english": "Rate parameters",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.parameters"
+      ]
+    ],
+    "french": "Paramètres des taux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.base_rolls\"]",
+    "english": "Base rolls",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.base_rolls"
+      ]
+    ],
+    "french": "Tirages de base",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.base_fraction\"]",
+    "english": "Base fraction",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.base_fraction"
+      ]
+    ],
+    "french": "Dénominateur de base",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.bb2_rolls\"]",
+    "english": "BB2 rolls",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.bb2_rolls"
+      ]
+    ],
+    "french": "Tirages BB2",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.charm_multiplier\"]",
+    "english": "Shiny Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.charm_multiplier"
+      ]
+    ],
+    "french": "Charme Chroma",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.nav_roll\"]",
+    "english": "DexNav roll",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.nav_roll"
+      ]
+    ],
+    "french": "Tirage DexNav",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"shiny_rates.scroll\"]",
+    "english": "Scroll horizontally to see all columns.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "shiny_rates.scroll"
+      ]
+    ],
+    "french": "Faites défiler horizontalement pour afficher toutes les colonnes.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"messages\",\"hunt.press_a_controller_button_to_detect_it\"]",
     "english": "Press a controller button to detect it.",
     "kind": "message",

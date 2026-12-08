@@ -1,13 +1,13 @@
 {
   "ui": {
-    "entries": 963,
-    "targets": 963,
+    "entries": 990,
+    "targets": 990,
     "candidate": 0,
     "approved": 0,
-    "missing": 963,
+    "missing": 990,
     "candidateTargets": 0,
     "approvedTargets": 0,
-    "missingTargets": 963
+    "missingTargets": 990
   },
   "dex": {
     "entries": 3294,

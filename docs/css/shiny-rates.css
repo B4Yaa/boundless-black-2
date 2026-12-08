@@ -1,0 +1,36 @@
+/* Reference page: same dark cards and table treatment as Natures. */
+#shiny-rates:not([hidden]) {
+  display:block;
+  overflow:visible;
+  scroll-snap-type:none;
+}
+#shiny-rates .sr-wrap { max-width:1600px; margin:12px auto; min-width:0; }
+#shiny-rates h1 { font-size:26px; margin:0 0 8px; }
+#shiny-rates .sr-intro { color:var(--muted); line-height:1.6; margin:0 0 22px; }
+#shiny-rates .sr-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; min-width:0; }
+#shiny-rates h2 { font-size:18px; margin:0 0 14px; font-weight:800; }
+#shiny-rates .sr-scroll { overflow-x:auto; border-radius:10px; scrollbar-color:var(--muted) var(--bg); }
+#shiny-rates .sr-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+#shiny-rates table { width:100%; min-width:1230px; border-collapse:separate; border-spacing:2px; font-size:13px; font-variant-numeric:tabular-nums; }
+#shiny-rates th, #shiny-rates td { text-align:center; padding:12px 8px; border-radius:6px; }
+#shiny-rates thead th { background:var(--head); color:var(--head-ink); line-height:1.3; font-size:12px; font-weight:800; }
+#shiny-rates tbody th { background:var(--head); text-align:left; min-width:210px; font-weight:650; }
+#shiny-rates thead th:first-child { text-align:left; }
+#shiny-rates td { background:var(--soft); white-space:nowrap; }
+#shiny-rates tbody td.sr-odds { color:var(--accent); font-weight:750; }
+#shiny-rates tbody td.sr-charm { background:var(--common); color:var(--common-ink); }
+#shiny-rates thead th.sr-charm { background:var(--common); color:var(--common-ink); }
+#shiny-rates tbody .sr-best th, #shiny-rates tbody .sr-best td { box-shadow:inset 0 0 0 1px rgb(85 174 125 / .36); }
+#shiny-rates tbody .sr-best th { color:var(--common-ink); background:var(--common); }
+#shiny-rates .sr-scroll-note { display:none; color:var(--muted); font-size:12px; margin:0 0 10px; }
+#shiny-rates .sr-parameters { margin-top:16px; }
+#shiny-rates .sr-parameter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0; }
+#shiny-rates .sr-parameter { border:1px solid var(--line); background:var(--soft); border-radius:10px; padding:12px; text-align:center; }
+#shiny-rates dt { color:var(--muted); font-size:12px; font-weight:650; }
+#shiny-rates dd { color:var(--ink); font-size:20px; font-weight:800; margin:4px 0 0; font-variant-numeric:tabular-nums; }
+@media (max-width:1320px) { #shiny-rates .sr-scroll-note { display:block; } }
+@media (max-width:600px) {
+  #shiny-rates .sr-card { padding:12px; }
+  #shiny-rates .sr-parameter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #shiny-rates th, #shiny-rates td { padding:10px 8px; }
+}
