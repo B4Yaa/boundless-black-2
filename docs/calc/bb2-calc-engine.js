@@ -27794,8 +27794,8 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     if ((defender.hasAbility('Wonder Guard') && typeEffectiveness <= 1) ||
         (move.hasType('Grass') && defender.hasAbility('Sap Sipper')) ||
         (move.hasType('Ice') && defender.hasAbility('Ice Eater')) ||
-        (move.hasType('Fire') && defender.hasAbility('Flash Fire', 'Well-Baked Body', 'Molten Core')) ||
-        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Storm Drain', 'Water Absorb', 'Evaporate', 'Storm Commander')) ||
+        (move.hasType('Fire') && defender.hasAbility('Flash Fire', 'Well-Baked Body', 'Molten Core', 'Boiler')) ||
+        (move.hasType('Water') && defender.hasAbility('Dry Skin', 'Storm Drain', 'Water Absorb', 'Evaporate', 'Storm Commander', 'Boiler')) ||
         (move.hasType('Rock') && defender.hasAbility('Mountaineer')) ||
         (move.hasType('Electric') &&
             defender.hasAbility('Lightning Rod', 'Motor Drive', 'Volt Absorb', 'Thunder Fist')) ||
@@ -28600,7 +28600,7 @@ function calculateAtModsSMSSSV(gen, attacker, defender, move, field, desc, profi
         desc.attackerAbility = attacker.ability;
     }
     else if (attacker.hasAbility('Fire Mane') && move.hasType('Fire')) {
-        atMods.push(5325);
+        atMods.push(6144);
         desc.attackerAbility = attacker.ability;
     }
     else if ((attacker.hasAbility('Steelworker') && move.hasType('Steel')) ||

@@ -449,7 +449,22 @@
     "items.shiny_charm_desc": "Received from Prof. Juniper in her lab after showing her 636 caught Pokémon in the Pokédex.",
     "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta, and Genesect",
     "calc.wrong_item": "Wrong item",
-    "calc.wrong_item_req": "Requires: {item}"
+    "calc.wrong_item_req": "Requires: {item}",
+    "calc.custom_abil_toggle": "Custom ability details",
+    "calc.custom_abil_400": "Negates weather effects and creates Grassy Terrain.",
+    "calc.custom_abil_401": "Raises critical-hit odds (+1) and critical-hit damage (+50%).",
+    "calc.custom_abil_402": "Water and Fire attacks max out Speed (+6) instead of dealing damage.",
+    "calc.custom_abil_403": "Whips up a sandstorm and traps grounded foes.",
+    "calc.custom_abil_404": "Boosts sound moves (+30%). Contact moves may poison.",
+    "calc.custom_abil_405": "Boosts contact moves (+30%) and hits through protection.",
+    "calc.custom_abil_406": "Contact moves bypass protection. Doubles Speed in rain (x2).",
+    "calc.custom_abil_407": "Raises Sp. Atk on faints and prevents self-inflicted drops.",
+    "calc.custom_abil_408": "Deals more damage to foes with higher base stats (+30%).",
+    "calc.custom_abil_409": "Fire and Ground moves power up its Fire moves (+50%) instead of dealing damage.",
+    "calc.custom_abil_410": "Absorbs Electric moves and heals HP (25%) instead of taking damage. Boosts punching moves (+30%).",
+    "calc.custom_abil_411": "Draws in Water moves instead of taking damage. Rain boosts Water and Dragon moves (+30%).",
+    "calc.custom_abil_412": "Dragon moves hit Fairy types and ignore defensive stat boosts.",
+    "calc.custom_abil_413": "Damages every foe each turn (1/16 HP), and even more if asleep (1/8 HP)."
   },
   "map": {
     "Carte": "Map",

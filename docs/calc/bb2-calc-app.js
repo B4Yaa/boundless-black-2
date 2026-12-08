@@ -577,6 +577,10 @@
       const reqMegaItem = adapter.getRequiredMegaItem(monState.key);
       const isWrongMegaItem = !!(reqMegaItem && String(monState.item || '').toLowerCase() !== reqMegaItem.enName.toLowerCase());
       const wrongItemTip = isWrongMegaItem ? T('calc.wrong_item_req', { item: reqMegaItem.locName }) : '';
+      const abilIdEntry = [...adapter.abilById.values()].find((a) => a.enName.toLowerCase() === String(monState.ability || '').toLowerCase());
+      const customAbilId = abilIdEntry && abilIdEntry.id >= 400 && abilIdEntry.id <= 413 ? abilIdEntry.id : null;
+      const customAbilText = customAbilId ? T('calc.custom_abil_' + customAbilId) : '';
+      const hasCustomAbilUi = !!(customAbilId && customAbilText && customAbilText !== 'calc.custom_abil_' + customAbilId);
 
       return `
         <div class="c-mon-head">
@@ -601,6 +605,7 @@
           <div class="c-field">
             <label>${esc(T('calc.ability'))}</label>
             <input class="c-input" list="dl-abilities" value="${esc(adapter.localizeAbilityName(monState.ability))}" data-ed="${side}" data-abil="1">
+            ${hasCustomAbilUi ? `<details class="c-abil-details"><summary>${esc(T('calc.custom_abil_toggle'))}</summary><div class="c-abil-body">${esc(customAbilText)}</div></details>` : ''}
           </div>
           <div class="c-field">
             <label>${esc(T('calc.item'))}</label>

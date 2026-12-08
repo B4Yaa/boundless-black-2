@@ -449,7 +449,22 @@
     "items.shiny_charm_desc": "Reçu de la Prof. Keteleeria dans son laboratoire en lui montrant 636 Pokémon capturés du Pokédex.",
     "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta et Genesect",
     "calc.wrong_item": "Objet incorrect",
-    "calc.wrong_item_req": "Requis : {item}"
+    "calc.wrong_item_req": "Requis : {item}",
+    "calc.custom_abil_toggle": "Détails du talent custom",
+    "calc.custom_abil_400": "Neutralise la météo et déclenche un Champ Herbu.",
+    "calc.custom_abil_401": "Augmente les chances de coups critiques (+1) et leurs dégâts (+50 %).",
+    "calc.custom_abil_402": "Les attaques Eau et Feu montent la Vitesse au maximum (+6) au lieu de subir des dégâts.",
+    "calc.custom_abil_403": "Déclenche une tempête de sable et piège les ennemis au sol.",
+    "calc.custom_abil_404": "Renforce les capacités sonores (+30 %). Ses attaques de contact peuvent empoisonner.",
+    "calc.custom_abil_405": "Renforce les capacités de contact (+30 %) et traverse les protections.",
+    "calc.custom_abil_406": "Les capacités de contact traversent les protections. Vitesse doublée sous la pluie (x2).",
+    "calc.custom_abil_407": "Augmente l'Attaque Spéciale sur K.O. et empêche les baisses auto-infligées.",
+    "calc.custom_abil_408": "Inflige plus de dégâts aux ennemis ayant un total de stats supérieur (+30 %).",
+    "calc.custom_abil_409": "Les attaques Feu et Sol renforcent ses capacités Feu (+50 %) au lieu de subir des dégâts.",
+    "calc.custom_abil_410": "Absorbe les capacités Électrik et soigne des PV (25 %) au lieu de subir des dégâts. Renforce les coups de poing (+30 %).",
+    "calc.custom_abil_411": "Attire les capacités Eau au lieu de subir des dégâts. La pluie renforce Eau et Dragon (+30 %).",
+    "calc.custom_abil_412": "Les capacités Dragon touchent les Fée et ignorent les hausses de stats.",
+    "calc.custom_abil_413": "Blesse chaque ennemi à chaque tour (1/16 PV), et davantage s'il dort (1/8 PV)."
   },
   "map": {
     "Carte": "Carte",

@@ -449,7 +449,22 @@
     "items.shiny_charm_desc": "Ricevuto dalla Prof.ssa Aralia nel suo laboratorio mostrandole 636 Pokémon del Pokédex catturati.",
     "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta e Genesect",
     "calc.wrong_item": "Oggetto non corretto",
-    "calc.wrong_item_req": "Richiesto: {item}"
+    "calc.wrong_item_req": "Richiesto: {item}",
+    "calc.custom_abil_toggle": "Dettagli abilità custom",
+    "calc.custom_abil_400": "Annulla il meteo e crea un Campo Erboso.",
+    "calc.custom_abil_401": "Aumenta la probabilità (+1) e i danni (+50%) dei brutti colpi.",
+    "calc.custom_abil_402": "Subire mosse Acqua o Fuoco porta la Velocità al massimo (+6) anziché subire danni.",
+    "calc.custom_abil_403": "Scatena una tempesta di sabbia e intrappola i nemici a terra.",
+    "calc.custom_abil_404": "Potenzia le mosse sonore (+30%). Le mosse da contatto possono avvelenare.",
+    "calc.custom_abil_405": "Potenzia le mosse da contatto (+30%) e le fa passare attraverso le protezioni.",
+    "calc.custom_abil_406": "Le mosse da contatto ignorano le protezioni. Raddoppia la Velocità sotto la pioggia (x2).",
+    "calc.custom_abil_407": "Aumenta l'Att. Sp. quando un Pokémon va KO e previene i cali auto-inflitti.",
+    "calc.custom_abil_408": "Infligge più danni ai nemici con statistiche base più alte (+30%).",
+    "calc.custom_abil_409": "Subire mosse Fuoco o Terra potenzia le proprie mosse Fuoco (+50%) anziché subire danni.",
+    "calc.custom_abil_410": "Assorbe le mosse Elettro e cura PS (25%) anziché subire danni. Potenzia le mosse di pugno (+30%).",
+    "calc.custom_abil_411": "Attira le mosse Acqua anziché subire danni. La pioggia potenzia Acqua e Drago (+30%).",
+    "calc.custom_abil_412": "Le mosse Drago colpiscono i tipi Folletto e ignorano i potenziamenti.",
+    "calc.custom_abil_413": "Danneggia ogni nemico a fine turno (1/16 PS), ancor di più se addormentato (1/8 PS)."
   },
   "map": {
     "Carte": "Mappa",

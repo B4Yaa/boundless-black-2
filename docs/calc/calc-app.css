@@ -97,6 +97,29 @@ body {
   color: #ff6b6b;
   line-height: 1.2;
 }
+.c-abil-details {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.c-abil-details summary {
+  cursor: pointer;
+  color: #9ec5ff;
+  font-weight: 700;
+  user-select: none;
+  list-style: none;
+}
+.c-abil-details summary::-webkit-details-marker { display: none; }
+.c-abil-details summary::after { content: ' ▾'; font-size: 10px; }
+.c-abil-details[open] summary::after { content: ' ▴'; }
+.c-abil-body {
+  margin-top: 4px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: rgba(90, 169, 255, .09);
+  border: 1px solid rgba(90, 169, 255, .28);
+  color: #dbe8ff;
+  line-height: 1.35;
+}
 
 /* Collapsible Visualization Drawer */
 .c-viz-drawer {
