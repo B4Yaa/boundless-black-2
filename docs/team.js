@@ -109,7 +109,7 @@ function openLive(opt,w,h,status){
  const win=window.open(new URL('overlay.html#live=1&l='+(EN?'en':'fr')+opt,document.baseURI).href,'bb2-overlay'+opt,`popup,width=${w},height=${h}`);
  if(!win)status.textContent=t('obs_live_blocked');
 }
-const liveSize=(opt,h)=>[opt.includes('column')?380:opt.includes('badges')&&!opt.includes('team')?340:720,h+20];
+const liveSize=(opt,h)=>[opt.includes('column')?400:opt.includes('badges')&&!opt.includes('team')?360:780,h+40];
 // Copie un lien ; si le presse-papiers est refusé, le lien s'affiche pour être copié à la main.
 async function copyLink(link,status){
  try{await navigator.clipboard.writeText(link);status.textContent=t('obs_copied');}
