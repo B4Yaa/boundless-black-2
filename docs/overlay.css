@@ -8,7 +8,7 @@ body{font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
 .ov-pic{width:80px;height:80px;display:grid;place-items:center}
 .ov-pic img{width:80px;height:80px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 2px #000)}
 .ov-mon figcaption{display:grid;justify-items:center;gap:1px}
-.ov-name{font-size:14px;max-width:104px;box-sizing:border-box;padding:1px 3px;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ov-name{font-size:14px;max-width:104px;box-sizing:border-box;padding:2px 3px;overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ov-line{display:flex;gap:5px;font-size:13px}
 .ov-gender.is-m{color:#7cc0ff}.ov-gender.is-f{color:#ff9cc0}
 .ov-shiny{color:#ffd65a}
@@ -27,6 +27,7 @@ body{font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
 /* Mode direct (#live=1) : fond vert uni que le filtre « Clé de couleur » d'OBS retire ; contours nets, sans flou
    ni transparence, pour ne pas laisser de franges vertes. */
 html.is-live,html.is-live body{background:#00ff00}
-html.is-live body{text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 1px 0 #000,0 -1px 0 #000,1px 0 0 #000,-1px 0 0 #000}
+/* Contour de 2 px : la clé de couleur mange les pixels sombres-verts du bord, 1 px ne suffisait pas. */
+html.is-live body{text-shadow:-2px -1px 0 #000,-2px 0 0 #000,-2px 1px 0 #000,-1px -2px 0 #000,-1px -1px 0 #000,-1px 0 0 #000,-1px 1px 0 #000,-1px 2px 0 #000,0 -2px 0 #000,0 -1px 0 #000,0 1px 0 #000,0 2px 0 #000,1px -2px 0 #000,1px -1px 0 #000,1px 0 0 #000,1px 1px 0 #000,1px 2px 0 #000,2px -1px 0 #000,2px 0 0 #000,2px 1px 0 #000}
 html.is-live .ov-pic img,html.is-live .ov-badge{filter:none}
 html.is-live .ov-badge.is-off{filter:grayscale(1) brightness(.45);opacity:1}
