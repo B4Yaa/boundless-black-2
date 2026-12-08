@@ -84,6 +84,19 @@ body {
   color: var(--ink);
 }
 .c-select:focus, .c-input:focus { outline: none; border-color: var(--accent); }
+.c-input.c-input-warn {
+  border-color: #ef4444;
+  color: #ffb4b4;
+  background: rgba(239, 68, 68, .12);
+}
+.c-item-warn {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ff6b6b;
+  line-height: 1.2;
+}
 
 /* Collapsible Visualization Drawer */
 .c-viz-drawer {

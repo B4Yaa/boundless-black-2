@@ -447,7 +447,9 @@
     "items.oval_charm_excluded": "Victini, Keldeo, Meloetta, and Genesect",
     "items.shiny_charm_name": "Shiny Charm",
     "items.shiny_charm_desc": "Received from Prof. Juniper in her lab after showing her 636 caught Pokémon in the Pokédex.",
-    "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta, and Genesect"
+    "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta, and Genesect",
+    "calc.wrong_item": "Wrong item",
+    "calc.wrong_item_req": "Requires: {item}"
   },
   "map": {
     "Carte": "Map",

@@ -574,6 +574,10 @@
         );
       }).join('');
 
+      const reqMegaItem = adapter.getRequiredMegaItem(monState.key);
+      const isWrongMegaItem = !!(reqMegaItem && String(monState.item || '').toLowerCase() !== reqMegaItem.enName.toLowerCase());
+      const wrongItemTip = isWrongMegaItem ? T('calc.wrong_item_req', { item: reqMegaItem.locName }) : '';
+
       return `
         <div class="c-mon-head">
           <div class="c-mon-pic">${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}</div>
@@ -600,7 +604,8 @@
           </div>
           <div class="c-field">
             <label>${esc(T('calc.item'))}</label>
-            <input class="c-input" list="dl-items" value="${esc(adapter.localizeItemName(monState.item))}" data-ed="${side}" data-item="1">
+            <input class="c-input${isWrongMegaItem ? ' c-input-warn' : ''}" list="dl-items" value="${esc(adapter.localizeItemName(monState.item))}" data-ed="${side}" data-item="1"${wrongItemTip ? ` title="${esc(wrongItemTip)}"` : ''}>
+            ${isWrongMegaItem ? `<span class="c-item-warn" title="${esc(wrongItemTip)}">⚠ ${esc(T('calc.wrong_item'))}</span>` : ''}
           </div>
           <div class="c-field">
             <label>${esc(T('calc.status'))}</label>

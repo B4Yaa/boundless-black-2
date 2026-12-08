@@ -447,7 +447,9 @@
     "items.oval_charm_excluded": "Victini, Keldeo, Meloetta et Genesect",
     "items.shiny_charm_name": "Charme Chroma",
     "items.shiny_charm_desc": "Reçu de la Prof. Keteleeria dans son laboratoire en lui montrant 636 Pokémon capturés du Pokédex.",
-    "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta et Genesect"
+    "items.shiny_charm_excluded": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta et Genesect",
+    "calc.wrong_item": "Objet incorrect",
+    "calc.wrong_item_req": "Requis : {item}"
   },
   "map": {
     "Carte": "Carte",
