@@ -1,1 +1,83 @@
-{"schema":1,"default":"en","languages":[{"id":"fr","label":"FR","name":"Français","locale":"fr-FR","enabled":true,"base":"fr","ui":{"path":"i18n/fr/ui.json","sha256":"800fd863f0da3b7d0e523c26df03b2265b7d7d5b340ec8ee6ccb0d41eb238c2e"}},{"id":"en","label":"EN","name":"English","locale":"en-GB","enabled":true,"base":"en","ui":{"path":"i18n/en/ui.json","sha256":"bb444df1db32b1be9bad03143ce88a078f7cb63669465435725ebe3bd4e20c9e"}},{"id":"it","label":"IT","name":"Italiano","locale":"it-IT","enabled":false,"base":"en"},{"id":"es","label":"ES","name":"Español","locale":"es-ES","enabled":false,"base":"en"}]}
+{
+  "schema": 1,
+  "default": "en",
+  "languages": [
+    {
+      "id": "fr",
+      "label": "FR",
+      "name": "Français",
+      "locale": "fr-FR",
+      "enabled": true,
+      "base": "fr",
+      "ui": {
+        "path": "i18n/fr/ui.json",
+        "sha256": "70c1eaecdd24ccd252a4534e84bb2965284f5b4ee6bcf90d6cfe2ff9759420b6",
+        "bytes": 28900
+      }
+    },
+    {
+      "id": "en",
+      "label": "EN",
+      "name": "English",
+      "locale": "en-GB",
+      "enabled": true,
+      "base": "en",
+      "ui": {
+        "path": "i18n/en/ui.json",
+        "sha256": "ec8c153b0328d6a7baf1d4aaf59725209f2b192cb878afbac0d9d2afd7845e86",
+        "bytes": 26924
+      }
+    },
+    {
+      "id": "it",
+      "label": "IT",
+      "name": "Italiano",
+      "locale": "it-IT",
+      "enabled": true,
+      "base": "en",
+      "ui": {
+        "path": "i18n/it/ui.json",
+        "sha256": "47702193eb45d6f30047935f469c3c8743206dd93e714eb14bd7342e89a79459",
+        "bytes": 127486
+      },
+      "catalogue": {
+        "path": "i18n/it/dex.json",
+        "sha256": "38f90443ba7aaf618db6d2c53f4df69b2049014795a98fcde43a6a0c3b6f2eb2"
+      },
+      "sections": {
+        "core": {
+          "path": "i18n/it/core.json",
+          "sha256": "78f021db6b124bc696dcdd9c822709f2a110e433ada010dd3fe4326542bd913b"
+        },
+        "trainers": {
+          "path": "i18n/it/trainers.json",
+          "sha256": "f24dbf95a44e2ba7658d4d3a2ff2ef4fe5d0f66c3d9dde40fcf2cdb2e7096f8f"
+        },
+        "venues": {
+          "path": "i18n/it/venues.json",
+          "sha256": "38c2f9961baa01bf9c80d80f352c6eedb2d85cfc334a528a99907c3ed3b156c2"
+        },
+        "key-items": {
+          "path": "i18n/it/key-items.json",
+          "sha256": "2ab30a6d1251e3e813a9a556b699c2c8f10ce62e0f5cf2ab5fa9208f22fadcad"
+        },
+        "level-caps": {
+          "path": "i18n/it/level-caps.json",
+          "sha256": "2b4fba62de747df4a53acf66c61d154bf13a767449689fff187424d1af21164d"
+        },
+        "natures": {
+          "path": "i18n/it/natures.json",
+          "sha256": "7d5ec0b805b8f46d3646b4e0d177ddf418edce08f4ad1d2c2eed1eed35c503c9"
+        }
+      }
+    },
+    {
+      "id": "es",
+      "label": "ES",
+      "name": "Español",
+      "locale": "es-ES",
+      "enabled": false,
+      "base": "en"
+    }
+  ]
+}

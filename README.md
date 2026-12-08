@@ -11,7 +11,8 @@ Guide communautaire bilingue (FR/EN) de Boundless Black 2, maintenu par B4Ya et 
 - 69 Move Tutor moves: 60 ROM-backed shard moves with costs and 9 special moves with locations and compatibility from Low Priority’s guide.
 - Explore Area, interactive map, player profile and read-only `.sav` / `.dsv` import.
 - Automatic trainer/item detection for supported objectives, local progression, shiny hunt counter and history.
-- FR/EN interface with shared progression. Italian and Spanish translation workspaces are ready for review, but neither language is enabled.
+- FR/EN/IT interface with shared progression; Italian uses English fallback for untranslated strings. Spanish remains a review workspace.
+- Damage calculator with Gen 5 AI support and read-only party/PC import.
 
 Save data is read locally in the browser; it is not uploaded or modified. Auto-Sync requires a compatible browser supporting the File System Access API and user permission. Manual import remains available.
 

@@ -1,0 +1,1605 @@
+/* Boundless Black 2 — Dynamic ROM-driven Calculator Adapter
+ * Reads ONLY native wiki data files (dex-game.json, i18n/<lang>/dex.json, items-game.json,
+ * special-tutors.json, trainers-game.json, fragments/dex.html, and lazy-loaded fragments/trainers.html
+ * & fragments/venues.html) plus the Profile save from localStorage.
+ * Automatically patches BB2CalcEngine species base stats, types, and move BP/type/category/priority
+ * from dex-game.json so ROM buffs/edits are always reflected automatically.
+ */
+(function (global) {
+  'use strict';
+
+  const GROWTH_RATES = "033333333300000033300000000003333334400440033300000000000055333333333333553330000000000000553330000000550000000554000000550000055555000000000055555555533333333330000444405504444003333440333343300000304000000304400353000055400455550000540000054555555553333333333000000000333333330055500225551113332240443455500550012322552200044433333111244002200111111034444543000333111545555555555555555333333333333003333333111100033000000042200434440000004305555335555005115553005000400035050400555555555555355333333333003330000000044333003330000433333300333333000003333300000000000000334433333300555000000000400003335550033355500000033000000555500555555555555555555555555555555555555555555555555555455500350000000003555555533333330000000000000000033300000000055000000003334400113333000004400004000033300000000000333330044003333330004000000330033555333000555000040333330005335500000003300055545500100040000333000033300055400533300000000000033330100555555453555500040011035505555005555555505303333333333333333333333355555555550055555550055405";
+  const HELD_ITEMS = {"30":"Fresh Water","34":"EnergyPowder","36":"Heal Powder","37":"Revival Herb","42":"Lava Cookie","43":"Berry Juice","65":"Blue Flute","66":"Yellow Flute","67":"Red Flute","68":"Black Flute","69":"White Flute","80":"Sun Stone","81":"Moon Stone","82":"Fire Stone","83":"Thunderstone","84":"Water Stone","85":"Leaf Stone","89":"Big Pearl","90":"Stardust","93":"Heart Scale","99":"Root Fossil","100":"Claw Fossil","101":"Helix Fossil","102":"Dome Fossil","103":"Old Amber","104":"Armor Fossil","105":"Skull Fossil","106":"Rare Bone","107":"Shiny Stone","108":"Dusk Stone","109":"Dawn Stone","110":"Oval Stone","111":"Odd Keystone","112":"Griseous Orb","116":"Douse Drive","117":"Shock Drive","118":"Burn Drive","119":"Chill Drive","135":"Adamant Orb","136":"Lustrous Orb","149":"Cheri Berry","150":"Chesto Berry","151":"Pecha Berry","152":"Rawst Berry","153":"Aspear Berry","154":"Leppa Berry","155":"Oran Berry","156":"Persim Berry","157":"Lum Berry","158":"Sitrus Berry","159":"Figy Berry","160":"Wiki Berry","161":"Mago Berry","162":"Aguav Berry","163":"Iapapa Berry","164":"Razz Berry","165":"Bluk Berry","166":"Nanab Berry","167":"Wepear Berry","168":"Pinap Berry","169":"Pomeg Berry","170":"Kelpsy Berry","171":"Qualot Berry","172":"Hondew Berry","173":"Grepa Berry","174":"Tamato Berry","175":"Cornn Berry","176":"Magost Berry","177":"Rabuta Berry","178":"Nomel Berry","179":"Spelon Berry","180":"Pamtre Berry","181":"Watmel Berry","182":"Durin Berry","183":"Belue Berry","184":"Occa Berry","185":"Passho Berry","186":"Wacan Berry","187":"Rindo Berry","188":"Yache Berry","189":"Chople Berry","190":"Kebia Berry","191":"Shuca Berry","192":"Coba Berry","193":"Payapa Berry","194":"Tanga Berry","195":"Charti Berry","196":"Kasib Berry","197":"Haban Berry","198":"Colbur Berry","199":"Babiri Berry","200":"Chilan Berry","201":"Liechi Berry","202":"Ganlon Berry","203":"Salac Berry","204":"Petaya Berry","205":"Apicot Berry","206":"Lansat Berry","207":"Starf Berry","208":"Enigma Berry","209":"Micle Berry","210":"Custap Berry","211":"Jaboca Berry","212":"Rowap Berry","213":"BrightPowder","214":"White Herb","215":"Macho Brace","216":"Exp. Share","217":"Quick Claw","218":"Soothe Bell","219":"Mental Herb","220":"Choice Band","221":"King's Rock","222":"SilverPowder","225":"Soul Dew","226":"DeepSeaTooth","227":"DeepSeaScale","229":"Everstone","230":"Focus Band","232":"Scope Lens","233":"Metal Coat","234":"Leftovers","235":"Dragon Scale","237":"Soft Sand","238":"Hard Stone","239":"Miracle Seed","240":"BlackGlasses","241":"Black Belt","242":"Magnet","243":"Mystic Water","244":"Sharp Beak","245":"Poison Barb","247":"Spell Tag","248":"TwistedSpoon","249":"Charcoal","250":"Dragon Fang","251":"Silk Scarf","252":"Up-Grade","253":"Shell Bell","254":"Sea Incense","255":"Lax Incense","256":"Lucky Punch","257":"Metal Powder","258":"Thick Club","259":"Stick","260":"Red Scarf","261":"Blue Scarf","262":"Pink Scarf","263":"Green Scarf","264":"Yellow Scarf","265":"Wide Lens","266":"Muscle Band","267":"Wise Glasses","268":"Expert Belt","269":"Light Clay","270":"Life Orb","271":"Power Herb","272":"Toxic Orb","273":"Flame Orb","274":"Quick Powder","275":"Focus Sash","276":"Zoom Lens","277":"Metronome","279":"Lagging Tail","280":"Destiny Knot","281":"Black Sludge","282":"Icy Rock","283":"Smooth Rock","284":"Heat Rock","285":"Damp Rock","286":"Grip Claw","287":"Choice Scarf","288":"Sticky Barb","289":"Power Bracer","290":"Power Belt","291":"Power Lens","292":"Power Band","293":"Power Anklet","294":"Power Weight","295":"Shed Shell","296":"Big Root","297":"Choice Specs","298":"Flame Plate","299":"Splash Plate","300":"Zap Plate","301":"Meadow Plate","302":"Icicle Plate","303":"Fist Plate","304":"Toxic Plate","305":"Earth Plate","306":"Sky Plate","307":"Mind Plate","308":"Insect Plate","309":"Stone Plate","310":"Spooky Plate","311":"Draco Plate","312":"Dread Plate","313":"Iron Plate","314":"Odd Incense","315":"Rock Incense","316":"Full Incense","317":"Wave Incense","318":"Rose Incense","319":"Luck Incense","320":"Pure Incense","321":"Protector","322":"Electirizer","323":"Magmarizer","324":"Dubious Disc","325":"Reaper Cloth","326":"Razor Claw","327":"Razor Fang","442":"Town Map","450":"Bicycle","458":"Magma Stone","474":"Clear Bell","478":"Red Scale","503":"Tidal Bell","532":"Jade Orb","534":"Red Orb","535":"Blue Orb","536":"Enigma Stone","537":"Prism Scale","538":"Eviolite","539":"Float Stone","540":"Rocky Helmet","541":"Air Balloon","542":"Red Card","543":"Ring Target","544":"Binding Band","545":"Absorb Bulb","546":"Cell Battery","547":"Eject Button","548":"Fire Gem","549":"Water Gem","550":"Electric Gem","551":"Grass Gem","552":"Ice Gem","553":"Fighting Gem","554":"Poison Gem","555":"Ground Gem","556":"Flying Gem","557":"Psychic Gem","558":"Bug Gem","559":"Rock Gem","560":"Ghost Gem","561":"Dragon Gem","562":"Dark Gem","563":"Steel Gem","564":"Normal Gem","572":"Cover Fossil","573":"Plume Fossil","575":"Pass Orb","581":"Big Nugget","582":"Pearl String","588":"Relic Band","616":"Light Stone","617":"Dark Stone","639":"Gengarite","640":"Gardevoirite","641":"Ampharosite","642":"Venusaurite","643":"Charizardite X","644":"Blastoisinite","645":"Mewtwonite X","646":"Mewtwonite Y","647":"Blazikenite","648":"Medichamite","649":"Houndoominite","650":"Aggronite","651":"Banettite","652":"Tyranitarite","653":"Scizorite","654":"Pinsirite","655":"Aerodactylite","656":"Lucarionite","657":"Abomasite","658":"Kangaskhanite","659":"Gyaradosite","660":"Absolite","661":"Charizardite Y","662":"Alakazite","663":"Heracronite","664":"Mawilite","665":"Manectite","666":"Garchompite","667":"Latiasite","668":"Latiosite","669":"Swampertite","670":"Sceptilite","671":"Sablenite","672":"Altarianite","673":"Galladite","674":"Audinite","675":"Metagrossite","676":"Sharpedonite","677":"Slowbronite","678":"Steelixite","679":"Pidgeotite","680":"Glalitite","681":"Diancite","682":"Cameruptite","683":"Lopunnite","684":"Salamencite","685":"Beedrillite","686":"Clefablite","687":"Victreebelite","688":"Starminite","689":"Dragoninite","690":"Meganiumite","691":"Feraligite","692":"Skarmorite","693":"Froslassite","694":"Heatranite","695":"Darkranite","696":"Emboarite","697":"Excadrite","698":"Scolipite","699":"Scraftinite","700":"Eelektrossite","701":"Chandelurite","702":"Chesnaughtite","703":"Delphoxite","704":"Greninjite","705":"Pyroarite","706":"Floettite","707":"Malamarite","708":"Barbaracite","709":"Dragalgite","710":"Hawluchanite","711":"Zygardite","712":"Drampanite","713":"Zeraorite","714":"Falinksite","715":"Raichunite X","716":"Raichunite Y","717":"Chimechite","718":"Absolite Z","719":"Staraptite","720":"Garchompite Z","721":"Lucarionite Z","722":"Golurkite","723":"Meowsticite","724":"Crabominite","725":"Golisopite","726":"Magearnite","727":"Scovillainite","728":"Baxcalibrite","729":"Tatsugirinite","730":"Glimmoranite","732":"Sachet","733":"Whipped Dream","734":"Tart Apple","735":"Sweet Apple","736":"Syrupy Apple","737":"Metal Alloy","738":"Auspicious Armor","739":"Malicious Armor","740":"Ice Stone","742":"Booster Energy","743":"Black Augurite","744":"Cracked Pot","746":"Strawberry Sweet","772":"Adamant Crystal","773":"Lustrous Globe","774":"Rusted Sword","775":"Rusted Shield","776":"Wellspring Mask","777":"Hearthflame Mask","778":"Cornerstone Mask","779":"Teal Mask","781":"Fighting Memory","782":"Flying Memory","783":"Poison Memory","784":"Ground Memory","785":"Rock Memory","786":"Bug Memory","787":"Ghost Memory","788":"Steel Memory","789":"Fire Memory","790":"Water Memory","791":"Grass Memory","792":"Electric Memory","793":"Psychic Memory","794":"Ice Memory","795":"Dragon Memory","796":"Dark Memory","797":"Fairy Memory","798":"Pixie Plate","803":"Terrain Extender","810":"Scroll of Waters","811":"Bottle Cap","812":"Gold Bottle Cap","813":"Assault Vest","814":"Heavy-Duty Boots","815":"Weakness Policy","816":"Safety Goggles","817":"Galarica Cuff","818":"Galarica Wreath","819":"Electric Seed","820":"Psychic Seed","821":"Misty Seed","822":"Grassy Seed","850":"Pikachunite G","851":"Machampite G","852":"Snorlaxite G","853":"Eeveeite G","854":"Charizardite G","855":"Butterfreeite G","856":"Venusaurite G","857":"Blastoisinite G","858":"Meowthite G","859":"Gengarite G","860":"Kinglerite G","861":"Laprasite G","862":"Garbodorite G","863":"Melmetalite G","864":"Rillaboomite G","865":"Cinderacite G","866":"Inteleonite G","867":"Corviknightite G","868":"Orbeetlite G","869":"Drednawite G","870":"Coalossalite G","871":"Sandacondite G","872":"Hatterenite G","873":"Duraludonite G","874":"Centiskorchite G","875":"Grimmsnarlite G","876":"Copperajite G","877":"Toxtricite G","878":"Urshifite G","879":"Alcremite G","880":"Terapagosite","886":"Ultranecrozium Z","1001":"Key Stone"};
+
+  const NATURES_INFO = [
+    { en: 'Hardy',   fr: 'Hardi',   it: 'Ardita' },
+    { en: 'Lonely',  fr: 'Solo',    it: 'Schiva' },
+    { en: 'Brave',   fr: 'Brave',   it: 'Audace' },
+    { en: 'Adamant', fr: 'Rigide',  it: 'Decisa' },
+    { en: 'Naughty', fr: 'Mauvais', it: 'Birbona' },
+    { en: 'Bold',    fr: 'Assuré',  it: 'Sicura' },
+    { en: 'Docile',  fr: 'Docile',  it: 'Docile' },
+    { en: 'Relaxed', fr: 'Relax',   it: 'Placida' },
+    { en: 'Impish',  fr: 'Malin',   it: 'Scaltra' },
+    { en: 'Lax',     fr: 'Lâche',   it: 'Fiacca' },
+    { en: 'Timid',   fr: 'Timide',  it: 'Timida' },
+    { en: 'Hasty',   fr: 'Pressé',  it: 'Lesta' },
+    { en: 'Serious', fr: 'Sérieux', it: 'Seria' },
+    { en: 'Jolly',   fr: 'Jovial',  it: 'Allegra' },
+    { en: 'Naive',   fr: 'Naïf',    it: 'Ingenua' },
+    { en: 'Modest',  fr: 'Modeste', it: 'Modesta' },
+    { en: 'Mild',    fr: 'Doux',    it: 'Mite' },
+    { en: 'Quiet',   fr: 'Discret', it: 'Quieta' },
+    { en: 'Bashful', fr: 'Pudique', it: 'Ritrosa' },
+    { en: 'Rash',    fr: 'Foufou',  it: 'Ardente' },
+    { en: 'Calm',    fr: 'Calme',   it: 'Calma' },
+    { en: 'Gentle',  fr: 'Gentil',  it: 'Gentile' },
+    { en: 'Sassy',   fr: 'Malpoli', it: 'Vivace' },
+    { en: 'Careful', fr: 'Prudent', it: 'Cauta' },
+    { en: 'Quirky',  fr: 'Bizarre', it: 'Furba' },
+  ];
+
+  const NATURES = NATURES_INFO.map((n) => n.en);
+  const NATURE_I18N_KEYS = NATURES.map((n) => 'trainers.nat_' + n.toLowerCase());
+
+  const EV_STAT_INDEX = new Map([
+    ['hp', 0], ['pv', 0], ['ps', 0],
+    ['atk', 1], ['att', 1], ['att.', 1],
+    ['def', 2], ['déf', 2], ['déf.', 2], ['dif', 2], ['dif.', 2],
+    ['spa', 3], ['att. spé.', 3], ['att. spé', 3], ['att. sp.', 3], ['att. sp', 3], ['atts', 3],
+    ['spd', 4], ['déf. spé.', 4], ['déf. spé', 4], ['dif. sp.', 4], ['dif. sp', 4], ['difs', 4],
+    ['spe', 5], ['vit', 5], ['vit.', 5], ['vel', 5], ['vel.', 5],
+  ]);
+
+  const TYPES_EN = [
+    'Normal', 'Fighting', 'Flying', 'Poison', 'Ground', 'Rock',
+    'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass',
+    'Electric', 'Psychic', 'Ice', 'Dragon', 'Dark', 'Fairy',
+  ];
+
+  const CATS_EN = ['Status', 'Physical', 'Special'];
+
+  const MOVE_NAME_ALIASES = {
+    ViceGrip: 'Vise Grip',
+    'Hi Jump Kick': 'High Jump Kick',
+    'Faint Attack': 'Feint Attack',
+    SmellingSalt: 'Smelling Salts',
+  };
+
+  // Zone weather fallback verified from ROM a/0/1/2[0] byte 28 & 0x3F
+  const ZONE_WEATHER_BY_EN = [
+    [/^Desert Resort/i, ['sandstorm']],
+    [/^Route 4\b/i, ['sandstorm']],
+    [/^Giant Chasm/i, ['hail']],
+    [/^Route 33\b/i, ['rain']],
+    [/^Lake of Rage/i, ['rain']],
+    [/^Mt\. Silver/i, ['hail']],
+    [/^Sinjoh Ruins/i, ['snow']],
+  ];
+
+  const norm = (s) => String(s ?? '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+
+  function expForLevel(rate, n) {
+    if (n <= 1) return 0;
+    const n3 = n * n * n;
+    switch (rate) {
+      case 1: // Erratic
+        if (n < 50) return Math.floor((n3 * (100 - n)) / 50);
+        if (n < 68) return Math.floor((n3 * (150 - n)) / 100);
+        if (n < 98) return Math.floor((n3 * Math.floor((1911 - 10 * n) / 3)) / 500);
+        return Math.floor((n3 * (160 - n)) / 100);
+      case 2: // Fluctuating
+        if (n < 15) return Math.floor((n3 * (Math.floor((n + 1) / 3) + 24)) / 50);
+        if (n < 36) return Math.floor((n3 * (n + 14)) / 50);
+        return Math.floor((n3 * (Math.floor(n / 2) + 32)) / 50);
+      case 3: // Medium Slow
+        return Math.max(0, Math.floor((6 / 5) * n3 - 15 * n * n + 100 * n - 140));
+      case 4: // Fast
+        return Math.floor((4 * n3) / 5);
+      case 5: // Slow
+        return Math.floor((5 * n3) / 4);
+      default: // 0: Medium Fast
+        return n3;
+    }
+  }
+
+  function levelFromExp(speciesId, exp) {
+    if (!Number.isFinite(exp) || exp <= 0) return 1;
+    const rate = speciesId >= 0 && speciesId < GROWTH_RATES.length ? Number(GROWTH_RATES[speciesId]) : 0;
+    let lo = 1, hi = 100;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (expForLevel(rate, mid) <= exp) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
+  }
+
+  /**
+   * Convert BB2 English species name (e.g. "Alolan Ninetales", "Mega Charizard X", "Hisuian Growlithe")
+   * to Smogon / @smogon/calc canonical name ("Ninetales-Alola", "Charizard-Mega-X", "Growlithe-Hisui").
+   */
+  function toSmogonSpeciesName(bb2EnName) {
+    let s = norm(bb2EnName).replace(/’/g, "'");
+    if (!s) return 'Bulbasaur';
+    if (/^Alolan (.+)$/i.test(s)) return s.replace(/^Alolan (.+)$/i, '$1-Alola');
+    if (/^Galarian (.+)$/i.test(s)) return s.replace(/^Galarian (.+)$/i, '$1-Galar');
+    if (/^Hisuian (.+)$/i.test(s)) return s.replace(/^Hisuian (.+)$/i, '$1-Hisui');
+    if (/^Paldean Tauros \(Combat Breed\)$/i.test(s)) return 'Tauros-Paldea-Combat';
+    if (/^Paldean Tauros \(Blaze Breed\)$/i.test(s)) return 'Tauros-Paldea-Blaze';
+    if (/^Paldean Tauros \(Aqua Breed\)$/i.test(s)) return 'Tauros-Paldea-Aqua';
+    if (/^Paldean (.+)$/i.test(s)) return s.replace(/^Paldean (.+)$/i, '$1-Paldea');
+    if (/^Mega (.+) ([XYZ])$/i.test(s)) return s.replace(/^Mega (.+) ([XYZ])$/i, '$1-Mega-$2');
+    if (/^Mega (.+)$/i.test(s)) return s.replace(/^Mega (.+)$/i, '$1-Mega');
+    if (/^Primal (.+)$/i.test(s)) return s.replace(/^Primal (.+)$/i, '$1-Primal');
+    if (/^Ultra Necrozma$/i.test(s)) return 'Necrozma-Ultra';
+    if (/^Gigantamax Single Strike Urshifu$/i.test(s)) return 'Urshifu-Gmax';
+    if (/^Gigantamax Rapid Strike Urshifu$/i.test(s)) return 'Urshifu-Rapid-Strike-Gmax';
+    if (/^Gigantamax Amped Toxtricity$/i.test(s)) return 'Toxtricity-Gmax';
+    if (/^Gigantamax (.+)$/i.test(s)) return s.replace(/^Gigantamax (.+)$/i, '$1-Gmax');
+    if (/^Standard Galarian Darmanitan$/i.test(s)) return 'Darmanitan-Galar';
+    if (/^Zen Galarian Darmanitan$/i.test(s)) return 'Darmanitan-Galar-Zen';
+    if (/^Nidoran♀$/i.test(s)) return 'Nidoran-F';
+    if (/^Nidoran♂$/i.test(s)) return 'Nidoran-M';
+    if (/^Flabébé$/i.test(s)) return 'Flabebe';
+    return s;
+  }
+
+  function detectLang() {
+    const qp = new URLSearchParams(location.search).get('lang');
+    if (qp && ['fr', 'en', 'it'].includes(qp.toLowerCase())) return qp.toLowerCase();
+    try {
+      const saved = localStorage.getItem('bb2-language-v1') || localStorage.getItem('bb2_lang') || localStorage.getItem('bb2-lang');
+      if (saved && ['fr', 'en', 'it'].includes(saved.toLowerCase())) return saved.toLowerCase();
+    } catch {}
+    return (navigator.language||'en').split('-')[0] === 'fr' ? 'fr' : (navigator.language||'en').split('-')[0] === 'it' ? 'it' : 'en';
+  }
+
+  async function fetchJson(rel) {
+    const res = await fetch(rel, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' loading ' + rel);
+    return res.json();
+  }
+
+  async function fetchText(rel) {
+    const res = await fetch(rel, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' loading ' + rel);
+    return res.text();
+  }
+
+  async function createAdapter() {
+    const engine = global.BB2CalcEngine;
+    if (!engine) throw new Error('BB2CalcEngine not loaded');
+    const gen = engine.Generations.get(8);
+    const toID = engine.toID;
+
+    const lang = detectLang();
+    const manifest = await fetchJson('../data/manifest.json');
+    const verified = await fetchJson('../'+manifest.data.trainersVerified.path);
+
+    const [
+      dexGame,
+      dexEn,
+      dexLocal,
+      uiJson,
+      itemsGame,
+      specialTutors,
+      dexHtml,
+    ] = await Promise.all([
+      fetchJson('../' + manifest.data.dexGame.path),
+      fetchJson('../' + manifest.data.dexEn.path),
+      lang === 'en'
+        ? Promise.resolve(null)
+        : fetchJson(lang === 'fr' ? '../' + manifest.data.dexFr.path : '../i18n/it/dex.json'),
+      fetchJson('../i18n/' + lang + '/ui.json'),
+      fetchJson('../' + manifest.data.itemsGame.path),
+      fetchJson('../' + manifest.data.specialTutors.path),
+      fetchText('../' + manifest.sections.dex.path),
+    ]);
+
+    const localDex = dexLocal || dexEn;
+    const baseUi = lang === 'it' ? await fetchJson('../i18n/en/ui.json') : uiJson;
+    const uiMsgs = {...(baseUi.messages||{}), ...(uiJson.messages||{})};
+    const uiDomains = uiJson.domains || {};
+
+    function T(key, params) {
+      let s = Object.prototype.hasOwnProperty.call(uiMsgs, key) ? uiMsgs[key] : key;
+      if (params) {
+        for (const [k, v] of Object.entries(params)) s = s.replaceAll('{' + k + '}', String(v));
+      }
+      return s;
+    }
+
+    // 1. Parse sprite map from fragments/dex.html (<tr data-k="1-0"...><td class="dic"><img src="img/...">)
+    const spriteByKey = new Map();
+    const sprRe = /<tr data-k="([^"]+)"[\s\S]*?<img[^>]+src="([^"]+)"/g;
+    let sm;
+    while ((sm = sprRe.exec(dexHtml)) !== null) {
+      spriteByKey.set(sm[1], '../' + sm[2]);
+    }
+
+    // 2. Build species lookup & dynamically patch BB2CalcEngine species (base stats + types from ROM!)
+    const monByKey = new Map();
+    const keyBySmogonName = new Map();
+    const keyByLowerName = new Map();
+    const speciesList = [];
+
+    for (const m of dexGame.mons) {
+      const enName = dexEn.pokemon[m.k] || m.k;
+      const locName = (localDex.pokemon && localDex.pokemon[m.k]) || enName;
+      const calcName = toSmogonSpeciesName(enName);
+      const calcId = toID(calcName);
+      const typesEn = m.t.map((ti) => TYPES_EN[ti] || 'Normal');
+      const bsObj = { hp: m.s[0], atk: m.s[1], def: m.s[2], spa: m.s[3], spd: m.s[4], spe: m.s[5] };
+
+      // Dynamic sync into @smogon/calc engine!
+      let existing = null;
+      try { existing = gen.species.get(calcId); } catch {}
+      if (existing) {
+        existing.bs = bsObj;
+        existing.baseStats = bsObj;
+        existing.types = typesEn;
+      } else {
+        // Register BB2 custom / extra form directly into engine.SPECIES[8]
+        const baseFallbackKey = m.k.split('-')[0] + '-0';
+        const baseEn = dexEn.pokemon[baseFallbackKey] || enName;
+        const baseSmog = toSmogonSpeciesName(baseEn);
+        const baseRec = engine.SPECIES[8][baseSmog] || {};
+        engine.SPECIES[8][calcName] = {
+          ...baseRec,
+          types: typesEn,
+          bs: bsObj,
+          baseStats: bsObj,
+          weightkg: baseRec.weightkg || 50,
+          nfe: false,
+        };
+      }
+
+      const rec = {
+        k: m.k,
+        dex: m.d,
+        enName,
+        locName,
+        calcName,
+        typesIdx: m.t,
+        typesEn,
+        bs: m.s,
+        abilities: [...new Set([...(m.a || []), ...(m.h ? [m.h] : [])])],
+        hiddenAbility: m.h || null,
+        sprite: spriteByKey.get(m.k) || '',
+      };
+      monByKey.set(m.k, rec);
+      keyBySmogonName.set(calcName.toLowerCase(), m.k);
+      keyByLowerName.set(norm(enName).toLowerCase(), m.k);
+      keyByLowerName.set(norm(locName).toLowerCase(), m.k);
+      speciesList.push(rec);
+    }
+
+    // 2b. Build Mega / Primal / Ultra / Gigantamax Evolution mappings (all Mega-like forms in BB2!)
+    const megasByBase = new Map();
+    const baseKeyByMega = new Map();
+    const PRIMAL_WEATHER_BY_ABILITY = {
+      'Desolate Land': 'Harsh Sunshine',
+      'Primordial Sea': 'Heavy Rain',
+      'Delta Stream': 'Strong Winds',
+    };
+    for (const rec of speciesList) {
+      if (/\b(Mega|Primal|Ultra|Gigantamax)\b/i.test(rec.enName)) {
+        const spNum = rec.k.split('-')[0];
+        let baseKey = spNum + '-0';
+        // Form-specific Mega/Gmax evolutions
+        if (/Gigantamax Rapid Strike Urshifu/i.test(rec.enName) && monByKey.has(spNum + '-1')) {
+          baseKey = spNum + '-1';
+        } else if (/Mega Meowstic \(Female\)/i.test(rec.enName) && monByKey.has(spNum + '-1')) {
+          baseKey = spNum + '-1';
+        } else if (/Mega Droopy Tatsugiri/i.test(rec.enName) && monByKey.has(spNum + '-1')) {
+          baseKey = spNum + '-1';
+        } else if (/Mega Stretchy Tatsugiri/i.test(rec.enName) && monByKey.has(spNum + '-2')) {
+          baseKey = spNum + '-2';
+        } else if (/Mega Floette/i.test(rec.enName) && monByKey.has(spNum + '-5')) {
+          baseKey = spNum + '-5';
+        }
+        if (monByKey.has(baseKey)) {
+          if (!megasByBase.has(baseKey)) megasByBase.set(baseKey, []);
+          const kind = /\bPrimal\b/i.test(rec.enName)
+            ? 'primal'
+            : /\bUltra\b/i.test(rec.enName)
+              ? 'ultra'
+              : /\bGigantamax\b/i.test(rec.enName)
+                ? 'gmax'
+                : 'mega';
+          const suffixMatch = rec.enName.match(/\s([XYZ])$/);
+          megasByBase.get(baseKey).push({
+            key: rec.k,
+            enName: rec.enName,
+            locName: rec.locName,
+            kind,
+            variantTag: suffixMatch ? suffixMatch[1] : (kind === 'gmax' ? 'Gmax' : ''),
+          });
+          baseKeyByMega.set(rec.k, baseKey);
+        }
+      }
+    }
+
+    function getMegaInfo(monKey) {
+      const baseKey = baseKeyByMega.get(monKey) || monKey;
+      const list = megasByBase.get(baseKey) || [];
+      return {
+        baseKey,
+        isMega: baseKeyByMega.has(monKey),
+        options: list,
+      };
+    }
+
+    function resolveMegaItemName(enName) {
+      if (!enName || !/\b(Mega|Primal|Ultra|Gigantamax)\b/i.test(enName)) return '';
+      if (/^Mega Rayquaza$/i.test(enName)) return '';
+      if (enName === 'Primal Groudon') return 'Red Orb';
+      if (enName === 'Primal Kyogre') return 'Blue Orb';
+      if (enName === 'Ultra Necrozma') return 'Ultranecrozium Z';
+      if (/^Mega Meowstic/i.test(enName)) return 'Meowsticite';
+      if (/^Mega Floette$/i.test(enName)) return 'Floettite';
+      if (/^Mega .*Tatsugiri$/i.test(enName)) return 'Tatsugirinite';
+      if (/^Gigantamax .*Urshifu$/i.test(enName)) return 'Urshifite G';
+      if (/^Gigantamax .*Toxtricity$/i.test(enName)) return 'Toxtricite G';
+      if (/^Gigantamax /i.test(enName)) {
+        const base = enName.replace(/^Gigantamax /i, '').trim();
+        for (const it of itemList) {
+          if (/ite G$/i.test(it) && it.toLowerCase().startsWith(base.slice(0, 5).toLowerCase())) return it;
+        }
+        return '';
+      }
+      const mm = enName.match(/^Mega (.+?)(?: ([XYZ]))?$/i);
+      if (mm) {
+        const base = mm[1].trim();
+        const suf = mm[2] ? ' ' + mm[2].toUpperCase() : '';
+        const exact = (base + 'ite' + suf).toLowerCase();
+        for (const it of itemList) {
+          if (it.toLowerCase() === exact) return it;
+        }
+        for (const it of itemList) {
+          if (/ite( [XYZ])?$/i.test(it) && it.toLowerCase().startsWith(base.slice(0, 5).toLowerCase()) && (suf ? it.endsWith(suf) : !/ [XYZ]$/.test(it))) {
+            return it;
+          }
+        }
+      }
+      return '';
+    }
+
+    function getRequiredMegaItem(monKey) {
+      const rec = monByKey.get(monKey);
+      if (!rec) return null;
+      const enItem = resolveMegaItemName(rec.enName);
+      if (!enItem) return null;
+      return { enName: enItem, locName: localizeItemName(enItem) };
+    }
+
+    // 2c. Precompute ROM learnset move IDs for all 1,317 forms (lv + tm + egg + tutors + specialTutors + same/Mega inheritance)
+    const rawMonByKey = new Map();
+    const learnsetIdsByKey = new Map();
+    const monTutors = (itemsGame && itemsGame.monTutors) || {};
+    for (const m of dexGame.mons) {
+      rawMonByKey.set(m.k, m);
+      const set = new Set();
+      if (Array.isArray(m.lv)) {
+        for (const pair of m.lv) {
+          if (Array.isArray(pair) && pair[1] != null) set.add(Number(pair[1]));
+        }
+      }
+      if (Array.isArray(m.tm)) {
+        for (const pair of m.tm) {
+          if (Array.isArray(pair) && pair[1] != null) set.add(Number(pair[1]));
+        }
+      }
+      if (Array.isArray(m.egg)) {
+        for (const id of m.egg) set.add(Number(id));
+      }
+      const tutList = monTutors[m.k];
+      if (Array.isArray(tutList)) {
+        for (const id of tutList) set.add(Number(id));
+      }
+      learnsetIdsByKey.set(m.k, set);
+    }
+    if (specialTutors && Array.isArray(specialTutors.moves)) {
+      for (const entry of specialTutors.moves) {
+        const mvId = Number(entry.moveId);
+        if (!Number.isFinite(mvId)) continue;
+        for (const k of (entry.compatibleKeys || [])) {
+          const set = learnsetIdsByKey.get(k);
+          if (set) set.add(mvId);
+        }
+      }
+    }
+    for (const m of dexGame.mons) {
+      const targetSet = learnsetIdsByKey.get(m.k);
+      if (!targetSet) continue;
+      let curSame = m.same;
+      const visited = new Set([m.k]);
+      while (curSame && !visited.has(curSame)) {
+        visited.add(curSame);
+        const srcSet = learnsetIdsByKey.get(curSame);
+        if (srcSet) {
+          for (const id of srcSet) targetSet.add(id);
+        }
+        curSame = rawMonByKey.get(curSame)?.same || null;
+      }
+      const baseMegaKey = baseKeyByMega.get(m.k);
+      if (baseMegaKey) {
+        const baseSet = learnsetIdsByKey.get(baseMegaKey);
+        if (baseSet) {
+          for (const id of baseSet) targetSet.add(id);
+        }
+      }
+    }
+
+    // 3. Dynamically patch ALL 919 ROM moves (BP, type, category, priority) into BB2CalcEngine!
+    const moveById = new Map();
+    const moveIdByLower = new Map();
+    const moveIdByToId = new Map();
+    const moveList = [];
+    for (const [idStr, arr] of Object.entries(dexGame.moves)) {
+      const id = Number(idStr);
+      const enName = dexEn.moves[idStr] || verified.extraMoves?.[idStr]?.en;
+      if (!enName) continue;
+      const locName = (localDex.moves && localDex.moves[idStr]) || (lang==='fr'?verified.extraMoves?.[idStr]?.fr:null) || enName;
+      const typeEn = TYPES_EN[arr[0]] || 'Normal';
+      const catEn = CATS_EN[arr[1]] || 'Status';
+      const bp = arr[2] || 0;
+      const acc = arr[3] || 0;
+      const pp = arr[4] || 0;
+      const priority = arr[5] || 0;
+
+      // Sync ROM stats directly into @smogon/calc move database (buffs/nerfs/retypes live!)
+      const mId = toID(MOVE_NAME_ALIASES[enName] || enName);
+      let existingMv = null;
+      try { existingMv = gen.moves.get(mId); } catch {}
+      if (existingMv) {
+        existingMv.bp = bp;
+        existingMv.type = typeEn;
+        existingMv.category = catEn;
+        existingMv.priority = priority;
+        if (MOVE_NAME_ALIASES[enName]) {
+          engine.MOVES[8][enName] = { ...existingMv };
+        }
+      } else {
+        engine.MOVES[8][enName] = {
+          bp,
+          type: typeEn,
+          category: catEn,
+          priority,
+        };
+      }
+
+      const mRec = { id, enName, locName, typeIdx: arr[0], typeEn, catEn, bp, acc, pp, priority };
+      moveById.set(id, mRec);
+      moveIdByLower.set(norm(enName).toLowerCase(), id);
+      moveIdByLower.set(norm(locName).toLowerCase(), id);
+      if (mId && !moveIdByToId.has(mId)) moveIdByToId.set(mId, id);
+      const locTid = toID(locName);
+      if (locTid && !moveIdByToId.has(locTid)) moveIdByToId.set(locTid, id);
+      moveList.push(mRec);
+    }
+    moveList.sort((a, b) => a.locName.localeCompare(b.locName));
+
+    const cleanMoveChoices = moveList.map((m) => ({
+      id: m.id,
+      enName: m.enName,
+      locName: m.locName,
+      typeIdx: m.typeIdx,
+      typeEn: m.typeEn,
+      catEn: m.catEn,
+      bp: m.bp,
+      priority: m.priority,
+      color: dexGame.colours[m.typeIdx] || '#888',
+    }));
+
+    function getMoveChoicesForMon(monKey) {
+      const learnSet = learnsetIdsByKey.get(monKey);
+      if (!learnSet || !learnSet.size) {
+        return { learned: [], others: cleanMoveChoices.slice() };
+      }
+      const learned = [];
+      const others = [];
+      for (const mv of cleanMoveChoices) {
+        if (learnSet.has(mv.id)) learned.push(mv);
+        else others.push(mv);
+      }
+      return { learned, others };
+    }
+
+    // Abilities lookup
+    const abilById = new Map();
+    const abilByLower = new Map();
+    const abilList = [];
+    for (const [idStr, pair] of Object.entries(dexEn.abilities || {})) {
+      const id = Number(idStr);
+      const enName = Array.isArray(pair) ? pair[0] : String(pair);
+      const locPair = localDex.abilities && localDex.abilities[idStr];
+      const locName = locPair ? (Array.isArray(locPair) ? locPair[0] : String(locPair)) : enName;
+      abilById.set(id, { id, enName, locName });
+      abilByLower.set(norm(enName).toLowerCase(), enName);
+      abilByLower.set(norm(locName).toLowerCase(), enName);
+      abilList.push({ id, enName, locName });
+    }
+    abilList.sort((a, b) => a.locName.localeCompare(b.locName));
+
+    // Natures lookup (EN + FR + IT + current ui.json trainers.nat_*)
+    const natureByLower = new Map();
+    for (const info of NATURES_INFO) {
+      natureByLower.set(norm(info.en).toLowerCase(), info.en);
+      natureByLower.set(norm(info.fr).toLowerCase(), info.en);
+      natureByLower.set(norm(info.it).toLowerCase(), info.en);
+      const uiKey = 'trainers.nat_' + info.en.toLowerCase();
+      if (uiMsgs[uiKey]) natureByLower.set(norm(uiMsgs[uiKey]).toLowerCase(), info.en);
+    }
+
+    // Items list (all calc items + ROM held items)
+    const itemNameSet = new Set([...(engine.ITEMS[8] || []), ...Object.values(HELD_ITEMS)]);
+    const itemList = [...itemNameSet].sort((a, b) => a.localeCompare(b));
+    const itemByLower = new Map();
+    for (const it of itemList) itemByLower.set(norm(it).toLowerCase(), it);
+
+    // 4. Lazy-loaded Trainers (Unova + Johto) & Venues datasets
+    const venuesLabel = (uiMsgs['calc.region_venues'] && uiMsgs['calc.region_venues'] !== 'calc.region_venues')
+      ? uiMsgs['calc.region_venues']
+      : (lang === 'fr' ? 'Lieux' : lang === 'it' ? 'Luoghi' : 'Venues');
+    const regionsMap = {
+      unova: { id: 'unova', label: T('trainers.region_unova'), loaded: false, routes: [] },
+      johto: { id: 'johto', label: T('trainers.region_johto'), loaded: false, routes: [] },
+      venues: { id: 'venues', label: venuesLabel, loaded: false, routes: [] },
+    };
+    const allTrainers = [];
+    const unovaJohtoTrainers = [];
+    const venuesTrainers = [];
+
+    function translateSlot(el, fallbackFr, enDict, itDict) {
+      const slot = el?.getAttribute('data-bb2-i18n');
+      if (!slot) return fallbackFr;
+      if (lang === 'it' && itDict && itDict[slot]?.text) return norm(itDict[slot].text);
+      if (lang !== 'fr' && enDict && enDict[slot]?.text) return norm(enDict[slot].text);
+      return fallbackFr;
+    }
+
+    function translateHeading(el, enDict, itDict) {
+      if (!el) return { display: '', enTitle: '' };
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('small').forEach((n) => n.remove());
+      const frText = norm(clone.textContent);
+      const slot = el.getAttribute('data-bb2-i18n');
+      let txt = frText;
+      if (slot) {
+        if (lang === 'it' && itDict && itDict[slot]?.text) txt = norm(itDict[slot].text);
+        else if (lang !== 'fr' && enDict && enDict[slot]?.text) txt = norm(enDict[slot].text);
+      } else if (uiDomains.locations && uiDomains.locations[frText]) {
+        txt = uiDomains.locations[frText];
+      }
+      const enTitle = (slot && enDict && enDict[slot]?.text) ? norm(enDict[slot].text) : frText;
+      return { display: txt, enTitle };
+    }
+
+    function inferBattleFormat(romParty, ...textHints) {
+      const bf = romParty && romParty.battleFormat ? String(romParty.battleFormat).toLowerCase() : '';
+      if (bf.includes('triple')) return 'Triples';
+      if (bf.includes('double')) return 'Doubles';
+      if (bf.includes('single')) return 'Singles';
+      const joined = textHints.filter(Boolean).join(' ');
+      if (/\b(Triples?|Trio|Rotation|Rotatif)\b/i.test(joined)) return 'Triples';
+      if (/\b(Doubles?|Duo|Twins|Jumelles|Jumeaux|Gemelle|Gemelli|Multi)\b/i.test(joined)) return 'Doubles';
+      return 'Singles';
+    }
+
+    function collectWhoFormatHints(who, enDict) {
+      if (!who) return [];
+      const hints = [];
+      for (const el of who.querySelectorAll('.tclass, .tname, .cap, .tag')) {
+        const slot = el.getAttribute('data-bb2-i18n');
+        if (slot && enDict && enDict[slot]?.text) hints.push(norm(enDict[slot].text));
+        const raw = norm(el.textContent || '');
+        if (raw) hints.push(raw);
+      }
+      return hints;
+    }
+
+    function resolveMoveNameForParser(rawMv) {
+      const s = norm(rawMv);
+      if (!s) return '';
+      const id = moveIdByLower.get(s.toLowerCase()) || moveIdByToId.get(toID(s));
+      return id ? moveById.get(id).enName : s;
+    }
+
+    function parsePokeElement(pe, rm, enDict) {
+      const pnameEl = pe.querySelector('.pname');
+      const lvEl = pe.querySelector('.plv');
+      const pCopy = pnameEl ? pnameEl.cloneNode(true) : null;
+      pCopy?.querySelector('.plv')?.remove();
+      const pSlot = pnameEl?.getAttribute('data-bb2-i18n');
+      const enPokeName = pnameEl
+        ? norm((pSlot && enDict && enDict[pSlot]?.text) || pCopy?.textContent || '')
+        : '';
+      const key = (rm && rm.pokedexKey) || keyByLowerName.get(enPokeName.toLowerCase()) || '1-0';
+      const monRec = monByKey.get(key) || speciesList[0];
+
+      const lv = (rm && rm.rawLevel) || Number(lvEl?.getAttribute('data-lv')) || Number((lvEl?.textContent || '').match(/\d+/)?.[0]) || 50;
+      const dl = Number(lvEl?.getAttribute('data-dl') || 0);
+      const ivs = (rm && Array.isArray(rm.ivs) && rm.ivs.length >= 6) ? rm.ivs.slice(0, 6) : [0, 0, 0, 0, 0, 0];
+      const evs = (rm && Array.isArray(rm.evs) && rm.evs.length >= 6) ? rm.evs.slice(0, 6) : [0, 0, 0, 0, 0, 0];
+
+      const nonHeldFacts = [...pe.querySelectorAll('.facts .fact')].filter((f) => !f.querySelector('.held'));
+
+      // Nature: ROM id first, then check every non-held .fact against EN/FR/IT nature names
+      let nature = (rm && Number.isInteger(rm.natureId) && NATURES[rm.natureId]) ? NATURES[rm.natureId] : '';
+      let matchedNatureFact = null;
+      for (const fact of nonHeldFacts) {
+        const fSlot = fact.getAttribute('data-bb2-i18n');
+        const candEn = (fSlot && enDict && enDict[fSlot]?.text) ? norm(enDict[fSlot].text) : '';
+        const candRaw = norm(fact.textContent || '');
+        const resolvedNat = (candEn && natureByLower.get(candEn.toLowerCase()))
+          || (candRaw && natureByLower.get(candRaw.toLowerCase()))
+          || '';
+        if (resolvedNat) {
+          if (!nature) nature = resolvedNat;
+          matchedNatureFact = fact;
+          break;
+        }
+      }
+      if (!nature) nature = 'Hardy';
+
+      // Ability: ROM id first, then first non-held .fact that is not a nature
+      let abilityEn = '';
+      if (rm && rm.abilityId && abilById.has(rm.abilityId)) {
+        abilityEn = abilById.get(rm.abilityId).enName;
+      } else {
+        const abilFact = nonHeldFacts.find((f) => f !== matchedNatureFact) || null;
+        if (abilFact) {
+          const fSlot = abilFact.getAttribute('data-bb2-i18n');
+          const rawFact = norm((fSlot && enDict && enDict[fSlot]?.text) || abilFact.textContent || '');
+          const firstOpt = rawFact.split('/')[0].trim();
+          abilityEn = abilByLower.get(firstOpt.toLowerCase()) || firstOpt;
+        }
+        if (!abilityEn && monRec.abilities[0]) {
+          abilityEn = abilById.get(monRec.abilities[0])?.enName || '';
+        }
+      }
+
+      // Held item: ROM itemId first, then .facts .held
+      let itemEn = '';
+      if (rm && rm.itemId && HELD_ITEMS[rm.itemId]) {
+        itemEn = HELD_ITEMS[rm.itemId];
+      } else {
+        const heldEl = pe.querySelector('.facts .held');
+        if (heldEl) {
+          const hSlot = heldEl.getAttribute('data-bb2-i18n');
+          const rawItem = norm((hSlot && enDict && enDict[hSlot]?.text) || heldEl.textContent || '');
+          itemEn = itemByLower.get(rawItem.toLowerCase()) || rawItem;
+        }
+      }
+
+      // Moves: prefer explicit ROM moveIds from trainers-game.json, else DOM .pmoves li
+      let movesEn = [];
+      if (rm && Array.isArray(rm.moveIds) && rm.moveIds.length) {
+        movesEn = rm.moveIds.map((id) => moveById.get(id)?.enName).filter(Boolean);
+      } else {
+        movesEn = [...pe.querySelectorAll('.pmoves li')].map((li) => {
+          const dot = li.querySelector('.dot');
+          const dSlot = dot?.getAttribute('data-bb2-i18n');
+          const rawMv = norm((dSlot && enDict && enDict[dSlot]?.tail) || li.textContent || '');
+          return resolveMoveNameForParser(rawMv);
+        }).filter(Boolean);
+      }
+
+      return {
+        key: monRec.k,
+        level: lv,
+        dl,
+        nature,
+        ability: abilityEn,
+        item: itemEn,
+        ivs,
+        evs,
+        moves: movesEn.slice(0, 4),
+        status: '',
+        boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+        curHpPct: 100,
+      };
+    }
+
+    function collectGridVariantPokes(grid, vAttr) {
+      const list = [];
+      for (const ch of grid.children) {
+        if (ch.classList.contains('poke')) {
+          list.push(ch);
+        } else if (ch.classList.contains('vcard') && ch.getAttribute('data-v') === vAttr) {
+          list.push(...ch.querySelectorAll('.poke'));
+        }
+      }
+      return list;
+    }
+
+    function buildStandardVariants(art, artIdx, partyByArtGrid, enDict, itDict, zoneWeather, formatHints, section = 'venues') {
+      const who = art.querySelector(':scope > .who');
+      const byStarter = art.hasAttribute('data-by-starter');
+      const grids = [...art.querySelectorAll(':scope > .party-grid')];
+      const verifiedGrids=new Map(verified.sections[section].grids.filter(g=>g.article===artIdx).map(g=>[g.grid,g]));
+      const variants = [];
+
+      grids.forEach((grid, gIdx) => {
+        const verifiedGrid=verifiedGrids.get(gIdx);
+        const allPokes=[...grid.querySelectorAll('.poke')];
+        const resolvedMember=(pe,meta)=>{
+          const row=verifiedGrid?.members[allPokes.indexOf(pe)];
+          if(!row)throw Error('Missing verified trainer member '+section+':'+artIdx+':'+gIdx);
+          const [, ,level,,,,,moveIds,,identity]=row;
+          return {...meta,pokedexKey:identity[1]+'-'+identity[2],rawLevel:level,moveIds};
+        };
+        const vcards = [...grid.querySelectorAll(':scope > .vcard[data-v]')];
+        if (vcards.length > 0) {
+          // Each unique data-v inside a grid containing .vcard blocks is a separate <=6 Pokémon variant!
+          const vKeys = [];
+          for (const vc of vcards) {
+            const vk = vc.getAttribute('data-v');
+            if (vk != null && !vKeys.includes(vk)) vKeys.push(vk);
+          }
+          for (const vAttr of vKeys) {
+            const chipBtn = who?.querySelector('.vchip[data-pick="' + vAttr + '"]');
+            const modeAttr = chipBtn?.getAttribute('data-mode') || 'normal';
+            const starterKey = ['495-0', '498-0', '501-0'][Number(vAttr)];
+            const starterFallback = byStarter && starterKey
+              ? (monByKey.get(starterKey)?.locName || ['Snivy', 'Tepig', 'Oshawott'][Number(vAttr)] || '')
+              : '';
+            const vLabel = chipBtn ? translateSlot(chipBtn, norm(chipBtn.textContent), enDict, itDict) : starterFallback;
+            const chipEn = chipBtn ? norm((chipBtn.getAttribute('data-bb2-i18n') && enDict[chipBtn.getAttribute('data-bb2-i18n')]?.text) || chipBtn.textContent) : '';
+            const pokeEls = collectGridVariantPokes(grid, vAttr);
+            const party = pokeEls.map((pe) => parsePokeElement(pe, resolvedMember(pe,null), enDict));
+            variants.push({
+              gridIndex: gIdx,
+              trainerId: null,
+              mode: modeAttr,
+              label: vLabel,
+              fieldEffects: zoneWeather.slice(),
+              battleFormat: inferBattleFormat(null, ...formatHints, chipEn, vLabel),
+              party,
+            });
+          }
+        } else {
+          const romParty = partyByArtGrid.get(artIdx + ':' + gIdx) || null;
+          const vAttr = grid.getAttribute('data-v') || String(gIdx);
+          const chipBtn = who?.querySelector('.vchip[data-pick="' + vAttr + '"]');
+          const modeAttr = chipBtn?.getAttribute('data-mode') || 'normal';
+          const starterKey = ['495-0', '498-0', '501-0'][Number(vAttr)];
+          const starterFallback = byStarter && starterKey
+            ? (monByKey.get(starterKey)?.locName || ['Snivy', 'Tepig', 'Oshawott'][Number(vAttr)] || '')
+            : '';
+          const vLabel = chipBtn ? translateSlot(chipBtn, norm(chipBtn.textContent), enDict, itDict) : starterFallback;
+          const chipEn = chipBtn ? norm((chipBtn.getAttribute('data-bb2-i18n') && enDict[chipBtn.getAttribute('data-bb2-i18n')]?.text) || chipBtn.textContent) : '';
+          const pokeEls = [...grid.querySelectorAll('.poke')];
+          const party = pokeEls.map((pe, slotIdx) => {
+            const rm = romParty && romParty.members ? romParty.members[slotIdx] : null;
+            return parsePokeElement(pe, resolvedMember(pe,rm), enDict);
+          });
+          const fieldEffects = (romParty && Array.isArray(romParty.fieldEffects) && romParty.fieldEffects.length)
+            ? romParty.fieldEffects.slice()
+            : zoneWeather.slice();
+
+          variants.push({
+            gridIndex: gIdx,
+            trainerId: romParty ? romParty.trainerId : null,
+            mode: modeAttr,
+            label: vLabel,
+            fieldEffects,
+            battleFormat: inferBattleFormat(romParty, ...formatHints, chipEn, vLabel),
+            party,
+          });
+        }
+      });
+
+      return variants;
+    }
+
+    function parsePoolMeta(tnamesText) {
+      let iv = 31;
+      let lv = 50;
+      const s = norm(tnamesText || '');
+      const ivM = s.match(/\bIVs?\b[^0-9]*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+      if (ivM) iv = Math.min(31, Math.max(0, Number(ivM[2] || ivM[1])));
+      const lvM = s.match(/\b(?:Lv|Niv|Liv)\.?\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+      if (lvM) lv = Number(lvM[2] || lvM[1]) || 50;
+      return { iv, lv };
+    }
+
+    function parsePoolEvs(evText) {
+      const evs = [0, 0, 0, 0, 0, 0];
+      if (!evText) return evs;
+      const cleaned = evText.replace(/^EVs?\s+/i, '').trim();
+      const idxs = [];
+      let hasExplicit = false;
+      for (const part of cleaned.split('/')) {
+        const p = norm(part);
+        const numM = p.match(/^(\d+)\s+(.+)$/);
+        if (numM) {
+          const idx = EV_STAT_INDEX.get(numM[2].trim().toLowerCase());
+          if (idx !== undefined) {
+            evs[idx] = Math.min(252, Math.max(0, Number(numM[1])));
+            hasExplicit = true;
+          }
+          continue;
+        }
+        const idx = EV_STAT_INDEX.get(p.toLowerCase());
+        if (idx !== undefined && !idxs.includes(idx)) idxs.push(idx);
+      }
+      if (!hasExplicit && idxs.length) {
+        const val = idxs.length === 2 ? 252 : idxs.length === 3 ? 170 : idxs.length === 1 ? 252 : Math.floor(510 / idxs.length);
+        for (const i of idxs) evs[i] = val;
+      }
+      return evs;
+    }
+
+    function parseSsetEntry(spanEl, enDict, iv, lv) {
+      const slot = spanEl.getAttribute('data-bb2-i18n');
+      const title = norm((slot && enDict && (enDict[slot]?.title || enDict[slot]?.text)) || spanEl.getAttribute('title') || '');
+      const nameSpan = spanEl.querySelector('span');
+      const colonIdx = title.indexOf(': ');
+      const displayName = norm((colonIdx >= 0 ? title.slice(0, colonIdx) : title) || (nameSpan ? nameSpan.textContent : ''));
+      const after = colonIdx >= 0 ? title.slice(colonIdx + 2) : '';
+      const parts = after.split(' · ').map((x) => norm(x));
+      const rawItem = parts[0] || '';
+      const rawNat = parts[1] || '';
+      const evText = parts[2] || '';
+      const rawMoves = (parts[3] || '').split(' / ').map((x) => norm(x)).filter(Boolean);
+
+      const key = keyByLowerName.get(displayName.toLowerCase()) || '1-0';
+      const monRec = monByKey.get(key) || speciesList[0];
+      const nature = natureByLower.get(rawNat.toLowerCase()) || 'Hardy';
+      const ability = monRec.abilities[0] ? (abilById.get(monRec.abilities[0])?.enName || '') : '';
+      const item = rawItem ? (itemByLower.get(rawItem.toLowerCase()) || rawItem) : '';
+      const moves = rawMoves.map((mv) => resolveMoveNameForParser(mv)).filter(Boolean).slice(0, 4);
+
+      return {
+        key: monRec.k,
+        level: lv,
+        dl: 0,
+        nature,
+        ability,
+        item,
+        ivs: [iv, iv, iv, iv, iv, iv],
+        evs: parsePoolEvs(evText),
+        moves,
+        status: '',
+        boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+        curHpPct: 100,
+      };
+    }
+
+    let trainersGamePromise = null;
+    const getTrainersGame = () => (trainersGamePromise ||= fetchJson('../' + manifest.data.trainerPresentation.path));
+    let trainersLoadPromise = null;
+    let venuesLoadPromise = null;
+
+    async function loadTrainersDataset() {
+      if (regionsMap.unova.loaded && regionsMap.johto.loaded) return;
+      const [trainersGame, trainersHtml, enTrainers, itTrainers] = await Promise.all([
+        getTrainersGame(),
+        fetchText('../' + manifest.sections.trainers.path),
+        fetchJson('../' + manifest.englishSections.trainers.path),
+        lang === 'it' ? fetchJson('../i18n/it/trainers.json') : Promise.resolve(null),
+      ]);
+
+      const partyByArtGrid = new Map();
+      for (const p of (trainersGame.sections?.trainers?.parties || [])) {
+        partyByArtGrid.set(p.articleIndex + ':' + p.gridIndex, p);
+      }
+
+      const parser = new DOMParser();
+      const trDoc = parser.parseFromString('<div id="root">' + trainersHtml + '</div>', 'text/html');
+      const places = [...trDoc.querySelectorAll('#root > section.place')];
+      let globalArtIdx = 0;
+
+      for (const place of places) {
+        const ph = (place.getAttribute('data-phase') || '').split(/\s+/).filter(Boolean);
+        const regId = ph.includes('johto') ? 'johto' : 'unova';
+        const h2 = place.querySelector(':scope > h2');
+        const { display: routeName, enTitle: routeEn } = translateHeading(h2, enTrainers, itTrainers);
+        const zoneWeather = ZONE_WEATHER_BY_EN.find(([re]) => re.test(routeEn))?.[1] || [];
+
+        const routeEntry = {
+          id: regId + '_' + regionsMap[regId].routes.length,
+          region: regId,
+          name: routeName,
+          enName: routeEn,
+          weatherEffects: zoneWeather,
+          trainers: [],
+        };
+
+        const articles = [...place.querySelectorAll('article.trainer')];
+        for (const art of articles) {
+          const artIdx = globalArtIdx++;
+          const who = art.querySelector(':scope > .who');
+          const tclassEl = who?.querySelector('.tclass');
+          const tnameEl = who?.querySelector('.tname');
+          const clsName = translateSlot(tclassEl, norm(tclassEl?.textContent || ''), enTrainers, itTrainers);
+          const trName = translateSlot(tnameEl, norm(tnameEl?.textContent || ''), enTrainers, itTrainers);
+          const byStarter = art.hasAttribute('data-by-starter');
+
+          const variants = buildStandardVariants(
+            art, artIdx, partyByArtGrid, enTrainers, itTrainers, zoneWeather,
+            [...collectWhoFormatHints(who, enTrainers), routeEn], 'trainers'
+          );
+
+          const trainerRec = {
+            uid: 'tr_' + artIdx,
+            articleIndex: artIdx,
+            region: regId,
+            routeName,
+            className: clsName,
+            name: trName,
+            displayName: clsName ? (clsName + ' ' + trName) : trName,
+            byStarter,
+            isPool: false,
+            variants,
+            fieldEffects: variants[0]?.fieldEffects || zoneWeather.slice(),
+          };
+          routeEntry.trainers.push(trainerRec);
+          unovaJohtoTrainers.push(trainerRec);
+          allTrainers.push(trainerRec);
+        }
+
+        if (routeEntry.trainers.length) regionsMap[regId].routes.push(routeEntry);
+      }
+
+      regionsMap.unova.loaded = true;
+      regionsMap.johto.loaded = true;
+    }
+
+    async function loadVenuesDataset() {
+      if (regionsMap.venues.loaded) return;
+      const [trainersGame, venuesHtml, enVenues, itVenues] = await Promise.all([
+        getTrainersGame(),
+        fetchText('../' + manifest.sections.venues.path),
+        fetchJson('../' + manifest.englishSections.venues.path),
+        lang === 'it' ? fetchJson('../i18n/it/venues.json') : Promise.resolve(null),
+      ]);
+
+      const partyByArtGrid = new Map();
+      for (const p of (trainersGame.sections?.venues?.parties || [])) {
+        partyByArtGrid.set(p.articleIndex + ':' + p.gridIndex, p);
+      }
+
+      const parser = new DOMParser();
+      const vnDoc = parser.parseFromString('<div id="root">' + venuesHtml + '</div>', 'text/html');
+      const venueSecs = [...vnDoc.querySelectorAll('#root > section.place.venue')];
+      let venueArtIdx = 0;
+
+      venueSecs.forEach((sec, venueIdx) => {
+        const h2 = sec.querySelector(':scope > h2');
+        const { display: venueTitle, enTitle: venueEn } = translateHeading(h2, enVenues, itVenues);
+
+        const tierNameByKey = new Map();
+        sec.querySelectorAll(':scope > .tierbar button[data-tier-pick]').forEach((btn) => {
+          const pick = btn.getAttribute('data-tier-pick');
+          if (pick == null) return;
+          const slot = btn.getAttribute('data-bb2-i18n');
+          const display = translateSlot(btn, norm(btn.textContent), enVenues, itVenues);
+          const enName = norm((slot && enVenues[slot]?.text) || btn.textContent || '');
+          tierNameByKey.set(pick, { display, enName });
+        });
+
+        const hasTierWrappers = !!sec.querySelector('div[data-tier-only] article.trainer');
+        const hasSports = !hasTierWrappers && !!sec.querySelector('h3.sport');
+        const routeByKey = new Map();
+
+        const getOrCreateRoute = (routeKey, routeDisplay, routeEn) => {
+          if (routeByKey.has(routeKey)) return routeByKey.get(routeKey);
+          const rt = {
+            id: routeKey,
+            region: 'venues',
+            name: routeDisplay,
+            enName: routeEn,
+            weatherEffects: [],
+            trainers: [],
+          };
+          routeByKey.set(routeKey, rt);
+          regionsMap.venues.routes.push(rt);
+          return rt;
+        };
+
+        const processVenueArticle = (art, routeKey, routeDisplay, routeEn, subEn) => {
+          const artIdx = venueArtIdx++;
+          const who = art.querySelector(':scope > .who');
+          const tclassEl = who?.querySelector('.tclass');
+          const tnameEl = who?.querySelector('.tname');
+          const clsName = translateSlot(tclassEl, norm(tclassEl?.textContent || ''), enVenues, itVenues);
+          const trName = translateSlot(tnameEl, norm(tnameEl?.textContent || ''), enVenues, itVenues);
+          const byStarter = art.hasAttribute('data-by-starter');
+          const ssetsBox = art.querySelector(':scope > .ssets');
+          const formatHints = [...collectWhoFormatHints(who, enVenues), subEn, routeEn];
+
+          let isPool = false;
+          let variants;
+
+          if (ssetsBox) {
+            isPool = true;
+            const tnamesEl = who?.querySelector('.tnames');
+            const tnamesSlot = tnamesEl?.getAttribute('data-bb2-i18n');
+            const tnamesText = norm(
+              (tnamesSlot && enVenues[tnamesSlot]?.text)
+              || translateSlot(tnamesEl, norm(tnamesEl?.textContent || ''), enVenues, itVenues)
+            );
+            const { iv, lv } = parsePoolMeta(tnamesText);
+            const parsedSets = [...ssetsBox.querySelectorAll('.sset')].map((sp) => parseSsetEntry(sp, enVenues, iv, lv));
+            variants = [{
+              gridIndex: 0,
+              trainerId: null,
+              mode: 'normal',
+              label: '',
+              fieldEffects: [],
+              battleFormat: inferBattleFormat(null, ...formatHints),
+              isPool: true,
+              pool: parsedSets,
+              party: parsedSets.slice(0, 1),
+            }];
+          } else {
+            variants = buildStandardVariants(
+              art, artIdx, partyByArtGrid, enVenues, itVenues, [],
+              formatHints
+            );
+          }
+
+          const trainerRec = {
+            uid: 'vn_' + artIdx,
+            articleIndex: artIdx,
+            region: 'venues',
+            routeName: routeDisplay,
+            className: clsName,
+            name: trName,
+            displayName: clsName ? (clsName + ' ' + trName) : trName,
+            byStarter,
+            isPool,
+            variants,
+            fieldEffects: variants[0]?.fieldEffects || [],
+          };
+          const rt = getOrCreateRoute(routeKey, routeDisplay, routeEn);
+          rt.trainers.push(trainerRec);
+          venuesTrainers.push(trainerRec);
+          allTrainers.push(trainerRec);
+        };
+
+        if (hasTierWrappers) {
+          for (const art of sec.querySelectorAll('article.trainer')) {
+            const wrap = art.closest('[data-tier-only]');
+            const tierKey = wrap ? wrap.getAttribute('data-tier-only') : '';
+            const tierInfo = tierKey ? tierNameByKey.get(tierKey) : null;
+            const routeKey = tierKey ? ('venues_' + venueIdx + '_' + tierKey) : ('venues_' + venueIdx);
+            const routeDisplay = tierInfo ? (venueTitle + ' — ' + tierInfo.display) : venueTitle;
+            const routeEn = tierInfo ? (venueEn + ' — ' + tierInfo.enName) : venueEn;
+            processVenueArticle(art, routeKey, routeDisplay, routeEn, tierInfo?.enName || '');
+          }
+        } else if (hasSports) {
+          let curSport = null;
+          let sportIdx = 0;
+          for (const el of sec.querySelectorAll('h3.sport, article.trainer')) {
+            if (el.matches('h3.sport')) {
+              curSport = translateHeading(el, enVenues, itVenues);
+              sportIdx++;
+            } else {
+              const routeKey = curSport ? ('venues_' + venueIdx + '_s' + sportIdx) : ('venues_' + venueIdx);
+              const routeDisplay = curSport ? (venueTitle + ' — ' + curSport.display) : venueTitle;
+              const routeEn = curSport ? (venueEn + ' — ' + curSport.enTitle) : venueEn;
+              processVenueArticle(el, routeKey, routeDisplay, routeEn, curSport?.enTitle || '');
+            }
+          }
+        } else {
+          for (const art of sec.querySelectorAll('article.trainer')) {
+            processVenueArticle(art, 'venues_' + venueIdx, venueTitle, venueEn, '');
+          }
+        }
+      });
+
+      regionsMap.venues.loaded = true;
+    }
+
+    async function ensureRegionLoaded(regionId) {
+      if (regionId === 'venues') {
+        if (regionsMap.venues.loaded) return;
+        if (!venuesLoadPromise) {
+          venuesLoadPromise = loadVenuesDataset().catch((err) => {
+            venuesLoadPromise = null;
+            throw err;
+          });
+        }
+        return venuesLoadPromise;
+      }
+      if (regionsMap.unova.loaded && regionsMap.johto.loaded) return;
+      if (!trainersLoadPromise) {
+        trainersLoadPromise = loadTrainersDataset().catch((err) => {
+          trainersLoadPromise = null;
+          throw err;
+        });
+      }
+      return trainersLoadPromise;
+    }
+
+    function getRegion(regionId) {
+      return regionsMap[regionId] || null;
+    }
+
+    function getAllTrainers(source) {
+      if (source === 'venues') return venuesTrainers;
+      if (source === 'trainers') return unovaJohtoTrainers;
+      return allTrainers;
+    }
+
+    function findTrainerByArticle(src, artIdx) {
+      const idxNum = Number(artIdx);
+      const list = src === 'venues' ? venuesTrainers : unovaJohtoTrainers;
+      return list.find((t) => t.articleIndex === idxNum) || null;
+    }
+
+    // 5. Read imported save from localStorage (populated by Profile -> profile-save-reader.js)
+    function loadSavedBoxAndTeam() {
+      try {
+        const raw = localStorage.getItem('bb2_calc_save_v1');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || (!Array.isArray(parsed.partyMons) && !Array.isArray(parsed.boxMons))) return null;
+        const mapMon = (m, source) => {
+          const monRec = monByKey.get(m.key) || monByKey.get(m.id + '-0') || speciesList[0];
+          const lv = Number.isInteger(m.level) && m.level > 0 ? m.level : levelFromExp(m.id, m.exp);
+          const abilEn = abilById.get(m.ability)?.enName || (monRec.abilities[0] ? abilById.get(monRec.abilities[0])?.enName : '') || '';
+          const itemEn = (m.heldItem && HELD_ITEMS[m.heldItem]) ? HELD_ITEMS[m.heldItem] : '';
+          const movesEn = (m.moves || []).map((id) => moveById.get(id)?.enName).filter(Boolean).slice(0, 4);
+          return {
+            source,
+            box: m.box,
+            slot: m.slot,
+            key: monRec.k,
+            level: lv,
+            nature: NATURES[m.nature] || 'Hardy',
+            ability: abilEn,
+            item: itemEn,
+            ivs: Array.isArray(m.ivs) && m.ivs.length >= 6 ? m.ivs.slice(0, 6) : [31, 31, 31, 31, 31, 31],
+            evs: Array.isArray(m.evs) && m.evs.length >= 6 ? m.evs.slice(0, 6) : [0, 0, 0, 0, 0, 0],
+            moves: movesEn,
+            shiny: !!m.shiny,
+            status: '',
+            boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+            curHpPct: 100,
+          };
+        };
+        return {
+          trainer: parsed.trainer || '',
+          timestamp: parsed.timestamp || 0,
+          party: (parsed.partyMons || []).map((m) => mapMon(m, 'party')),
+          boxes: (parsed.boxMons || []).map((m) => mapMon(m, 'box')),
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    // 6. Builders for BB2CalcEngine
+    const ABILITY_ENGINE_ALIASES = {
+      Compoundeyes: 'Compound Eyes',
+      Lightningrod: 'Lightning Rod',
+    };
+
+    function toEngineAbilityName(abilityEn, monRec) {
+      if (!abilityEn) return undefined;
+      if (ABILITY_ENGINE_ALIASES[abilityEn]) return ABILITY_ENGINE_ALIASES[abilityEn];
+      if (abilityEn === 'As One') {
+        if (monRec && /Shadow/i.test(monRec.enName)) return 'As One (Spectrier)';
+        return 'As One (Glastrier)';
+      }
+      return abilityEn;
+    }
+
+    function buildCalcPokemon(state) {
+      const monRec = monByKey.get(state.key) || speciesList[0];
+      const ivs = state.ivs || [31, 31, 31, 31, 31, 31];
+      const evs = state.evs || [0, 0, 0, 0, 0, 0];
+      const boosts = state.boosts || {};
+      const opts = {
+        level: Math.max(1, Math.min(100, Number(state.level) || 50)),
+        nature: NATURES.includes(state.nature) ? state.nature : 'Hardy',
+        ability: toEngineAbilityName(state.ability, monRec),
+        item: state.item || undefined,
+        status: state.status || undefined,
+        ivs: { hp: ivs[0], atk: ivs[1], def: ivs[2], spa: ivs[3], spd: ivs[4], spe: ivs[5] },
+        evs: { hp: evs[0], atk: evs[1], def: evs[2], spa: evs[3], spd: evs[4], spe: evs[5] },
+        boosts: {
+          atk: Number(boosts.atk) || 0,
+          def: Number(boosts.def) || 0,
+          spa: Number(boosts.spa) || 0,
+          spd: Number(boosts.spd) || 0,
+          spe: Number(boosts.spe) || 0,
+        },
+        overrides: {
+          types: monRec.typesEn,
+          baseStats: {
+            hp: monRec.bs[0], atk: monRec.bs[1], def: monRec.bs[2],
+            spa: monRec.bs[3], spd: monRec.bs[4], spe: monRec.bs[5],
+          },
+        },
+      };
+      const poke = new engine.Pokemon(gen, monRec.calcName, opts);
+      if (Number.isFinite(state.curHpPct) && state.curHpPct < 100 && state.curHpPct > 0) {
+        poke.originalCurHP = Math.max(1, Math.round((poke.maxHP() * state.curHpPct) / 100));
+      }
+      return poke;
+    }
+
+    function buildCalcMove(enName, isCrit, opts) {
+      const mv = new engine.Move(gen, enName, { isCrit: !!isCrit });
+      if (opts && opts.singleTargetSpread && (mv.target === 'allAdjacent' || mv.target === 'allAdjacentFoes')) {
+        return new engine.Move(gen, enName, { isCrit: !!isCrit, overrides: { target: 'normal' } });
+      }
+      return mv;
+    }
+
+    function buildCalcField(fs, reverseSides) {
+      const f = fs || {};
+      const aSide = {
+        isReflect: !!f.p1Reflect,
+        isLightScreen: !!f.p1LightScreen,
+        isAuroraVeil: !!f.p1AuroraVeil,
+        isTailwind: !!f.p1Tailwind,
+        isSR: !!f.p1SR,
+        spikes: Number(f.p1Spikes) || 0,
+        isHelpingHand: !!f.p1HelpingHand,
+        isFriendGuard: !!f.p1FriendGuard,
+        isBattery: !!f.p1Battery,
+        isPowerSpot: !!f.p1PowerSpot,
+        isFlowerGift: !!f.p1FlowerGift,
+        isProtected: !!f.p1Protected,
+      };
+      const dSide = {
+        isReflect: !!f.p2Reflect,
+        isLightScreen: !!f.p2LightScreen,
+        isAuroraVeil: !!f.p2AuroraVeil,
+        isTailwind: !!f.p2Tailwind,
+        isSR: !!f.p2SR,
+        spikes: Number(f.p2Spikes) || 0,
+        isHelpingHand: !!f.p2HelpingHand,
+        isFriendGuard: !!f.p2FriendGuard,
+        isBattery: !!f.p2Battery,
+        isPowerSpot: !!f.p2PowerSpot,
+        isFlowerGift: !!f.p2FlowerGift,
+        isProtected: !!f.p2Protected,
+      };
+      return new engine.Field({
+        gameType: f.gameType || 'Singles',
+        weather: f.weather || undefined,
+        terrain: f.terrain || undefined,
+        isGravity: !!f.isGravity,
+        isMagicRoom: !!f.isMagicRoom,
+        isAuraBreak: false,
+        attackerSide: reverseSides ? dSide : aSide,
+        defenderSide: reverseSides ? aSide : dSide,
+      });
+    }
+
+    function calculate(attPoke, defPoke, calcMove, field) {
+      return engine.calculate(gen, attPoke, defPoke, calcMove, field);
+    }
+
+    function effectiveSpeed(calcPoke, field, isEnemy) {
+      let spe = calcPoke.rawStats ? calcPoke.rawStats.spe : (calcPoke.stats ? calcPoke.stats.spe : 100);
+      const stage = (calcPoke.boosts && calcPoke.boosts.spe) || 0;
+      if (stage > 0) spe = Math.floor((spe * (2 + stage)) / 2);
+      else if (stage < 0) spe = Math.floor((spe * 2) / (2 - stage));
+      const ab = calcPoke.ability || '';
+      const w = field.weather || '';
+      const t = field.terrain || '';
+      if ((ab === 'Swift Swim' || ab === 'Swift Flow' || ab === 'Rapid Flow') && (w === 'Rain' || w === 'Heavy Rain')) spe *= 2;
+      if (ab === 'Chlorophyll' && (w === 'Sun' || w === 'Harsh Sunshine')) spe *= 2;
+      if (ab === 'Sand Rush' && w === 'Sand') spe *= 2;
+      if (ab === 'Slush Rush' && (w === 'Hail' || w === 'Snow')) spe *= 2;
+      if (ab === 'Surge Surfer' && t === 'Electric') spe *= 2;
+      if (!field.isMagicRoom) {
+        if (calcPoke.item === 'Choice Scarf') spe = Math.floor(spe * 1.5);
+        if (calcPoke.item === 'Iron Ball') spe = Math.floor(spe * 0.5);
+      }
+      if (calcPoke.status === 'par' && ab !== 'Quick Feet') spe = Math.floor(spe * 0.5);
+      const side = isEnemy ? field.defenderSide : field.attackerSide;
+      if (side && side.isTailwind) spe *= 2;
+      return spe;
+    }
+
+    function localizeWeather(w) {
+      if (!w) return '';
+      const map = {
+        Sun: 'field.sun',
+        'Harsh Sunshine': 'field.harsh_sun',
+        Rain: 'field.rain',
+        'Heavy Rain': 'field.heavy_rain',
+        Sand: 'field.sandstorm',
+        Hail: 'field.hail',
+        Snow: 'field.snow',
+        'Strong Winds': 'field.strong_winds',
+      };
+      return map[w] ? T(map[w]) : w;
+    }
+
+    function localizeTerrain(tr) {
+      if (!tr) return '';
+      const map = {
+        Electric: 'field.electric_terrain',
+        Grassy: 'field.grassy_terrain',
+        Misty: 'field.misty_terrain',
+        Psychic: 'field.psychic_terrain',
+      };
+      return map[tr] ? T(map[tr]) : tr;
+    }
+
+    function localizeStatEvToken(evStr) {
+      if (!evStr) return '';
+      const statMap = {
+        HP: T('trainers.stat_hp'),
+        Atk: T('trainers.stat_atk'),
+        Def: T('trainers.stat_def'),
+        SpA: T('trainers.stat_spa'),
+        SpD: T('trainers.stat_spd'),
+        Spe: T('trainers.stat_spe'),
+      };
+      return evStr.replace(/\b(HP|Atk|Def|SpA|SpD|Spe)\b/g, (m) => statMap[m] || m);
+    }
+
+    function localizeEotPhrase(enText) {
+      if (!enText) return '';
+      const staticMap = {
+        'hail damage': 'calc.desc_eot_hail',
+        'sandstorm damage': 'calc.desc_eot_sand',
+        'burn damage': 'calc.desc_eot_burn',
+        'reduced burn damage': 'calc.desc_eot_burn_red',
+        'poison damage': 'calc.desc_eot_poison',
+        'toxic damage': 'calc.desc_eot_toxic',
+        'Leftovers recovery': 'calc.desc_eot_leftovers',
+        'Black Sludge recovery': 'calc.desc_eot_black_sludge_heal',
+        'Black Sludge damage': 'calc.desc_eot_black_sludge_dmg',
+        'Grassy Terrain recovery': 'calc.desc_eot_grassy',
+        'Ice Body recovery': 'calc.desc_eot_ice_body',
+        'Rain Dish recovery': 'calc.desc_eot_rain_dish',
+        'Dry Skin recovery': 'calc.desc_eot_dry_skin_heal',
+        'Dry Skin damage': 'calc.desc_eot_dry_skin_dmg',
+        'Solar Power damage': 'calc.desc_eot_solar_power',
+        'Poison Heal': 'calc.desc_eot_poison_heal',
+        'Leech Seed damage': 'calc.desc_eot_leech_dmg',
+        'Leech Seed recovery': 'calc.desc_eot_leech_heal',
+        'Sticky Barb damage': 'calc.desc_eot_sticky_barb',
+        'Stealth Rock': 'calc.desc_eot_sr',
+        '1 layer of Spikes': 'calc.desc_eot_spikes_1',
+        '2 layers of Spikes': 'calc.desc_eot_spikes_2',
+        '3 layers of Spikes': 'calc.desc_eot_spikes_3',
+      };
+      let out = enText;
+      for (const [en, key] of Object.entries(staticMap)) {
+        if (out.includes(en)) out = out.replaceAll(en, T(key));
+      }
+      out = out.replace(/ and /g, ' ' + T('calc.desc_and') + ' ');
+      return out;
+    }
+
+    function localizeKoText(enKo) {
+      if (!enKo) return '';
+      let s = enKo.trim();
+      let prefix = '';
+      if (s.startsWith('approx. ')) {
+        prefix = T('calc.desc_approx') + ' ';
+        s = s.slice(8);
+      }
+      if (s === 'not a KO') return prefix + T('calc.desc_not_ko');
+
+      const fmtAfter = (rawAfter) => {
+        if (!rawAfter) return '';
+        const clean = rawAfter.replace(/^\s*after\s+/i, '').trim();
+        return ' ' + T('calc.desc_after', { x: localizeEotPhrase(clean) });
+      };
+      const fmtKoNoun = (koRaw) => {
+        const mTurn = koRaw.match(/^KO in (\d+) turns$/i);
+        if (mTurn) return T('calc.desc_ko_turns', { n: mTurn[1] });
+        return koRaw;
+      };
+
+      // e.g. "50% chance to 2HKO after Stealth Rock (guaranteed 2HKO after hail damage)"
+      const parenMatch = s.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+      let mainPart = parenMatch ? parenMatch[1].trim() : s;
+      let parenPart = parenMatch ? parenMatch[2].trim() : '';
+
+      const translateClause = (cl) => {
+        let m;
+        if ((m = cl.match(/^guaranteed (OHKO|\d+HKO|KO in \d+ turns)(?:\s+(after .+))?$/i))) {
+          return T('calc.desc_guaranteed', { ko: fmtKoNoun(m[1]) }) + fmtAfter(m[2]);
+        }
+        if ((m = cl.match(/^([\d.]+)% chance to (OHKO|\d+HKO|KO in \d+ turns)(?:\s+(after .+))?$/i))) {
+          return T('calc.desc_chance', { pct: m[1], ko: fmtKoNoun(m[2]) }) + fmtAfter(m[3]);
+        }
+        if ((m = cl.match(/^possible (OHKO|\d+HKO|KO in \d+ turns)(?:\s+(after .+))?$/i))) {
+          return T('calc.desc_possible', { ko: fmtKoNoun(m[1]) }) + fmtAfter(m[2]);
+        }
+        return localizeEotPhrase(cl);
+      };
+
+      let result = prefix + translateClause(mainPart);
+      if (parenPart) result += ' (' + translateClause(parenPart) + ')';
+      return result;
+    }
+
+    function summarizeRolls(res, maxHp) {
+      const range = res.range();
+      const raw = res.damage;
+      let rolls = [];
+      if (Array.isArray(raw)) {
+        if (Array.isArray(raw[0])) {
+          // multi-hit 2D array: approximate average from range midpoint
+          rolls = [range[0], Math.round((range[0] + range[1]) / 2), range[1]];
+        } else {
+          rolls = raw.filter((x) => typeof x === 'number');
+        }
+      } else if (typeof raw === 'number') {
+        rolls = [raw];
+      }
+      const min = range[0] || 0;
+      const max = range[1] || 0;
+      const avg = rolls.length ? rolls.reduce((a, b) => a + b, 0) / rolls.length : (min + max) / 2;
+      const hp = Math.max(1, maxHp || 1);
+      const minPct = (min / hp) * 100;
+      const avgPct = (avg / hp) * 100;
+      const maxPct = (max / hp) * 100;
+      let koEn = '';
+      try {
+        const ko = res.kochance();
+        koEn = ko && ko.text ? ko.text : '';
+      } catch {}
+      return {
+        min,
+        avg: Math.round(avg * 10) / 10,
+        max,
+        minPct,
+        avgPct,
+        maxPct,
+        koText: localizeKoText(koEn),
+      };
+    }
+
+    function formatLocalizedHeadline(res, attState, defState, fieldState) {
+      const rd = res.rawDesc || {};
+      const attRec = monByKey.get(attState.key) || speciesList[0];
+      const defRec = monByKey.get(defState.key) || speciesList[0];
+      const parts = [];
+
+      if (rd.attackBoost) parts.push((rd.attackBoost > 0 ? '+' : '') + rd.attackBoost);
+      parts.push(T('calc.desc_lvl', { n: attState.level }));
+      if (rd.attackEVs) parts.push(localizeStatEvToken(rd.attackEVs));
+      if (rd.attackerItem) parts.push(localizeItemName(rd.attackerItem));
+      if (rd.attackerAbility) parts.push(localizeAbilityName(rd.attackerAbility));
+      if (rd.isBurned) parts.push(T('calc.desc_burned'));
+      parts.push(attRec.locName);
+      if (rd.isHelpingHand) parts.push(T('calc.desc_helping_hand'));
+      parts.push(localizeMoveName(rd.moveName || ''));
+      if (rd.hits) parts.push('(' + T('calc.desc_hits', { n: rd.hits }) + ')');
+
+      const defParts = [];
+      if (rd.defenseBoost) defParts.push((rd.defenseBoost > 0 ? '+' : '') + rd.defenseBoost);
+      if (defState.level !== attState.level) defParts.push(T('calc.desc_lvl', { n: defState.level }));
+      const hpEv = localizeStatEvToken(rd.HPEVs || '');
+      const defEv = localizeStatEvToken(rd.defenseEVs || '');
+      if (hpEv && defEv) defParts.push(hpEv + ' / ' + defEv);
+      else if (hpEv) defParts.push(hpEv);
+      else if (defEv) defParts.push(defEv);
+      if (rd.defenderItem) defParts.push(localizeItemName(rd.defenderItem));
+      if (rd.defenderAbility) defParts.push(localizeAbilityName(rd.defenderAbility));
+      defParts.push(defRec.locName);
+
+      let line = parts.filter(Boolean).join(' ') + ' ' + T('calc.desc_vs') + ' ' + defParts.filter(Boolean).join(' ');
+
+      const wLoc = rd.weather ? localizeWeather(rd.weather) : '';
+      const tLoc = rd.terrain ? localizeTerrain(rd.terrain) : '';
+      if (wLoc && tLoc) line += ' ' + T('calc.desc_in_both', { w: wLoc, t: tLoc });
+      else if (wLoc) line += ' ' + T('calc.desc_in_weather', { w: wLoc });
+      else if (tLoc) line += ' ' + T('calc.desc_in_terrain', { t: tLoc });
+
+      if (rd.isReflect) line += ' ' + T('calc.desc_through', { x: T('field.reflect') });
+      else if (rd.isLightScreen) line += ' ' + T('calc.desc_through', { x: T('field.light_screen') });
+      if (rd.isAuroraVeil) line += ' ' + T('calc.desc_through', { x: T('field.aurora_veil') });
+      if (fieldState && fieldState.isMagicRoom) line += ' ' + T('calc.desc_magic_room');
+
+      return line;
+    }
+
+    function resolveMoveEnName(mv) {
+      if (typeof mv === 'number') return moveById.get(mv)?.enName || '';
+      const s = norm(mv);
+      if (!s) return '';
+      const id = moveIdByLower.get(s.toLowerCase()) || moveIdByToId.get(toID(s));
+      return id ? moveById.get(id).enName : s;
+    }
+
+    function localizeMoveName(enName) {
+      const id = moveIdByLower.get(norm(enName).toLowerCase());
+      return id ? moveById.get(id).locName : enName;
+    }
+
+    function localizeAbilityName(enName) {
+      for (const a of abilList) {
+        if (a.enName.toLowerCase() === norm(enName).toLowerCase()) return a.locName;
+      }
+      return enName;
+    }
+
+    // Item localization using existing ui.json domains.items dictionary (zero extra files!)
+    const itemLocalByEnLower = new Map();
+    const itemEnByLocalLower = new Map();
+    if (uiDomains && uiDomains.items) {
+      for (const [enIt, locIt] of Object.entries(uiDomains.items)) {
+        const enL = norm(enIt).toLowerCase();
+        const locL = norm(locIt).toLowerCase();
+        if (enL && locIt) itemLocalByEnLower.set(enL, locIt);
+        if (locL && enIt) itemEnByLocalLower.set(locL, enIt);
+      }
+    }
+    const itemEnByLower = new Map(itemList.map((it) => [norm(it).toLowerCase(), it]));
+
+    function localizeItemName(enName) {
+      const s = norm(enName);
+      if (!s) return '';
+      return itemLocalByEnLower.get(s.toLowerCase()) || s;
+    }
+
+    function resolveItemEnName(val) {
+      const s = norm(val);
+      if (!s) return '';
+      const low = s.toLowerCase();
+      return itemEnByLocalLower.get(low) || itemEnByLower.get(low) || s;
+    }
+
+    function localizeNature(enNat) {
+      const idx = NATURES.indexOf(enNat);
+      return idx >= 0 ? T(NATURE_I18N_KEYS[idx]) : enNat;
+    }
+
+    return {
+      lang,
+      engine,
+      gen,
+      T,
+      TYPES_EN,
+      NATURES,
+      colours: dexGame.colours,
+      typesLocal: localDex.types || TYPES_EN,
+      monByKey,
+      speciesList,
+      moveById,
+      moveList,
+      abilById,
+      abilList,
+      itemList,
+      regions: [regionsMap.unova, regionsMap.johto, regionsMap.venues],
+      allTrainers,
+      ensureRegionLoaded,
+      getRegion,
+      getAllTrainers,
+      findTrainerByArticle,
+      getMoveChoicesForMon,
+      loadSavedBoxAndTeam,
+      buildCalcPokemon,
+      buildCalcMove,
+      buildCalcField,
+      calculate,
+      effectiveSpeed,
+      resolveMoveEnName,
+      localizeMoveName,
+      localizeAbilityName,
+      localizeItemName,
+      resolveItemEnName,
+      localizeNature,
+      localizeWeather,
+      localizeTerrain,
+      summarizeRolls,
+      formatLocalizedHeadline,
+      getMegaInfo,
+      getRequiredMegaItem,
+      PRIMAL_WEATHER_BY_ABILITY,
+      levelFromExp,
+    };
+  }
+
+  global.BB2CalcAdapter = Object.freeze({ createAdapter, levelFromExp, HELD_ITEMS });
+})(typeof window !== 'undefined' ? window : globalThis);

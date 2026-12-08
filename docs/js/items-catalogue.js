@@ -47,6 +47,69 @@
    row.querySelector('.tm-name > span').textContent=D.types[D.moves[m.moveId][1]];
   }
  }
+ function injectCharmKeyItems(root){
+  const sec=root.querySelector('section.keyitems[data-item-category="Objets clés"]');
+  const grid=sec?.querySelector('.kigrid');
+  if(!sec||!grid||sec.dataset.bb2Charms==='1')return;
+  sec.dataset.bb2Charms='1';
+  const catLabel=T('items.cat_key_items');
+  const exclLabel=T('items.excluded');
+  const charms=[
+   {
+    id:'631',
+    img:'img/Bag_Oval_Charm_SV_Sprite.png',
+    nameKey:'items.oval_charm_name',
+    descKey:'items.oval_charm_desc',
+    exclKey:'items.oval_charm_excluded',
+    aliases:'Oval Charm Charme Ovale Ovamuleto'
+   },
+   {
+    id:'632',
+    img:'img/Bag_Shiny_Charm_SV_Sprite.png',
+    nameKey:'items.shiny_charm_name',
+    descKey:'items.shiny_charm_desc',
+    exclKey:'items.shiny_charm_excluded',
+    aliases:'Shiny Charm Charme Chroma Cromamuleto'
+   }
+  ];
+  const doc=root.ownerDocument;
+  for(const ch of charms){
+   const art=doc.createElement('article');
+   art.className='kirow item-card';
+   art.dataset.itemAliases=ch.aliases;
+   art.dataset.romItemId=ch.id;
+   const head=doc.createElement('div');head.className='item-card-head';
+   const kicon=doc.createElement('span');kicon.className='kicon';
+   const im=doc.createElement('img');im.alt='';im.width=28;im.height=28;im.loading='lazy';im.src=ch.img;
+   kicon.append(im);
+   const kiwhere=doc.createElement('div');kiwhere.className='kiwhere';
+   const b=doc.createElement('b');b.textContent=T(ch.nameKey);
+   const catSp=doc.createElement('span');catSp.textContent=catLabel;
+   kiwhere.append(b,catSp);
+   head.append(kicon,kiwhere);
+   const sources=doc.createElement('div');sources.className='item-sources';
+   const src=doc.createElement('div');src.className='item-source';
+   const srcTxt=doc.createElement('span');srcTxt.className='item-source-text';srcTxt.textContent=T(ch.descKey);
+   src.append(srcTxt);
+   const det=doc.createElement('details');det.className='item-source';
+   const sum=doc.createElement('summary');
+   const sumLbl=doc.createElement('span');sumLbl.className='item-source-label';sumLbl.textContent=exclLabel;
+   sum.append(sumLbl);
+   const exclP=doc.createElement('div');exclP.className='item-source-text';exclP.style.padding='4px 0 2px';exclP.textContent=T(ch.exclKey);
+   det.append(sum,exclP);
+   sources.append(src,det);
+   art.append(head,sources);
+   grid.append(art);
+  }
+  const secCnt=sec.querySelector('h2 .item-section-count');
+  if(secCnt)secCnt.textContent=String(grid.querySelectorAll('.item-card').length);
+  const keyBtn=root.querySelector('.item-filter[data-item-filter="Objets clés"] span');
+  if(keyBtn)keyBtn.textContent=String(grid.querySelectorAll('.item-card').length);
+  const allBtn=root.querySelector('.item-filter[data-item-filter="Tous"] span');
+  if(allBtn)allBtn.textContent=String(root.querySelectorAll('.item-card').length);
+  const tabBadge=document.querySelector('.tabs [data-tab="key-items"] span');
+  if(tabBadge)tabBadge.textContent=String(root.querySelectorAll('.item-card').length);
+ }
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -55,6 +118,7 @@
    if(m.itemId!==null)rows[i].dataset.romItemId=String(m.itemId);
    else rows[i].dataset.romItemStatus='unresolved';
   });
+  injectCharmKeyItems(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);

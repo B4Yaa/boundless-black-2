@@ -402,7 +402,7 @@ const shadowInfo=el('p','pf-muted');shadowInfo.hidden=true;
 const error=el('p','pf-error');error.setAttribute('role','alert');error.hidden=true;
 const clear=button(BB2_T("Retirer les données importées"));clear.addEventListener('click',()=>{
  if(!confirm(BB2_T("Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.")))return;
- disconnectSync();state.imported=null;persist();refresh(true);
+ disconnectSync();state.imported=null;try{localStorage.removeItem('bb2_calc_save_v1');}catch{}persist();refresh(true);
 });
 const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clear);
 upload.append(file,uploadActions,result,shadowInfo,error);
@@ -646,7 +646,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261205-items1';
+const readerVersion='20261208-calc1';
 const readerURL=new URL('profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
@@ -685,6 +685,7 @@ function applySave(f,decoded){
   // V8's ambiguous all-three reward flag is not migrated as a victory.
   const shadowTracker=window.BB2SaveReader.advanceShadowTracker(decoded,same?state.imported.shadowTracker:null);
   state.imported={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};reconcileHuntShinies(f,decoded);persist();refresh(true);
+  try{localStorage.setItem('bb2_calc_save_v1',JSON.stringify({trainer:decoded.trainer,partyMons:decoded.partyMons,boxMons:decoded.boxMons,unysBadges:decoded.unysBadges,johtoBadges:decoded.johtoBadges,timestamp:Date.now()}));}catch{}
 
 }
 // Read-only file handle, stored separately from profile data.

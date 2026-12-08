@@ -3,7 +3,7 @@ const tabs=[...document.querySelectorAll('[data-tab]')];
 function show(id,quiet){tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
  document.getElementById(b.dataset.tab).hidden=!on});
  document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));if(!quiet)history.replaceState(null,'','#'+id);window.BB2Lazy.ensure(id).catch(()=>{});}
-tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
+tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
 const wanted=location.hash.slice(1).split('/')[0];if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
