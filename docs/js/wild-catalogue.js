@@ -231,8 +231,8 @@
     q: '',
     filtersOpen: false,
     vizOpen: false,
-    width: 'default',
-    wlayout: 'auto',
+    width: 'full',
+    wlayout: 'mosaic',
   };
 
   try {

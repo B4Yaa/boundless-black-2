@@ -1,5 +1,6 @@
 /* Boundless Black 2 — Native Damage & Gen 5 Switch-In AI Calculator */
 :root {
+  color-scheme: dark;
   --bg: #15171c;
   --card: #1f232b;
   --soft: #262b34;
@@ -844,3 +845,66 @@ body.c-wide .c-wrap {
 }
 .c-foot a { color: var(--accent); text-decoration: none; }
 .c-foot a:hover { text-decoration: underline; }
+
+/* Match the guide’s form controls without changing calculator behavior. */
+.c-field input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  border: 1.5px solid #53647b;
+  border-radius: 5px;
+  background-color: var(--bg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px 11px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.c-field input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background-color: var(--fill);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.3 8.2l3.1 3.1 6.3-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (hover: hover) {
+  .c-field input[type="checkbox"]:not(:disabled):hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(90 169 255 / .15);
+  }
+}
+.c-field input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.c-field input[type="checkbox"]:disabled { opacity: .8; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .c-field input[type="checkbox"] { transition: none; }
+}
+@media (forced-colors: active) {
+  .c-field input[type="checkbox"], .c-field input[type="checkbox"]:checked {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+}
+select.c-select, .c-stats-tbl select {
+  -webkit-appearance: none;
+  appearance: none;
+  color-scheme: dark;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2393a0b5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 14px 14px;
+  padding-right: 28px;
+  cursor: pointer;
+}
+select.c-select:not(:disabled):hover, .c-stats-tbl select:hover { border-color: var(--accent); }
+select.c-select:focus-visible, .c-stats-tbl select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select.c-select:disabled { cursor: default; }
+select.c-select option, .c-stats-tbl select option { color: var(--ink); background: var(--head); }
+@media (forced-colors: active) {
+  select.c-select, .c-stats-tbl select { appearance: auto; background-image: none; padding-right: 8px; }
+}
