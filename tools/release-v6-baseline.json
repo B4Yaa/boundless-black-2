@@ -3,7 +3,7 @@
   "baseline": "V5.6 validated user archive",
   "sha256": {
     "docs/bb2-ui-extras.js": "f6d1a4180a23081b86628890f4452c387cbabceaaa1f6e8ff8b9a016959e0be9",
-    "docs/carte.js": "ebd4f5a472f21374b2a4430385cff91e6e87e8e2ee9dbb722f8c0f38c47926a8",
+    "docs/carte.js": "d0ffcebe1729e443ea1a7fd67f03a3df21fe888718bcd80c758ddba3b26c7c37",
     "docs/data/dex-game.json": "1613ad3272ea218d0f536c65046efc65c238889eea20ae17f15b4815987d69b9",
     "docs/data/explore-zones.json": "7c102c9900777bf203d8ce6dde1c0b44f71e7d68174379ef4cbd6e90d7166122",
     "docs/data/items-game.json": "1fc2a42704ea690e3488f41f279e7c7f429320a230f19b3d2012d0a2689b33fe",

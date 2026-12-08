@@ -2291,6 +2291,762 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"team.title\"]",
+    "english": "Team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.title"
+      ]
+    ],
+    "french": "Équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.open\"]",
+    "english": "Open the team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.open"
+      ]
+    ],
+    "french": "Voir l'équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.level_short\"]",
+    "english": "Lv.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.level_short"
+      ]
+    ],
+    "french": "N.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.no_save\"]",
+    "english": "Import your save in the Profile to see your team.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.no_save"
+      ]
+    ],
+    "french": "Importez votre sauvegarde dans le Profil pour voir votre équipe.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.reimport\"]",
+    "english": "Re-import your save in the Profile to show your team.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.reimport"
+      ]
+    ],
+    "french": "Réimportez votre sauvegarde dans le Profil pour afficher l'équipe.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.open_profile\"]",
+    "english": "Open the Profile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.open_profile"
+      ]
+    ],
+    "french": "Ouvrir le Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.view_dex\"]",
+    "english": "View in the Pokédex",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.view_dex"
+      ]
+    ],
+    "french": "Voir dans le Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.male\"]",
+    "english": "Male",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.male"
+      ]
+    ],
+    "french": "Mâle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.female\"]",
+    "english": "Female",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.female"
+      ]
+    ],
+    "french": "Femelle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.shiny\"]",
+    "english": "Shiny",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.shiny"
+      ]
+    ],
+    "french": "Chromatique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_hp\"]",
+    "english": "HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_hp"
+      ]
+    ],
+    "french": "PV",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_atk\"]",
+    "english": "Atk",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_atk"
+      ]
+    ],
+    "french": "Atq",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_def\"]",
+    "english": "Def",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_def"
+      ]
+    ],
+    "french": "Déf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_spa\"]",
+    "english": "SpA",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_spa"
+      ]
+    ],
+    "french": "Atq Spé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_spd\"]",
+    "english": "SpD",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_spd"
+      ]
+    ],
+    "french": "Déf Spé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stat_spe\"]",
+    "english": "Spe",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stat_spe"
+      ]
+    ],
+    "french": "Vit",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.ability\"]",
+    "english": "Ability",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.ability"
+      ]
+    ],
+    "french": "Talent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.hidden_ability\"]",
+    "english": "hidden",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.hidden_ability"
+      ]
+    ],
+    "french": "caché",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.item\"]",
+    "english": "Item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.item"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.no_item\"]",
+    "english": "None",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.no_item"
+      ]
+    ],
+    "french": "Aucun",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.nature\"]",
+    "english": "Nature",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.nature"
+      ]
+    ],
+    "french": "Nature",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.ball\"]",
+    "english": "Ball",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.ball"
+      ]
+    ],
+    "french": "Ball",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.friendship\"]",
+    "english": "Friendship",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.friendship"
+      ]
+    ],
+    "french": "Bonheur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.ot\"]",
+    "english": "Trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.ot"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.met\"]",
+    "english": "Met",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.met"
+      ]
+    ],
+    "french": "Rencontre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pokerus\"]",
+    "english": "Pokérus",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pokerus"
+      ]
+    ],
+    "french": "Pokérus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pokerus_active\"]",
+    "english": "Active",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pokerus_active"
+      ]
+    ],
+    "french": "Actif",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pokerus_cured\"]",
+    "english": "Cured",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pokerus_cured"
+      ]
+    ],
+    "french": "Guéri",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.moves\"]",
+    "english": "Moves",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.moves"
+      ]
+    ],
+    "french": "Capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.pp\"]",
+    "english": "PP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.pp"
+      ]
+    ],
+    "french": "PP",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.stats\"]",
+    "english": "Stats",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.stats"
+      ]
+    ],
+    "french": "Statistiques",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.base\"]",
+    "english": "Base",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.base"
+      ]
+    ],
+    "french": "Base",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.value\"]",
+    "english": "Value",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.value"
+      ]
+    ],
+    "french": "Valeur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.total\"]",
+    "english": "Total",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.total"
+      ]
+    ],
+    "french": "Total",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.details\"]",
+    "english": "Details",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.details"
+      ]
+    ],
+    "french": "Détails",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_link\"]",
+    "english": "Link for OBS",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_link"
+      ]
+    ],
+    "french": "Lien pour OBS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_copied\"]",
+    "english": "Link copied",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_copied"
+      ]
+    ],
+    "french": "Lien copié",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_copy_manual\"]",
+    "english": "Copy this link:",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_copy_manual"
+      ]
+    ],
+    "french": "Copiez ce lien :",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_note\"]",
+    "english": "Without automatic sync: “Link for OBS” copies a fixed link. In OBS: Sources → Browser, paste it; after importing a new save, click again and replace the address.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_note"
+      ]
+    ],
+    "french": "Sans synchronisation automatique : « Lien pour OBS » copie un lien fixe. Dans OBS : Sources → Navigateur, collez-le ; après un nouvel import de sauvegarde, recliquez et remplacez l'adresse.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_no_data\"]",
+    "english": "Generate the link from the site's Team page.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_no_data"
+      ]
+    ],
+    "french": "Générez le lien depuis la page Équipe du site.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_demo\"]",
+    "english": "See the options",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_demo"
+      ]
+    ],
+    "french": "Voir les options",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_copy\"]",
+    "english": "Copy this link",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_copy"
+      ]
+    ],
+    "french": "Copier ce lien",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_demo_intro\"]",
+    "english": "Preview with your team, over a fake game background. The overlay background is transparent (green when live, removed by OBS): your game shows behind it. Pick a variant: open it live or copy its link; you can also use two of them in two separate sources (for example the team in a column and the badges at the bottom).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_demo_intro"
+      ]
+    ],
+    "french": "Aperçu avec ton équipe, sur un faux décor de jeu. Le fond de l'overlay est transparent (vert en direct, retiré par OBS) : ton jeu apparaît derrière. Choisis une variante : ouvre-la en direct ou copie son lien ; tu peux aussi en mettre deux dans deux sources séparées (par exemple l'équipe en colonne et les badges en bas).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_default\"]",
+    "english": "Team + badges, in a row",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_default"
+      ]
+    ],
+    "french": "Équipe + badges, en ligne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_team\"]",
+    "english": "Team only, in a row",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_team"
+      ]
+    ],
+    "french": "Équipe seule, en ligne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_badges\"]",
+    "english": "Badges only",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_badges"
+      ]
+    ],
+    "french": "Badges seuls",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_column\"]",
+    "english": "Team + badges, in a column",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_column"
+      ]
+    ],
+    "french": "Équipe + badges, en colonne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_team_column\"]",
+    "english": "Team only, in a column",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_team_column"
+      ]
+    ],
+    "french": "Équipe seule, en colonne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_v_badges_column\"]",
+    "english": "Badges only, in blocks",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_v_badges_column"
+      ]
+    ],
+    "french": "Badges seuls, en blocs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live\"]",
+    "english": "Live overlay",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live"
+      ]
+    ],
+    "french": "Overlay en direct",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_open\"]",
+    "english": "Open live",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_open"
+      ]
+    ],
+    "french": "Ouvrir en direct",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_note\"]",
+    "english": "Live: turn on “Automatic sync” in the Profile (Chrome or Edge), open the window and keep this tab open; every team or badge change shows up on its own. In OBS: Sources → Window Capture → this window, then the “Color Key” filter (green) removes the background; Alt + drag crops the top bar. Keep the window visible, not minimised (a second screen works well).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_note"
+      ]
+    ],
+    "french": "En direct : activez la « Synchronisation automatique » dans le Profil (Chrome ou Edge), ouvrez la fenêtre et laissez cet onglet ouvert ; chaque changement d'équipe ou de badge s'y affiche seul. Dans OBS : Sources → Capture de fenêtre → cette fenêtre, puis le filtre « Clé de couleur » (vert) retire le fond ; Alt + glisser rogne la barre du haut. Gardez la fenêtre visible, sans la réduire (un second écran convient bien).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_waiting\"]",
+    "english": "Waiting for the BB2 FR site: keep it open with your save imported.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_waiting"
+      ]
+    ],
+    "french": "En attente du site BB2 FR : gardez-le ouvert avec votre sauvegarde importée.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"team.obs_live_blocked\"]",
+    "english": "Window blocked: allow pop-ups for this site.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "team.obs_live_blocked"
+      ]
+    ],
+    "french": "Fenêtre bloquée : autorisez les fenêtres pop-up pour ce site.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",

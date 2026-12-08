@@ -6,7 +6,7 @@
  const ab=a=>D.abilities[a]||['?',''];
  /* search: name or type from the row, abilities from the data */
  tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).map(a=>ab(a)[0].toLowerCase()).join(' ')});
- q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");close();
+ q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();
   tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!r.dataset.q.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(w))||!(window.bb2Profile?.matches(r)??true))});
  function moves(list,head,cell){
   return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>${BB2_T("Capacité")}</th><th>Type</th><th>Cat.</th><th class="n">${BB2_T("Puis.")}</th><th class="n">${BB2_T("Préc.")}</th><th class="n">PP</th></tr>`+
@@ -34,19 +34,19 @@
   if(m.egg&&m.egg.length)left+=`<section class="wide"><h4>${BB2_T("Capacités Œuf")}</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
   if(left||right)h+=`<div class="dex-move-columns${left&&right?'':' dex-move-single'}">${[left,right].filter(Boolean).map(column=>`<div class="dex-move-column">${column}</div>`).join('')}</div>`;
   return h}
- function close(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
- function open(k,scroll){if(!Object.hasOwn(by,k))return;if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;
+ function closeRows(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
+ function openRow(k,scroll){if(!Object.hasOwn(by,k))return;if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');closeRows();if(was&&!scroll)return;
   r.hidden=false;r.setAttribute('aria-expanded','true');const d=document.createElement('tr');d.className='dexd';
   d.innerHTML=`<td colspan="12"><div class="dbox">${details(by[k])}</div></td>`;r.after(d);
   history.replaceState(null,'','#dex/'+k);if(scroll){const top=document.querySelector('.topbar');   /* the row just under the sticky bar */
   scrollTo(0,r.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8)}}
- tbody.addEventListener('click',ev=>{if(ev.target.closest('.pf-dex-check'))return;const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return open(a.dataset.dex,true)}
-  const r=ev.target.closest('tr[data-k]');if(r)open(r.dataset.k,false)});
+ tbody.addEventListener('click',ev=>{if(ev.target.closest('.pf-dex-check'))return;const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return openRow(a.dataset.dex,true)}
+  const r=ev.target.closest('tr[data-k]');if(r)openRow(r.dataset.k,false)});
  /* sorting by a column; No. again restores the Dex order */
  let key='d',dir=1;
- document.querySelectorAll('.dextable th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;dir=k===key?-dir:(k==='d'||k==='n'?1:-1);key=k;close();
+ document.querySelectorAll('.dextable th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;dir=k===key?-dir:(k==='d'||k==='n'?1:-1);key=k;closeRows();
   document.querySelectorAll('.dextable th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir>0?'ascending':'descending');
   const val=r=>{const m=by[r.dataset.k];return k==='d'?m.d:k==='n'?m.n:k==='b'?m.s.reduce((a,b)=>a+b,0):m.s[+k]};
   const rows=[...tbody.querySelectorAll('tr[data-k]')],order=new Map(rows.map((r,i)=>[r,i]));
   rows.sort((a,b)=>{const x=val(a),y=val(b);return (x<y?-1:x>y?1:order.get(a)-order.get(b))*dir}).forEach(r=>tbody.appendChild(r))}));
- addEventListener('bb2:ready',()=>{const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');open(h[1],true)}})}
+ addEventListener('bb2:ready',()=>{const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');openRow(h[1],true)}})}

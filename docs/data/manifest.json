@@ -66,7 +66,7 @@
     },
     "languages": {
       "path": "i18n/languages.json",
-      "sha256": "0252239d31f57b9198c8cc6818f96a78b30dbe6b04272b99aeaad0151dcd1b88"
+      "sha256": "759b3cc5ecfdc84c7b0c87eabe10481f12c8b37d9caed9b99fcc11e3c1c62283"
     },
     "dexGame": {
       "path": "data/dex-game.json",
@@ -103,6 +103,10 @@
     "trainersVerified": {
       "path": "data/trainers-verified.json",
       "sha256": "f9407675741cb766e6c3d18f0ca0df496616ebcbe8290abf36f78ab8c780a0d1"
+    },
+    "teamNames": {
+      "path": "data/team-names.json",
+      "sha256": "609b151b16d81ecce9c2365ef7c5888d97d3e7fe416d817b43cb28d64d905f60"
     }
   },
   "lazySections": [

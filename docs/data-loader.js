@@ -120,6 +120,7 @@
     if(specialTutors?.schema!==1||specialTutors.rom!==game.source.rom.sha256)throw Error("Invalid special tutor catalogue");
     window.BB2_SPECIAL_TUTORS=specialTutors;
     window.BB2_ITEMS_MANIFEST=manifest.sections;
+    window.BB2_TEAM_NAMES=manifest.data.teamNames;   // team.js: item, place and nature names, loaded only when a team is shown
     const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
     await domReady();
     for (const [id, html] of fragments) {
