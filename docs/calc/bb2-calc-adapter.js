@@ -155,14 +155,21 @@
     return (navigator.language||'en').split('-')[0] === 'fr' ? 'fr' : (navigator.language||'en').split('-')[0] === 'it' ? 'it' : 'en';
   }
 
+  // Match the wiki's manifest-versioned requests. Unversioned URLs may
+  // retain an older presentation without statGrids, even after a script update.
+  function datasetUrl(entry) {
+    if (!entry || typeof entry.path !== 'string' || !entry.sha256) throw Error('Invalid calculator manifest entry');
+    return '../' + entry.path + '?v=' + encodeURIComponent(entry.sha256);
+  }
+
   async function fetchJson(rel) {
-    const res = await fetch(rel, { cache: 'no-cache' });
+    const res = await fetch(rel, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status + ' loading ' + rel);
     return res.json();
   }
 
   async function fetchText(rel) {
-    const res = await fetch(rel, { cache: 'no-cache' });
+    const res = await fetch(rel, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status + ' loading ' + rel);
     return res.text();
   }
@@ -175,7 +182,7 @@
 
     const lang = detectLang();
     const manifest = await fetchJson('../data/manifest.json');
-    const verified = await fetchJson('../'+manifest.data.trainersVerified.path);
+    const verified = await fetchJson(datasetUrl(manifest.data.trainersVerified));
 
     const [
       dexGame,
@@ -186,15 +193,15 @@
       specialTutors,
       dexHtml,
     ] = await Promise.all([
-      fetchJson('../' + manifest.data.dexGame.path),
-      fetchJson('../' + manifest.data.dexEn.path),
+      fetchJson(datasetUrl(manifest.data.dexGame)),
+      fetchJson(datasetUrl(manifest.data.dexEn)),
       lang === 'en'
         ? Promise.resolve(null)
-        : fetchJson(lang === 'fr' ? '../' + manifest.data.dexFr.path : '../i18n/it/dex.json'),
+        : fetchJson(lang === 'fr' ? datasetUrl(manifest.data.dexFr) : '../i18n/it/dex.json'),
       fetchJson('../i18n/' + lang + '/ui.json'),
-      fetchJson('../' + manifest.data.itemsGame.path),
-      fetchJson('../' + manifest.data.specialTutors.path),
-      fetchText('../' + manifest.sections.dex.path),
+      fetchJson(datasetUrl(manifest.data.itemsGame)),
+      fetchJson(datasetUrl(manifest.data.specialTutors)),
+      fetchText(datasetUrl(manifest.sections.dex)),
     ]);
 
     const localDex = dexLocal || dexEn;
@@ -616,13 +623,17 @@
       const enPokeName = pnameEl
         ? norm((pSlot && enDict && enDict[pSlot]?.text) || pCopy?.textContent || '')
         : '';
-      const key = (rm && rm.pokedexKey) || keyByLowerName.get(enPokeName.toLowerCase()) || '1-0';
+      const rawKey = rm?.pokedexKey;
+      const key = (rawKey && (monByKey.has(rawKey)?rawKey:rawKey.split('-')[0]+'-0')) || keyByLowerName.get(enPokeName.toLowerCase()) || '1-0';
       const monRec = monByKey.get(key) || speciesList[0];
 
       const lv = (rm && rm.rawLevel) || Number(lvEl?.getAttribute('data-lv')) || Number((lvEl?.textContent || '').match(/\d+/)?.[0]) || 50;
       const dl = Number(lvEl?.getAttribute('data-dl') || 0);
-      const ivs = (rm && Array.isArray(rm.ivs) && rm.ivs.length >= 6) ? rm.ivs.slice(0, 6) : [0, 0, 0, 0, 0, 0];
-      const evs = (rm && Array.isArray(rm.evs) && rm.evs.length >= 6) ? rm.evs.slice(0, 6) : [0, 0, 0, 0, 0, 0];
+      // Calculator needs numeric inputs. For unknown facility IVs or other gaps,
+      // use editable assumptions, clearly flagged in the UI (never label them ROM data).
+      const ivs = Array.from({length:6},(_,i)=>Number.isInteger(rm?.ivs?.[i])?rm.ivs[i]:31);
+      const evs = Array.from({length:6},(_,i)=>Number.isInteger(rm?.evs?.[i])?rm.evs[i]:0);
+      const assumedStats = {ivs:Array.from({length:6},(_,i)=>!Number.isInteger(rm?.ivs?.[i])),evs:Array.from({length:6},(_,i)=>!Number.isInteger(rm?.evs?.[i])),nature:false};
 
       const nonHeldFacts = [...pe.querySelectorAll('.facts .fact')].filter((f) => !f.querySelector('.held'));
 
@@ -642,7 +653,7 @@
           break;
         }
       }
-      if (!nature) nature = 'Hardy';
+      if (!nature) { nature = 'Hardy'; assumedStats.nature=true; }
 
       // Ability: ROM id first, then first non-held .fact that is not a nature
       let abilityEn = '';
@@ -696,6 +707,7 @@
         item: itemEn,
         ivs,
         evs,
+        assumedStats,
         moves: movesEn.slice(0, 4),
         status: '',
         boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
@@ -715,7 +727,7 @@
       return list;
     }
 
-    function buildStandardVariants(art, artIdx, partyByArtGrid, enDict, itDict, zoneWeather, formatHints, section = 'venues') {
+    function buildStandardVariants(art, artIdx, partyByArtGrid, enDict, itDict, zoneWeather, formatHints, section = 'venues', statGrids={}) {
       const who = art.querySelector(':scope > .who');
       const byStarter = art.hasAttribute('data-by-starter');
       const grids = [...art.querySelectorAll(':scope > .party-grid')];
@@ -725,11 +737,14 @@
       grids.forEach((grid, gIdx) => {
         const verifiedGrid=verifiedGrids.get(gIdx);
         const allPokes=[...grid.querySelectorAll('.poke')];
-        const resolvedMember=(pe,meta)=>{
-          const row=verifiedGrid?.members[allPokes.indexOf(pe)];
+        const resolvedMember=(pe,meta,variant)=>{
+          const index=allPokes.indexOf(pe);
+          const row=verifiedGrid?.members[index];
           if(!row)throw Error('Missing verified trainer member '+section+':'+artIdx+':'+gIdx);
           const [, ,level,,,,,moveIds,,identity]=row;
-          return {...meta,pokedexKey:identity[1]+'-'+identity[2],rawLevel:level,moveIds};
+          const stats=statGrids[artIdx+':'+gIdx]?.[index];
+          if(!stats||stats.speciesId!==identity[1]||stats.form!==identity[2])throw Error('Missing audited stats '+section+':'+artIdx+':'+gIdx+':'+index);
+          return {...meta,...stats,...stats.byVariant?.[variant],pokedexKey:identity[1]+'-'+identity[2],rawLevel:level,moveIds};
         };
         const vcards = [...grid.querySelectorAll(':scope > .vcard[data-v]')];
         if (vcards.length > 0) {
@@ -749,7 +764,7 @@
             const vLabel = chipBtn ? translateSlot(chipBtn, norm(chipBtn.textContent), enDict, itDict) : starterFallback;
             const chipEn = chipBtn ? norm((chipBtn.getAttribute('data-bb2-i18n') && enDict[chipBtn.getAttribute('data-bb2-i18n')]?.text) || chipBtn.textContent) : '';
             const pokeEls = collectGridVariantPokes(grid, vAttr);
-            const party = pokeEls.map((pe) => parsePokeElement(pe, resolvedMember(pe,null), enDict));
+            const party = pokeEls.map((pe) => parsePokeElement(pe, resolvedMember(pe,null,vAttr), enDict));
             variants.push({
               gridIndex: gIdx,
               trainerId: null,
@@ -774,7 +789,7 @@
           const pokeEls = [...grid.querySelectorAll('.poke')];
           const party = pokeEls.map((pe, slotIdx) => {
             const rm = romParty && romParty.members ? romParty.members[slotIdx] : null;
-            return parsePokeElement(pe, resolvedMember(pe,rm), enDict);
+            return parsePokeElement(pe, resolvedMember(pe,rm,vAttr), enDict);
           });
           const fieldEffects = (romParty && Array.isArray(romParty.fieldEffects) && romParty.fieldEffects.length)
             ? romParty.fieldEffects.slice()
@@ -870,7 +885,14 @@
     }
 
     let trainersGamePromise = null;
-    const getTrainersGame = () => (trainersGamePromise ||= fetchJson('../' + manifest.data.trainerPresentation.path));
+    const getTrainersGame = () => (trainersGamePromise ||= fetchJson(datasetUrl(manifest.data.trainerPresentation)).then(data => {
+      for (const section of ['trainers', 'venues']) {
+        if (!data.sections?.[section]?.statGrids) {
+          throw Error('Outdated trainer statistics data (' + section + '): update trainer-presentation.json and reload.');
+        }
+      }
+      return data;
+    }).catch(err => { trainersGamePromise = null; throw err; }));
     let trainersLoadPromise = null;
     let venuesLoadPromise = null;
 
@@ -878,8 +900,8 @@
       if (regionsMap.unova.loaded && regionsMap.johto.loaded) return;
       const [trainersGame, trainersHtml, enTrainers, itTrainers] = await Promise.all([
         getTrainersGame(),
-        fetchText('../' + manifest.sections.trainers.path),
-        fetchJson('../' + manifest.englishSections.trainers.path),
+        fetchText(datasetUrl(manifest.sections.trainers)),
+        fetchJson(datasetUrl(manifest.englishSections.trainers)),
         lang === 'it' ? fetchJson('../i18n/it/trainers.json') : Promise.resolve(null),
       ]);
 
@@ -921,7 +943,7 @@
 
           const variants = buildStandardVariants(
             art, artIdx, partyByArtGrid, enTrainers, itTrainers, zoneWeather,
-            [...collectWhoFormatHints(who, enTrainers), routeEn], 'trainers'
+            [...collectWhoFormatHints(who, enTrainers), routeEn], 'trainers', trainersGame.sections.trainers.statGrids
           );
 
           const trainerRec = {
@@ -953,8 +975,8 @@
       if (regionsMap.venues.loaded) return;
       const [trainersGame, venuesHtml, enVenues, itVenues] = await Promise.all([
         getTrainersGame(),
-        fetchText('../' + manifest.sections.venues.path),
-        fetchJson('../' + manifest.englishSections.venues.path),
+        fetchText(datasetUrl(manifest.sections.venues)),
+        fetchJson(datasetUrl(manifest.englishSections.venues)),
         lang === 'it' ? fetchJson('../i18n/it/venues.json') : Promise.resolve(null),
       ]);
 
@@ -1039,7 +1061,7 @@
           } else {
             variants = buildStandardVariants(
               art, artIdx, partyByArtGrid, enVenues, itVenues, [],
-              formatHints
+              formatHints, 'venues', trainersGame.sections.venues.statGrids
             );
           }
 

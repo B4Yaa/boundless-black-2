@@ -35,6 +35,21 @@
         }
       }
     }
+    // The historical first Dragonspiral card is a subset of the next card,
+    // not a distinct floor. Verify both encounter data and ROM table references.
+    const signatures = route => new Set(route.methods.flatMap(m => m.rows.flatMap(r => r.variants.map(v => JSON.stringify([m.kind,r.key,...v])))));
+    const references = route => new Set(route.methods.flatMap(m => m.sourceRefs.flatMap(r => r.refs.map(ref => JSON.stringify([m.kind,...ref])))));
+    const old = catalogue.routes[88], complete = catalogue.routes[89];
+    if (old?.nameFr === 'Tour Dragospire' && complete?.nameFr === old.nameFr) {
+      const newer = signatures(complete), refs = references(complete);
+      if ([...signatures(old)].every(x => newer.has(x)) && [...references(old)].every(x => refs.has(x))) {
+        routes[88].dataset.wlAlias = '89';
+        for (let i=89;i<=91;i++) {
+          if(catalogue.routes[i]?.nameFr!==old.nameFr) break;
+          routes[i].dataset.wlPart=String(i-88);routes[i].dataset.wlParts='3';
+        }
+      }
+    }
     return plan;
   }
 
@@ -58,7 +73,7 @@
 
   // ================= V6 Wild Pokémon QoL Graphic Port =================
   const STORAGE_KEY = 'bb2_wild_state_v2';
-  const SEASON_COLORS = ['#3fa129', '#e62829', '#ff8000', '#3dcef3'];
+  const SEASON_ICONS = ['🌸', '☀️', '🍂', '❄️'];
 
   const T = (key, params) => (window.BB2_I18N ? window.BB2_I18N.t(key, params) : key);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
@@ -131,6 +146,30 @@
     return [T('wild.spring'), T('wild.summer'), T('wild.autumn'), T('wild.winter')];
   }
 
+  function seasonIcon(idx, label) {
+    return `<span class="wl-season-icon" role="img" aria-label="${esc(label)}" title="${esc(label)}">${SEASON_ICONS[idx]}</span>`;
+  }
+
+  function decorateSeasonLabels(scope) {
+    const names = seasonNames();
+    const frNames = ['Printemps', 'Été', 'Automne', 'Hiver'];
+    for (const button of scope.querySelectorAll('button[data-season-pick]')) {
+      const idx = Number(button.dataset.seasonPick);
+      if (!SEASON_ICONS[idx]) continue;
+      button.title = names[idx];
+      button.setAttribute('aria-label', names[idx]);
+      button.removeAttribute('data-bb2-i18n');
+      button.innerHTML = seasonIcon(idx, names[idx]);
+    }
+    for (const heading of scope.querySelectorAll('.season')) {
+      const label = norm(heading.textContent);
+      const idx = names.findIndex((name, i) => norm(name) === label || frNames[i] === label);
+      if (idx < 0) continue;
+      heading.removeAttribute('data-bb2-i18n');
+      heading.innerHTML = seasonIcon(idx, names[idx]);
+    }
+  }
+
   function oddsClass(txt) {
     const v = parseFloat(String(txt || '').replace(',', '.'));
     if (Number.isNaN(v)) return '';
@@ -162,7 +201,7 @@
             pills.className = 'wl-season-pills';
             pills.innerHTML = sArr.map((idx) => {
               const j = Number(idx);
-              return `<span class="wl-season-pill" style="--t:${SEASON_COLORS[j] || '#666'}">${esc(sNames[j] || idx)}</span>`;
+              return SEASON_ICONS[j] ? seasonIcon(j, sNames[j]) : '';
             }).join('');
             const lvEl = r.querySelector('.lv');
             if (lvEl) r.insertBefore(pills, lvEl);
@@ -295,8 +334,10 @@
     document.querySelectorAll('#wild [data-doc-search-hidden]').forEach(x=>x.removeAttribute('data-doc-search-hidden'));
     let visibleCount = 0;
     for (const rr of routeRecords) {
+      if (rr.el.dataset.wlAlias !== undefined) { rr.el.hidden = true; continue; }
       // Region & Story filter
-      const regOk = exact ? (!route||rr.el.dataset.obtainRoute===route) : st.reg === 'all' || rr.region === st.reg;
+      const canonicalRoute = route === '88' && routeRecords[88]?.el.dataset.wlAlias === '89' ? '89' : route;
+      const regOk = exact ? (!canonicalRoute||rr.el.dataset.obtainRoute===canonicalRoute) : st.reg === 'all' || rr.region === st.reg;
       let storyOk = true;
       if (st.story !== 'all' && rr.region === 'unova') {
         storyOk = rr.phases.includes(st.story);
@@ -312,6 +353,8 @@
       const zoneHit = !exact&&(!w || rr.zoneText.includes(w));
       let anyMethodVis = false;
 
+      const effectiveSeason=st.season;
+      rr.el.querySelectorAll('button[data-season-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seasonPick===effectiveSeason)));
       // Filter methods & season rows
       if (rr.methodsWrap) {
         rr.methodsWrap.hidden = false;
@@ -322,7 +365,7 @@
           }
           // Season visibility on method itself
           const mSeasons = m.dataset.seasons ? m.dataset.seasons.split(/\s+/).filter(Boolean) : null;
-          if (mSeasons && st.season !== 'all' && !mSeasons.includes(st.season)) {
+          if (mSeasons && effectiveSeason !== 'all' && !mSeasons.includes(effectiveSeason)) {
             m.hidden = true;
             continue;
           }
@@ -331,7 +374,7 @@
           let anyRowVis = false;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
-            const seasonOk = !rSeasons || st.season === 'all' || rSeasons.includes(st.season);
+            const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
             const nameTxt = (li.querySelector('.name')?.textContent || '').toLowerCase();
             const searchOk = exact ? li.querySelector('.name')?.dataset.obtainKey===exact : methodTitleHit || nameTxt.includes(w);
             li.hidden = !(seasonOk && searchOk);
@@ -345,7 +388,7 @@
           } else {
             m.hidden = !anyRowVis;
             if (anyRowVis) {
-              enhanceMethodEl(m, st.season);
+              enhanceMethodEl(m, effectiveSeason);
               anyMethodVis = true;
             }
           }
@@ -353,7 +396,7 @@
         // Season headers inside .methods
         rr.methodsWrap.querySelectorAll(':scope > .season').forEach((sh) => {
           const sArr = sh.dataset.seasons ? sh.dataset.seasons.split(/\s+/).filter(Boolean) : null;
-          sh.hidden = Boolean(sArr && st.season !== 'all' && !sArr.includes(st.season));
+          sh.hidden = Boolean(sArr && effectiveSeason !== 'all' && !sArr.includes(effectiveSeason));
         });
       }
 
@@ -418,10 +461,10 @@
             <span class="wl-row-lbl">${esc(T('wild.season'))}</span>
             <div class="wl-row-chips" id="wl-seasonBar">
               <button type="button" class="wl-chip" data-w-season="all">${esc(T('trainers.all'))}</button>
-              <button type="button" class="wl-chip" data-w-season="0">${esc(T('wild.spring'))}</button>
-              <button type="button" class="wl-chip" data-w-season="1">${esc(T('wild.summer'))}</button>
-              <button type="button" class="wl-chip" data-w-season="2">${esc(T('wild.autumn'))}</button>
-              <button type="button" class="wl-chip" data-w-season="3">${esc(T('wild.winter'))}</button>
+              <button type="button" class="wl-chip" data-w-season="0" aria-label="${esc(T('wild.spring'))}" title="${esc(T('wild.spring'))}">${seasonIcon(0, T('wild.spring'))}</button>
+              <button type="button" class="wl-chip" data-w-season="1" aria-label="${esc(T('wild.summer'))}" title="${esc(T('wild.summer'))}">${seasonIcon(1, T('wild.summer'))}</button>
+              <button type="button" class="wl-chip" data-w-season="2" aria-label="${esc(T('wild.autumn'))}" title="${esc(T('wild.autumn'))}">${seasonIcon(2, T('wild.autumn'))}</button>
+              <button type="button" class="wl-chip" data-w-season="3" aria-label="${esc(T('wild.winter'))}" title="${esc(T('wild.winter'))}">${seasonIcon(3, T('wild.winter'))}</button>
             </div>
           </div>
         </div>
@@ -473,11 +516,12 @@
       if (ez && ez.parts > 1 && h2 && !h2.querySelector('.wl-sector')) {
         const badge = document.createElement('small');
         badge.className = 'wl-sector';
-        badge.textContent = `${ez.part}/${ez.parts}`;
+        badge.textContent = `${routeEl.dataset.wlPart || ez.part}/${routeEl.dataset.wlParts || ez.parts}`;
         h2.appendChild(badge);
       }
 
       const methodsWrap = routeEl.querySelector(':scope > .methods');
+      decorateSeasonLabels(routeEl);
       mergeSameMethods(methodsWrap);
       zonesBox.appendChild(routeEl);
       return {
@@ -544,6 +588,14 @@
       if (stBtn) { st.story = stBtn.dataset.wStory; saveState(); syncBars(); applyFilters(); scrollTo(0, 0); return; }
       const sBtn = ev.target.closest('button[data-w-season]');
       if (sBtn) { st.season = sBtn.dataset.wSeason; saveState(); syncBars(); applyFilters(); }
+    });
+
+    uiRefs.zones.addEventListener('click', ev => {
+      const button=ev.target.closest('button[data-season-pick]');
+      if(!button)return;
+      ev.stopPropagation();
+      st.season=st.season===button.dataset.seasonPick?'all':button.dataset.seasonPick;
+      saveState();syncBars();applyFilters();
     });
 
     let qTimer;

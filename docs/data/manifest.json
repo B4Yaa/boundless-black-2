@@ -110,7 +110,7 @@
     },
     "trainerPresentation": {
       "path": "data/trainer-presentation.json",
-      "sha256": "4dad19ad3fb91153de29b34244da08291e1f2eab2ad0e8199443f8e79c358c2b"
+      "sha256": "78090dd50bbe66ba855cdcd74e35e27f741cc0271dde0b734856b01d5a5ac338"
     }
   },
   "lazySections": [

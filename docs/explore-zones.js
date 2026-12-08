@@ -8,6 +8,8 @@ const wild=document.getElementById('wild');
 if(!wild||!data)return;
 const routes=[...wild.querySelectorAll(':scope > .route')];
 if(routes.length!==data.length)return;
+const canonicalIndex=i=>routes[i]?.dataset.wlAlias!==undefined?Number(routes[i].dataset.wlAlias):i;
+const canonicalZoneId=new Map(data.map((d,i)=>[d.id,data[canonicalIndex(i)].id]));
 let trainers=[];
 window.BB2Lazy.onMount('trainers',root=>{trainers=[...root.querySelectorAll('.trainer')];});
 const tms=[...document.querySelectorAll('#tms .tm-row')];
@@ -15,6 +17,17 @@ const legends=[...document.querySelectorAll('#legendaries .legend')];
 const STORAGE='bb2-fr-explore-v1';
 let progress={};let persistent=true;
 try{const raw=JSON.parse(localStorage.getItem(STORAGE)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))progress=raw;}catch(e){persistent=false;}
+// Preserve previously checked objectives when a redundant historical zone is unified.
+let migrated=false;
+for(const [oldId,newId] of canonicalZoneId){
+ if(oldId===newId)continue;
+ const prefix='wild:'+oldId+':';
+ for(const k of Object.keys(progress))if(k.startsWith(prefix)){
+  if(progress[k]===true)progress['wild:'+newId+':'+k.slice(prefix.length)]=true;
+  delete progress[k];migrated=true;
+ }
+}
+if(migrated)try{localStorage.setItem(STORAGE,JSON.stringify(progress));}catch{persistent=false;}
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const btn=(text,cls='ex-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
 const norm=x=>String(x||'').normalize('NFC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
@@ -47,11 +60,13 @@ const done=k=>manualDone(k)||autoDone(k);
 function wildKey(d,row){
  const n=row.querySelector('.name');
  // A form explicitly named by the guide is distinct, even where the dex key points to the base species.
- return 'wild:'+d.id+':'+norm(n?.dataset.bb2Fr||n?.textContent);
+ return 'wild:'+(canonicalZoneId.get(d.id)||d.id)+':'+norm(n?.dataset.bb2Fr||n?.textContent);
 }
 function wildKeys(i){return [...new Set([...routes[i].querySelectorAll('.method ol > li')].map(r=>wildKey(data[i],r)))];}
 const keySets=data.map((d,i)=>[...new Set([...wildKeys(i),...['trainers','items','tms','legends'].flatMap(c=>d[c].filter(x=>!x.optional).map(x=>x.key))])]);
-// Existing storage keys and objective counters remain unchanged.
+for(let i=0;i<keySets.length;i++)if(canonicalIndex(i)!==i)keySets[i]=keySets[canonicalIndex(i)];
+const uniqueZoneIndices=keySets.map((_,i)=>i).filter(i=>canonicalIndex(i)===i);
+// Stable source indices and map links are preserved; duplicate progress is counted only once.
 const zoneDex=new Map();
 routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=>{
  const n=row.querySelector('.name'),k=keyForName(n?.dataset.bb2Fr||n?.textContent)||n?.dataset.obtainKey;
@@ -73,7 +88,7 @@ window.bb2ExploreProgress={
   if(value)progress[key]=true;else delete progress[key];
   save();refresh();refreshLaunchers();return true;
  },
- getStats:()=>({complete:keySets.filter(ks=>ks.length&&ks.every(done)).length,total:keySets.length}),
+ getStats:()=>({complete:uniqueZoneIndices.filter(i=>keySets[i].length&&keySets[i].every(done)).length,total:uniqueZoneIndices.length}),
  getItemStats:()=>({
   complete:[...trackedItemKeys].filter(done).length,
   total:trackedItemKeys.size
@@ -99,7 +114,7 @@ function refreshLaunchers(){
   const ks=keySets[i],n=ks.filter(done).length;
   b.textContent=(ks.length>0&&n===ks.length?BB2_T("✓ Zone complétée"):BB2_T("Explorer la zone"))+' · '+n+'/'+ks.length;
   b.classList.toggle('ex-complete',ks.length>0&&n===ks.length);
-  b.setAttribute('aria-label',BB2_T("Explorer ")+BB2_I18N.domain('locations',data[i].name,data[i].name)+(data[i].parts>1?BB2_T(" – secteur ")+data[i].part:'')+' : '+n+BB2_T(" objectifs sur ")+ks.length);
+  b.setAttribute('aria-label',BB2_T("Explorer ")+BB2_I18N.domain('locations',data[i].name,data[i].name)+(data[i].parts>1?BB2_T(" – secteur ")+(routes[i].dataset.wlPart||data[i].part):'')+' : '+n+BB2_T(" objectifs sur ")+ks.length);
  });
 }
 routes.forEach((r,i)=>{
@@ -148,13 +163,23 @@ function addPanel(cat,body){
 function wildPanel(i,d){
  const grid=el('div','ex-wild-grid');
  const clone=cleanClone(routes[i].querySelector('.methods'));
+ clone.querySelectorAll('.method,.method ol > li').forEach(n=>n.hidden=false);
  // Preserve season headings and show all season variants in the detailed view.
- const seasons=[BB2_T("Printemps"),BB2_T("Été"),BB2_T("Automne"),BB2_T("Hiver")];
+ const seasons=[BB2_I18N.t('wild.spring'),BB2_I18N.t('wild.summer'),BB2_I18N.t('wild.autumn'),BB2_I18N.t('wild.winter')];
+ const seasonIcons=['🌸','☀️','🍂','❄️'];
+ // The source is cloned after the wild catalogue adds its own badges.
+ // Remove those copies before adding the compact, inline detail-view icons.
+ clone.querySelectorAll('.wl-season-pills,.ex-season').forEach(n=>n.remove());
  for(const n of clone.querySelectorAll('[data-seasons]')){
-  const labels=n.dataset.seasons.split(' ').map(x=>seasons[+x]).filter(Boolean);
+  const indices=n.dataset.seasons.split(/\s+/).filter(x=>/^[0-3]$/.test(x)).map(Number);
   n.removeAttribute('data-seasons');n.hidden=false;
-  if(n.matches('li')&&labels.length&&labels.length<4){
-   n.querySelector('.name')?.append(el('small','ex-season',' · '+labels.join(', ')));
+  if(n.matches('li')&&indices.length&&indices.length<4){
+   const badges=el('small','ex-season');
+   for(const idx of indices){
+    const icon=el('span','wl-season-icon',seasonIcons[idx]);
+    icon.title=seasons[idx];icon.setAttribute('role','img');icon.setAttribute('aria-label',seasons[idx]);badges.append(icon);
+   }
+   n.querySelector('.name')?.append(badges);
   }
  }
  const originalRows=[...routes[i].querySelectorAll('.method ol > li')];
@@ -311,6 +336,7 @@ function refresh(){
 let openingZone=false;
 async function open(i,button){
  if(active!==null||openingZone)return false;
+ if(canonicalIndex(i)!==i){i=canonicalIndex(i);button=launchers[i];}
  if(data[i].trainers.length&&!window.BB2Lazy.isLoaded('trainers')){
   openingZone=true;button.disabled=true;
   try{await window.BB2Lazy.ensure('trainers');}
@@ -325,7 +351,7 @@ async function open(i,button){
  wild.hidden=true;for(const [a] of saved.bars)a.hidden=true;
  main.replaceChildren();main.hidden=false;
  const top=el('div','ex-top'),back=btn(BB2_T("← Retour aux rencontres sauvages"));back.addEventListener('click',()=>close(true));top.append(back);
- const heading=el('h1','',BB2_I18N.domain('locations',d.name,d.name)+(d.parts>1?BB2_T(" · Secteur ")+d.part+'/'+d.parts:''));
+ const heading=el('h1','',BB2_I18N.domain('locations',d.name,d.name)+(d.parts>1?BB2_T(" · Secteur ")+(routes[i].dataset.wlPart||d.part)+'/'+(routes[i].dataset.wlParts||d.parts):''));
  top.append(heading,el('p','ex-muted',phases[routes[i].dataset.phase]||''));main.append(top);
  const dashboard=el('section','ex-dashboard');
  const line=el('div','ex-progress-head');const pct=el('strong','ex-pct');line.append(el('strong','',BB2_T("Progression de la zone")),pct);

@@ -55,7 +55,7 @@
     if (i===rows.length-1) row.className='sr-best';
     const label = level === null ? t('normal') : chain === null ? t('search',{level}) : t('chain',{level,chain});
     const th=make('th',label); th.scope='row'; row.append(th);
-    const values=[t('one_in',{n:without}),t('one_in',{n:withCharm}),String(rolls),decimal(egg),decimal(item),iv,percent(prob),percent(probCharm),decimal(odds),decimal(oddsCharm),decimal(sigma),decimal(sigmaCharm)];
+    const values=[t('one_in',{n:without}),t('one_in',{n:withCharm}),String(rolls),percent(Math.round(Number(egg)*100)),percent(Math.round(Number(item)*100)),iv,percent(prob),percent(probCharm),decimal(odds),decimal(oddsCharm),decimal(sigma),decimal(sigmaCharm)];
     values.forEach((value,j) => row.append(make('td',value,j===0?'sr-odds':j===1?'sr-odds sr-charm':'')));
   });
   scroll.append(table);
