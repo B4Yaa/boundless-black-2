@@ -152,13 +152,17 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   font: inherit;
   font-size: 13px;
   font-weight: 700;
-  padding: 6px 10px;
+  padding: 6px 30px 6px 10px;
   border-radius: 10px;
   border: 1px solid var(--tr-line);
-  background: var(--tr-card);
+  background-color: var(--tr-head);
   color: var(--tr-ink);
+  color-scheme: dark;
   cursor: pointer;
 }
+.tr-select:hover { border-color: var(--tr-accent); }
+.tr-select:focus-visible { outline: 2px solid var(--tr-accent); outline-offset: 2px; }
+.tr-select option { background: var(--tr-head); color: var(--tr-ink); }
 
 .tr-tcount {
   font-size: 13px;
@@ -485,6 +489,16 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   gap: 4px;
   flex-wrap: wrap;
 }
+/* Mode switching (Normal/Challenge) lives exclusively in the top filters bar */
+.trainer > .who .vchip[data-mode] {
+  display: none !important;
+}
+.trainer > .who .vchips:not(:has(.vchip:not([data-mode]))) {
+  display: none !important;
+}
+.tr-zones .trainer > .who .vchips:not(:has(.vchip:not([data-mode]))) + .bb2-tracker-cell {
+  margin-left: auto;
+}
 .tr-zones .trainer > .who .bb2-tracker-cell {
   display: inline-flex !important;
   align-items: center;
@@ -499,12 +513,6 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
 }
 .tr-zones .trainer > .who .vchips + .bb2-tracker-cell {
   margin-left: 4px;
-}
-.tr-zones .trainer > .who .bb2-tracker-cell input {
-  width: 15px;
-  height: 15px;
-  accent-color: #30a46c;
-  margin: 0;
 }
 .tr-zones .trainer > .who .bb2-tracker-hint {
   font-size: 10px;
@@ -840,9 +848,9 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
 #explore-zone .trainer > .who .tr-calc-btn {
   margin-left: auto;
 }
-.tr-zones .trainer > .who .vchips ~ .tr-calc-btn,
+.tr-zones .trainer > .who .vchips:has(.vchip:not([data-mode])) ~ .tr-calc-btn,
 .tr-zones .trainer > .who .bb2-tracker-cell ~ .tr-calc-btn,
-#explore-zone .trainer > .who .vchips ~ .tr-calc-btn {
+#explore-zone .trainer > .who .vchips:has(.vchip:not([data-mode])) ~ .tr-calc-btn {
   margin-left: 0;
 }
 

@@ -33,6 +33,21 @@ console.log('OK: '+Object.keys(expected).length+' protected MAIN files unchanged
 const v=JSON.parse(read('docs/data/trainers-verified.json'));const members=Object.values(v.sections).flatMap(s=>s.grids.flatMap(g=>g.members));assert.equal(members.length,4703);assert.equal(members.filter(m=>JSON.stringify(m[6])!==JSON.stringify(m[7])).length,205);
 const game=JSON.parse(read('docs/data/trainers-game.json')),ui=JSON.parse(read('docs/data/trainer-presentation.json'));
 let weather=0;for(const [id,s] of Object.entries(game.sections)){const p=ui.sections[id].parties;assert.equal(s.parties.length,p.length);for(const [i,t] of s.parties.entries()){const {fieldEffects,...other}=p[i];assert.deepEqual(other,t);if(fieldEffects)weather++;}}assert.equal(weather,23);
+<<<<<<< Updated upstream
+=======
+for(const [sec,section] of Object.entries(v.sections)){
+ const grids=ui.sections[sec].statGrids;assert.equal(Object.keys(grids).length,section.grids.length);
+ for(const g of section.grids){const stats=grids[g.article+':'+g.grid];assert.equal(stats.length,g.members.length);for(const [i,m] of stats.entries()){
+  assert.equal(m.speciesId,g.members[i][9][1]);assert.equal(m.form,g.members[i][9][2]);assert.equal(m.rawLevel,g.members[i][2]);
+  const check=(a,max)=>a===null||(Array.isArray(a)&&a.length===6&&a.every(x=>x===null||(Number.isInteger(x)&&x>=0&&x<=max)));
+  assert(check(m.ivs,31)&&check(m.evs,255));
+ }}
+}
+assert.deepEqual(ui.sections.trainers.statGrids['576:0'][0].ivs,[31,31,31,31,31,31]);
+assert.deepEqual(ui.sections.trainers.statGrids['576:0'][0].evs,[252,0,0,252,4,0]);
+assert.deepEqual(ui.sections.trainers.statGrids['757:0'][0].evs,[4,252,0,0,0,252]);
+console.log('OK: 4703 audited stat mappings, A.Z. and Red IV/EV regression tests');
+>>>>>>> Stashed changes
 const reader=read('docs/profile-save-reader.js'),profile=read('docs/profile.js');assert(reader.includes("trainerReadRevision:'20261206-jehan1'"));assert(reader.includes('for(const id of [0x3476,210,'));assert(profile.includes("const readerVersion='20261208-calc1'"));assert(read('docs/explore-zones.js').includes("if(k.startsWith('wild:')||k.startsWith('legend:'))"));
 console.log('OK: 4703 audited movesets, 205 corrections, 23 additive weather annotations, Jehan and legendary tracking');
 for(const name of ['validate-data.mjs','validate-i18n.mjs','update-assets-v6.mjs','test-save-integration.mjs','test-calc-integration.mjs'])execFileSync(process.execPath,[path.join(root,'tools',name)],{stdio:'inherit'});

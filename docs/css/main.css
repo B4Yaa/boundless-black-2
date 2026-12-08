@@ -97,7 +97,6 @@ main{display:flex;gap:20px;align-items:flex-start;overflow-x:auto;scroll-snap-ty
 .route header{background:var(--head);color:var(--head-ink);padding:14px 18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .route header .vchip{border-color:rgb(255 255 255/.35);color:var(--head-ink);background:transparent}
 .route header .vchip[aria-pressed="true"]{background:var(--fill);color:#fff}
-li.seasonal .name::after{content:" 2";color:var(--muted)}
 .route h2{margin:0;font-size:26px;font-weight:800;letter-spacing:.01em}
 .methods{padding:6px 14px 14px}
 .season{margin:14px 4px 0;font-weight:800;font-size:15px}

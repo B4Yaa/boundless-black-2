@@ -1,5 +1,32 @@
 {
   "messages": {
+    "shiny_rates.title": "Probabilità shiny",
+    "shiny_rates.intro": "Probabilità di incontrare un Pokémon cromatico in base al livello di ricerca e alla catena DexNav, con o senza Cromamuleto.",
+    "shiny_rates.table": "Tabella delle probabilità",
+    "shiny_rates.situation": "Situazione",
+    "shiny_rates.without": "Senza Cromamuleto",
+    "shiny_rates.with": "Con Cromamuleto",
+    "shiny_rates.rolls": "Tentativi",
+    "shiny_rates.egg": "Uovo",
+    "shiny_rates.item": "Strumento",
+    "shiny_rates.iv": "IV a 31",
+    "shiny_rates.prob": "Probabilità",
+    "shiny_rates.prob_charm": "Prob. con amuleto",
+    "shiny_rates.odds": "Tasso esatto",
+    "shiny_rates.odds_charm": "Tasso esatto con amuleto",
+    "shiny_rates.sigma": "2σ (95%)",
+    "shiny_rates.sigma_charm": "2σ (95%) con amuleto",
+    "shiny_rates.normal": "Incontro normale – senza DexNav",
+    "shiny_rates.search": "Livello di ricerca {level}",
+    "shiny_rates.chain": "Livello di ricerca {level} + catena {chain}",
+    "shiny_rates.one_in": "1 su {n}",
+    "shiny_rates.parameters": "Parametri dei tassi",
+    "shiny_rates.base_rolls": "Tentativi base",
+    "shiny_rates.base_fraction": "Denominatore base",
+    "shiny_rates.bb2_rolls": "Tentativi BB2",
+    "shiny_rates.charm_multiplier": "Cromamuleto",
+    "shiny_rates.nav_roll": "Tentativo DexNav",
+    "shiny_rates.scroll": "Scorri orizzontalmente per vedere tutte le colonne.",
     "hunt.press_a_controller_button_to_detect_it": "Premi un pulsante del controller per rilevarlo.",
     "hunt.controller_detected": "Controller rilevato",
     "hunt.ii_pause_shortcuts": "Ⅱ Metti in pausa le scorciatoie",
@@ -2442,6 +2469,16 @@
       "Pokémon World Tournament / Battle Subway": "Pokémon World Tournament / Metrò Lotta",
       "White Treehollow": "Cavità dell’Albero Bianco",
       "Mistralton City.": "Ponentopoli."
+    },
+    "characters": {
+      "Red": "Rosso",
+      "Blue": "Blu",
+      "Cynthia": "Camilla",
+      "Bianca": "Belle",
+      "Chuck": "Furio",
+      "Roxanne": "Petra",
+      "Juan": "Rodolfo",
+      "Rival": "Rivale"
     }
   }
 }

@@ -41,6 +41,7 @@
  document.querySelectorAll('#wild .route').forEach((route,i)=>{
    route.dataset.obtainRoute=String(i);
    routes.push(route);
+   if(route.dataset.wlAlias!==undefined)return;
 
    route.querySelectorAll('.method ol > li').forEach(row=>{
      const name=row.querySelector('.name');

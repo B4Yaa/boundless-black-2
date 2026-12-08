@@ -85,7 +85,11 @@
   }
 
   function buildStatTable(doc, poke, meta) {
-    const { base, ivs, evs, nat } = meta;
+    const {base}=meta;
+    const pick=poke.closest('.trainer')?.querySelector('.vchip[aria-pressed="true"]')?.dataset.pick;
+    const variant=meta.byVariant?.[pick??'0'];
+    const ivs=variant?.ivs??meta.ivs, evs=variant?.evs??meta.evs;
+    const nat=Number.isInteger(variant?.natureId)?NATURES[variant.natureId]:meta.nat;
     if (!Array.isArray(base) || base.length < 6) return;
     const lv = getEffectiveLevel(poke, meta);
     const statLabels = [
@@ -102,15 +106,18 @@
     }
 
     const tot = base.map((b, i) => {
+      if (!Number.isInteger(ivs[i]) || !Number.isInteger(evs[i])) return '—';
       if (i === 0) return calcHp(b, ivs[0], evs[0], lv);
       const mult = nat && nat.up === i ? 1.1 : nat && nat.down === i ? 0.9 : 1;
       return calcStat(b, ivs[i], evs[i], lv, mult);
     });
 
+    const lang=doc.documentElement.lang;
+    tbl.title=({fr:'— : valeur non disponible dans la ROM.',it:'—: valore non disponibile nella ROM.',en:'—: value unavailable in ROM data.'})[lang]||'—: unavailable.';
     tbl.innerHTML =
       `<tr><th></th>${statLabels.map((x) => `<th>${x}</th>`).join('')}</tr>` +
-      `<tr class="tr-row-iv"><td>${T('trainers.ivs')}</td>${ivs.map((v) => `<td>${v}</td>`).join('')}</tr>` +
-      `<tr class="tr-row-ev"><td>${T('trainers.evs')}</td>${evs.map((v) => `<td>${v}</td>`).join('')}</tr>` +
+      `<tr class="tr-row-iv"><td>${T('trainers.ivs')}</td>${ivs.map((v) => `<td>${v??'—'}</td>`).join('')}</tr>` +
+      `<tr class="tr-row-ev"><td>${T('trainers.evs')}</td>${evs.map((v) => `<td>${v??'—'}</td>`).join('')}</tr>` +
       `<tr class="tot tr-row-tot"><td>${totLabel}</td>${tot.map((v, i) => {
         const cls = nat && nat.up === i ? ' class="natp"' : nat && nat.down === i ? ' class="natm"' : '';
         return `<td${cls}>${v}</td>`;
@@ -169,7 +176,11 @@
     must(['explicit-rom-slots','facility-explicit','level-up-derived'].includes(source)&&Array.isArray(ids)&&ids.length>0&&ids.length<=4&&ids.every(n=>Number.isSafeInteger(n)&&n>0),'invalid slots '+key+':'+slot);
     if(source==='level-up-derived')must(same(oldIds,ids),'derived moves disagree '+key+':'+slot);
     else must(list,'missing move list '+key+':'+slot);
+<<<<<<< Updated upstream
     plan.push({poke,list,oldIds,ids,source,identity});
+=======
+    plan.push({poke,list,oldIds,ids,source,identity,article:entry.article,grid:entry.grid,slot});
+>>>>>>> Stashed changes
    }
   }
   must(seen.size===root.querySelectorAll('article.trainer .party-grid').length&&plan.length===root.querySelectorAll('article.trainer .party-grid .poke').length,'incomplete catalogue coverage');
@@ -221,7 +232,20 @@
         plan.push({poke,member:m,fieldEffects:party.fieldEffects});
       }
     }
+<<<<<<< Updated upstream
     return {verified,plan};
+=======
+    const statGrids=meta?.sections?.[id]?.statGrids;
+    must(statGrids,'missing audited stats '+id);
+    const oldByPoke=new Map(plan.map(x=>[x.poke,x]));
+    const statsPlan=verified.plan.map(row=>{
+      const m=statGrids[row.article+':'+row.grid]?.[row.slot];
+      must(m&&m.speciesId===row.identity[1]&&m.form===row.identity[2],'stat identity mismatch '+row.article+':'+row.slot);
+      const old=oldByPoke.get(row.poke);
+      return {poke:row.poke,member:{...old?.member,...m},fieldEffects:old?.fieldEffects};
+    });
+    return {verified,plan:statsPlan};
+>>>>>>> Stashed changes
   }
   function render(prepared,dex){
     renderVerified(prepared.verified,dex);
@@ -247,7 +271,7 @@
 
     trainersMain.querySelectorAll('.poke').forEach((poke) => {
       const m = planByPoke.get(poke) || null;
-      let mon = m ? byKey.get(m.pokedexKey) : null;
+      let mon = m ? (byKey.get(m.pokedexKey) || byKey.get(m.speciesId+'-0')) : null;
       if (!mon) {
         const pname = poke.querySelector('.pname');
         if (pname) {
@@ -256,7 +280,11 @@
           mon = findByName(copy.textContent);
         }
       }
+<<<<<<< Updated upstream
       if (!m || !Array.isArray(m.ivs) || !Array.isArray(m.evs) || !mon || !Array.isArray(mon.s) || mon.s.length < 6) return;
+=======
+      if (!m || !mon || !Array.isArray(mon.s) || mon.s.length < 6) return;
+>>>>>>> Stashed changes
 
       // Detect Nature either from member.natureId or already rendered in .facts
       let nat = (m && Number.isInteger(m.natureId) && NATURES[m.natureId]) ? NATURES[m.natureId] : null;
@@ -294,15 +322,15 @@
         }
       }
 
-      const ivs = (m && Array.isArray(m.ivs) && m.ivs.length >= 6) ? m.ivs : [0, 0, 0, 0, 0, 0];
-      const evs = (m && Array.isArray(m.evs) && m.evs.length >= 6) ? m.evs : [0, 0, 0, 0, 0, 0];
+      const ivs = m.ivs ?? Array(6).fill(null);
+      const evs = m.evs ?? Array(6).fill(null);
       const lvEl = poke.querySelector('.plv');
       const lv = m?.rawLevel || Number(lvEl?.dataset.lv) || 1;
       const dl = Number(m?.guideDifficultyDelta ?? lvEl?.dataset.dl ?? 0) || 0;
 
-      const meta = { base: mon.s, ivs, evs, nat, lv, dl };
+      const meta = { base: mon.s, ivs, evs, nat, lv, dl, byVariant:m.byVariant };
       POKE_META.set(poke, meta);
-      poke.dataset.trStat = JSON.stringify({ b: mon.s, i: ivs, e: evs, n: nat ? NATURES.indexOf(nat) : -1, l: lv, d: dl });
+      poke.dataset.trStat = JSON.stringify({ b: mon.s, i: ivs, e: evs, n: nat ? NATURES.indexOf(nat) : -1, l: lv, d: dl, v:m.byVariant });
       buildStatTable(doc, poke, meta);
     });
   }
@@ -324,8 +352,8 @@
     status: 'all',
     filtersOpen: false,
     vizOpen: false,
-    width: 'default',
-    tlayout: '2',
+    width: 'full',
+    tlayout: 'mosaic',
     pcols: 'auto',
     showIv: true,
     showEv: true,
@@ -648,7 +676,7 @@
       if (!meta && poke.dataset.trStat) {
         try {
           const s = JSON.parse(poke.dataset.trStat);
-          meta = { base: s.b, ivs: s.i, evs: s.e, nat: s.n >= 0 ? NATURES[s.n] : null, lv: s.l, dl: s.d };
+          meta = { base: s.b, ivs: s.i, evs: s.e, nat: s.n >= 0 ? NATURES[s.n] : null, lv: s.l, dl: s.d, byVariant:s.v };
           POKE_META.set(poke, meta);
         } catch {}
       }
@@ -1144,6 +1172,14 @@
             tname.after(b);
           }
         }
+        if (window.BB2_I18N?.domain) {
+          const tname = c.el.querySelector(':scope > .who .tname');
+          if (tname) {
+            const orig = norm(tname.textContent);
+            const tr = window.BB2_I18N.domain('characters', orig, orig);
+            if (tr && tr !== orig) tname.textContent = tr;
+          }
+        }
         attachCalcButton(c.el, 'trainers', globalArtIdx++);
         attachFoldControls(c.el);
         tgrid.appendChild(c.el);
@@ -1360,8 +1396,8 @@
     q: '',
     filtersOpen: false,
     vizOpen: false,
-    width: 'default',
-    vlayout: '2',
+    width: 'full',
+    vlayout: 'mosaic',
     vpcols: 'auto',
     showIv: true,
     showEv: true,
@@ -1675,6 +1711,14 @@
     });
 
     root.querySelectorAll('.trainer').forEach((card) => {
+      if (window.BB2_I18N?.domain) {
+        const tname = card.querySelector(':scope > .who .tname');
+        if (tname) {
+          const orig = norm(tname.textContent);
+          const tr = window.BB2_I18N.domain('characters', orig, orig);
+          if (tr && tr !== orig) tname.textContent = tr;
+        }
+      }
       attachCalcButton(card, 'venues', card.dataset.calcArt);
     });
 

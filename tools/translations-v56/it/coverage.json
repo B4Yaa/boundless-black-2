@@ -1,5 +1,6 @@
 {
   "ui": {
+<<<<<<< Updated upstream
     "entries": 963,
     "targets": 963,
     "candidate": 210,
@@ -8,6 +9,16 @@
     "candidateTargets": 210,
     "approvedTargets": 0,
     "missingTargets": 753
+=======
+    "entries": 990,
+    "targets": 990,
+    "candidate": 210,
+    "approved": 0,
+    "missing": 780,
+    "candidateTargets": 210,
+    "approvedTargets": 0,
+    "missingTargets": 780
+>>>>>>> Stashed changes
   },
   "dex": {
     "entries": 3294,

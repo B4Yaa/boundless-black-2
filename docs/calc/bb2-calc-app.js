@@ -13,6 +13,7 @@
   function cloneMon(m) {
     return {
       ...m,
+      ...(m.assumedStats?{assumedStats:{...m.assumedStats,ivs:m.assumedStats.ivs.slice(),evs:m.assumedStats.evs.slice()}}:{}),
       ivs: (m.ivs || [31, 31, 31, 31, 31, 31]).slice(0, 6),
       evs: (m.evs || [0, 0, 0, 0, 0, 0]).slice(0, 6),
       moves: (m.moves || []).slice(0, 4),
@@ -539,6 +540,9 @@
       ).join('');
       const statNames = [T('trainers.stat_hp'), T('trainers.stat_atk'), T('trainers.stat_def'), T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe')];
 
+      const assumed=monState.assumedStats;
+      const assumptions=assumed&&(assumed.nature||assumed.ivs?.some(Boolean)||assumed.evs?.some(Boolean));
+      const assumptionNote=({fr:'Valeurs non fixées ou inconnues : les IV/EV et la nature supposés sont modifiables. Les dégâts sont une estimation.',en:'Unfixed or unavailable stats: assumed IVs/EVs and nature are editable. Damage is an estimate.',it:'Valori non fissati o non disponibili: IV/EV e natura presunti sono modificabili. Il danno è una stima.'})[adapter.lang];
       const statRows = STAT_KEYS.map((sk, i) => {
         const tot = calcPoke.rawStats ? calcPoke.rawStats[sk] : calcPoke.stats[sk];
         const boostHtml = i === 0
@@ -623,6 +627,7 @@
             <input class="c-input" type="number" min="1" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">
           </div>
         </div>
+        ${assumptions ? `<p class="c-stat-assumption" style="font-size:11px;color:var(--muted);margin:8px 0 2px">${esc(assumptionNote)}</p>` : ''}
         <table class="c-stats-tbl">
           <thead><tr><th>${esc(T('calc.stat_col'))}</th><th>${esc(T('calc.base_col'))}</th><th>IV</th><th>EV</th><th>±</th><th>${esc(T('calc.tot_col'))}</th></tr></thead>
           <tbody>${statRows}</tbody>
@@ -1426,15 +1431,20 @@
       }
       if (el.id === 'c-opp-route') {
         state.oppRouteId = el.value;
+        state.oppSearch = '';
         const reg = adapter.regions.find((r) => r.id === state.oppRegion);
         const rt = reg?.routes.find((r) => r.id === state.oppRouteId);
-        if (rt && rt.trainers[0]) loadTrainerIntoOpponent(rt.trainers[0], 0);
+        if (rt && rt.trainers[0]) {
+          loadTrainerIntoOpponent(rt.trainers[0], resolveVariantForDiff(rt.trainers[0], 0, state.oppDiff));
+        }
         renderAll();
         return;
       }
       if (el.id === 'c-opp-tr') {
         const tr = adapter.getAllTrainers(getTrainerSource()).find((x) => x.uid === el.value);
-        if (tr) loadTrainerIntoOpponent(tr, 0);
+        if (tr) {
+          loadTrainerIntoOpponent(tr, resolveVariantForDiff(tr, 0, state.oppDiff));
+        }
         renderAll();
         return;
       }
@@ -1530,7 +1540,19 @@
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
           if (id === 'c-box-q') state.boxFilter = el.value;
-          if (id === 'c-opp-q') state.oppSearch = el.value;
+          if (id === 'c-opp-q') {
+            state.oppSearch = el.value;
+            const q = state.oppSearch.trim().toLowerCase();
+            if (q) {
+              const sourceTrainers = adapter.getAllTrainers(getTrainerSource());
+              const hits = sourceTrainers.filter((t) =>
+                t.displayName.toLowerCase().includes(q) || t.routeName.toLowerCase().includes(q)
+              );
+              if (hits.length && !hits.some((t) => t.uid === state.oppTrainerUid)) {
+                loadTrainerIntoOpponent(hits[0], resolveVariantForDiff(hits[0], 0, state.oppDiff));
+              }
+            }
+          }
           if (id === 'c-opp-pool-q') state.oppPoolFilter = el.value;
           renderAll();
           const next = document.getElementById(id);
