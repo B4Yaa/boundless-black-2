@@ -77,9 +77,9 @@ function partyMember({plain:p,battle:b,...mon},slot){
 }
 function readForms(a,v,b,known){
  const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();
- const partyMons=[];
+ const partyMons=[],boxMons=[];
  let boxes=0,party=false,unrecognized=0;
- const add=(o,isParty,slotIdx)=>{
+ const add=(o,isParty,boxIdx,slotIdx)=>{
   const mon=pokemon(v,o,isParty);
   if(!mon)return;
   if(!known.has(mon.id)){unrecognized++;return;}
@@ -87,23 +87,24 @@ function readForms(a,v,b,known){
   present.add(mon.key);
   if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.key);}
   if(isParty)partyMons.push(partyMember(mon,slotIdx));
+  else {const {plain,battle,...decoded}=mon;boxMons.push({...decoded,box:boxIdx,slot:slotIdx});}
  };
  const u16=o=>v.getUint16(o,true);
  if(crc(a,b+0x18e00,0x534)===u16(b+0x19336)&&a[b+0x18e04]<=6){
   party=true;
-  for(let i=0;i<a[b+0x18e04];i++)add(b+0x18e08+i*220,true,i);
+  for(let i=0;i<a[b+0x18e04];i++)add(b+0x18e08+i*220,true,-1,i);
  }
- const box=o=>{
+ const box=(o,boxIdx)=>{
   if(crc(a,o,0xff0)!==u16(o+0xff2))return;
   boxes++;
-  for(let j=0;j<30;j++)add(o+j*136,false,j);
+  for(let j=0;j<30;j++)add(o+j*136,false,boxIdx,j);
  };
- for(let i=0;i<24;i++)box(b+0x400+i*0x1000);
+ for(let i=0;i<24;i++)box(b+0x400+i*0x1000,i);
  // BB2 extended navigation/storage signature and additional 16 PC blocks.
  // Their location and per-block CRC were verified on the supplied 1.09 save.
  if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
-  for(let i=0;i<16;i++)box(0xeaf00+i*0x1000);
- return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxesRead:boxes,partyRead:party,unrecognized};
+  for(let i=0;i<16;i++)box(0xeaf00+i*0x1000,24+i);
+ return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxesRead:boxes,partyRead:party,unrecognized};
 }
 
 // BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
@@ -459,8 +460,8 @@ function read(input,known){
   });
  }
  if(b!==undefined)Object.assign(result,readForms(a,v,b,known));
- else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,partyMons:[],boxesRead:0,partyRead:false,unrecognized:0});
+ else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,partyMons:[],boxMons:[],boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,advanceShadowTracker,version:'20261205-items1'};
+root.BB2SaveReader={read,advanceShadowTracker,version:'20261208-calc1'};
 })(typeof window==='undefined'?globalThis:window);

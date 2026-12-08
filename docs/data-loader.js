@@ -43,19 +43,22 @@
     const task=booted.then(async()=>{
       showState(id,false);
       const usesTrainerCatalogue=id==='trainers'||id==='venues';
-      const [html,patches,trainerCatalogue]=await Promise.all([
+      const [html,patches,trainerCatalogue,trainerMeta]=await Promise.all([
         store.entry(manifest.sections[id],'text'),
         en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
-        usesTrainerCatalogue ? store.entry(manifest.data.trainersVerified) : null
+        usesTrainerCatalogue ? store.entry(manifest.data.trainersVerified) : null,
+        usesTrainerCatalogue ? store.entry(manifest.data.trainerPresentation) : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
       if(patches)Object.assign(window.BB2_EN.patches,patches);
       target.innerHTML=html;
-      const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id]):null;
+      const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id],trainerMeta):null;
       window.BB2_translateScope(target);
       if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,BB2Core.getDex());
       for(const fn of hooks.get(id)||[]) await fn(target);
+      if(id==='trainers')window.bb2Trainers?.mount?.(target);
+      if(id==='venues')window.bb2Venues?.mount?.(target);
       loaded.add(id);
       target.removeAttribute('aria-busy');
       target.dataset.bb2Loaded='true';

@@ -3047,6 +3047,4374 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"trainers.filters\"]",
+    "english": "Filters",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.filters"
+      ]
+    ],
+    "french": "Filtres",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.search_placeholder\"]",
+    "english": "Search trainer, zone, Pokémon or move…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.search_placeholder"
+      ]
+    ],
+    "french": "Rechercher dresseur, zone, Pokémon ou capacité…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.bosses\"]",
+    "english": "Bosses",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.bosses"
+      ]
+    ],
+    "french": "Boss",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.boss\"]",
+    "english": "Boss",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.boss"
+      ]
+    ],
+    "french": "Boss",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ally\"]",
+    "english": "Ally",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ally"
+      ]
+    ],
+    "french": "Allié",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.with\"]",
+    "english": "with",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.with"
+      ]
+    ],
+    "french": "avec",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.hide_teams\"]",
+    "english": "Hide teams",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.hide_teams"
+      ]
+    ],
+    "french": "Masquer les équipes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.show_teams\"]",
+    "english": "Show teams",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.show_teams"
+      ]
+    ],
+    "french": "Afficher les équipes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.battle_status\"]",
+    "english": "Battle status",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.battle_status"
+      ]
+    ],
+    "french": "Statut du combat",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.all\"]",
+    "english": "All",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.all"
+      ]
+    ],
+    "french": "Tous",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.defeated\"]",
+    "english": "Defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.defeated"
+      ]
+    ],
+    "french": "Battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.not_defeated\"]",
+    "english": "Not defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.not_defeated"
+      ]
+    ],
+    "french": "Non battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.automatic\"]",
+    "english": "Automatic",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.automatic"
+      ]
+    ],
+    "french": "Automatiques",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.manually_checked\"]",
+    "english": "Manually checked",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.manually_checked"
+      ]
+    ],
+    "french": "Cochés manuellement",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.trainers_defeated\"]",
+    "english": " trainers defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.trainers_defeated"
+      ]
+    ],
+    "french": " dresseurs battus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.trainer_defeated\"]",
+    "english": "Trainer defeated",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.trainer_defeated"
+      ]
+    ],
+    "french": "Dresseur battu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.reimport_the_save\"]",
+    "english": "Reimport the save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.reimport_the_save"
+      ]
+    ],
+    "french": "Réimportez la sauvegarde",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.confirmed_by_save\"]",
+    "english": "Confirmed by imported save",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.confirmed_by_save"
+      ]
+    ],
+    "french": "Confirmé par la sauvegarde importée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.manual\"]",
+    "english": "Manual",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.manual"
+      ]
+    ],
+    "french": "Manuel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.width\"]",
+    "english": "Width",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.width"
+      ]
+    ],
+    "french": "Largeur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.normal\"]",
+    "english": "Normal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.normal"
+      ]
+    ],
+    "french": "Normal",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.wide\"]",
+    "english": "Wide",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.wide"
+      ]
+    ],
+    "french": "Large",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.full\"]",
+    "english": "Full",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.full"
+      ]
+    ],
+    "french": "Plein",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.grid\"]",
+    "english": "Grid",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.grid"
+      ]
+    ],
+    "french": "Grille",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.mosaic\"]",
+    "english": "Mosaic",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.mosaic"
+      ]
+    ],
+    "french": "Mosaïque",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.adaptive\"]",
+    "english": "Adaptive",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.adaptive"
+      ]
+    ],
+    "french": "Adaptatif",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.col_1\"]",
+    "english": "1 Col",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.col_1"
+      ]
+    ],
+    "french": "1 Col",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.col_2\"]",
+    "english": "2 Col",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.col_2"
+      ]
+    ],
+    "french": "2 Col",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.col_3\"]",
+    "english": "3 Col",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.col_3"
+      ]
+    ],
+    "french": "3 Col",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.col_4\"]",
+    "english": "4 Col",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.col_4"
+      ]
+    ],
+    "french": "4 Col",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.party\"]",
+    "english": "Party",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.party"
+      ]
+    ],
+    "french": "Équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.auto\"]",
+    "english": "Auto",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.auto"
+      ]
+    ],
+    "french": "Auto",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stats\"]",
+    "english": "Stats",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stats"
+      ]
+    ],
+    "french": "Stats",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ivs\"]",
+    "english": "IVs",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ivs"
+      ]
+    ],
+    "french": "IV",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.evs\"]",
+    "english": "EVs",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.evs"
+      ]
+    ],
+    "french": "EV",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.totals\"]",
+    "english": "Totals",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.totals"
+      ]
+    ],
+    "french": "Totaux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.tot\"]",
+    "english": "Tot",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.tot"
+      ]
+    ],
+    "french": "Tot",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.region\"]",
+    "english": "Region",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.region"
+      ]
+    ],
+    "french": "Région",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.starter\"]",
+    "english": "Starter",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.starter"
+      ]
+    ],
+    "french": "Starter",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.mode\"]",
+    "english": "Mode",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.mode"
+      ]
+    ],
+    "french": "Mode",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.easy\"]",
+    "english": "Easy",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.easy"
+      ]
+    ],
+    "french": "Facile",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.challenge\"]",
+    "english": "Challenge",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.challenge"
+      ]
+    ],
+    "french": "Défi",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.chapter\"]",
+    "english": "Chapter",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.chapter"
+      ]
+    ],
+    "french": "Chapitre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.level_cap\"]",
+    "english": "Level Cap",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.level_cap"
+      ]
+    ],
+    "french": "Limite de niveau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.cur_cap\"]",
+    "english": "Current Level Cap",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.cur_cap"
+      ]
+    ],
+    "french": "Limite de niveau actuelle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.new_cap\"]",
+    "english": "New Level Cap Unlocked",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.new_cap"
+      ]
+    ],
+    "french": "Nouvelle limite de niveau débloquée",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.no_cap\"]",
+    "english": "No Level Cap · Post-League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.no_cap"
+      ]
+    ],
+    "french": "Sans limite · Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.lv_prefix\"]",
+    "english": "Lv ",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.lv_prefix"
+      ]
+    ],
+    "french": "Niv. ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.bt_double\"]",
+    "english": "Double",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.bt_double"
+      ]
+    ],
+    "french": "Duo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.bt_triple\"]",
+    "english": "Triple",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.bt_triple"
+      ]
+    ],
+    "french": "Trio",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.bt_rotation\"]",
+    "english": "Rotation",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.bt_rotation"
+      ]
+    ],
+    "french": "Rotatif",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.empty\"]",
+    "english": "No trainers match the current filter.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.empty"
+      ]
+    ],
+    "french": "Aucun dresseur ne correspond au filtre actuel.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.hidden_ability\"]",
+    "english": "Hidden Ability",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.hidden_ability"
+      ]
+    ],
+    "french": "Talent Caché",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ha_short\"]",
+    "english": "HA",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ha_short"
+      ]
+    ],
+    "french": "TC",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.expand_trainer\"]",
+    "english": "Expand trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.expand_trainer"
+      ]
+    ],
+    "french": "Déplier le dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.collapse_trainer\"]",
+    "english": "Collapse trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.collapse_trainer"
+      ]
+    ],
+    "french": "Replier le dresseur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stat_hp\"]",
+    "english": "HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stat_hp"
+      ]
+    ],
+    "french": "PV",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stat_atk\"]",
+    "english": "Atk",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stat_atk"
+      ]
+    ],
+    "french": "Att",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stat_def\"]",
+    "english": "Def",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stat_def"
+      ]
+    ],
+    "french": "Déf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stat_spa\"]",
+    "english": "SpA",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stat_spa"
+      ]
+    ],
+    "french": "AttS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stat_spd\"]",
+    "english": "SpD",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stat_spd"
+      ]
+    ],
+    "french": "DéfS",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.stat_spe\"]",
+    "english": "Spe",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.stat_spe"
+      ]
+    ],
+    "french": "Vit",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.starter_snivy\"]",
+    "english": "Snivy",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.starter_snivy"
+      ]
+    ],
+    "french": "Vipélierre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.starter_tepig\"]",
+    "english": "Tepig",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.starter_tepig"
+      ]
+    ],
+    "french": "Gruikui",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.starter_oshawott\"]",
+    "english": "Oshawott",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.starter_oshawott"
+      ]
+    ],
+    "french": "Moustillon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.search_placeholder\"]",
+    "english": "Search zone, Pokémon or legendary…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.search_placeholder"
+      ]
+    ],
+    "french": "Rechercher une zone, un Pokémon ou un légendaire…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.show_legendaries\"]",
+    "english": "Show Legendaries",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.show_legendaries"
+      ]
+    ],
+    "french": "Afficher les légendaires",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.show\"]",
+    "english": "Show",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.show"
+      ]
+    ],
+    "french": "Afficher",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.routes\"]",
+    "english": "Routes",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.routes"
+      ]
+    ],
+    "french": "Routes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.legendaries\"]",
+    "english": "Legendaries",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.legendaries"
+      ]
+    ],
+    "french": "Légendaires",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.secrets\"]",
+    "english": "Gifts / Secrets",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.secrets"
+      ]
+    ],
+    "french": "Secrets / Cadeaux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.season\"]",
+    "english": "Season",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.season"
+      ]
+    ],
+    "french": "Saison",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.spring\"]",
+    "english": "Spring",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.spring"
+      ]
+    ],
+    "french": "Printemps",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.summer\"]",
+    "english": "Summer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.summer"
+      ]
+    ],
+    "french": "Été",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.autumn\"]",
+    "english": "Autumn",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.autumn"
+      ]
+    ],
+    "french": "Automne",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.winter\"]",
+    "english": "Winter",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.winter"
+      ]
+    ],
+    "french": "Hiver",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.story\"]",
+    "english": "Story",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.story"
+      ]
+    ],
+    "french": "Histoire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.pre_league\"]",
+    "english": "Before the League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.pre_league"
+      ]
+    ],
+    "french": "Avant la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.post_league\"]",
+    "english": "After the League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.post_league"
+      ]
+    ],
+    "french": "Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.empty\"]",
+    "english": "No zones match the current filter.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.empty"
+      ]
+    ],
+    "french": "Aucune zone ne correspond au filtre actuel.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.legendary_badge\"]",
+    "english": "Legendary",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.legendary_badge"
+      ]
+    ],
+    "french": "Légendaire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"wild.secret_badge\"]",
+    "english": "Gift / Secret",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "wild.secret_badge"
+      ]
+    ],
+    "french": "Secret / Cadeau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"navigation.guide_section\"]",
+    "english": "Guide section",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "navigation.guide_section"
+      ]
+    ],
+    "french": "Rubrique du guide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.region_unova\"]",
+    "english": "Unova",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.region_unova"
+      ]
+    ],
+    "french": "Unys",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.region_johto\"]",
+    "english": "Johto",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.region_johto"
+      ]
+    ],
+    "french": "Johto",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g1\"]",
+    "english": "Gym 1 · Cheren",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g1"
+      ]
+    ],
+    "french": "Badge 1 · Tcheren",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g2\"]",
+    "english": "Gym 2 · Roxie",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g2"
+      ]
+    ],
+    "french": "Badge 2 · Strykna",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g3\"]",
+    "english": "Gym 3 · Burgh",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g3"
+      ]
+    ],
+    "french": "Badge 3 · Artie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g4\"]",
+    "english": "Gym 4 · Elesa",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g4"
+      ]
+    ],
+    "french": "Badge 4 · Inezia",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g5\"]",
+    "english": "Gym 5 · Clay",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g5"
+      ]
+    ],
+    "french": "Badge 5 · Bardane",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g6\"]",
+    "english": "Gym 6 · Skyla",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g6"
+      ]
+    ],
+    "french": "Badge 6 · Carolina",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g7\"]",
+    "english": "Gym 7 · Drayden",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g7"
+      ]
+    ],
+    "french": "Badge 7 · Watson",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_g8\"]",
+    "english": "Gym 8 · Marlon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_g8"
+      ]
+    ],
+    "french": "Badge 8 · Amana",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_pre_league\"]",
+    "english": "Pre-League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_pre_league"
+      ]
+    ],
+    "french": "Avant la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_league\"]",
+    "english": "League (1st Clear)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_league"
+      ]
+    ],
+    "french": "Ligue (1re fois)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_league_rematch\"]",
+    "english": "League (2nd Clear)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_league_rematch"
+      ]
+    ],
+    "french": "Ligue (Revanche)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_u_post_league\"]",
+    "english": "Post-League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_u_post_league"
+      ]
+    ],
+    "french": "Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g1\"]",
+    "english": "Gym 1 · Jasmine",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g1"
+      ]
+    ],
+    "french": "Badge 1 · Jasmine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g2\"]",
+    "english": "Gym 2 · Chuck",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g2"
+      ]
+    ],
+    "french": "Badge 2 · Hart",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g3\"]",
+    "english": "Gym 3 · Morty",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g3"
+      ]
+    ],
+    "french": "Badge 3 · Mortimer",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g4\"]",
+    "english": "Gym 4 · Falkner",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g4"
+      ]
+    ],
+    "french": "Badge 4 · Albert",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g5\"]",
+    "english": "Gym 5 · Bugsy",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g5"
+      ]
+    ],
+    "french": "Badge 5 · Hector",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g6\"]",
+    "english": "Gym 6 · Whitney",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g6"
+      ]
+    ],
+    "french": "Badge 6 · Blanche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g7\"]",
+    "english": "Gym 7 · Pryce",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g7"
+      ]
+    ],
+    "french": "Badge 7 · Frédo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_g8\"]",
+    "english": "Gym 8 · Clair",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_g8"
+      ]
+    ],
+    "french": "Badge 8 · Sandra",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_pre_league\"]",
+    "english": "Pre-League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_pre_league"
+      ]
+    ],
+    "french": "Avant la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_league\"]",
+    "english": "League (1st Clear)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_league"
+      ]
+    ],
+    "french": "Ligue (Plateau Indigo)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.ch_j_post_league\"]",
+    "english": "Post-League",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.ch_j_post_league"
+      ]
+    ],
+    "french": "Après la Ligue",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_hardy\"]",
+    "english": "Hardy",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_hardy"
+      ]
+    ],
+    "french": "Hardi",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_lonely\"]",
+    "english": "Lonely",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_lonely"
+      ]
+    ],
+    "french": "Solo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_brave\"]",
+    "english": "Brave",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_brave"
+      ]
+    ],
+    "french": "Brave",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_adamant\"]",
+    "english": "Adamant",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_adamant"
+      ]
+    ],
+    "french": "Rigide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_naughty\"]",
+    "english": "Naughty",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_naughty"
+      ]
+    ],
+    "french": "Mauvais",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_bold\"]",
+    "english": "Bold",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_bold"
+      ]
+    ],
+    "french": "Assuré",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_docile\"]",
+    "english": "Docile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_docile"
+      ]
+    ],
+    "french": "Docile",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_relaxed\"]",
+    "english": "Relaxed",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_relaxed"
+      ]
+    ],
+    "french": "Relax",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_impish\"]",
+    "english": "Impish",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_impish"
+      ]
+    ],
+    "french": "Malin",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_lax\"]",
+    "english": "Lax",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_lax"
+      ]
+    ],
+    "french": "Lâche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_timid\"]",
+    "english": "Timid",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_timid"
+      ]
+    ],
+    "french": "Timide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_hasty\"]",
+    "english": "Hasty",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_hasty"
+      ]
+    ],
+    "french": "Pressé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_serious\"]",
+    "english": "Serious",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_serious"
+      ]
+    ],
+    "french": "Sérieux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_jolly\"]",
+    "english": "Jolly",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_jolly"
+      ]
+    ],
+    "french": "Jovial",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_naive\"]",
+    "english": "Naive",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_naive"
+      ]
+    ],
+    "french": "Naïf",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_modest\"]",
+    "english": "Modest",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_modest"
+      ]
+    ],
+    "french": "Modeste",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_mild\"]",
+    "english": "Mild",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_mild"
+      ]
+    ],
+    "french": "Doux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_quiet\"]",
+    "english": "Quiet",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_quiet"
+      ]
+    ],
+    "french": "Discret",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_bashful\"]",
+    "english": "Bashful",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_bashful"
+      ]
+    ],
+    "french": "Pudique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_rash\"]",
+    "english": "Rash",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_rash"
+      ]
+    ],
+    "french": "Foufou",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_calm\"]",
+    "english": "Calm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_calm"
+      ]
+    ],
+    "french": "Calme",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_gentle\"]",
+    "english": "Gentle",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_gentle"
+      ]
+    ],
+    "french": "Gentil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_sassy\"]",
+    "english": "Sassy",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_sassy"
+      ]
+    ],
+    "french": "Malpoli",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_careful\"]",
+    "english": "Careful",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_careful"
+      ]
+    ],
+    "french": "Prudent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"trainers.nat_quirky\"]",
+    "english": "Quirky",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "trainers.nat_quirky"
+      ]
+    ],
+    "french": "Bizarre",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"venues.venue\"]",
+    "english": "Venue",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "venues.venue"
+      ]
+    ],
+    "french": "Lieu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"venues.search_placeholder\"]",
+    "english": "Search trainer, Pokémon, ability, item, move…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "venues.search_placeholder"
+      ]
+    ],
+    "french": "Rechercher un Dresseur, Pokémon, talent, objet, capacité…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"venues.empty\"]",
+    "english": "No trainers match the current filter.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "venues.empty"
+      ]
+    ],
+    "french": "Aucun résultat ne correspond au filtre actuel.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"venues.expand_all\"]",
+    "english": "Expand All",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "venues.expand_all"
+      ]
+    ],
+    "french": "Tout déplier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"venues.collapse_all\"]",
+    "english": "Collapse All",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "venues.collapse_all"
+      ]
+    ],
+    "french": "Tout replier",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"venues.sets_count\"]",
+    "english": "{count} Pokémon sets",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "venues.sets_count"
+      ]
+    ],
+    "french": "{count} sets Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"ui.visualization\"]",
+    "english": "Visualization",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "ui.visualization"
+      ]
+    ],
+    "french": "Visualisation",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.sun\"]",
+    "english": "Sun",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.sun"
+      ]
+    ],
+    "french": "Soleil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.rain\"]",
+    "english": "Rain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.rain"
+      ]
+    ],
+    "french": "Pluie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.sandstorm\"]",
+    "english": "Sandstorm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.sandstorm"
+      ]
+    ],
+    "french": "Tempête de Sable",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.hail\"]",
+    "english": "Hail",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.hail"
+      ]
+    ],
+    "french": "Grêle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.snow\"]",
+    "english": "Snow",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.snow"
+      ]
+    ],
+    "french": "Neige",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.electric_terrain\"]",
+    "english": "Electric Terrain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.electric_terrain"
+      ]
+    ],
+    "french": "Champ Électrifié",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.grassy_terrain\"]",
+    "english": "Grassy Terrain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.grassy_terrain"
+      ]
+    ],
+    "french": "Champ Herbu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.misty_terrain\"]",
+    "english": "Misty Terrain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.misty_terrain"
+      ]
+    ],
+    "french": "Champ Brumeux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.psychic_terrain\"]",
+    "english": "Psychic Terrain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.psychic_terrain"
+      ]
+    ],
+    "french": "Champ Psychique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.trick_room\"]",
+    "english": "Trick Room",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.trick_room"
+      ]
+    ],
+    "french": "Distorsion",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.gravity\"]",
+    "english": "Gravity",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.gravity"
+      ]
+    ],
+    "french": "Gravité",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.tailwind\"]",
+    "english": "Tailwind",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.tailwind"
+      ]
+    ],
+    "french": "Vent Arrière",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.back_wiki\"]",
+    "english": "Wiki",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.back_wiki"
+      ]
+    ],
+    "french": "Wiki",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.import_profile\"]",
+    "english": "Profile",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.import_profile"
+      ]
+    ],
+    "french": "Profil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.load_sav\"]",
+    "english": "Load .sav / .dsv",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.load_sav"
+      ]
+    ],
+    "french": "Charger .sav / .dsv",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.your_pokemon\"]",
+    "english": "Your Pokémon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.your_pokemon"
+      ]
+    ],
+    "french": "Votre Pokémon",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.opponent\"]",
+    "english": "Opponent",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.opponent"
+      ]
+    ],
+    "french": "Adversaire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.team_box\"]",
+    "english": "Team + Box",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.team_box"
+      ]
+    ],
+    "french": "Équipe + PC",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.trainers_mode\"]",
+    "english": "Trainers",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.trainers_mode"
+      ]
+    ],
+    "french": "Dresseurs",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom\"]",
+    "english": "Custom",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom"
+      ]
+    ],
+    "french": "Personnalisé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.no_save_yet\"]",
+    "english": "No save imported yet. Import your .sav/.dsv from Profile:",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.no_save_yet"
+      ]
+    ],
+    "french": "Aucune sauvegarde importée. Importez votre .sav/.dsv depuis le Profil :",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.party\"]",
+    "english": "Team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.party"
+      ]
+    ],
+    "french": "Équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.boxes\"]",
+    "english": "PC Boxes",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.boxes"
+      ]
+    ],
+    "french": "Boîtes PC",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.search_box\"]",
+    "english": "Filter team / boxes…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.search_box"
+      ]
+    ],
+    "french": "Filtrer équipe / boîtes…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.search_pokemon\"]",
+    "english": "Search Pokémon…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.search_pokemon"
+      ]
+    ],
+    "french": "Rechercher un Pokémon…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.search_trainer\"]",
+    "english": "Search trainer or route…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.search_trainer"
+      ]
+    ],
+    "french": "Rechercher un Dresseur ou un lieu…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.gen5_switch_ai\"]",
+    "english": "Gen 5 Switch-In AI (B2W2) — Next In",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.gen5_switch_ai"
+      ]
+    ],
+    "french": "IA Switch Gen 5 (B2W2) — Prochain envoi",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.field\"]",
+    "english": "Field & Conditions",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.field"
+      ]
+    ],
+    "french": "Terrain & Effets",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.singles\"]",
+    "english": "Singles",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.singles"
+      ]
+    ],
+    "french": "Solo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.doubles\"]",
+    "english": "Doubles",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.doubles"
+      ]
+    ],
+    "french": "Duo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.weather\"]",
+    "english": "Weather",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.weather"
+      ]
+    ],
+    "french": "Météo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.terrain\"]",
+    "english": "Terrain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.terrain"
+      ]
+    ],
+    "french": "Champ",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.global_effects\"]",
+    "english": "Global Effects",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.global_effects"
+      ]
+    ],
+    "french": "Effets globaux",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.your_side\"]",
+    "english": "Your Side",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.your_side"
+      ]
+    ],
+    "french": "Votre côté",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.foe_side\"]",
+    "english": "Foe Side",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.foe_side"
+      ]
+    ],
+    "french": "Côté adverse",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.level\"]",
+    "english": "Level",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.level"
+      ]
+    ],
+    "french": "Niveau",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.nature\"]",
+    "english": "Nature",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.nature"
+      ]
+    ],
+    "french": "Nature",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.ability\"]",
+    "english": "Ability",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.ability"
+      ]
+    ],
+    "french": "Talent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.item\"]",
+    "english": "Item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.item"
+      ]
+    ],
+    "french": "Objet",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status\"]",
+    "english": "Status",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status"
+      ]
+    ],
+    "french": "Statut",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.hp_pct\"]",
+    "english": "HP %",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hp_pct"
+      ]
+    ],
+    "french": "PV %",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.move_n\"]",
+    "english": "Move {n}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.move_n"
+      ]
+    ],
+    "french": "Capacité {n}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.rolls\"]",
+    "english": "Damage rolls",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.rolls"
+      ]
+    ],
+    "french": "Dégâts possibles",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.harsh_sun\"]",
+    "english": "Harsh Sun",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.harsh_sun"
+      ]
+    ],
+    "french": "Soleil Ardent",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.heavy_rain\"]",
+    "english": "Heavy Rain",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.heavy_rain"
+      ]
+    ],
+    "french": "Pluie Battante",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.strong_winds\"]",
+    "english": "Delta Stream",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.strong_winds"
+      ]
+    ],
+    "french": "Souffle Delta",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.magic_room\"]",
+    "english": "Magic Room",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.magic_room"
+      ]
+    ],
+    "french": "Zone Magique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.reflect\"]",
+    "english": "Reflect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.reflect"
+      ]
+    ],
+    "french": "Protection",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.light_screen\"]",
+    "english": "Light Screen",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.light_screen"
+      ]
+    ],
+    "french": "Mur Lumière",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.aurora_veil\"]",
+    "english": "Aurora Veil",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.aurora_veil"
+      ]
+    ],
+    "french": "Voile Aurore",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.stealth_rock\"]",
+    "english": "Stealth Rock",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.stealth_rock"
+      ]
+    ],
+    "french": "Piège de Roc",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.helping_hand\"]",
+    "english": "Helping Hand",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.helping_hand"
+      ]
+    ],
+    "french": "Coup d'Main",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"field.spikes\"]",
+    "english": "Spikes",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "field.spikes"
+      ]
+    ],
+    "french": "Picots",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.visualization\"]",
+    "english": "Visualization",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.visualization"
+      ]
+    ],
+    "french": "Affichage",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.width\"]",
+    "english": "Width",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.width"
+      ]
+    ],
+    "french": "Largeur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.width_narrow\"]",
+    "english": "Narrow",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.width_narrow"
+      ]
+    ],
+    "french": "Étroit",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.width_wide\"]",
+    "english": "Wide",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.width_wide"
+      ]
+    ],
+    "french": "Large",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.team_layout\"]",
+    "english": "Team Layout",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.team_layout"
+      ]
+    ],
+    "french": "Équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.layout_horizontal\"]",
+    "english": "Horizontal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.layout_horizontal"
+      ]
+    ],
+    "french": "Horizontal",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.layout_vertical\"]",
+    "english": "Vertical",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.layout_vertical"
+      ]
+    ],
+    "french": "Vertical",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.show_box\"]",
+    "english": "Show Box",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.show_box"
+      ]
+    ],
+    "french": "Afficher Boîtes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.hide_box\"]",
+    "english": "Hide Box",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hide_box"
+      ]
+    ],
+    "french": "Masquer Boîtes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.swap_slot_hint\"]",
+    "english": "Select a Team slot, then click any Box Pokémon to swap it in",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.swap_slot_hint"
+      ]
+    ],
+    "french": "Sélectionnez un emplacement d'équipe, puis cliquez sur un Pokémon du PC pour l'échanger",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.reset_team\"]",
+    "english": "Reset Team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.reset_team"
+      ]
+    ],
+    "french": "Réinit. Équipe",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.empty_slot\"]",
+    "english": "Empty",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.empty_slot"
+      ]
+    ],
+    "french": "Vide",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.triples\"]",
+    "english": "Triples",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.triples"
+      ]
+    ],
+    "french": "Trio",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.mega_evolve\"]",
+    "english": "Mega",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.mega_evolve"
+      ]
+    ],
+    "french": "Méga",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.primal_revert\"]",
+    "english": "Primal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.primal_revert"
+      ]
+    ],
+    "french": "Primo",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.ultra_burst\"]",
+    "english": "Ultra",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.ultra_burst"
+      ]
+    ],
+    "french": "Ultra",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.base_form\"]",
+    "english": "Base",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.base_form"
+      ]
+    ],
+    "french": "Base",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.stat_col\"]",
+    "english": "Stat",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.stat_col"
+      ]
+    ],
+    "french": "Stat",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.base_col\"]",
+    "english": "Base",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.base_col"
+      ]
+    ],
+    "french": "Base",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.tot_col\"]",
+    "english": "Tot",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.tot_col"
+      ]
+    ],
+    "french": "Tot",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.your_team_vs_foe\"]",
+    "english": "Your Team vs Opponent Team",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.your_team_vs_foe"
+      ]
+    ],
+    "french": "Votre Équipe vs Équipe Adverse",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.normal_hit\"]",
+    "english": "Normal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.normal_hit"
+      ]
+    ],
+    "french": "Normal",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_hit\"]",
+    "english": "Crit",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_hit"
+      ]
+    ],
+    "french": "Crit",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.dmg_min\"]",
+    "english": "Min",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.dmg_min"
+      ]
+    ],
+    "french": "Min",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.dmg_avg\"]",
+    "english": "Avg",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.dmg_avg"
+      ]
+    ],
+    "french": "Moy",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.dmg_max\"]",
+    "english": "Max",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.dmg_max"
+      ]
+    ],
+    "french": "Max",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.no_damage\"]",
+    "english": "No damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.no_damage"
+      ]
+    ],
+    "french": "Aucun dégât",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_lvl\"]",
+    "english": "Lv {n}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_lvl"
+      ]
+    ],
+    "french": "Niv {n}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_vs\"]",
+    "english": "vs.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_vs"
+      ]
+    ],
+    "french": "vs.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_burned\"]",
+    "english": "burned",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_burned"
+      ]
+    ],
+    "french": "brûlé",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_in_weather\"]",
+    "english": "in {w}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_in_weather"
+      ]
+    ],
+    "french": "sous {w}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_in_terrain\"]",
+    "english": "on {t}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_in_terrain"
+      ]
+    ],
+    "french": "sur {t}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_in_both\"]",
+    "english": "in {w} & {t}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_in_both"
+      ]
+    ],
+    "french": "sous {w} et {t}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_through\"]",
+    "english": "through {x}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_through"
+      ]
+    ],
+    "french": "à travers {x}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_helping_hand\"]",
+    "english": "Helping Hand",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_helping_hand"
+      ]
+    ],
+    "french": "Coup d'Main",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_magic_room\"]",
+    "english": "in Magic Room",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_magic_room"
+      ]
+    ],
+    "french": "sous Zone Magique",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_hits\"]",
+    "english": "{n} hits",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_hits"
+      ]
+    ],
+    "french": "{n} coups",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_guaranteed\"]",
+    "english": "guaranteed {ko}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_guaranteed"
+      ]
+    ],
+    "french": "{ko} garanti",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_chance\"]",
+    "english": "{pct}% chance to {ko}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_chance"
+      ]
+    ],
+    "french": "{pct}% de chance de {ko}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_possible\"]",
+    "english": "possible {ko}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_possible"
+      ]
+    ],
+    "french": "{ko} possible",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_approx\"]",
+    "english": "approx.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_approx"
+      ]
+    ],
+    "french": "env.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_after\"]",
+    "english": "after {x}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_after"
+      ]
+    ],
+    "french": "après {x}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_and\"]",
+    "english": "and",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_and"
+      ]
+    ],
+    "french": "et",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_not_ko\"]",
+    "english": "not a KO",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_not_ko"
+      ]
+    ],
+    "french": "pas de KO",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_ko_turns\"]",
+    "english": "KO in {n} turns",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_ko_turns"
+      ]
+    ],
+    "french": "KO en {n} tours",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_hail\"]",
+    "english": "hail damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_hail"
+      ]
+    ],
+    "french": "dégâts de grêle",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_sand\"]",
+    "english": "sandstorm damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_sand"
+      ]
+    ],
+    "french": "dégâts de tempête de sable",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_burn\"]",
+    "english": "burn damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_burn"
+      ]
+    ],
+    "french": "dégâts de brûlure",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_burn_red\"]",
+    "english": "reduced burn damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_burn_red"
+      ]
+    ],
+    "french": "dégâts de brûlure réduits",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_poison\"]",
+    "english": "poison damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_poison"
+      ]
+    ],
+    "french": "dégâts de poison",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_toxic\"]",
+    "english": "toxic damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_toxic"
+      ]
+    ],
+    "french": "dégâts de poison grave",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_leftovers\"]",
+    "english": "Leftovers recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_leftovers"
+      ]
+    ],
+    "french": "soin Restes",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_black_sludge_heal\"]",
+    "english": "Black Sludge recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_black_sludge_heal"
+      ]
+    ],
+    "french": "soin Boue Noire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_black_sludge_dmg\"]",
+    "english": "Black Sludge damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_black_sludge_dmg"
+      ]
+    ],
+    "french": "dégâts de Boue Noire",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_grassy\"]",
+    "english": "Grassy Terrain recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_grassy"
+      ]
+    ],
+    "french": "soin Champ Herbu",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_ice_body\"]",
+    "english": "Ice Body recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_ice_body"
+      ]
+    ],
+    "french": "soin Corps Gel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_rain_dish\"]",
+    "english": "Rain Dish recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_rain_dish"
+      ]
+    ],
+    "french": "soin Cuvette",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_dry_skin_heal\"]",
+    "english": "Dry Skin recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_dry_skin_heal"
+      ]
+    ],
+    "french": "soin Peau Sèche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_dry_skin_dmg\"]",
+    "english": "Dry Skin damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_dry_skin_dmg"
+      ]
+    ],
+    "french": "dégâts de Peau Sèche",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_solar_power\"]",
+    "english": "Solar Power damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_solar_power"
+      ]
+    ],
+    "french": "dégâts de Force Soleil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_poison_heal\"]",
+    "english": "Poison Heal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_poison_heal"
+      ]
+    ],
+    "french": "Soin Poison",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_leech_dmg\"]",
+    "english": "Leech Seed damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_leech_dmg"
+      ]
+    ],
+    "french": "dégâts de Vampigraine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_leech_heal\"]",
+    "english": "Leech Seed recovery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_leech_heal"
+      ]
+    ],
+    "french": "soin Vampigraine",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_sticky_barb\"]",
+    "english": "Sticky Barb damage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_sticky_barb"
+      ]
+    ],
+    "french": "dégâts de Piquants",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_sr\"]",
+    "english": "Stealth Rock",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_sr"
+      ]
+    ],
+    "french": "Piège de Roc",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_spikes_1\"]",
+    "english": "1 layer of Spikes",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_spikes_1"
+      ]
+    ],
+    "french": "1 rangée de Picots",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_spikes_2\"]",
+    "english": "2 layers of Spikes",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_spikes_2"
+      ]
+    ],
+    "french": "2 rangées de Picots",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.desc_eot_spikes_3\"]",
+    "english": "3 layers of Spikes",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.desc_eot_spikes_3"
+      ]
+    ],
+    "french": "3 rangées de Picots",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status_brn\"]",
+    "english": "Burn",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status_brn"
+      ]
+    ],
+    "french": "Brûlure",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status_par\"]",
+    "english": "Paralysis",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status_par"
+      ]
+    ],
+    "french": "Paralysie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status_psn\"]",
+    "english": "Poison",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status_psn"
+      ]
+    ],
+    "french": "Poison",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status_tox\"]",
+    "english": "Badly Poisoned",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status_tox"
+      ]
+    ],
+    "french": "Poison grave",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status_slp\"]",
+    "english": "Sleep",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status_slp"
+      ]
+    ],
+    "french": "Sommeil",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.status_frz\"]",
+    "english": "Freeze",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.status_frz"
+      ]
+    ],
+    "french": "Gel",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.region_venues\"]",
+    "english": "Venues",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.region_venues"
+      ]
+    ],
+    "french": "Lieux & Activités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.show_pool\"]",
+    "english": "Show Pool",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.show_pool"
+      ]
+    ],
+    "french": "Afficher Pool",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.hide_pool\"]",
+    "english": "Hide Pool",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hide_pool"
+      ]
+    ],
+    "french": "Masquer Pool",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.pool_hint\"]",
+    "english": "Click any Pokémon from this trainer's pool to load or swap into the active slot",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.pool_hint"
+      ]
+    ],
+    "french": "Cliquez sur un Pokémon du pool pour le charger dans l'emplacement adverse",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.add_pool_slot\"]",
+    "english": "+ Slot",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.add_pool_slot"
+      ]
+    ],
+    "french": "+ Slot",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.pokedex_moves\"]",
+    "english": "Pokédex Moves",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.pokedex_moves"
+      ]
+    ],
+    "french": "Capacités Pokédex",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.other_moves\"]",
+    "english": "Other Moves",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.other_moves"
+      ]
+    ],
+    "french": "Autres Capacités",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.locked_moves\"]",
+    "english": "Trainer moves (locked — switch to Custom to edit)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.locked_moves"
+      ]
+    ],
+    "french": "Capacités du Dresseur (verrouillées — passez en Personnalisé pour modifier)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.loading_region\"]",
+    "english": "Loading…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.loading_region"
+      ]
+    ],
+    "french": "Chargement…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.doubles_triples_opts\"]",
+    "english": "Doubles / Triples Options",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.doubles_triples_opts"
+      ]
+    ],
+    "french": "Options Duo / Trio",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.single_target\"]",
+    "english": "Single Target (1.0×)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.single_target"
+      ]
+    ],
+    "french": "Cible Unique (1.0×)",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.spread_badge\"]",
+    "english": "{fmt} · Spread {mult} · Screens 2/3×",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.spread_badge"
+      ]
+    ],
+    "french": "{fmt} · Zone {mult} · Écrans 2/3×",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.friend_guard\"]",
+    "english": "Friend Guard",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.friend_guard"
+      ]
+    ],
+    "french": "Garde-Ami",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.battery\"]",
+    "english": "Battery",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.battery"
+      ]
+    ],
+    "french": "Batterie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.power_spot\"]",
+    "english": "Power Spot",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.power_spot"
+      ]
+    ],
+    "french": "Cercle d'Énergie",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.flower_gift\"]",
+    "english": "Flower Gift",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.flower_gift"
+      ]
+    ],
+    "french": "Don Floral",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.open_in_calc\"]",
+    "english": "Calculator",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.open_in_calc"
+      ]
+    ],
+    "french": "Calculateur",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.page_title\"]",
+    "english": "Boundless Black 2 — Damage Calculator & Gen 5 AI",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.page_title"
+      ]
+    ],
+    "french": "Boundless Black 2 — Calculateur de Dégâts & IA Gen 5",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.loading_rom\"]",
+    "english": "Loading Boundless Black 2 ROM data…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.loading_rom"
+      ]
+    ],
+    "french": "Chargement des données ROM de Boundless Black 2…",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.error_loading\"]",
+    "english": "Error loading data:",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.error_loading"
+      ]
+    ],
+    "french": "Erreur lors du chargement des données :",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.cat_key_items\"]",
+    "english": "Key Items",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.cat_key_items"
+      ]
+    ],
+    "french": "Objets clés",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.excluded\"]",
+    "english": "Excluded",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.excluded"
+      ]
+    ],
+    "french": "Exclus",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.oval_charm_name\"]",
+    "english": "Oval Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.oval_charm_name"
+      ]
+    ],
+    "french": "Charme Ovale",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.oval_charm_desc\"]",
+    "english": "Received from Prof. Juniper in her lab after showing her 297 caught Pokémon in the Unova regional Pokédex.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.oval_charm_desc"
+      ]
+    ],
+    "french": "Reçu de la Prof. Keteleeria dans son laboratoire en lui montrant 297 Pokémon capturés du Pokédex régional d'Unys.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.oval_charm_excluded\"]",
+    "english": "Victini, Keldeo, Meloetta, and Genesect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.oval_charm_excluded"
+      ]
+    ],
+    "french": "Victini, Keldeo, Meloetta et Genesect",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.shiny_charm_name\"]",
+    "english": "Shiny Charm",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.shiny_charm_name"
+      ]
+    ],
+    "french": "Charme Chroma",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.shiny_charm_desc\"]",
+    "english": "Received from Prof. Juniper in her lab after showing her 636 caught Pokémon in the Pokédex.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.shiny_charm_desc"
+      ]
+    ],
+    "french": "Reçu de la Prof. Keteleeria dans son laboratoire en lui montrant 636 Pokémon capturés du Pokédex.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"items.shiny_charm_excluded\"]",
+    "english": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta, and Genesect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "items.shiny_charm_excluded"
+      ]
+    ],
+    "french": "Mew, Celebi, Jirachi, Deoxys, Phione, Manaphy, Darkrai, Shaymin, Arceus, Victini, Keldeo, Meloetta et Genesect",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.wrong_item\"]",
+    "english": "Wrong item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.wrong_item"
+      ]
+    ],
+    "french": "Objet incorrect",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.wrong_item_req\"]",
+    "english": "Requires: {item}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.wrong_item_req"
+      ]
+    ],
+    "french": "Requis : {item}",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_toggle\"]",
+    "english": "Custom ability details",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_toggle"
+      ]
+    ],
+    "french": "Détails du talent custom",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_400\"]",
+    "english": "Negates weather effects and creates Grassy Terrain.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_400"
+      ]
+    ],
+    "french": "Neutralise la météo et déclenche un Champ Herbu.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_401\"]",
+    "english": "Raises critical-hit odds (+1) and critical-hit damage (+50%).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_401"
+      ]
+    ],
+    "french": "Augmente les chances de coups critiques (+1) et leurs dégâts (+50 %).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_402\"]",
+    "english": "Water and Fire attacks max out Speed (+6) instead of dealing damage.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_402"
+      ]
+    ],
+    "french": "Les attaques Eau et Feu montent la Vitesse au maximum (+6) au lieu de subir des dégâts.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_403\"]",
+    "english": "Whips up a sandstorm and traps grounded foes.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_403"
+      ]
+    ],
+    "french": "Déclenche une tempête de sable et piège les ennemis au sol.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_404\"]",
+    "english": "Boosts sound moves (+30%). Contact moves may poison.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_404"
+      ]
+    ],
+    "french": "Renforce les capacités sonores (+30 %). Ses attaques de contact peuvent empoisonner.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_405\"]",
+    "english": "Boosts contact moves (+30%) and hits through protection.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_405"
+      ]
+    ],
+    "french": "Renforce les capacités de contact (+30 %) et traverse les protections.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_406\"]",
+    "english": "Contact moves bypass protection. Doubles Speed in rain (x2).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_406"
+      ]
+    ],
+    "french": "Les capacités de contact traversent les protections. Vitesse doublée sous la pluie (x2).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_407\"]",
+    "english": "Raises Sp. Atk on faints and prevents self-inflicted drops.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_407"
+      ]
+    ],
+    "french": "Augmente l'Attaque Spéciale sur K.O. et empêche les baisses auto-infligées.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_408\"]",
+    "english": "Deals more damage to foes with higher base stats (+30%).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_408"
+      ]
+    ],
+    "french": "Inflige plus de dégâts aux ennemis ayant un total de stats supérieur (+30 %).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_409\"]",
+    "english": "Fire and Ground moves power up its Fire moves (+50%) instead of dealing damage.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_409"
+      ]
+    ],
+    "french": "Les attaques Feu et Sol renforcent ses capacités Feu (+50 %) au lieu de subir des dégâts.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_410\"]",
+    "english": "Absorbs Electric moves and heals HP (25%) instead of taking damage. Boosts punching moves (+30%).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_410"
+      ]
+    ],
+    "french": "Absorbe les capacités Électrik et soigne des PV (25 %) au lieu de subir des dégâts. Renforce les coups de poing (+30 %).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_411\"]",
+    "english": "Draws in Water moves instead of taking damage. Rain boosts Water and Dragon moves (+30%).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_411"
+      ]
+    ],
+    "french": "Attire les capacités Eau au lieu de subir des dégâts. La pluie renforce Eau et Dragon (+30 %).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_412\"]",
+    "english": "Dragon moves hit Fairy types and ignore defensive stat boosts.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_412"
+      ]
+    ],
+    "french": "Les capacités Dragon touchent les Fée et ignorent les hausses de stats.",
+    "translation": null,
+    "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"calc.custom_abil_413\"]",
+    "english": "Damages every foe each turn (1/16 HP), and even more if asleep (1/8 HP).",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.custom_abil_413"
+      ]
+    ],
+    "french": "Blesse chaque ennemi à chaque tour (1/16 PV), et davantage s'il dort (1/8 PV).",
+    "translation": null,
+    "status": "missing"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",

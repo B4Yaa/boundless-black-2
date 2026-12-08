@@ -159,6 +159,7 @@ function compactTrainers(){
   }
   const s=api.getTrainerStats();count.textContent=s.complete+' / '+s.total+BB2_I18N.t("extras.trainers_defeated");
   stale.hidden=window.bb2Profile?.trainerDataStatus?.()!=='stale';
+  window.bb2Trainers?.syncTrackerState?.();
  }
  function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh();});}}
  function setCompact(value){
@@ -169,6 +170,7 @@ function compactTrainers(){
  new MutationObserver(schedule).observe(root,{subtree:true,attributes:true,attributeFilter:['hidden','data-doc-search-hidden']});
  window.bb2CompactTrainers={open:()=>{
   document.querySelector('[data-tab="trainers"]')?.click();
+  if(window.bb2Trainers?.openCompactTracker){window.bb2Trainers.openCompactTracker();return;}
   document.querySelector('[data-phase-pick="all"]')?.click();
   const boss=document.getElementById('boss-only');if(boss?.getAttribute('aria-pressed')==='true')boss.click();
   const q=document.getElementById('search-q-trainers');if(q){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}

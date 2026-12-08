@@ -1,13 +1,146 @@
-/* ROM moveset audit v2 — all displayed trainer and facility Pokémon.
- * Verify the unchanged historical FR markup before localization; never change
- * card structure, variants, levels, held items or tracker IDs.
+/* V5.3 — render verified ROM movesets in the existing trainer cards.
+ * Enhanced with V6-native QoL vertical UI, Region/Chapter/Mode/Starter/Search/Boss/Tracker filters,
+ * Width/Grid(Mosaic)/Party(1-2-3-6)/Stats(IV-EV-Tot) controls, instant accordion collapse, and Explore Zone sync.
  */
 (() => {
- 'use strict';
- const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim();
- const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
- const must=(ok,message)=>{if(!ok)throw Error('Trainer catalogue: '+message);};
- function prepare(root,id,catalogue,fragment,translation){
+  'use strict';
+
+  const norm = (s) => String(s ?? '').normalize('NFC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const must = (ok, message) => { if (!ok) throw Error('Trainer catalogue: ' + message); };
+
+  // Keep per-element metadata for live stat recalculation on Mode change (no global DOM mutation leaks)
+  const POKE_META = new WeakMap();
+
+  // 25 Natures in official Gen III-IX index order (0..24)
+  // Stat indices: 1=Atk, 2=Def, 3=SpA, 4=SpD, 5=Spe
+  const NATURES = [
+    { key: 'trainers.nat_hardy', en: 'Hardy', fr: 'Hardi', it: 'Ardita', up: 0, down: 0 },
+    { key: 'trainers.nat_lonely', en: 'Lonely', fr: 'Solo', it: 'Schiva', up: 1, down: 2 },
+    { key: 'trainers.nat_brave', en: 'Brave', fr: 'Brave', it: 'Audace', up: 1, down: 5 },
+    { key: 'trainers.nat_adamant', en: 'Adamant', fr: 'Rigide', it: 'Decisa', up: 1, down: 3 },
+    { key: 'trainers.nat_naughty', en: 'Naughty', fr: 'Mauvais', it: 'Birbona', up: 1, down: 4 },
+    { key: 'trainers.nat_bold', en: 'Bold', fr: 'Assuré', it: 'Sicura', up: 2, down: 1 },
+    { key: 'trainers.nat_docile', en: 'Docile', fr: 'Docile', it: 'Docile', up: 0, down: 0 },
+    { key: 'trainers.nat_relaxed', en: 'Relaxed', fr: 'Relax', it: 'Placida', up: 2, down: 5 },
+    { key: 'trainers.nat_impish', en: 'Impish', fr: 'Malin', it: 'Scaltra', up: 2, down: 3 },
+    { key: 'trainers.nat_lax', en: 'Lax', fr: 'Lâche', it: 'Fiacca', up: 2, down: 4 },
+    { key: 'trainers.nat_timid', en: 'Timid', fr: 'Timide', it: 'Timida', up: 5, down: 1 },
+    { key: 'trainers.nat_hasty', en: 'Hasty', fr: 'Pressé', it: 'Lesta', up: 5, down: 2 },
+    { key: 'trainers.nat_serious', en: 'Serious', fr: 'Sérieux', it: 'Seria', up: 0, down: 0 },
+    { key: 'trainers.nat_jolly', en: 'Jolly', fr: 'Jovial', it: 'Allegra', up: 5, down: 3 },
+    { key: 'trainers.nat_naive', en: 'Naive', fr: 'Naïf', it: 'Ingenua', up: 5, down: 4 },
+    { key: 'trainers.nat_modest', en: 'Modest', fr: 'Modeste', it: 'Modesta', up: 3, down: 1 },
+    { key: 'trainers.nat_mild', en: 'Mild', fr: 'Doux', it: 'Mite', up: 3, down: 2 },
+    { key: 'trainers.nat_quiet', en: 'Quiet', fr: 'Discret', it: 'Quieta', up: 3, down: 5 },
+    { key: 'trainers.nat_bashful', en: 'Bashful', fr: 'Pudique', it: 'Ritrosa', up: 0, down: 0 },
+    { key: 'trainers.nat_rash', en: 'Rash', fr: 'Foufou', it: 'Ardente', up: 3, down: 4 },
+    { key: 'trainers.nat_calm', en: 'Calm', fr: 'Calme', it: 'Calma', up: 4, down: 1 },
+    { key: 'trainers.nat_gentle', en: 'Gentle', fr: 'Gentil', it: 'Gentile', up: 4, down: 2 },
+    { key: 'trainers.nat_sassy', en: 'Sassy', fr: 'Malpoli', it: 'Vivace', up: 4, down: 5 },
+    { key: 'trainers.nat_careful', en: 'Careful', fr: 'Prudent', it: 'Cauta', up: 4, down: 3 },
+    { key: 'trainers.nat_quirky', en: 'Quirky', fr: 'Bizarre', it: 'Furba', up: 0, down: 0 },
+  ];
+
+  const NAT_LOOKUP = new Map();
+  NATURES.forEach((n) => {
+    NAT_LOOKUP.set(n.en.toLowerCase(), n);
+    NAT_LOOKUP.set(n.fr.toLowerCase(), n);
+    NAT_LOOKUP.set(n.it.toLowerCase(), n);
+  });
+
+  function calcHp(b, iv, ev, lv) {
+    return b === 1 ? 1 : Math.floor(((2 * b + iv + Math.floor(ev / 4)) * lv) / 100) + lv + 10;
+  }
+
+  function calcStat(b, iv, ev, lv, mult) {
+    const raw = Math.floor(((2 * b + iv + Math.floor(ev / 4)) * lv) / 100) + 5;
+    if (mult > 1) return Math.floor((raw * 11) / 10);
+    if (mult < 1) return Math.floor((raw * 9) / 10);
+    return raw;
+  }
+
+  function T(key, params) {
+    return window.BB2_I18N ? window.BB2_I18N.t(key, params) : key;
+  }
+
+  function currentMode() {
+    const btn = document.querySelector('#tr-modeBar [aria-pressed="true"], [data-mode-pick][aria-pressed="true"]');
+    if (btn) return btn.dataset.md || btn.dataset.modePick || 'normal';
+    try { return localStorage.getItem('mode') || 'normal'; } catch { return 'normal'; }
+  }
+
+  function getEffectiveLevel(poke, meta) {
+    const lvEl = poke.querySelector('.plv');
+    if (lvEl && lvEl.dataset.lv) {
+      const lv = Number(lvEl.dataset.lv) || 1;
+      const dl = Number(lvEl.dataset.dl || 0);
+      const md = currentMode();
+      return md === 'easy' ? Math.max(1, lv - dl) : md === 'challenge' ? lv + dl : lv;
+    }
+    const md = currentMode();
+    const lv = meta?.lv || 1;
+    const dl = meta?.dl || 0;
+    return md === 'easy' ? Math.max(1, lv - dl) : md === 'challenge' ? lv + dl : lv;
+  }
+
+  function buildStatTable(doc, poke, meta) {
+    const { base, ivs, evs, nat } = meta;
+    if (!Array.isArray(base) || base.length < 6) return;
+    const lv = getEffectiveLevel(poke, meta);
+    const statLabels = [
+      T('trainers.stat_hp'), T('trainers.stat_atk'), T('trainers.stat_def'),
+      T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe'),
+    ];
+    const totLabel = T('trainers.tot');
+
+    let tbl = poke.querySelector(':scope > .tr-stbl');
+    if (!tbl) {
+      tbl = doc.createElement('table');
+      tbl.className = 'tr-stbl';
+      poke.appendChild(tbl);
+    }
+
+    const tot = base.map((b, i) => {
+      if (i === 0) return calcHp(b, ivs[0], evs[0], lv);
+      const mult = nat && nat.up === i ? 1.1 : nat && nat.down === i ? 0.9 : 1;
+      return calcStat(b, ivs[i], evs[i], lv, mult);
+    });
+
+    tbl.innerHTML =
+      `<tr><th></th>${statLabels.map((x) => `<th>${x}</th>`).join('')}</tr>` +
+      `<tr class="tr-row-iv"><td>${T('trainers.ivs')}</td>${ivs.map((v) => `<td>${v}</td>`).join('')}</tr>` +
+      `<tr class="tr-row-ev"><td>${T('trainers.evs')}</td>${evs.map((v) => `<td>${v}</td>`).join('')}</tr>` +
+      `<tr class="tot tr-row-tot"><td>${totLabel}</td>${tot.map((v, i) => {
+        const cls = nat && nat.up === i ? ' class="natp"' : nat && nat.down === i ? ' class="natm"' : '';
+        return `<td${cls}>${v}</td>`;
+      }).join('')}</tr>`;
+  }
+
+  function buildDexLookup(dex) {
+    const byKey = new Map();
+    const byName = new Map();
+    for (const m of dex.mons || []) {
+      byKey.set(m.k, m);
+      for (const n of [m.n, m.frName, m.enName]) {
+        const kn = norm(n).toLowerCase();
+        if (kn && !byName.has(kn)) byName.set(kn, m);
+      }
+    }
+    const findByName = (rawName) => {
+      const words = norm(rawName).toLowerCase().split(' ');
+      while (words.length) {
+        const hit = byName.get(words.join(' '));
+        if (hit) return hit;
+        words.pop();
+      }
+      return null;
+    };
+    return { byKey, findByName };
+  }
+
+ function prepareVerified(root,id,catalogue,fragment,translation){
+  const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim();
   const section=catalogue?.sections?.[id];
   must(catalogue?.schema===2&&section,'unsupported section '+id);
   must(section.fragmentSha256===fragment.sha256&&section.translationSha256===translation.sha256,'source revision mismatch');
@@ -42,7 +175,7 @@
   must(seen.size===root.querySelectorAll('article.trainer .party-grid').length&&plan.length===root.querySelectorAll('article.trainer .party-grid .poke').length,'incomplete catalogue coverage');
   return {plan,extra:catalogue.extraMoves};
  }
- function render(prepared,dex){
+ function renderVerified(prepared,dex){
   const {plan,extra}=prepared;
   const en=window.BB2_I18N.usesEnglishData;
   function label(id){
@@ -73,5 +206,1851 @@
    list.replaceChildren(...nodes);
   }
  }
- window.BB2TrainerCatalogue=Object.freeze({prepare,render});
+  function prepare(root,id,catalogue,fragment,translation,meta) {
+    const verified=prepareVerified(root,id,catalogue,fragment,translation);
+    const articles=[...root.querySelectorAll('article.trainer')];
+    const plan=[];
+    for(const party of meta?.sections?.[id]?.parties||[]){
+      const grid=articles[party.articleIndex]?.querySelectorAll('.party-grid')[party.gridIndex];
+      const pokes=[...(grid?.querySelectorAll('.poke')||[])];
+      if(pokes.length!==party.members.length)continue;
+      for(const [i,m] of party.members.entries()){
+        const poke=pokes[i];
+        const row=verified.plan.find(x=>x.poke===poke);
+        if(!row||row.identity[1]!==m.speciesId||row.identity[2]!==m.form)continue;
+        plan.push({poke,member:m,fieldEffects:party.fieldEffects});
+      }
+    }
+    return {verified,plan};
+  }
+  function render(prepared,dex){
+    renderVerified(prepared.verified,dex);
+    const plan=prepared.plan;
+    const {byKey,findByName}=buildDexLookup(dex);
+    const planByPoke=new Map(plan.map(x=>[x.poke,x.member]));
+    const fieldRendered=new WeakSet();
+    for(const {poke,fieldEffects} of plan){
+      if(!fieldEffects?.length)continue;
+      const card=poke.closest('article.trainer');
+      if(!card||fieldRendered.has(card))continue;
+      fieldRendered.add(card);card.dataset.fieldEffects=fieldEffects.join(' ');
+      const who=card.querySelector(':scope > .who');
+      if(!who)continue;
+      for(const fx of fieldEffects){const badge=card.ownerDocument.createElement('span');badge.className='tr-badge fieldb field-'+fx;badge.dataset.field=fx;badge.textContent=T('field.'+fx);who.append(badge);}
+    }
+    // Enhance all .poke cards in #trainers and #venues with IV / EV / TOT stat tables + HA & Nature badges from internal data
+    const rootPoke = prepared.verified.plan[0]?.poke;
+    const trainersMain = rootPoke ? rootPoke.closest('#trainers, #venues') : null;
+    if (!trainersMain) return;
+
+    const doc = trainersMain.ownerDocument;
+
+    trainersMain.querySelectorAll('.poke').forEach((poke) => {
+      const m = planByPoke.get(poke) || null;
+      let mon = m ? byKey.get(m.pokedexKey) : null;
+      if (!mon) {
+        const pname = poke.querySelector('.pname');
+        if (pname) {
+          const copy = pname.cloneNode(true);
+          copy.querySelector('.plv')?.remove();
+          mon = findByName(copy.textContent);
+        }
+      }
+      if (!m || !Array.isArray(m.ivs) || !Array.isArray(m.evs) || !mon || !Array.isArray(mon.s) || mon.s.length < 6) return;
+
+      // Detect Nature either from member.natureId or already rendered in .facts
+      let nat = (m && Number.isInteger(m.natureId) && NATURES[m.natureId]) ? NATURES[m.natureId] : null;
+      const factsEl = poke.querySelector('.facts');
+      let hasNatFact = false;
+      if (factsEl) {
+        for (const f of factsEl.querySelectorAll('.fact')) {
+          if (f.querySelector('.held')) continue;
+          const hit = NAT_LOOKUP.get(norm(f.textContent).toLowerCase());
+          if (hit) {
+            if (!nat) nat = hit;
+            f.classList.add('tr-nat');
+            hasNatFact = true;
+          } else if (m && m.abilityId && mon.h && m.abilityId === mon.h) {
+            const abPair = dex.abilities?.[m.abilityId];
+            if (abPair && norm(f.textContent).toLowerCase().includes(norm(abPair[0]).toLowerCase())) {
+              if (!f.querySelector('.tr-habadge')) {
+                f.classList.add('tr-fact-ha');
+                const ha = doc.createElement('span');
+                ha.className = 'tr-habadge';
+                ha.title = T('trainers.hidden_ability');
+                ha.textContent = T('trainers.ha_short');
+                f.appendChild(ha);
+              }
+            }
+          }
+        }
+        if (nat && !hasNatFact) {
+          const natSpan = doc.createElement('span');
+          natSpan.className = 'fact tr-nat';
+          natSpan.textContent = T(nat.key);
+          const heldSpan = factsEl.querySelector('.held')?.closest('.fact');
+          if (heldSpan) factsEl.insertBefore(natSpan, heldSpan);
+          else factsEl.appendChild(natSpan);
+        }
+      }
+
+      const ivs = (m && Array.isArray(m.ivs) && m.ivs.length >= 6) ? m.ivs : [0, 0, 0, 0, 0, 0];
+      const evs = (m && Array.isArray(m.evs) && m.evs.length >= 6) ? m.evs : [0, 0, 0, 0, 0, 0];
+      const lvEl = poke.querySelector('.plv');
+      const lv = m?.rawLevel || Number(lvEl?.dataset.lv) || 1;
+      const dl = Number(m?.guideDifficultyDelta ?? lvEl?.dataset.dl ?? 0) || 0;
+
+      const meta = { base: mon.s, ivs, evs, nat, lv, dl };
+      POKE_META.set(poke, meta);
+      poke.dataset.trStat = JSON.stringify({ b: mon.s, i: ivs, e: evs, n: nat ? NATURES.indexOf(nat) : -1, l: lv, d: dl });
+      buildStatTable(doc, poke, meta);
+    });
+  }
+
+  window.BB2TrainerCatalogue = Object.freeze({ prepare, render });
+
+  // ================= V6 Trainers QoL & Graphic Port Controller =================
+  const STORAGE_KEY = 'bb2_tr_state_v2';
+  const normCh = (c) => String(c || '').toLowerCase().replace(/[\s_-]+/g, '');
+
+  const st = {
+    reg: 'unova',
+    ch: 'g1',
+    st: '0',
+    md: 'normal',
+    q: '',
+    bossOnly: false,
+    compact: false,
+    status: 'all',
+    filtersOpen: false,
+    vizOpen: false,
+    width: 'default',
+    tlayout: '2',
+    pcols: 'auto',
+    showIv: true,
+    showEv: true,
+    showTot: true,
+  };
+
+  try {
+    const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (sv && typeof sv === 'object') {
+      if (sv.reg) st.reg = sv.reg;
+      if (sv.ch) st.ch = sv.ch;
+      if (sv.st != null) st.st = String(sv.st);
+      if (sv.md) st.md = sv.md;
+      if (typeof sv.filtersOpen === 'boolean') st.filtersOpen = sv.filtersOpen;
+      if (sv.width) st.width = sv.width;
+      if (sv.tlayout) st.tlayout = sv.tlayout;
+      if (sv.pcols) st.pcols = sv.pcols;
+      if (typeof sv.showIv === 'boolean') st.showIv = sv.showIv;
+      if (typeof sv.showEv === 'boolean') st.showEv = sv.showEv;
+      if (typeof sv.showTot === 'boolean') st.showTot = sv.showTot;
+    } else {
+      const oldSt = localStorage.getItem('starter');
+      if (oldSt === '0' || oldSt === '1' || oldSt === '2') st.st = oldSt;
+      const oldMd = localStorage.getItem('mode');
+      if (oldMd === 'easy' || oldMd === 'normal' || oldMd === 'challenge') st.md = oldMd;
+    }
+  } catch {}
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        reg: st.reg,
+        ch: st.ch,
+        st: st.st,
+        md: st.md,
+        filtersOpen: st.filtersOpen,
+        width: st.width,
+        tlayout: st.tlayout,
+        pcols: st.pcols,
+        showIv: st.showIv,
+        showEv: st.showEv,
+        showTot: st.showTot,
+      }));
+      localStorage.setItem('starter', st.st);
+      localStorage.setItem('mode', st.md);
+    } catch {}
+  }
+
+  function isBossCard(el) {
+    const c = (el.querySelector('.tclass')?.dataset.bb2Fr || el.querySelector('.tclass')?.textContent || '').trim();
+    const n = (el.querySelector('.tname')?.dataset.bb2Fr || el.querySelector('.tname')?.textContent || '').trim();
+    const classes = [
+      'Champion', 'Conseil 4', 'Maître de la Ligue',
+      'Chef Métro', 'Major', 'GAME FREAK',
+      'Homme Mystérieux', 'Danseuse en Kimono',
+      'Mère Chimère', 'Dresseur Boss',
+      '⒆⒇ Dresseur', 'Dresseur Pokémon', 'Admin',
+      'Présidente de la Fondation Æther',
+    ];
+    return classes.includes(c)
+      || /^(Boss|Admin) de la Team/.test(c)
+      || (/^Team (Plasma|Flare)$/.test(c) && n !== 'Sbire');
+  }
+
+  function buildRegionsMeta() {
+    return [
+      {
+        id: 'unova',
+        label: T('trainers.region_unova'),
+        chapters: [
+          { id: 'g1', label: T('trainers.ch_u_g1'), cap: 15, nextCap: 21 },
+          { id: 'g2', label: T('trainers.ch_u_g2'), cap: 21, nextCap: 28 },
+          { id: 'g3', label: T('trainers.ch_u_g3'), cap: 28, nextCap: 34 },
+          { id: 'g4', label: T('trainers.ch_u_g4'), cap: 34, nextCap: 38 },
+          { id: 'g5', label: T('trainers.ch_u_g5'), cap: 38, nextCap: 45 },
+          { id: 'g6', label: T('trainers.ch_u_g6'), cap: 45, nextCap: 53 },
+          { id: 'g7', label: T('trainers.ch_u_g7'), cap: 53, nextCap: 58 },
+          { id: 'g8', label: T('trainers.ch_u_g8'), cap: 58, nextCap: 74 },
+          { id: 'pre_league', label: T('trainers.ch_u_pre_league'), cap: 74, nextCap: 74 },
+          { id: 'league', label: T('trainers.ch_u_league'), cap: 74, nextCap: 0 },
+          { id: 'league_rematch', label: T('trainers.ch_u_league_rematch'), cap: 0, nextCap: 0 },
+          { id: 'post_league', label: T('trainers.ch_u_post_league'), cap: 0, nextCap: 0 },
+        ],
+      },
+      {
+        id: 'johto',
+        label: T('trainers.region_johto'),
+        chapters: [
+          { id: 'g1', label: T('trainers.ch_j_g1'), cap: null },
+          { id: 'g2', label: T('trainers.ch_j_g2'), cap: null },
+          { id: 'g3', label: T('trainers.ch_j_g3'), cap: null },
+          { id: 'g4', label: T('trainers.ch_j_g4'), cap: null },
+          { id: 'g5', label: T('trainers.ch_j_g5'), cap: null },
+          { id: 'g6', label: T('trainers.ch_j_g6'), cap: null },
+          { id: 'g7', label: T('trainers.ch_j_g7'), cap: null },
+          { id: 'g8', label: T('trainers.ch_j_g8'), cap: null },
+          { id: 'pre_league', label: T('trainers.ch_j_pre_league'), cap: null },
+          { id: 'league', label: T('trainers.ch_j_league'), cap: null },
+          { id: 'post_league', label: T('trainers.ch_j_post_league'), cap: null },
+        ],
+      },
+    ];
+  }
+
+  // Classify each .place section & its trainer cards dynamically using V6's native data-phase + language-independent i18n slot IDs
+  function classifyPlaces(places) {
+    // [bb2I18nSlot, fallbackFrName, chapterId, cap, nextCap]
+    const UNOVA_BOUNDS = [
+      ['8344', 'Arène de Pavonnay', 'g1', 15, 21],
+      ['8700', "Arène d'Ondes-sur-Mer", 'g2', 21, 28],
+      ['10161', 'Arène de Volucité', 'g3', 28, 34],
+      ['12305', 'Arène de Méanville', 'g4', 34, 38],
+      ['13089', 'Arène de Port Yoneuve', 'g5', 38, 45],
+      ['15060', 'Arène de Parsemille', 'g6', 45, 53],
+      ['18696', 'Arène de Janusia', 'g7', 53, 58],
+      ['19672', 'Arène de Papeloa', 'g8', 58, 74],
+      ['21806', 'Route Victoire', 'pre_league', 74, 74],
+      ['22774', 'Ligue Pokémon', 'league', 74, 0],
+      ['23429', 'Revanche de la Ligue Pokémon', 'league_rematch', 0, 0],
+    ];
+    // [bb2I18nSlotOrNull, matchRegexOrNames, chapterId]
+    const JOHTO_BOUNDS = [
+      ['29639', ["Phare d'Oliville"], 'g1'],
+      [null, ['Route 47', 'Percorso 47'], 'g2'],
+      ['31700', ['Tour Carillon'], 'g3'],
+      [null, ['Route 29', 'Percorso 29'], 'g4'],
+      ['33583', ['Puits Ramoloss'], 'g5'],
+      ['34485', ['Doublonville'], 'g6'],
+      ['35885', ['Acajou'], 'g7'],
+      ['36871', ['Antre du Dragon'], 'g8'],
+      ['37702', ['Route Victoire (Johto)'], 'pre_league'],
+      ['37767', ['Plateau Indigo'], 'league'],
+    ];
+
+    let uIdx = 0;
+    let jIdx = 0;
+    const placeName = (p) => {
+      const h2 = p.querySelector(':scope > h2');
+      if (!h2) return '';
+      const clone = h2.cloneNode(true);
+      clone.querySelectorAll('small, .tr-hcap, .bb2-tracker-group-count').forEach((n) => n.remove());
+      return norm(clone.textContent);
+    };
+    const placeSlot = (p) => p.querySelector(':scope > h2')?.dataset?.bb2I18n || null;
+
+    const records = [];
+    for (const place of places) {
+      const ph = (place.dataset.phase || '').split(/\s+/).filter(Boolean);
+      const h2Text = placeName(place);
+      const slot = placeSlot(place);
+      const region = ph.includes('johto') ? 'johto' : 'unova';
+      let chapter = 'post_league';
+      let capInfo = null;
+
+      if (region === 'johto') {
+        if (jIdx < JOHTO_BOUNDS.length) {
+          const [bSlot, bNames, bCh] = JOHTO_BOUNDS[jIdx];
+          chapter = bCh;
+          if ((bSlot && slot === bSlot) || bNames.includes(h2Text)) jIdx++;
+        } else {
+          chapter = 'post_league';
+        }
+      } else {
+        if (uIdx < UNOVA_BOUNDS.length) {
+          const [bSlot, bFr, ch, cap, nextCap] = UNOVA_BOUNDS[uIdx];
+          chapter = ch;
+          if ((bSlot && slot === bSlot) || h2Text === bFr) {
+            if (cap > 0 && ch !== 'pre_league') capInfo = [cap, nextCap];
+            uIdx++;
+          }
+        } else {
+          chapter = 'post_league';
+        }
+      }
+
+      const cards = [...place.querySelectorAll('.trainer')].map((card) => {
+        const cph = (card.dataset.phase || place.dataset.phase || '').split(/\s+/).filter(Boolean);
+        return {
+          el: card,
+          phases: cph,
+          boss: isBossCard(card),
+          ally: card.classList.contains('bb2-tracker-ally'),
+        };
+      });
+
+      records.push({
+        el: place,
+        h2: place.querySelector(':scope > h2'),
+        zoneText: h2Text.toLowerCase(),
+        region,
+        phases: ph,
+        chapter,
+        capInfo,
+        cards,
+      });
+    }
+    return records;
+  }
+
+  let uiRefs = null;
+  let placeRecords = [];
+  let regionsMeta = [];
+  let mounted = false;
+
+  function activeChapters() {
+    if (st.reg === 'all') return [];
+    return regionsMeta.find((r) => r.id === st.reg)?.chapters || [];
+  }
+
+  function findChapterObj(regId, chId) {
+    const nk = normCh(chId);
+    if (regId && regId !== 'all') {
+      const r = regionsMeta.find((x) => x.id === regId);
+      const f = r?.chapters.find((c) => normCh(c.id) === nk);
+      if (f) return f;
+    }
+    for (const r of regionsMeta) {
+      const f = r.chapters.find((c) => normCh(c.id) === nk);
+      if (f) return f;
+    }
+    return null;
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  }
+
+  function createStatsBarHtml() {
+    return (
+      `<div class="tr-bar" data-disp-group="stats">` +
+      `<span>${esc(T('trainers.stats'))}</span>` +
+      `<button type="button" class="tr-chip" data-stat-toggle="showIv">${esc(T('trainers.ivs'))}</button>` +
+      `<button type="button" class="tr-chip" data-stat-toggle="showEv">${esc(T('trainers.evs'))}</button>` +
+      `<button type="button" class="tr-chip" data-stat-toggle="showTot">${esc(T('trainers.totals'))}</button>` +
+      `</div>`
+    );
+  }
+
+  function createGridBarHtml(includeWidth = true) {
+    return (
+      (includeWidth
+        ? `<div class="tr-bar" data-disp-group="width">` +
+          `<span>${esc(T('trainers.width'))}</span>` +
+          `<button type="button" class="tr-chip" data-width="default">${esc(T('trainers.normal'))}</button>` +
+          `<button type="button" class="tr-chip" data-width="wide">${esc(T('trainers.wide'))}</button>` +
+          `<button type="button" class="tr-chip" data-width="full">${esc(T('trainers.full'))}</button>` +
+          `</div>`
+        : '') +
+      `<div class="tr-bar" data-disp-group="tlayout">` +
+      `<span>${esc(T('trainers.grid'))}</span>` +
+      `<button type="button" class="tr-chip" data-tlayout="mosaic">${esc(T('trainers.mosaic'))}</button>` +
+      `<button type="button" class="tr-chip" data-tlayout="auto">${esc(T('trainers.adaptive'))}</button>` +
+      `<button type="button" class="tr-chip" data-tlayout="1">${esc(T('trainers.col_1'))}</button>` +
+      `<button type="button" class="tr-chip" data-tlayout="2">${esc(T('trainers.col_2'))}</button>` +
+      `<button type="button" class="tr-chip" data-tlayout="3">${esc(T('trainers.col_3'))}</button>` +
+      `<button type="button" class="tr-chip" data-tlayout="4">${esc(T('trainers.col_4'))}</button>` +
+      `</div>` +
+      `<div class="tr-bar" data-disp-group="pcols">` +
+      `<span>${esc(T('trainers.party'))}</span>` +
+      `<button type="button" class="tr-chip" data-pcols="auto">${esc(T('trainers.auto'))}</button>` +
+      `<button type="button" class="tr-chip" data-pcols="1">1</button>` +
+      `<button type="button" class="tr-chip" data-pcols="2">2</button>` +
+      `<button type="button" class="tr-chip" data-pcols="3">3</button>` +
+      `<button type="button" class="tr-chip" data-pcols="6">6</button>` +
+      `</div>`
+    );
+  }
+
+  function applyDisplayToElement(container, gridEl) {
+    if (!container) return;
+    container.classList.toggle('tr-hide-iv', !st.showIv);
+    container.classList.toggle('tr-hide-ev', !st.showEv);
+    container.classList.toggle('tr-hide-tot', !st.showTot);
+    if (st.pcols === 'auto') container.removeAttribute('data-pcols');
+    else container.setAttribute('data-pcols', st.pcols);
+
+    const target = gridEl || container;
+    target.setAttribute('data-tlayout', st.tlayout);
+    if (/^\d+$/.test(st.tlayout)) target.style.setProperty('--tr-cols', st.tlayout);
+    else target.style.removeProperty('--tr-cols');
+
+    const pColRule = /^\d+$/.test(st.pcols) ? `repeat(${st.pcols}, minmax(0, 1fr))` : '';
+    container.querySelectorAll('.party-grid').forEach((pg) => {
+      if (pColRule) pg.style.gridTemplateColumns = pColRule;
+      else pg.style.removeProperty('grid-template-columns');
+    });
+  }
+
+  function syncDisplayBarButtons(scopeEl) {
+    if (!scopeEl) return;
+    scopeEl.querySelectorAll('[data-width]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.width === st.width)));
+    scopeEl.querySelectorAll('[data-tlayout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tlayout === st.tlayout)));
+    scopeEl.querySelectorAll('[data-pcols]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pcols === st.pcols)));
+    scopeEl.querySelectorAll('[data-stat-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(!!st[b.dataset.statToggle])));
+  }
+
+  function bindDisplayBarEvents(scopeEl, onUpdate) {
+    if (!scopeEl) return;
+    scopeEl.addEventListener('click', (ev) => {
+      const wBtn = ev.target.closest('button[data-width]');
+      if (wBtn) { st.width = wBtn.dataset.width; saveState(); onUpdate(); return; }
+      const lBtn = ev.target.closest('button[data-tlayout]');
+      if (lBtn) { st.tlayout = lBtn.dataset.tlayout; saveState(); onUpdate(); return; }
+      const pBtn = ev.target.closest('button[data-pcols]');
+      if (pBtn) { st.pcols = pBtn.dataset.pcols; saveState(); onUpdate(); return; }
+      const sBtn = ev.target.closest('button[data-stat-toggle]');
+      if (sBtn) {
+        const k = sBtn.dataset.statToggle;
+        st[k] = !st[k];
+        saveState();
+        onUpdate();
+      }
+    });
+  }
+
+  function refreshStatTablesInScope(scopeEl) {
+    if (!scopeEl) return;
+    scopeEl.querySelectorAll('.poke').forEach((poke) => {
+      let meta = POKE_META.get(poke);
+      if (!meta && poke.dataset.trStat) {
+        try {
+          const s = JSON.parse(poke.dataset.trStat);
+          meta = { base: s.b, ivs: s.i, evs: s.e, nat: s.n >= 0 ? NATURES[s.n] : null, lv: s.l, dl: s.d };
+          POKE_META.set(poke, meta);
+        } catch {}
+      }
+      if (meta) buildStatTable(poke.ownerDocument, poke, meta);
+    });
+  }
+
+  function createExploreDisplayBar(gridEl) {
+    const bar = document.createElement('div');
+    bar.className = 'tr-ex-bar';
+    bar.innerHTML = createGridBarHtml(false) + createStatsBarHtml();
+    const apply = () => {
+      applyDisplayToElement(gridEl, gridEl);
+      syncDisplayBarButtons(bar);
+      if (uiRefs) syncBars();
+    };
+    bindDisplayBarEvents(bar, apply);
+    apply();
+    return bar;
+  }
+
+  const CALC_BOUND = new WeakSet();
+
+  function buildCalcUrl(card) {
+    const src = card.dataset.calcSrc || 'trainers';
+    const art = card.dataset.calcArt || '0';
+    const activeVchip = card.querySelector('.vchip[aria-pressed="true"]');
+    let varIdx = '0';
+    if (activeVchip) {
+      varIdx = activeVchip.dataset.pick ?? '0';
+    } else if (card.hasAttribute('data-by-starter')) {
+      const visV = card.querySelector('[data-v]:not([hidden])');
+      varIdx = visV ? (visV.dataset.v ?? st.st ?? '0') : (st.st ?? '0');
+    }
+    const diff = currentMode();
+    const lang = window.BB2_I18N?.lang || 'fr';
+    return (
+      'calc/index.html?src=' + encodeURIComponent(src) +
+      '&art=' + encodeURIComponent(art) +
+      '&var=' + encodeURIComponent(varIdx) +
+      '&diff=' + encodeURIComponent(diff) +
+      '&lang=' + encodeURIComponent(lang)
+    );
+  }
+
+  function attachCalcButton(card, src, artIdx) {
+    if (!card) return;
+    if (src !== undefined) card.dataset.calcSrc = src;
+    if (artIdx !== undefined) card.dataset.calcArt = String(artIdx);
+    const who = card.querySelector(':scope > .who');
+    if (!who) return;
+    let btn = who.querySelector(':scope > .tr-calc-btn');
+    if (!btn) {
+      btn = card.ownerDocument.createElement('a');
+      btn.className = 'tr-calc-btn';
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.title = T('calc.open_in_calc');
+      btn.setAttribute('aria-label', T('calc.open_in_calc'));
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="8.01" y2="19"/><line x1="12" y1="19" x2="16" y2="19"/></svg>';
+      const fold = who.querySelector(':scope > .tr-fold-btn');
+      if (fold) who.insertBefore(btn, fold);
+      else who.appendChild(btn);
+    }
+    btn.href = buildCalcUrl(card);
+    if (!CALC_BOUND.has(btn)) {
+      CALC_BOUND.add(btn);
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        btn.href = buildCalcUrl(card);
+      });
+    }
+  }
+
+  function attachFoldControls(card) {
+    const who = card.querySelector(':scope > .who');
+    if (!who || who.querySelector('.tr-fold-btn')) return;
+    const btn = card.ownerDocument.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tr-fold-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.title = T('trainers.expand_trainer');
+    btn.textContent = '▸';
+    who.appendChild(btn);
+  }
+
+  function updateFoldButton(card) {
+    const btn = card.querySelector('.tr-fold-btn');
+    if (!btn) return;
+    const exp = card.classList.contains('is-expanded');
+    btn.setAttribute('aria-expanded', String(exp));
+    btn.textContent = exp ? '▾' : '▸';
+    btn.title = exp ? T('trainers.collapse_trainer') : T('trainers.expand_trainer');
+  }
+
+  function enhanceExploreCard(cardWrap) {
+    const trainerEl = cardWrap.querySelector('.trainer');
+    if (!trainerEl) return;
+    attachCalcButton(trainerEl);
+    attachFoldControls(trainerEl);
+    // Attach POKEMON meta from original if cloned (WeakMap doesn't copy on cloneNode) -> recalculate works via .tr-stbl in place!
+    cardWrap.addEventListener('click', (ev) => {
+      const fold = ev.target.closest('.tr-fold-btn');
+      if (fold) {
+        trainerEl.classList.toggle('is-expanded');
+        updateFoldButton(trainerEl);
+        return;
+      }
+      const vchip = ev.target.closest('.vchip');
+      if (vchip) {
+        const pick = vchip.dataset.pick;
+        trainerEl.querySelectorAll('.vchip').forEach((x) => x.setAttribute('aria-pressed', String(x === vchip)));
+        trainerEl.querySelectorAll('[data-v]').forEach((x) => { x.hidden = x.dataset.v !== pick; });
+        requestAnimationFrame(() => refreshStatTablesInScope(trainerEl));
+      }
+    });
+  }
+
+  function buildChapterBar() {
+    if (!uiRefs) return;
+    const chs = activeChapters();
+    uiRefs.chBar.querySelectorAll('button').forEach((b) => b.remove());
+    if (!chs.length) {
+      st.ch = 'all';
+      uiRefs.chWrap.hidden = true;
+      return;
+    }
+    uiRefs.chWrap.hidden = false;
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'tr-chip';
+    allBtn.dataset.ch = 'all';
+    allBtn.textContent = T('trainers.all');
+    uiRefs.chBar.appendChild(allBtn);
+
+    let matched = st.ch === 'all';
+    for (const c of chs) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tr-chip';
+      b.dataset.ch = c.id;
+      b.textContent = c.label;
+      if (normCh(c.id) === normCh(st.ch)) {
+        st.ch = c.id;
+        matched = true;
+      }
+      uiRefs.chBar.appendChild(b);
+    }
+    if (!matched) st.ch = 'all';
+  }
+
+  function updateTrackerSummary() {
+    if (!uiRefs) return;
+    const api = window.bb2ExploreProgress;
+    if (api?.getTrainerStats) {
+      const s = api.getTrainerStats();
+      uiRefs.tcount.textContent = `${s.complete} / ${s.total}${T('trainers.trainers_defeated')}`;
+    }
+    uiRefs.stale.hidden = window.bb2Profile?.trainerDataStatus?.() !== 'stale';
+  }
+
+  function syncTrackerState() {
+    if (!mounted || !uiRefs) return;
+    const root = document.getElementById('trainers');
+    root?.querySelectorAll('.trainer').forEach((card) => {
+      const isDone = card.classList.contains('bb2-tracker-done');
+      if (!isDone) card.classList.remove('is-expanded');
+      updateFoldButton(card);
+    });
+    updateTrackerSummary();
+    applyFilters();
+  }
+
+  function applyStarterAndModeToDom() {
+    const root = document.getElementById('trainers');
+    if (!root) return;
+    // Starter
+    root.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach((x) => {
+      x.hidden = x.dataset.v !== st.st;
+    });
+    // Mode level scaling
+    root.querySelectorAll('.plv[data-dl]').forEach((x) => {
+      const lv = Number(x.dataset.lv || 1), d = Number(x.dataset.dl || 0);
+      const eff = st.md === 'easy' ? Math.max(1, lv - d) : st.md === 'challenge' ? lv + d : lv;
+      x.textContent = T('trainers.lv_prefix') + eff;
+    });
+    // Normal vs Challenge chips
+    const wantChipMode = st.md === 'challenge' ? 'challenge' : 'normal';
+    root.querySelectorAll(`.vchip[data-mode="${wantChipMode}"]`).forEach((b) => {
+      if (b.getAttribute('aria-pressed') !== 'true') b.click();
+    });
+    // Recompute all Total stat rows cleanly
+    refreshStatTablesInScope(root);
+    // Re-sync hidden input checkboxes / navigation state pills if needed
+    document.querySelectorAll('[data-starter-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.starterPick === st.st)));
+    document.querySelectorAll('[data-mode-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modePick === st.md)));
+  }
+
+  function syncBars() {
+    if (!uiRefs) return;
+    uiRefs.regBar.querySelectorAll('[data-reg]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reg === st.reg)));
+    uiRefs.chBar.querySelectorAll('[data-ch]').forEach((b) => b.setAttribute('aria-pressed', String(normCh(b.dataset.ch) === normCh(st.ch))));
+    uiRefs.starterBar.querySelectorAll('[data-st]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.st === st.st)));
+    uiRefs.modeBar.querySelectorAll('[data-md]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.md === st.md)));
+    uiRefs.bossBtn.setAttribute('aria-pressed', String(st.bossOnly));
+    uiRefs.compactBtn.setAttribute('aria-pressed', String(st.compact));
+    uiRefs.compactBtn.textContent = st.compact ? T('trainers.show_teams') : T('trainers.hide_teams');
+    uiRefs.mod.classList.toggle('is-compact', st.compact);
+    uiRefs.trackerControls.hidden = !st.compact && st.status === 'all';
+    uiRefs.statusSelect.value = st.status;
+    uiRefs.fdrawer.hidden = !st.filtersOpen;
+    uiRefs.ftog.setAttribute('aria-pressed', String(st.filtersOpen));
+    uiRefs.ftog.textContent = T('trainers.filters') + ' ' + (st.filtersOpen ? '▾' : '▸');
+    uiRefs.vdrawer.hidden = !st.vizOpen;
+    uiRefs.vtog.setAttribute('aria-pressed', String(st.vizOpen));
+    uiRefs.vtog.textContent = '⚙ ' + T('ui.visualization') + ' ' + (st.vizOpen ? '▾' : '▸');
+
+    const root = document.getElementById('trainers');
+    if (root) {
+      root.classList.toggle('tr-w-wide', st.width === 'wide');
+      root.classList.toggle('tr-w-full', st.width === 'full');
+    }
+    applyDisplayToElement(uiRefs.mod, uiRefs.mod);
+    syncDisplayBarButtons(uiRefs.sticky);
+  }
+
+  function cardStatusOk(card) {
+    if (st.status === 'all') return true;
+    const cb = card.querySelector('.bb2-tracker-cell input[type="checkbox"]');
+    if (!cb) return false;
+    const done = card.classList.contains('bb2-tracker-done');
+    const hint = (card.querySelector('.bb2-tracker-hint')?.textContent || '').trim().toLowerCase();
+    const isAuto = hint === 'auto';
+    if (st.status === 'done') return done;
+    if (st.status === 'missing') return !done;
+    if (st.status === 'auto') return isAuto;
+    if (st.status === 'manual') return done && !isAuto;
+    return true;
+  }
+
+  function applyFilters() {
+    if (!uiRefs) return;
+    const w = st.q.trim().toLowerCase();
+    const wantCh = normCh(st.ch);
+
+    // Top level-cap line
+    if (uiRefs.topCapLine) {
+      if (st.ch !== 'all' && !w) {
+        const chObj = findChapterObj(st.reg, st.ch);
+        if (chObj && chObj.cap != null) {
+          uiRefs.topCapLine.hidden = false;
+          uiRefs.topCapLine.firstElementChild.textContent =
+            chObj.cap > 0 ? `${T('trainers.cur_cap')}: Lv ${chObj.cap}` : T('trainers.no_cap');
+        } else {
+          uiRefs.topCapLine.hidden = true;
+        }
+      } else {
+        uiRefs.topCapLine.hidden = true;
+      }
+    }
+
+    let visibleZones = 0;
+    for (const zr of placeRecords) {
+      let regionMatch = st.reg === 'all' || zr.region === st.reg;
+      let chapterMatch = true;
+      if (wantCh !== 'all') {
+        const zChNorm = normCh(zr.chapter);
+        if (wantCh === 'postleague') {
+          chapterMatch = zChNorm === 'postleague' || zr.phases.includes('post');
+        } else {
+          chapterMatch = zChNorm === wantCh;
+        }
+      }
+
+      if (!regionMatch || !chapterMatch) {
+        zr.el.hidden = true;
+        if (zr.capLines) zr.capLines.forEach((cl) => { cl.hidden = true; });
+        continue;
+      }
+
+      let visibleInZone = 0;
+      for (const c of zr.cards) {
+        let ok = true;
+        if (st.bossOnly && !c.boss) ok = false;
+        if (ok && wantCh !== 'all' && zr.phases.includes('pre') && zr.phases.includes('post')) {
+          if (wantCh === 'postleague') ok = c.phases.includes('post');
+          else ok = c.phases.includes('pre');
+        }
+        if (ok && !cardStatusOk(c.el)) ok = false;
+        if (ok && w) {
+          const hitZone = zr.zoneText.includes(w);
+          const hitCard = (c.el.textContent || '').toLowerCase().includes(w);
+          if (!hitZone && !hitCard) ok = false;
+        }
+        c.el.hidden = !ok;
+        if (ok) visibleInZone++;
+      }
+
+      zr.el.hidden = visibleInZone === 0;
+      if (visibleInZone > 0) {
+        visibleZones++;
+        const smallCnt = zr.h2?.querySelector(':scope > small:not(.bb2-tracker-group-count)');
+        if (smallCnt) smallCnt.textContent = String(visibleInZone);
+      }
+      if (zr.capLines) {
+        const showCaps = visibleInZone > 0 && !w;
+        zr.capLines.forEach((cl) => { cl.hidden = !showCaps; });
+      }
+    }
+
+    uiRefs.emptyMsg.hidden = visibleZones > 0;
+    applyDisplayToElement(uiRefs.mod, uiRefs.mod);
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  function setupTopbarOffset() {
+    const topEl = document.querySelector('.topbar');
+    if (!topEl) return;
+    const upd = () => {
+      document.documentElement.style.setProperty('--tr-top-h', topEl.offsetHeight + 'px');
+    };
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(upd).observe(topEl);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+
+  function mount(root) {
+    if (!root || mounted) return;
+    const rawPlaces = [...root.querySelectorAll(':scope > section.place')];
+    if (!rawPlaces.length) return;
+    mounted = true;
+
+    regionsMeta = buildRegionsMeta();
+    placeRecords = classifyPlaces(rawPlaces);
+
+    if (st.reg !== 'all' && !regionsMeta.some((r) => r.id === st.reg)) {
+      st.reg = regionsMeta[0]?.id || 'all';
+    }
+
+    const mod = document.createElement('div');
+    mod.className = 'tr-mod';
+    mod.innerHTML = `
+      <div class="tr-sticky" id="tr-sticky">
+        <div class="tr-toolbar">
+          <input type="search" class="tr-qbox" id="tr-q" placeholder="${esc(T('trainers.search_placeholder'))}" autocomplete="off">
+          <div class="tr-bar" id="tr-regBar">
+            <span>${esc(T('trainers.region'))}</span>
+            <button type="button" class="tr-chip" data-reg="all" aria-pressed="false">${esc(T('trainers.all'))}</button>
+            ${regionsMeta.map((r) => `<button type="button" class="tr-chip" data-reg="${esc(r.id)}" aria-pressed="false">${esc(r.label)}</button>`).join('')}
+          </div>
+          <button type="button" class="tr-btn" id="tr-boss" aria-pressed="false">${esc(T('trainers.bosses'))}</button>
+          <div class="tr-tracker-controls" id="tr-tracker-controls" hidden>
+            <select class="tr-select" id="tr-status" aria-label="${esc(T('trainers.battle_status'))}">
+              <option value="all">${esc(T('trainers.all'))}</option>
+              <option value="done">${esc(T('trainers.defeated'))}</option>
+              <option value="missing">${esc(T('trainers.not_defeated'))}</option>
+              <option value="auto">${esc(T('trainers.automatic'))}</option>
+              <option value="manual">${esc(T('trainers.manually_checked'))}</option>
+            </select>
+            <strong class="tr-tcount" id="tr-tcount"></strong>
+            <span class="tr-stale" id="tr-stale" hidden>${esc(T('trainers.reimport_the_save'))}</span>
+          </div>
+          <div class="tr-toggles">
+            <button type="button" class="tr-ftog" id="tr-ftog" aria-pressed="false">${esc(T('trainers.filters'))} ▸</button>
+            <button type="button" class="tr-vtog" id="tr-vtog" aria-pressed="false">⚙ ${esc(T('ui.visualization'))} ▸</button>
+          </div>
+        </div>
+        <div class="tr-fdrawer" id="tr-fdrawer" hidden>
+          <div class="tr-drawer-head">
+            <span>${esc(T('trainers.filters'))}</span>
+            <button type="button" class="tr-drawer-close" data-tr-close="f">✕</button>
+          </div>
+          <div class="tr-row" id="tr-chWrap">
+            <span class="tr-row-lbl">${esc(T('trainers.chapter'))}</span>
+            <div class="tr-row-chips" id="tr-chBar"></div>
+          </div>
+          <div class="tr-row">
+            <span class="tr-row-lbl">${esc(T('trainers.starter'))}</span>
+            <div class="tr-row-chips" id="tr-starterBar">
+              <button type="button" class="tr-chip" data-st="0" aria-pressed="true">${esc(T('trainers.starter_snivy'))}</button>
+              <button type="button" class="tr-chip" data-st="1" aria-pressed="false">${esc(T('trainers.starter_tepig'))}</button>
+              <button type="button" class="tr-chip" data-st="2" aria-pressed="false">${esc(T('trainers.starter_oshawott'))}</button>
+            </div>
+          </div>
+          <div class="tr-row">
+            <span class="tr-row-lbl">${esc(T('trainers.mode'))}</span>
+            <div class="tr-row-chips" id="tr-modeBar">
+              <button type="button" class="tr-chip" data-md="easy" aria-pressed="false">${esc(T('trainers.easy'))}</button>
+              <button type="button" class="tr-chip" data-md="normal" aria-pressed="true">${esc(T('trainers.normal'))}</button>
+              <button type="button" class="tr-chip" data-md="challenge" aria-pressed="false">${esc(T('trainers.challenge'))}</button>
+            </div>
+          </div>
+        </div>
+        <div class="tr-vdrawer" id="tr-vdrawer" hidden>
+          <div class="tr-drawer-head">
+            <span>${esc(T('ui.visualization'))}</span>
+            <button type="button" class="tr-drawer-close" data-tr-close="v">✕</button>
+          </div>
+          <div class="tr-row">
+            <span class="tr-row-lbl">${esc(T('trainers.width'))}</span>
+            <div class="tr-row-chips">
+              <button type="button" class="tr-chip" data-width="default">${esc(T('trainers.normal'))}</button>
+              <button type="button" class="tr-chip" data-width="wide">${esc(T('trainers.wide'))}</button>
+              <button type="button" class="tr-chip" data-width="full">${esc(T('trainers.full'))}</button>
+            </div>
+          </div>
+          <div class="tr-row">
+            <span class="tr-row-lbl">${esc(T('trainers.grid'))}</span>
+            <div class="tr-row-chips">
+              <button type="button" class="tr-chip" data-tlayout="mosaic">${esc(T('trainers.mosaic'))}</button>
+              <button type="button" class="tr-chip" data-tlayout="auto">${esc(T('trainers.adaptive'))}</button>
+              <button type="button" class="tr-chip" data-tlayout="1">${esc(T('trainers.col_1'))}</button>
+              <button type="button" class="tr-chip" data-tlayout="2">${esc(T('trainers.col_2'))}</button>
+              <button type="button" class="tr-chip" data-tlayout="3">${esc(T('trainers.col_3'))}</button>
+              <button type="button" class="tr-chip" data-tlayout="4">${esc(T('trainers.col_4'))}</button>
+            </div>
+          </div>
+          <div class="tr-row">
+            <span class="tr-row-lbl">${esc(T('trainers.party'))}</span>
+            <div class="tr-row-chips">
+              <button type="button" class="tr-chip" data-pcols="auto">${esc(T('trainers.auto'))}</button>
+              <button type="button" class="tr-chip" data-pcols="1">1</button>
+              <button type="button" class="tr-chip" data-pcols="2">2</button>
+              <button type="button" class="tr-chip" data-pcols="3">3</button>
+              <button type="button" class="tr-chip" data-pcols="6">6</button>
+            </div>
+          </div>
+          <div class="tr-row">
+            <span class="tr-row-lbl">${esc(T('trainers.stats'))}</span>
+            <div class="tr-row-chips">
+              <button type="button" class="tr-chip" data-stat-toggle="showIv">${esc(T('trainers.ivs'))}</button>
+              <button type="button" class="tr-chip" data-stat-toggle="showEv">${esc(T('trainers.evs'))}</button>
+              <button type="button" class="tr-chip" data-stat-toggle="showTot">${esc(T('trainers.totals'))}</button>
+              <button type="button" class="tr-btn" id="tr-compact" aria-pressed="false">${esc(T('trainers.hide_teams'))}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tr-zones" id="tr-zones"></div>
+    `;
+
+    const zonesBox = mod.querySelector('#tr-zones');
+    const topCapLine = document.createElement('div');
+    topCapLine.className = 'tr-capline';
+    topCapLine.innerHTML = '<span></span>';
+    topCapLine.hidden = true;
+    zonesBox.appendChild(topCapLine);
+
+    // Move existing .place elements into .tr-zones, wrapping trainers in .tr-tgrid and adding cap badges/dividers
+    let globalArtIdx = 0;
+    for (const zr of placeRecords) {
+      if (zr.h2 && window.BB2_I18N?.domain) {
+        const tn = [...zr.h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
+        if (tn) {
+          const orig = norm(tn.nodeValue);
+          const tr = window.BB2_I18N.domain('locations', orig, orig);
+          if (tr && tr !== orig) {
+            tn.nodeValue = tr;
+            zr.zoneText = tr.toLowerCase();
+          }
+        }
+      }
+      if (zr.capInfo && zr.h2) {
+        const hcap = document.createElement('span');
+        hcap.className = 'tr-hcap';
+        hcap.textContent = `${T('trainers.level_cap')} Lv ${zr.capInfo[0]}`;
+        const small = zr.h2.querySelector(':scope > small:not(.bb2-tracker-group-count)');
+        if (small) zr.h2.insertBefore(hcap, small);
+        else zr.h2.appendChild(hcap);
+      }
+
+      const tgrid = document.createElement('div');
+      tgrid.className = 'tr-tgrid';
+      for (const c of zr.cards) {
+        if (c.boss) {
+          c.el.classList.add('tr-boss');
+          const who = c.el.querySelector(':scope > .who');
+          const tname = who?.querySelector('.tname');
+          if (tname && !who.querySelector('.tr-badge.bossb')) {
+            const b = document.createElement('span');
+            b.className = 'tr-badge bossb';
+            b.textContent = T('trainers.boss');
+            tname.after(b);
+          }
+        }
+        if (c.ally) {
+          const who = c.el.querySelector(':scope > .who');
+          const tname = who?.querySelector('.tname');
+          if (tname && !who.querySelector('.tr-badge.allyb')) {
+            const b = document.createElement('span');
+            b.className = 'tr-badge allyb';
+            b.textContent = T('trainers.ally');
+            tname.after(b);
+          }
+        }
+        attachCalcButton(c.el, 'trainers', globalArtIdx++);
+        attachFoldControls(c.el);
+        tgrid.appendChild(c.el);
+      }
+      zr.el.appendChild(tgrid);
+      zonesBox.appendChild(zr.el);
+
+      if (zr.capInfo) {
+        const capCur = document.createElement('div');
+        capCur.className = 'tr-capline';
+        const zTitle = zr.h2 ? norm(zr.h2.cloneNode(true).childNodes[0]?.textContent || zr.zoneText) : zr.zoneText;
+        capCur.innerHTML = `<span>${esc(T('trainers.level_cap'))} Lv ${zr.capInfo[0]} · ${esc(zTitle)}</span>`;
+        const capNext = document.createElement('div');
+        capNext.className = 'tr-capline next';
+        capNext.innerHTML = `<span>${zr.capInfo[1] ? `${esc(T('trainers.new_cap'))}: Lv ${zr.capInfo[1]}` : esc(T('trainers.no_cap'))}</span>`;
+        zonesBox.appendChild(capCur);
+        zonesBox.appendChild(capNext);
+        zr.capLines = [capCur, capNext];
+      }
+    }
+
+    const emptyMsg = document.createElement('p');
+    emptyMsg.className = 'tr-empty';
+    emptyMsg.textContent = T('trainers.empty');
+    emptyMsg.hidden = true;
+    zonesBox.appendChild(emptyMsg);
+
+    root.replaceChildren(mod);
+
+    uiRefs = {
+      mod,
+      sticky: mod.querySelector('#tr-sticky'),
+      ftog: mod.querySelector('#tr-ftog'),
+      vtog: mod.querySelector('#tr-vtog'),
+      fdrawer: mod.querySelector('#tr-fdrawer'),
+      vdrawer: mod.querySelector('#tr-vdrawer'),
+      q: mod.querySelector('#tr-q'),
+      bossBtn: mod.querySelector('#tr-boss'),
+      compactBtn: mod.querySelector('#tr-compact'),
+      trackerControls: mod.querySelector('#tr-tracker-controls'),
+      statusSelect: mod.querySelector('#tr-status'),
+      tcount: mod.querySelector('#tr-tcount'),
+      stale: mod.querySelector('#tr-stale'),
+      regBar: mod.querySelector('#tr-regBar'),
+      starterBar: mod.querySelector('#tr-starterBar'),
+      modeBar: mod.querySelector('#tr-modeBar'),
+      chWrap: mod.querySelector('#tr-chWrap'),
+      chBar: mod.querySelector('#tr-chBar'),
+      zones: zonesBox,
+      topCapLine,
+      emptyMsg,
+    };
+
+    setupTopbarOffset();
+    bindDisplayBarEvents(uiRefs.sticky, () => {
+      syncBars();
+      applyFilters();
+    });
+
+    uiRefs.ftog.addEventListener('click', () => {
+      st.filtersOpen = !st.filtersOpen;
+      if (st.filtersOpen) st.vizOpen = false;
+      saveState();
+      syncBars();
+    });
+
+    uiRefs.vtog.addEventListener('click', () => {
+      st.vizOpen = !st.vizOpen;
+      if (st.vizOpen) st.filtersOpen = false;
+      syncBars();
+    });
+
+    uiRefs.sticky.addEventListener('click', (ev) => {
+      const c = ev.target.closest('[data-tr-close]');
+      if (!c) return;
+      if (c.dataset.trClose === 'f') { st.filtersOpen = false; saveState(); }
+      if (c.dataset.trClose === 'v') st.vizOpen = false;
+      syncBars();
+    });
+
+    uiRefs.regBar.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-reg]');
+      if (!b) return;
+      st.reg = b.dataset.reg;
+      buildChapterBar();
+      saveState();
+      syncBars();
+      applyFilters();
+      scrollTo(0, 0);
+    });
+
+    uiRefs.chBar.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-ch]');
+      if (!b) return;
+      st.ch = b.dataset.ch;
+      saveState();
+      syncBars();
+      applyFilters();
+      scrollTo(0, 0);
+    });
+
+    uiRefs.starterBar.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-st]');
+      if (!b) return;
+      st.st = b.dataset.st;
+      saveState();
+      applyStarterAndModeToDom();
+      syncBars();
+    });
+
+    uiRefs.modeBar.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-md]');
+      if (!b) return;
+      st.md = b.dataset.md;
+      saveState();
+      applyStarterAndModeToDom();
+      syncBars();
+    });
+
+    uiRefs.bossBtn.addEventListener('click', () => {
+      st.bossOnly = !st.bossOnly;
+      syncBars();
+      applyFilters();
+    });
+
+    uiRefs.compactBtn.addEventListener('click', () => {
+      st.compact = !st.compact;
+      if (!st.compact) st.status = 'all';
+      syncBars();
+      applyFilters();
+    });
+
+    uiRefs.statusSelect.addEventListener('change', () => {
+      st.status = uiRefs.statusSelect.value;
+      syncBars();
+      applyFilters();
+    });
+
+    let qTimer;
+    uiRefs.q.addEventListener('input', () => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => {
+        st.q = uiRefs.q.value;
+        applyFilters();
+      }, 120);
+    });
+
+    // Fold / unfold accordion clicks + vchip stat recalculations
+    uiRefs.zones.addEventListener('click', (ev) => {
+      const fold = ev.target.closest('.tr-fold-btn');
+      if (fold) {
+        const card = fold.closest('.trainer');
+        if (!card) return;
+        card.classList.toggle('is-expanded');
+        updateFoldButton(card);
+        return;
+      }
+      const vchip = ev.target.closest('.vchip');
+      if (vchip) {
+        const card = vchip.closest('.trainer');
+        if (card) requestAnimationFrame(() => refreshStatTablesInScope(card));
+      }
+    });
+
+    // Instant fold when checkbox is toggled on a trainer card
+    uiRefs.zones.addEventListener('change', (ev) => {
+      const cb = ev.target.closest('.bb2-tracker-cell input[type="checkbox"]');
+      if (!cb) return;
+      const card = cb.closest('.trainer');
+      if (card) card.classList.remove('is-expanded');
+      requestAnimationFrame(syncTrackerState);
+    });
+
+    window.addEventListener('bb2-profile-progress', syncTrackerState);
+    window.addEventListener('bb2-zone-progress', syncTrackerState);
+
+    buildChapterBar();
+    applyStarterAndModeToDom();
+    syncTrackerState();
+    syncBars();
+    applyFilters();
+  }
+
+  function openCompactTracker() {
+    if (!uiRefs) return;
+    st.reg = 'all';
+    st.ch = 'all';
+    st.bossOnly = false;
+    st.q = '';
+    st.status = 'all';
+    st.compact = true;
+    if (uiRefs.q) uiRefs.q.value = '';
+    buildChapterBar();
+    syncBars();
+    applyFilters();
+    scrollTo(0, 0);
+  }
+
+  window.bb2Trainers = Object.freeze({
+    mount,
+    createExploreDisplayBar,
+    enhanceExploreCard,
+    syncTrackerState,
+    openCompactTracker,
+    refreshExploreModeStats: refreshStatTablesInScope,
+  });
+
+  // =========================================================================
+  // Venues QoL vertical layout & toolbar (native V6 fragments/venues.html)
+  // =========================================================================
+  const VN_STORAGE_KEY = 'bb2_vn_state_v2';
+  const vst = {
+    vi: 0,
+    q: '',
+    filtersOpen: false,
+    vizOpen: false,
+    width: 'default',
+    vlayout: '2',
+    vpcols: 'auto',
+    showIv: true,
+    showEv: true,
+    showTot: true,
+  };
+  try {
+    const sv = JSON.parse(localStorage.getItem(VN_STORAGE_KEY) || 'null');
+    if (sv && typeof sv === 'object') {
+      if (Number.isInteger(sv.vi) && sv.vi >= 0) vst.vi = sv.vi;
+      if (typeof sv.filtersOpen === 'boolean') vst.filtersOpen = sv.filtersOpen;
+      if (sv.width) vst.width = sv.width;
+      if (sv.vlayout) vst.vlayout = sv.vlayout;
+      if (sv.vpcols) vst.vpcols = sv.vpcols;
+      if (typeof sv.showIv === 'boolean') vst.showIv = sv.showIv;
+      if (typeof sv.showEv === 'boolean') vst.showEv = sv.showEv;
+      if (typeof sv.showTot === 'boolean') vst.showTot = sv.showTot;
+    }
+  } catch {}
+
+  function saveVenueState() {
+    try {
+      localStorage.setItem(VN_STORAGE_KEY, JSON.stringify({
+        vi: vst.vi,
+        filtersOpen: vst.filtersOpen,
+        width: vst.width,
+        vlayout: vst.vlayout,
+        vpcols: vst.vpcols,
+        showIv: vst.showIv,
+        showEv: vst.showEv,
+        showTot: vst.showTot,
+      }));
+    } catch {}
+  }
+
+  let vnMounted = false;
+
+  const EV_STAT_INDEX = new Map([
+    ['hp', 0], ['pv', 0], ['ps', 0],
+    ['atk', 1], ['att', 1], ['att.', 1],
+    ['def', 2], ['déf', 2], ['déf.', 2], ['dif', 2], ['dif.', 2],
+    ['spa', 3], ['att. spé.', 3], ['att. spé', 3], ['att. sp.', 3], ['att. sp', 3], ['atts', 3],
+    ['spd', 4], ['déf. spé.', 4], ['déf. spé', 4], ['dif. sp.', 4], ['dif. sp', 4], ['difs', 4],
+    ['spe', 5], ['vit', 5], ['vit.', 5], ['vel', 5], ['vel.', 5],
+  ]);
+
+  function parsePoolEvs(evText) {
+    const evs = [0, 0, 0, 0, 0, 0];
+    if (!evText) return evs;
+    const cleaned = evText.replace(/^EVs?\s+/i, '').trim();
+    const idxs = [];
+    for (const part of cleaned.split('/')) {
+      const k = norm(part).toLowerCase();
+      const idx = EV_STAT_INDEX.get(k);
+      if (idx !== undefined && !idxs.includes(idx)) idxs.push(idx);
+    }
+    if (!idxs.length) return evs;
+    const val = idxs.length === 2 ? 252 : idxs.length === 3 ? 170 : idxs.length === 1 ? 252 : Math.floor(510 / idxs.length);
+    for (const i of idxs) evs[i] = val;
+    return evs;
+  }
+
+  function parsePoolMeta(tnamesText) {
+    let iv = 31;
+    let lv = 50;
+    const s = norm(tnamesText || '');
+    const ivM = s.match(/IVs?\s*(\d+)/i);
+    if (ivM) iv = Math.min(31, Math.max(0, Number(ivM[1])));
+    const lvM = s.match(/(?:Lv\.?|Niv\.?|Liv\.?)\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+    if (lvM) lv = Number(lvM[2] || lvM[1]) || 50;
+    return { iv, lv };
+  }
+
+  function parseSsetEntry(spanEl) {
+    const title = spanEl.getAttribute('title') || '';
+    const img = spanEl.querySelector('img');
+    const nameSpan = spanEl.querySelector('span');
+    const colonIdx = title.indexOf(': ');
+    const displayName = norm((nameSpan ? nameSpan.textContent : '') || (colonIdx >= 0 ? title.slice(0, colonIdx) : title));
+    const after = colonIdx >= 0 ? title.slice(colonIdx + 2) : '';
+    const parts = after.split(' · ').map((x) => norm(x));
+    const item = parts[0] || '';
+    const natName = parts[1] || '';
+    const evText = parts[2] || '';
+    const moves = (parts[3] || '').split(' / ').map((x) => norm(x)).filter(Boolean);
+    return {
+      name: displayName,
+      imgSrc: img ? img.getAttribute('src') : '',
+      imgW: img ? img.getAttribute('width') : '',
+      imgH: img ? img.getAttribute('height') : '',
+      item,
+      natName,
+      evs: parsePoolEvs(evText),
+      moves,
+      searchText: `${displayName} ${title}`.toLowerCase(),
+    };
+  }
+
+  function mountVenues(root) {
+    if (!root || vnMounted) return;
+    const sections = [...root.querySelectorAll(':scope > section.place.venue')];
+    if (!sections.length) return;
+    vnMounted = true;
+    if (vst.vi >= sections.length) vst.vi = 0;
+
+    const dex = (window.BB2Core && window.BB2Core.getDex) ? window.BB2Core.getDex() : window.BB2_DEX;
+    const dexLookup = dex ? buildDexLookup(dex) : null;
+    const moveTypeByName = new Map();
+    if (dex && dex.moves) {
+      for (const mv of Object.values(dex.moves)) {
+        if (Array.isArray(mv) && typeof mv[0] === 'string') {
+          const k = norm(mv[0]).toLowerCase();
+          if (!moveTypeByName.has(k)) moveTypeByName.set(k, mv[1]);
+        }
+      }
+    }
+
+    const lvPrefix = (window.BB2_T ? window.BB2_T('Niv. ') : 'Lv ');
+    const poolMetaMap = new WeakMap();
+
+    function buildPoolGrid(det) {
+      const info = poolMetaMap.get(det);
+      if (!info || info.built) return;
+      info.built = true;
+      const doc = det.ownerDocument;
+      const frag = doc.createDocumentFragment();
+      const ivs = [info.iv, info.iv, info.iv, info.iv, info.iv, info.iv];
+
+      for (const entry of info.sets) {
+        const mon = dexLookup ? dexLookup.findByName(entry.name) : null;
+        const poke = doc.createElement('div');
+        poke.className = 'poke';
+        poke.dataset.vnSearch = entry.searchText;
+
+        const top = doc.createElement('div');
+        top.className = 'top';
+        const pic = doc.createElement('div');
+        pic.className = 'pic';
+        if (entry.imgSrc) {
+          const im = doc.createElement('img');
+          im.loading = 'lazy';
+          im.src = entry.imgSrc;
+          im.alt = entry.name;
+          if (entry.imgW) im.width = Number(entry.imgW);
+          if (entry.imgH) im.height = Number(entry.imgH);
+          pic.appendChild(im);
+        }
+
+        const pinfo = doc.createElement('div');
+        pinfo.className = 'info';
+        const pname = doc.createElement('p');
+        pname.className = 'pname';
+        pname.append(doc.createTextNode(entry.name + ' '));
+        const plv = doc.createElement('span');
+        plv.className = 'plv';
+        plv.textContent = `${lvPrefix}${info.lv}`;
+        pname.appendChild(plv);
+        pinfo.appendChild(pname);
+
+        if (mon && Array.isArray(mon.t) && dex) {
+          const typesP = doc.createElement('p');
+          typesP.className = 'types';
+          for (const tIdx of mon.t) {
+            const sp = doc.createElement('span');
+            sp.className = 'type';
+            sp.style.setProperty('--t', dex.colours[tIdx] || '#888');
+            sp.textContent = dex.types[tIdx] || '';
+            typesP.appendChild(sp);
+          }
+          pinfo.appendChild(typesP);
+        }
+
+        const factsP = doc.createElement('p');
+        factsP.className = 'facts';
+        if (mon && Array.isArray(mon.a) && dex && dex.abilities) {
+          const abNames = [...new Set(mon.a.map((aid) => dex.abilities[aid]?.[0]).filter(Boolean))];
+          if (abNames.length) {
+            const abSpan = doc.createElement('span');
+            abSpan.className = 'fact';
+            abSpan.textContent = abNames.join(' / ');
+            factsP.appendChild(abSpan);
+            poke.dataset.vnSearch += ' ' + abNames.join(' ').toLowerCase();
+          }
+        }
+        const nat = NAT_LOOKUP.get(entry.natName.toLowerCase()) || null;
+        if (entry.natName) {
+          const natSpan = doc.createElement('span');
+          natSpan.className = 'fact tr-nat';
+          natSpan.textContent = entry.natName;
+          factsP.appendChild(natSpan);
+        }
+        if (entry.item) {
+          const itemSpan = doc.createElement('span');
+          itemSpan.className = 'fact vn-held';
+          itemSpan.textContent = entry.item;
+          factsP.appendChild(itemSpan);
+        }
+        pinfo.appendChild(factsP);
+
+        top.append(pic, pinfo);
+        poke.appendChild(top);
+
+        const ul = doc.createElement('ul');
+        ul.className = 'pmoves';
+        for (const mvName of entry.moves) {
+          const li = doc.createElement('li');
+          const tIdx = moveTypeByName.get(mvName.toLowerCase());
+          const dot = doc.createElement('span');
+          dot.className = 'dot';
+          dot.style.setProperty('--t', (dex && tIdx !== undefined && dex.colours[tIdx]) ? dex.colours[tIdx] : '#888');
+          if (dex && tIdx !== undefined && dex.types[tIdx]) dot.title = dex.types[tIdx];
+          li.append(dot, doc.createTextNode(mvName));
+          ul.appendChild(li);
+        }
+        poke.appendChild(ul);
+
+        if (mon && Array.isArray(mon.s) && mon.s.length >= 6) {
+          const statMeta = { base: mon.s, ivs, evs: entry.evs, nat, lv: info.lv, dl: 0 };
+          POKE_META.set(poke, statMeta);
+          buildStatTable(doc, poke, statMeta);
+        }
+
+        frag.appendChild(poke);
+      }
+
+      info.grid.appendChild(frag);
+      applyVenuePartyCols(det);
+    }
+
+    // Record each venue article.trainer's original sequential index BEFORE pool cards are converted to <details>
+    [...root.querySelectorAll('article.trainer')].forEach((card, idx) => {
+      card.dataset.calcSrc = 'venues';
+      card.dataset.calcArt = String(idx);
+    });
+
+    // Upgrade pool trainer cards (.ssets) into collapsible <details class="trainer vn-pool"> accordions
+    sections.forEach((sec) => {
+      sec.querySelectorAll('article.trainer').forEach((card) => {
+        const ssetsBox = card.querySelector(':scope > .ssets');
+        if (!ssetsBox) return;
+        const ssetSpans = [...ssetsBox.querySelectorAll('.sset')];
+        if (!ssetSpans.length) return;
+
+        const whoEl = card.querySelector(':scope > .who');
+        const snamesEl = card.querySelector(':scope > details.snames');
+        const tclassEl = whoEl?.querySelector('.tclass');
+        const tnameEl = whoEl?.querySelector('.tname');
+        const capEl = whoEl?.querySelector('.cap');
+        const tnamesEl = whoEl?.querySelector('.tnames');
+
+        const { iv, lv } = parsePoolMeta(tnamesEl?.textContent || '');
+        const sets = ssetSpans.map(parseSsetEntry);
+
+        const det = document.createElement('details');
+        det.className = 'trainer vn-pool';
+        for (const attr of card.attributes) {
+          if (attr.name !== 'class') det.setAttribute(attr.name, attr.value);
+        }
+
+        const summary = document.createElement('summary');
+        summary.className = 'who';
+
+        const firstImg = ssetSpans[0].querySelector('img');
+        if (firstImg) {
+          const pic = document.createElement('div');
+          pic.className = 'pic';
+          const cloneImg = firstImg.cloneNode(true);
+          cloneImg.loading = 'lazy';
+          pic.appendChild(cloneImg);
+          summary.appendChild(pic);
+        }
+        if (tclassEl) summary.appendChild(tclassEl);
+        if (tnameEl) summary.appendChild(tnameEl);
+        if (capEl) {
+          capEl.classList.add('vn-badge');
+          summary.appendChild(capEl);
+        }
+        if (tnamesEl) {
+          const ivBadge = document.createElement('span');
+          ivBadge.className = 'vn-badge ivb';
+          ivBadge.textContent = norm(tnamesEl.textContent);
+          summary.appendChild(ivBadge);
+        }
+        const cntBadge = document.createElement('span');
+        cntBadge.className = 'vn-badge cntb';
+        cntBadge.textContent = T('venues.sets_count', { count: sets.length });
+        summary.appendChild(cntBadge);
+
+        det.appendChild(summary);
+        if (snamesEl) det.appendChild(snamesEl);
+
+        const grid = document.createElement('div');
+        grid.className = 'party-grid vn-pool-grid';
+        det.appendChild(grid);
+
+        const headerHay = `${summary.textContent || ''} ${snamesEl ? snamesEl.textContent : ''}`.toLowerCase();
+        const setsHay = sets.map((s) => s.searchText).join(' ');
+        det.dataset.vnSearch = `${headerHay} ${setsHay}`;
+        det.dataset.vnHeaderSearch = headerHay;
+
+        poolMetaMap.set(det, { sets, iv, lv, grid, built: false });
+
+        det.addEventListener('toggle', () => {
+          if (det.open) {
+            buildPoolGrid(det);
+            filterPoolCards(det, vst.q.trim().toLowerCase());
+          }
+        });
+
+        card.replaceWith(det);
+      });
+    });
+
+    root.querySelectorAll('.trainer').forEach((card) => {
+      attachCalcButton(card, 'venues', card.dataset.calcArt);
+    });
+
+    const venueBtns = sections.map((sec, i) => {
+      const h2 = sec.querySelector(':scope > h2');
+      const title = norm(h2 ? h2.textContent : `Venue ${i + 1}`);
+      return `<button type="button" class="vn-chip" data-vn-vi="${i}" aria-pressed="${i === vst.vi}">${esc(title)}</button>`;
+    }).join('');
+
+    const sticky = document.createElement('div');
+    sticky.className = 'vn-sticky';
+    sticky.innerHTML =
+      `<div class="vn-toolbar">` +
+        `<input class="vn-qbox" id="vn-q" type="search" placeholder="${esc(T('venues.search_placeholder'))}" autocomplete="off">` +
+        `<div class="vn-foldbar" id="vn-foldbar" hidden>` +
+          `<div class="vn-bar">` +
+            `<button type="button" class="vn-chip" id="vn-exp-all">${esc(T('venues.expand_all'))}</button>` +
+            `<button type="button" class="vn-chip" id="vn-col-all">${esc(T('venues.collapse_all'))}</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="vn-toggles">` +
+          `<button type="button" class="vn-ftog" id="vn-ftog" aria-pressed="${vst.filtersOpen}">${esc(T('trainers.filters'))} ${vst.filtersOpen ? '▾' : '▸'}</button>` +
+          `<button type="button" class="vn-vtog" id="vn-vtog" aria-pressed="false">⚙ ${esc(T('ui.visualization'))} ▸</button>` +
+        `</div>` +
+      `</div>` +
+      `<div class="vn-fdrawer" id="vn-fdrawer"${vst.filtersOpen ? '' : ' hidden'}>` +
+        `<div class="vn-drawer-head">` +
+          `<span>${esc(T('trainers.filters'))}</span>` +
+          `<button type="button" class="vn-drawer-close" data-vn-close="f">✕</button>` +
+        `</div>` +
+        `<div class="vn-row">` +
+          `<span class="vn-row-lbl">${esc(T('venues.venue'))}</span>` +
+          `<div class="vn-row-chips">${venueBtns}</div>` +
+        `</div>` +
+        `<div class="vn-row" id="vn-tierRow" hidden>` +
+          `<span class="vn-row-lbl" id="vn-tierLbl"></span>` +
+          `<div class="vn-row-chips" id="vn-tierBar"></div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="vn-vdrawer" id="vn-vdrawer" hidden>` +
+        `<div class="vn-drawer-head">` +
+          `<span>${esc(T('ui.visualization'))}</span>` +
+          `<button type="button" class="vn-drawer-close" data-vn-close="v">✕</button>` +
+        `</div>` +
+        `<div class="vn-row">` +
+          `<span class="vn-row-lbl">${esc(T('trainers.width'))}</span>` +
+          `<div class="vn-row-chips">` +
+            `<button type="button" class="vn-chip" data-vn-width="default">${esc(T('trainers.normal'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-width="wide">${esc(T('trainers.wide'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-width="full">${esc(T('trainers.full'))}</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="vn-row">` +
+          `<span class="vn-row-lbl">${esc(T('trainers.grid'))}</span>` +
+          `<div class="vn-row-chips">` +
+            `<button type="button" class="vn-chip" data-vn-layout="mosaic">${esc(T('trainers.mosaic'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-layout="auto">${esc(T('trainers.adaptive'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-layout="1">${esc(T('trainers.col_1'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-layout="2">${esc(T('trainers.col_2'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-layout="3">${esc(T('trainers.col_3'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-layout="4">${esc(T('trainers.col_4'))}</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="vn-row">` +
+          `<span class="vn-row-lbl">${esc(T('trainers.party'))}</span>` +
+          `<div class="vn-row-chips">` +
+            `<button type="button" class="vn-chip" data-vn-pcols="auto">${esc(T('trainers.auto'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-pcols="1">1</button>` +
+            `<button type="button" class="vn-chip" data-vn-pcols="2">2</button>` +
+            `<button type="button" class="vn-chip" data-vn-pcols="3">3</button>` +
+            `<button type="button" class="vn-chip" data-vn-pcols="6">6</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="vn-row">` +
+          `<span class="vn-row-lbl">${esc(T('trainers.stats'))}</span>` +
+          `<div class="vn-row-chips">` +
+            `<button type="button" class="vn-chip" data-vn-stat="showIv">${esc(T('trainers.ivs'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-stat="showEv">${esc(T('trainers.evs'))}</button>` +
+            `<button type="button" class="vn-chip" data-vn-stat="showTot">${esc(T('trainers.totals'))}</button>` +
+          `</div>` +
+        `</div>` +
+      `</div>`;
+
+    root.insertBefore(sticky, root.firstChild);
+
+    const emptyMsg = document.createElement('p');
+    emptyMsg.className = 'vn-empty';
+    emptyMsg.textContent = T('venues.empty');
+    emptyMsg.hidden = true;
+    root.appendChild(emptyMsg);
+
+    const ftog = sticky.querySelector('#vn-ftog');
+    const vtog = sticky.querySelector('#vn-vtog');
+    const fdrawer = sticky.querySelector('#vn-fdrawer');
+    const vdrawer = sticky.querySelector('#vn-vdrawer');
+    const tierRow = sticky.querySelector('#vn-tierRow');
+    const tierLbl = sticky.querySelector('#vn-tierLbl');
+    const tierBar = sticky.querySelector('#vn-tierBar');
+    const foldBar = sticky.querySelector('#vn-foldbar');
+    const qInput = sticky.querySelector('#vn-q');
+
+    function rebuildVenueTierBar() {
+      const activeSec = sections[vst.vi];
+      const nativeTb = activeSec?.querySelector(':scope > .tierbar');
+      tierBar.replaceChildren();
+      if (!nativeTb) {
+        tierRow.hidden = true;
+        return;
+      }
+      const origBtns = [...nativeTb.querySelectorAll('button[data-tier-pick]')];
+      if (!origBtns.length) {
+        tierRow.hidden = true;
+        return;
+      }
+      tierRow.hidden = false;
+      const lblEl = nativeTb.querySelector(':scope > span');
+      tierLbl.textContent = norm(lblEl ? lblEl.textContent : '');
+      for (const orig of origBtns) {
+        const mb = document.createElement('button');
+        mb.type = 'button';
+        mb.className = 'vn-chip';
+        mb.dataset.vnTier = orig.dataset.tierPick;
+        mb.setAttribute('aria-pressed', orig.getAttribute('aria-pressed') || 'false');
+        mb.textContent = norm(orig.textContent);
+        mb.addEventListener('click', () => {
+          orig.click();
+          tierBar.querySelectorAll('button[data-vn-tier]').forEach((x) => {
+            x.setAttribute('aria-pressed', String(x === mb));
+          });
+          requestAnimationFrame(applyVenueFilter);
+        });
+        tierBar.appendChild(mb);
+      }
+    }
+
+    function applyVenuePartyCols(scope) {
+      const rule = /^\d+$/.test(vst.vpcols) ? `repeat(${vst.vpcols}, minmax(0, 1fr))` : '';
+      scope.querySelectorAll('.party-grid').forEach((pg) => {
+        if (rule) pg.style.gridTemplateColumns = rule;
+        else pg.style.removeProperty('grid-template-columns');
+      });
+    }
+
+    function filterPoolCards(det, w) {
+      const info = poolMetaMap.get(det);
+      if (!info || !info.built) return;
+      const headerHit = !w || (det.dataset.vnHeaderSearch || '').includes(w);
+      info.grid.querySelectorAll(':scope > .poke').forEach((p) => {
+        if (!w || headerHit) {
+          p.hidden = false;
+        } else {
+          p.hidden = !(p.dataset.vnSearch || '').includes(w);
+        }
+      });
+    }
+
+    function activeContainers(sec) {
+      const tierBlocks = [...sec.querySelectorAll(':scope > [data-tier-only]')];
+      return tierBlocks.length ? tierBlocks.filter((b) => !b.hidden) : [sec];
+    }
+
+    function applyVenueFilter() {
+      const w = vst.q.trim().toLowerCase();
+      sections.forEach((sec, i) => {
+        sec.hidden = (i !== vst.vi);
+      });
+      const activeSec = sections[vst.vi];
+      if (!activeSec) return;
+
+      let visibleCount = 0;
+      let hasVisiblePools = false;
+      const containers = activeContainers(activeSec);
+
+      // Reset hidden state from previous search on all trainers & h3.sport in active venue
+      activeSec.querySelectorAll('.trainer[data-vn-qhide]').forEach((el) => {
+        delete el.dataset.vnQhide;
+        el.hidden = false;
+      });
+      activeSec.querySelectorAll('h3.sport[data-vn-qhide]').forEach((el) => {
+        delete el.dataset.vnQhide;
+        el.hidden = false;
+      });
+
+      containers.forEach((box) => {
+        const subways = [...box.querySelectorAll(':scope > .subway')];
+        if (!w && subways.length) visibleCount += subways.length;
+
+        const cards = [...box.querySelectorAll(':scope > .trainer')];
+        cards.forEach((card) => {
+          if (card.hidden) return;
+          const isPool = card.matches('details.trainer.vn-pool');
+          if (!w) {
+            visibleCount++;
+            if (isPool) {
+              hasVisiblePools = true;
+              if (card.open) filterPoolCards(card, '');
+            }
+            return;
+          }
+          const hay = isPool ? (card.dataset.vnSearch || '') : (card.textContent || '').toLowerCase();
+          const hit = hay.includes(w);
+          if (!hit) {
+            card.dataset.vnQhide = '1';
+            card.hidden = true;
+          } else {
+            visibleCount++;
+            if (isPool) {
+              hasVisiblePools = true;
+              if (card.open) filterPoolCards(card, w);
+            }
+          }
+        });
+
+        // Hide h3.sport headings that have no visible trainers immediately following them
+        if (w) {
+          const children = [...box.children];
+          for (let ci = 0; ci < children.length; ci++) {
+            const el = children[ci];
+            if (el.matches('h3.sport')) {
+              let hasVis = false;
+              for (let nj = ci + 1; nj < children.length; nj++) {
+                const nxt = children[nj];
+                if (nxt.matches('h3.sport')) break;
+                if (nxt.matches('.trainer') && !nxt.hidden) {
+                  hasVis = true;
+                  break;
+                }
+              }
+              if (!hasVis) {
+                el.dataset.vnQhide = '1';
+                el.hidden = true;
+              }
+            }
+          }
+        }
+      });
+
+      foldBar.hidden = !hasVisiblePools;
+      emptyMsg.hidden = !(w && visibleCount === 0);
+      applyVenuePartyCols(activeSec);
+    }
+
+    function syncVenueBars() {
+      sticky.querySelectorAll('button[data-vn-vi]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.vnVi === vst.vi)));
+      sticky.querySelectorAll('button[data-vn-width]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vnWidth === vst.width)));
+      sticky.querySelectorAll('button[data-vn-layout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vnLayout === vst.vlayout)));
+      sticky.querySelectorAll('button[data-vn-pcols]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vnPcols === vst.vpcols)));
+      sticky.querySelectorAll('button[data-vn-stat]').forEach((b) => b.setAttribute('aria-pressed', String(!!vst[b.dataset.vnStat])));
+      fdrawer.hidden = !vst.filtersOpen;
+      ftog.setAttribute('aria-pressed', String(vst.filtersOpen));
+      ftog.textContent = T('trainers.filters') + ' ' + (vst.filtersOpen ? '▾' : '▸');
+      vdrawer.hidden = !vst.vizOpen;
+      vtog.setAttribute('aria-pressed', String(vst.vizOpen));
+      vtog.textContent = '⚙ ' + T('ui.visualization') + ' ' + (vst.vizOpen ? '▾' : '▸');
+
+      root.classList.toggle('vn-w-wide', vst.width === 'wide');
+      root.classList.toggle('vn-w-full', vst.width === 'full');
+      root.classList.toggle('tr-hide-iv', !vst.showIv);
+      root.classList.toggle('tr-hide-ev', !vst.showEv);
+      root.classList.toggle('tr-hide-tot', !vst.showTot);
+      root.setAttribute('data-vlayout', vst.vlayout);
+      if (vst.vpcols === 'auto') root.removeAttribute('data-vpcols');
+      else root.setAttribute('data-vpcols', vst.vpcols);
+    }
+
+    sticky.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      if (b === ftog) {
+        vst.filtersOpen = !vst.filtersOpen;
+        if (vst.filtersOpen) vst.vizOpen = false;
+        saveVenueState();
+        syncVenueBars();
+        return;
+      }
+      if (b === vtog) {
+        vst.vizOpen = !vst.vizOpen;
+        if (vst.vizOpen) vst.filtersOpen = false;
+        syncVenueBars();
+        return;
+      }
+      if (b.dataset.vnClose) {
+        if (b.dataset.vnClose === 'f') { vst.filtersOpen = false; saveVenueState(); }
+        if (b.dataset.vnClose === 'v') vst.vizOpen = false;
+        syncVenueBars();
+        return;
+      }
+      if (b.id === 'vn-exp-all') {
+        const activeSec = sections[vst.vi];
+        if (activeSec) {
+          const w = vst.q.trim().toLowerCase();
+          activeContainers(activeSec).forEach((box) => {
+            box.querySelectorAll(':scope > details.trainer.vn-pool').forEach((d) => {
+              if (!d.hidden) {
+                buildPoolGrid(d);
+                filterPoolCards(d, w);
+                d.open = true;
+              }
+            });
+          });
+        }
+        return;
+      }
+      if (b.id === 'vn-col-all') {
+        const activeSec = sections[vst.vi];
+        if (activeSec) {
+          activeContainers(activeSec).forEach((box) => {
+            box.querySelectorAll(':scope > details.trainer.vn-pool').forEach((d) => {
+              d.open = false;
+            });
+          });
+        }
+        return;
+      }
+      if (b.dataset.vnVi != null) {
+        vst.vi = +b.dataset.vnVi;
+        saveVenueState();
+        rebuildVenueTierBar();
+        syncVenueBars();
+        applyVenueFilter();
+        return;
+      }
+      if (b.dataset.vnWidth) {
+        vst.width = b.dataset.vnWidth;
+        saveVenueState();
+        syncVenueBars();
+        return;
+      }
+      if (b.dataset.vnLayout) {
+        vst.vlayout = b.dataset.vnLayout;
+        saveVenueState();
+        syncVenueBars();
+        return;
+      }
+      if (b.dataset.vnPcols) {
+        vst.vpcols = b.dataset.vnPcols;
+        saveVenueState();
+        syncVenueBars();
+        if (sections[vst.vi]) applyVenuePartyCols(sections[vst.vi]);
+        return;
+      }
+      if (b.dataset.vnStat) {
+        vst[b.dataset.vnStat] = !vst[b.dataset.vnStat];
+        saveVenueState();
+        syncVenueBars();
+      }
+    });
+
+    // Re-sync search filter after native navigation.js switches a tier
+    root.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-tier-pick]')) {
+        requestAnimationFrame(applyVenueFilter);
+      }
+    });
+
+    let qTimer = null;
+    qInput.addEventListener('input', () => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => {
+        vst.q = qInput.value;
+        applyVenueFilter();
+      }, 100);
+    });
+
+    const hdr = document.querySelector('header.topbar');
+    const syncTop = () => {
+      const h = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
+      root.style.setProperty('--vn-top-h', h + 'px');
+    };
+    syncTop();
+    window.addEventListener('resize', syncTop);
+
+    rebuildVenueTierBar();
+    syncVenueBars();
+    applyVenueFilter();
+  }
+
+  window.bb2Venues = Object.freeze({ mount: mountVenues });
 })();

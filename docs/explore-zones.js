@@ -99,7 +99,7 @@ function refreshLaunchers(){
   const ks=keySets[i],n=ks.filter(done).length;
   b.textContent=(ks.length>0&&n===ks.length?BB2_T("✓ Zone complétée"):BB2_T("Explorer la zone"))+' · '+n+'/'+ks.length;
   b.classList.toggle('ex-complete',ks.length>0&&n===ks.length);
-  b.setAttribute('aria-label',BB2_T("Explorer ")+data[i].name+(data[i].parts>1?BB2_T(" – secteur ")+data[i].part:'')+' : '+n+BB2_T(" objectifs sur ")+ks.length);
+  b.setAttribute('aria-label',BB2_T("Explorer ")+BB2_I18N.domain('locations',data[i].name,data[i].name)+(data[i].parts>1?BB2_T(" – secteur ")+data[i].part:'')+' : '+n+BB2_T(" objectifs sur ")+ks.length);
  });
 }
 routes.forEach((r,i)=>{
@@ -125,8 +125,8 @@ function cleanClone(source){
   n.removeAttribute('data-doc-search-hidden');n.removeAttribute('data-obtain-route');
   if(n.id)n.removeAttribute('id');
  }
-  c.querySelectorAll('.bb2-tracker-cell').forEach(n=>n.remove());
- c.classList.remove('bb2-tracker-done','bb2-tracker-status-hidden');
+ c.querySelectorAll('.bb2-tracker-cell,.tr-fold-btn').forEach(n=>n.remove());
+ c.classList.remove('bb2-tracker-done','bb2-tracker-status-hidden','is-expanded','is-done');
  c.hidden=false;c.removeAttribute('data-phase');
  return c;
 }
@@ -136,7 +136,7 @@ function headerNote(d){
  return p;
 }
 function sharedNote(r){
- return el('p','ex-shared', BB2_T("Secteur général · ")+r.place);
+ return el('p','ex-shared', BB2_T("Secteur général · ")+BB2_I18N.domain('locations',r.place,r.place));
 }
 function addPanel(cat,body){
  // FR : sur grand écran, les rubriques se rangent côte à côte (explore-zones.css) : toutes ouvertes, elles remplissent la largeur.
@@ -163,20 +163,25 @@ function wildPanel(i,d){
   const key=wildKey(d,originalRows[j]);const name=originalRows[j].querySelector('.name')?.textContent.trim()||'Pokémon';
   row.append(bindCheck(key,BB2_T("Marquer ")+name+BB2_T(" comme capturé"),row,'wild'));
  });
+ window.bb2Wild?.enhanceExploreWild?.(clone);
  grid.append(clone);addPanel('wild',grid);
 }
 function trainerPanel(d){
  if(!d.trainers.length)return;
+ const wrap=el('div','ex-trainer-wrap');
  const grid=el('div','ex-trainer-grid');
+ if(window.bb2Trainers?.createExploreDisplayBar)wrap.append(window.bb2Trainers.createExploreDisplayBar(grid));
+ wrap.append(grid);
  for(const r of d.trainers){
   if(!trainers[r.ref])continue;
   const card=el('div','ex-objective ex-trainer');
   if(r.shared)card.append(sharedNote(r));
   const clone=cleanClone(trainers[r.ref]);
   card.append(clone);
+  if(window.bb2Trainers?.enhanceExploreCard)window.bb2Trainers.enhanceExploreCard(card);
   card.append(bindCheck(r.key,BB2_T("Dresseur battu"),card,'trainers'));grid.append(card);
  }
- addPanel('trainers',grid);
+ addPanel('trainers',wrap);
 }
 function itemPanel(d){
  if(!d.items.length)return;
@@ -188,15 +193,16 @@ function itemPanel(d){
   const head=el('div','ex-item-head');
   const icon=el('span','ex-item-icon');
   if(r.icon){const im=el('img');im.src=r.icon;im.alt='';im.loading='lazy';icon.append(im);}
-  const title=el('div','');title.append(el('strong','',r.title),el('small','ex-muted',r.method+(r.quantity>1?' · ×'+r.quantity:'')));
+  const itemLabel=BB2_I18N.domain('items',r.title,r.title);
+  const title=el('div','');title.append(el('strong','',itemLabel),el('small','ex-muted',BB2_I18N.domain('methods',r.method,r.method)+(r.quantity>1?' · ×'+r.quantity:'')));
   head.append(icon,title);card.append(head);
   if(r.shared)card.append(sharedNote(r));
-  if(!r.guides?.length)card.append(el('p','ex-muted',r.place));
+  if(!r.guides?.length)card.append(el('p','ex-muted',BB2_I18N.domain('zoneTexts',r.place,BB2_I18N.domain('locations',r.place,r.place))));
   for(const g of r.guides||[]){
    const detail=el('div','ex-item-source');
-   if(g.condition)detail.append(el('strong','ex-condition',g.condition));
-   detail.append(el('p','',g.text));
-   if(g.image){const img=el('img','ex-shot');img.src=g.image;img.alt=BB2_T("Emplacement : ")+r.title;img.loading='lazy';detail.append(img);}
+   if(g.condition)detail.append(el('strong','ex-condition',BB2_I18N.domain('conditions',g.condition,g.condition)));
+   detail.append(el('p','',BB2_I18N.domain('zoneTexts',g.text,g.text)));
+   if(g.image){const img=el('img','ex-shot');img.src=g.image;img.alt=BB2_T("Emplacement : ")+itemLabel;img.loading='lazy';detail.append(img);}
    card.append(detail);
   }
   if(r.optional){card.append(el('small','ex-muted',BB2_T("Source facultative · hors progression")));optional.append(card);}
@@ -217,10 +223,10 @@ function tmPanel(d){
   const head=el('div','ex-item-head');
   const icon=el('span','ex-item-icon');
   const old=tms[r.ref]?.querySelector('.kicon img');if(old)icon.append(old.cloneNode(true));
-  const title=el('div');title.append(el('strong','',r.title),el('small','ex-muted',r.method));
+  const title=el('div');title.append(el('strong','',BB2_I18N.domain('items',r.title,r.title)),el('small','ex-muted',BB2_I18N.domain('methods',r.method,r.method)));
   head.append(icon,title);card.append(head);
   if(r.shared)card.append(sharedNote(r));
-  card.append(el('p','',r.detail),bindCheck(r.key,BB2_T("CT/CS récupérée"),card,'tms'));
+  card.append(el('p','',BB2_I18N.domain('zoneTexts',r.detail,r.detail)),bindCheck(r.key,BB2_T("CT/CS récupérée"),card,'tms'));
   grid.append(card);
  }
  addPanel('tms',grid);
@@ -269,13 +275,23 @@ function refresh(){
     badge.textContent=status;badge.hidden=!status;
    }
   }
-  u.unit.classList.toggle('ex-done',done(u.key));
-  u.unit.hidden=onlyMissing&&done(u.key);
+  const wasDone=u.unit.classList.contains('ex-done');
+  const isNowDone=done(u.key);
+  u.unit.classList.toggle('ex-done',isNowDone);
+  if(u.cat==='trainers'&&wasDone!==isNowDone){
+   const tr=u.unit.querySelector('.trainer');
+   if(tr){
+    tr.classList.remove('is-expanded');
+    const fb=tr.querySelector('.tr-fold-btn');
+    if(fb){fb.setAttribute('aria-expanded','false');fb.textContent='▸';}
+   }
+  }
+  u.unit.hidden=onlyMissing&&isNowDone;
  }
  // Hide empty encounter methods while filtering, but preserve alternate-method explanations otherwise.
  for(const m of main.querySelectorAll('.ex-wild-grid .method')){
   const rows=[...m.querySelectorAll('ol > li')];
-  m.hidden=onlyMissing&&rows.length>0&&rows.every(r=>r.hidden);
+  m.hidden=m.dataset.wlMerged==='1'||(onlyMissing&&rows.length>0&&rows.every(r=>r.hidden));
  }
  for(const cat of Object.keys(panels)){
   const keys=[...new Set(units.filter(u=>u.cat===cat).map(u=>u.key))],n=keys.filter(done).length;
@@ -309,7 +325,7 @@ async function open(i,button){
  wild.hidden=true;for(const [a] of saved.bars)a.hidden=true;
  main.replaceChildren();main.hidden=false;
  const top=el('div','ex-top'),back=btn(BB2_T("← Retour aux rencontres sauvages"));back.addEventListener('click',()=>close(true));top.append(back);
- const heading=el('h1','',d.name+(d.parts>1?BB2_T(" · Secteur ")+d.part+'/'+d.parts:''));
+ const heading=el('h1','',BB2_I18N.domain('locations',d.name,d.name)+(d.parts>1?BB2_T(" · Secteur ")+d.part+'/'+d.parts:''));
  top.append(heading,el('p','ex-muted',phases[routes[i].dataset.phase]||''));main.append(top);
  const dashboard=el('section','ex-dashboard');
  const line=el('div','ex-progress-head');const pct=el('strong','ex-pct');line.append(el('strong','',BB2_T("Progression de la zone")),pct);

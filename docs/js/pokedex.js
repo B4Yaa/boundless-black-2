@@ -49,4 +49,25 @@
   const val=r=>{const m=by[r.dataset.k];return k==='d'?m.d:k==='n'?m.n:k==='b'?m.s.reduce((a,b)=>a+b,0):m.s[+k]};
   const rows=[...tbody.querySelectorAll('tr[data-k]')],order=new Map(rows.map((r,i)=>[r,i]));
   rows.sort((a,b)=>{const x=val(a),y=val(b);return (x<y?-1:x>y?1:order.get(a)-order.get(b))*dir}).forEach(r=>tbody.appendChild(r))}));
- addEventListener('bb2:ready',()=>{const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');openRow(h[1],true)}})}
+ addEventListener('bb2:ready',()=>{
+  const dex=document.getElementById('dex'),dexBar=dex?.querySelector('.dexbar'),bar=dexBar?.querySelector('.pf-dex-tools');
+  if(dex&&dexBar&&bar&&!dexBar.querySelector('.dex-toolbar')){
+   const lbl=()=>window.BB2_I18N?BB2_I18N.t('trainers.filters'):'Filters';
+   const dexRow=document.createElement('div');dexRow.className='dex-toolbar';
+   const dexFtog=document.createElement('button');dexFtog.type='button';dexFtog.className='dex-ftog';dexFtog.setAttribute('aria-pressed','false');
+   dexRow.append(q,dexFtog);
+   const barHead=document.createElement('div');barHead.className='dex-drawer-head';
+   const barTitle=document.createElement('span');barTitle.textContent=lbl();
+   const barClose=document.createElement('button');barClose.type='button';barClose.className='dex-drawer-close';barClose.textContent='✕';
+   barHead.append(barTitle,barClose);bar.prepend(barHead);
+   let openF=false;
+   const syncF=()=>{bar.hidden=!openF;dexFtog.setAttribute('aria-pressed',String(openF));dexFtog.textContent=lbl()+' '+(openF?'▾':'▸');};
+   dexFtog.addEventListener('click',()=>{openF=!openF;syncF();});
+   barClose.addEventListener('click',()=>{openF=false;syncF();});
+   dexBar.prepend(dexRow);syncF();
+   document.addEventListener('click',e=>{if(e.target.closest('[data-tab="dex"]')&&bar.querySelector('button[aria-pressed="true"]')){openF=true;syncF();}});
+   const syncTop=()=>{const hdr=document.querySelector('header.topbar');dex.style.setProperty('--dex-top-h',(hdr?Math.round(hdr.getBoundingClientRect().height):0)+'px');};
+   syncTop();addEventListener('resize',syncTop);
+  }
+  const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');openRow(h[1],true)}
+ })}
