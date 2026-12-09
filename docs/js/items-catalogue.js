@@ -52,8 +52,8 @@
   const grid=sec?.querySelector('.kigrid');
   if(!sec||!grid||sec.dataset.bb2Charms==='1')return;
   sec.dataset.bb2Charms='1';
-  const catLabel=T('items.cat_key_items');
-  const exclLabel=T('items.excluded');
+  const catLabel=translate('items.cat_key_items');
+  const exclLabel=translate('items.excluded');
   const charms=[
    {
     id:'631',
@@ -83,19 +83,19 @@
    const im=doc.createElement('img');im.alt='';im.width=28;im.height=28;im.loading='lazy';im.src=ch.img;
    kicon.append(im);
    const kiwhere=doc.createElement('div');kiwhere.className='kiwhere';
-   const b=doc.createElement('b');b.textContent=T(ch.nameKey);
+   const b=doc.createElement('b');b.textContent=translate(ch.nameKey);
    const catSp=doc.createElement('span');catSp.textContent=catLabel;
    kiwhere.append(b,catSp);
    head.append(kicon,kiwhere);
    const sources=doc.createElement('div');sources.className='item-sources';
    const src=doc.createElement('div');src.className='item-source';
-   const srcTxt=doc.createElement('span');srcTxt.className='item-source-text';srcTxt.textContent=T(ch.descKey);
+   const srcTxt=doc.createElement('span');srcTxt.className='item-source-text';srcTxt.textContent=translate(ch.descKey);
    src.append(srcTxt);
    const det=doc.createElement('details');det.className='item-source';
    const sum=doc.createElement('summary');
    const sumLbl=doc.createElement('span');sumLbl.className='item-source-label';sumLbl.textContent=exclLabel;
    sum.append(sumLbl);
-   const exclP=doc.createElement('div');exclP.className='item-source-text';exclP.style.padding='4px 0 2px';exclP.textContent=T(ch.exclKey);
+   const exclP=doc.createElement('div');exclP.className='item-source-text';exclP.style.padding='4px 0 2px';exclP.textContent=translate(ch.exclKey);
    det.append(sum,exclP);
    sources.append(src,det);
    art.append(head,sources);
