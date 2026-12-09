@@ -545,7 +545,12 @@
     "calc.custom_abil_410": "Absorbs Electric moves and heals HP (25%) instead of taking damage. Boosts punching moves (+30%).",
     "calc.custom_abil_411": "Draws in Water moves instead of taking damage. Rain boosts Water and Dragon moves (+30%).",
     "calc.custom_abil_412": "Dragon moves hit Fairy types and ignore defensive stat boosts.",
-    "calc.custom_abil_413": "Damages every foe each turn (1/16 HP), and even more if asleep (1/8 HP)."
+    "calc.custom_abil_413": "Damages every foe each turn (1/16 HP), and even more if asleep (1/8 HP).",
+    "profile.unobtainable_form": "Unobtainable",
+    "profile.linked_form_completion": "This form is considered unobtainable. Its checkbox is automatically completed when {name} is obtained.",
+    "profile.form_checklist_title": "Alternate forms completed in the Pokédex",
+    "profile.form_checklist_help": "One checkbox per exact form. Linked unobtainable forms are checked automatically.",
+    "profile.form_checklist_progress": "{forms} alternate forms completed · {entries} entries completed."
   },
   "map": {
     "Carte": "Map",

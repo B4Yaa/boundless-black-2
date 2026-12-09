@@ -3398,7 +3398,7 @@
   },
   {
     "id": "[\"messages\",\"team.obs_live_waiting\"]",
-    "english": "Waiting for the BB2 FR site: keep it open with your save imported.",
+    "english": "Waiting for the BB2 site: keep it open with your save imported.",
     "kind": "message",
     "targets": [
       [
@@ -3406,7 +3406,7 @@
         "team.obs_live_waiting"
       ]
     ],
-    "french": "En attente du site BB2 FR : gardez-le ouvert avec votre sauvegarde importée.",
+    "french": "En attente du site BB2 : gardez-le ouvert avec votre sauvegarde importée.",
     "translation": null,
     "status": "missing"
   },
@@ -7791,6 +7791,81 @@
     "french": "Blesse chaque ennemi à chaque tour (1/16 PV), et davantage s'il dort (1/8 PV).",
     "translation": null,
     "status": "missing"
+  },
+  {
+    "id": "[\"messages\",\"profile.unobtainable_form\"]",
+    "english": "Unobtainable",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.unobtainable_form"
+      ]
+    ],
+    "french": "Non obtenable",
+    "translation": "Non ottenibile",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.linked_form_completion\"]",
+    "english": "This form is considered unobtainable. Its checkbox is automatically completed when {name} is obtained.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.linked_form_completion"
+      ]
+    ],
+    "french": "Cette forme est considérée comme non obtenable. Sa case est cochée automatiquement lorsque {name} est obtenu.",
+    "translation": "Questa forma è considerata non ottenibile. La sua casella viene spuntata automaticamente quando si ottiene {name}.",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.form_checklist_title\"]",
+    "english": "Alternate forms completed in the Pokédex",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.form_checklist_title"
+      ]
+    ],
+    "french": "Formes alternatives complétées dans le Pokédex",
+    "translation": "Forme alternative completate nel Pokédex",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.form_checklist_help\"]",
+    "english": "One checkbox per exact form. Linked unobtainable forms are checked automatically.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.form_checklist_help"
+      ]
+    ],
+    "french": "Une case par forme précise. Les formes non obtenables liées à une autre forme sont cochées automatiquement.",
+    "translation": "Una casella per ogni forma specifica. Le forme non ottenibili collegate vengono spuntate automaticamente.",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.form_checklist_progress\"]",
+    "english": "{forms} alternate forms completed · {entries} entries completed.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.form_checklist_progress"
+      ]
+    ],
+    "french": "{forms} formes alternatives complétées · {entries} fiches complétées.",
+    "translation": "{forms} forme alternative completate · {entries} schede completate.",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
   },
   {
     "id": "[\"map\",\"Carte\"]",

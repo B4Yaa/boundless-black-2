@@ -545,7 +545,12 @@
     "calc.custom_abil_410": "Absorbe les capacités Électrik et soigne des PV (25 %) au lieu de subir des dégâts. Renforce les coups de poing (+30 %).",
     "calc.custom_abil_411": "Attire les capacités Eau au lieu de subir des dégâts. La pluie renforce Eau et Dragon (+30 %).",
     "calc.custom_abil_412": "Les capacités Dragon touchent les Fée et ignorent les hausses de stats.",
-    "calc.custom_abil_413": "Blesse chaque ennemi à chaque tour (1/16 PV), et davantage s'il dort (1/8 PV)."
+    "calc.custom_abil_413": "Blesse chaque ennemi à chaque tour (1/16 PV), et davantage s'il dort (1/8 PV).",
+    "profile.unobtainable_form": "Non obtenable",
+    "profile.linked_form_completion": "Cette forme est considérée comme non obtenable. Sa case est cochée automatiquement lorsque {name} est obtenu.",
+    "profile.form_checklist_title": "Formes alternatives complétées dans le Pokédex",
+    "profile.form_checklist_help": "Une case par forme précise. Les formes non obtenables liées à une autre forme sont cochées automatiquement.",
+    "profile.form_checklist_progress": "{forms} formes alternatives complétées · {entries} fiches complétées."
   },
   "map": {
     "Carte": "Carte",

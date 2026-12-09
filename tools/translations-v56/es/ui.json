@@ -8190,6 +8190,81 @@
     "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
+    "id": "[\"messages\",\"profile.unobtainable_form\"]",
+    "english": "Unobtainable",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.unobtainable_form"
+      ]
+    ],
+    "french": "Non obtenable",
+    "translation": "No obtenible",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.linked_form_completion\"]",
+    "english": "This form is considered unobtainable. Its checkbox is automatically completed when {name} is obtained.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.linked_form_completion"
+      ]
+    ],
+    "french": "Cette forme est considérée comme non obtenable. Sa case est cochée automatiquement lorsque {name} est obtenu.",
+    "translation": "Esta forma se considera no obtenible. Su casilla se marca automáticamente al obtener a {name}.",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.form_checklist_title\"]",
+    "english": "Alternate forms completed in the Pokédex",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.form_checklist_title"
+      ]
+    ],
+    "french": "Formes alternatives complétées dans le Pokédex",
+    "translation": "Formas alternativas completadas en la Pokédex",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.form_checklist_help\"]",
+    "english": "One checkbox per exact form. Linked unobtainable forms are checked automatically.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.form_checklist_help"
+      ]
+    ],
+    "french": "Une case par forme précise. Les formes non obtenables liées à une autre forme sont cochées automatiquement.",
+    "translation": "Una casilla por cada forma concreta. Las formas no obtenibles vinculadas se marcan automáticamente.",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"profile.form_checklist_progress\"]",
+    "english": "{forms} alternate forms completed · {entries} entries completed.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "profile.form_checklist_progress"
+      ]
+    ],
+    "french": "{forms} formes alternatives complétées · {entries} fiches complétées.",
+    "translation": "{forms} formas alternativas completadas · {entries} fichas completadas.",
+    "status": "candidate",
+    "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
     "id": "[\"map\",\"Carte\"]",
     "english": "Map",
     "kind": "map",

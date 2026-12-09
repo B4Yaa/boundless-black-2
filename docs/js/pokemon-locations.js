@@ -148,6 +148,13 @@
  ]);
 
  function render(m){
+   const linked=window.bb2Profile?.linkedCaptureForm?.(m.k);
+   if(linked&&by.has(linked)){
+     return BB2_T("<section class=\"wide obtain-panel\"><h4>Comment l’obtenir ?</h4>")+
+       '<div class="ob-group">'+esc(BB2_I18N.t('profile.unobtainable_form'))+'</div>'+
+       '<p class="ob-note">'+esc(BB2_I18N.t('profile.linked_form_completion',{name:by.get(linked).n}))+'</p>'+
+       '<div class="obtain-card">'+dexLink(linked)+'</div></section>';
+   }
    const found=direct(m.k);
    const wild=found.filter(r=>r.kind==='wild');
    const special=found.filter(r=>r.kind!=='wild');

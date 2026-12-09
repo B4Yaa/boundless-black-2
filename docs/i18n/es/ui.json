@@ -545,7 +545,12 @@
     "calc.custom_abil_410": "Absorbe los movimientos de tipo Eléctrico y recupera PS (25%) en lugar de recibir daño. Potencia los movimientos de puño (+30%).",
     "calc.custom_abil_411": "Atrae los movimientos de tipo Agua en lugar de recibir daño. La lluvia potencia los movimientos de tipo Agua y Dragón (+30%).",
     "calc.custom_abil_412": "Los movimientos de tipo Dragón golpean a los Pokémon de tipo Hada e ignoran los aumentos de estadísticas defensivas.",
-    "calc.custom_abil_413": "Inflige daño a todos los rivales cada turno (1/16 de sus PS), y aún más si están dormidos (1/8 de sus PS)."
+    "calc.custom_abil_413": "Inflige daño a todos los rivales cada turno (1/16 de sus PS), y aún más si están dormidos (1/8 de sus PS).",
+    "profile.unobtainable_form": "No obtenible",
+    "profile.linked_form_completion": "Esta forma se considera no obtenible. Su casilla se marca automáticamente al obtener a {name}.",
+    "profile.form_checklist_title": "Formas alternativas completadas en la Pokédex",
+    "profile.form_checklist_help": "Una casilla por cada forma concreta. Las formas no obtenibles vinculadas se marcan automáticamente.",
+    "profile.form_checklist_progress": "{forms} formas alternativas completadas · {entries} fichas completadas."
   },
   "map": {
     "Carte": "Mapa",

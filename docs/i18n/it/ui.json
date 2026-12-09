@@ -545,7 +545,12 @@
     "team.obs_live_open": "Apri in diretta",
     "team.obs_live_note": "In diretta: attiva la sincronizzazione automatica nel Profilo (Chrome o Edge), apri la finestra e lascia aperta questa scheda. Ogni modifica alla squadra o alle medaglie verrà visualizzata automaticamente. In OBS: Fonti → Cattura finestra → questa finestra; applica il filtro Chiave cromatica (verde) per rimuovere lo sfondo. Usa Alt + trascinamento per ritagliare la barra superiore. Mantieni la finestra visibile, senza minimizzarla (puoi usare un secondo schermo).",
     "team.obs_live_waiting": "In attesa del sito BB2: lascialo aperto con il salvataggio importato.",
-    "team.obs_live_blocked": "Finestra bloccata: consenti le finestre popup per questo sito."
+    "team.obs_live_blocked": "Finestra bloccata: consenti le finestre popup per questo sito.",
+    "profile.unobtainable_form": "Non ottenibile",
+    "profile.linked_form_completion": "Questa forma è considerata non ottenibile. La sua casella viene spuntata automaticamente quando si ottiene {name}.",
+    "profile.form_checklist_title": "Forme alternative completate nel Pokédex",
+    "profile.form_checklist_help": "Una casella per ogni forma specifica. Le forme non ottenibili collegate vengono spuntate automaticamente.",
+    "profile.form_checklist_progress": "{forms} forme alternative completate · {entries} schede completate."
   },
   "map": {
     "Carte": "Mappa",
