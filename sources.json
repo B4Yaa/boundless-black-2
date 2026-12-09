@@ -1,0 +1,976 @@
+{
+  "schema": 1,
+  "purpose": "Reference only — not live BB2 data",
+  "repositories": {
+    "PokeAPI/pokeapi": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
+    "kwsch/PKHeX": "cd20cbed02fb817663cd52ee711418a5d4563a4c"
+  },
+  "files": {
+    "pokeapi/languages.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/languages.csv",
+      "sha256": "fbb60019a6a461783d5671a995d5f590db61792a273e90faa0ed630d102a19b8",
+      "bytes": 291
+    },
+    "pokeapi/move_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/move_names.csv",
+      "sha256": "4c7956f12f3fdbaa6897ac61f8235d2d9ecb78d8428247692b4d56eb486e6ad4",
+      "bytes": 204666
+    },
+    "pokeapi/ability_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/ability_names.csv",
+      "sha256": "3ab56e90e939cc12fb3a351961fa43d7f65339fc812230f8e780af8c689f046c",
+      "bytes": 65918
+    },
+    "pokeapi/item_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/item_names.csv",
+      "sha256": "04f66fe721d603a45a28a3e27007f0e21816f065721e1d5f64acf81784c60458",
+      "bytes": 498800
+    },
+    "pokeapi/pokemon_species_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon_species_names.csv",
+      "sha256": "dccdc3dfaae50ab69802b97eeeb7418d5aadf00664366d0c91f73c02345850ce",
+      "bytes": 414652
+    },
+    "pokeapi/pokemon_form_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon_form_names.csv",
+      "sha256": "5457a891b86d476c94f625418878e3b09fe847dbf26ee1e13f199ac815e3789f",
+      "bytes": 149264
+    },
+    "pokeapi/pokemon_forms.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon_forms.csv",
+      "sha256": "99bf8f7ad4dc1f2e291357a090cef6a575623ec3cbf9030d0e33656e6e608ae2",
+      "bytes": 63721
+    },
+    "pokeapi/pokemon.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon.csv",
+      "sha256": "eb8a7f59134bf3763a0f3072a7794cb097413e6f6027c380a92dd8d63082ab80",
+      "bytes": 47082
+    },
+    "pokeapi/nature_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/nature_names.csv",
+      "sha256": "94d7d6adbfe4c8207f7896dd64dc1490f83d3bf7744beac83e6e03cd459ed70b",
+      "bytes": 3667
+    },
+    "pokeapi/type_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/type_names.csv",
+      "sha256": "bb92d0439a08b7dae00909a8db6d1af27422959f13f6c5e9ae065b99730cf863",
+      "bytes": 2874
+    },
+    "pokeapi/location_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/location_names.csv",
+      "sha256": "4f901da13ab1fcd4cfeee99dd653652c2bd10afe21739f47a99ee906a99a004e",
+      "bytes": 116637
+    },
+    "pokeapi/region_names.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/region_names.csv",
+      "sha256": "9380d909d2179a7f3bbad09969a0c89f623be135a100686596b6284c10231b48",
+      "bytes": 999
+    },
+    "pokeapi/move_damage_class_prose.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/move_damage_class_prose.csv",
+      "sha256": "f890c70036dd5390964fd671146cc78e8781b5e9d55740bc584ab216a74d9fcb",
+      "bytes": 1415
+    },
+    "pokeapi/ability_flavor_text.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/ability_flavor_text.csv",
+      "sha256": "527871dd2b2aef36bfe8876cfb99799deeda5e350417e7dd5ce7a1ab0f94ed64",
+      "bytes": 1992642
+    },
+    "pokeapi/pokemon_species.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/pokemon_species.csv",
+      "sha256": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45",
+      "bytes": 56884
+    },
+    "pokeapi/locations.csv": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/locations.csv",
+      "sha256": "2af5d6a1151d5ae402f9da1d5513bc1c7437795e69b140787c7aab3f6ed7eaa3",
+      "bytes": 23389
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_en.txt",
+      "sha256": "dd563e28d39a3ba7a09918ed3007a653ae0e479bb0e7eab209ce074544fc55ad",
+      "bytes": 5103
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_es-419.txt",
+      "sha256": "b14bde54cbd58b161139ed06c418477f7988e7519bd9bf59513eb1b42dcc12cc",
+      "bytes": 6541
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_es.txt",
+      "sha256": "b14bde54cbd58b161139ed06c418477f7988e7519bd9bf59513eb1b42dcc12cc",
+      "bytes": 6541
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_npc_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_npc_en.txt",
+      "sha256": "a735195546b2023c70331a92c384554f13e23d340e5abd4cfa3157a8243b2763",
+      "bytes": 1193
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_npc_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_npc_es-419.txt",
+      "sha256": "7dd0bebc16ac38bdc77832b6e06ec5be768852c9cb85d499f47fb31544bbd2ec",
+      "bytes": 1581
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_npc_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/battle_pass_br/text_trainer_title_npc_es.txt",
+      "sha256": "7dd0bebc16ac38bdc77832b6e06ec5be768852c9cb85d499f47fb31544bbd2ec",
+      "bytes": 1581
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/medals_b2w2/text_medal_types_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/medals_b2w2/text_medal_types_en.txt",
+      "sha256": "90da8564e80498957e7b8cb708dbe5c093369f5ec71852602108d571ba1a77fe",
+      "bytes": 48
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/medals_b2w2/text_medal_types_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/medals_b2w2/text_medal_types_es-419.txt",
+      "sha256": "e6a5ced9f265cc7599c04f07c0385e377505e95e5a60cec30558630e82158ce2",
+      "bytes": 45
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/medals_b2w2/text_medal_types_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/medals_b2w2/text_medal_types_es.txt",
+      "sha256": "e6a5ced9f265cc7599c04f07c0385e377505e95e5a60cec30558630e82158ce2",
+      "bytes": 45
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/research_la/text_species_tasks8a_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/research_la/text_species_tasks8a_en.txt",
+      "sha256": "59eb33d1245faf99e0597c3f9df00d30ccba70da84def29e1fbacfea950e4c53",
+      "bytes": 960
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/research_la/text_species_tasks8a_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/research_la/text_species_tasks8a_es-419.txt",
+      "sha256": "60edd58d5f119089d6d0b50e55b88a4a704c501be456ea97bc5b4e55df298e8e",
+      "bytes": 886
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/research_la/text_species_tasks8a_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/research_la/text_species_tasks8a_es.txt",
+      "sha256": "60edd58d5f119089d6d0b50e55b88a4a704c501be456ea97bc5b4e55df298e8e",
+      "bytes": 886
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/underground_bdsp/text_ug_item_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/underground_bdsp/text_ug_item_en.txt",
+      "sha256": "8f951eab5340b2e1e2691fa883196221f12b22cca6e6a0904e30a3adfe51723a",
+      "bytes": 9779
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/underground_bdsp/text_ug_item_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/underground_bdsp/text_ug_item_es-419.txt",
+      "sha256": "45b4ca94198a6f90d2d32df86f9f26e21e91c2eb37884ed2abc6347f29dc6a8d",
+      "bytes": 11553
+    },
+    "pkhex/PKHeX.Core/Resources/text/game/underground_bdsp/text_ug_item_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/game/underground_bdsp/text_ug_item_es.txt",
+      "sha256": "45b4ca94198a6f90d2d32df86f9f26e21e91c2eb37884ed2abc6347f29dc6a8d",
+      "bytes": 11553
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen1/text_ItemsG1_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen1/text_ItemsG1_en.txt",
+      "sha256": "ad68656133f7a14db9659c4ac4a82a1c8b3b24b109ad2b9d98116b6183e5ee4f",
+      "bytes": 2530
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen1/text_ItemsG1_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen1/text_ItemsG1_es-419.txt",
+      "sha256": "4a184d0525924f330cfc9def5730167252c323aed28ef435bd0d56ff17ccc500",
+      "bytes": 2754
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen1/text_ItemsG1_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen1/text_ItemsG1_es.txt",
+      "sha256": "4a184d0525924f330cfc9def5730167252c323aed28ef435bd0d56ff17ccc500",
+      "bytes": 2754
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen2/text_ItemsG2_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen2/text_ItemsG2_en.txt",
+      "sha256": "4738756661bd7fb0c1a5727db00c08046d0b63f81d5e22a9bb0f5d146e367fc8",
+      "bytes": 2541
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen2/text_ItemsG2_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen2/text_ItemsG2_es-419.txt",
+      "sha256": "8e2aae169d07301e2c51657a88d19af80784800d2b99fcc4dcaf6273fdcfa936",
+      "bytes": 2767
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen2/text_ItemsG2_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen2/text_ItemsG2_es.txt",
+      "sha256": "8e2aae169d07301e2c51657a88d19af80784800d2b99fcc4dcaf6273fdcfa936",
+      "bytes": 2767
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3Colosseum_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3Colosseum_en.txt",
+      "sha256": "f8d18af27e5fe01d2765010a3dc4729a47285fc0cc63c87fcd6acfadee4483d4",
+      "bytes": 1038
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3Colosseum_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3Colosseum_es-419.txt",
+      "sha256": "3984b874f430854ebd743cfdec6cdfb50e5a49e28de138c616f98fa04d36893f",
+      "bytes": 559
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3Colosseum_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3Colosseum_es.txt",
+      "sha256": "3984b874f430854ebd743cfdec6cdfb50e5a49e28de138c616f98fa04d36893f",
+      "bytes": 559
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3XD_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3XD_en.txt",
+      "sha256": "367e932b903f076c67932265710d83684e46afb636c73e332193cd9205ca93e0",
+      "bytes": 2328
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3XD_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3XD_es-419.txt",
+      "sha256": "c07aa50b75cf3fe8791a8b7ce0ea94f3d899fa9f51d60c601cf64eeb6dacd879",
+      "bytes": 1594
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3XD_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3XD_es.txt",
+      "sha256": "c07aa50b75cf3fe8791a8b7ce0ea94f3d899fa9f51d60c601cf64eeb6dacd879",
+      "bytes": 1594
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3_en.txt",
+      "sha256": "2476b7ed1cf6297fed4ece1569f007110d0f2c5092b6e51e16edf1cb708c012c",
+      "bytes": 6636
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3_es-419.txt",
+      "sha256": "cd0b1267587208fe38eedfd6256dd193795767e4d1eb4da8fba0fa3e4b36ae84",
+      "bytes": 3621
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen3/text_ItemsG3_es.txt",
+      "sha256": "cd0b1267587208fe38eedfd6256dd193795767e4d1eb4da8fba0fa3e4b36ae84",
+      "bytes": 3621
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen4/text_Mail4_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen4/text_Mail4_en.txt",
+      "sha256": "f2096319c33a9d32c75237695a34dea5220fa1d36977c845f7d7a27f33f6212b",
+      "bytes": 134
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen4/text_Mail4_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen4/text_Mail4_es-419.txt",
+      "sha256": "7a8ab3695cdec35ec4ad2b9ff79b1e6c21cebeb9ff1cfa2e2b3675a1606f6f9f",
+      "bytes": 154
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/gen4/text_Mail4_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/gen4/text_Mail4_es.txt",
+      "sha256": "7a8ab3695cdec35ec4ad2b9ff79b1e6c21cebeb9ff1cfa2e2b3675a1606f6f9f",
+      "bytes": 154
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/text_Items_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/text_Items_en.txt",
+      "sha256": "ced422707941cb377098c7b82fa6e0a1cc1d93fe27e8f43915952dd1b3313831",
+      "bytes": 29859
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/text_Items_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/text_Items_es-419.txt",
+      "sha256": "efbcdb98aad171aef93aec336ab0796fd9ca7a0750bbd2378c48476f000459b7",
+      "bytes": 33244
+    },
+    "pkhex/PKHeX.Core/Resources/text/items/text_Items_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/items/text_Items_es.txt",
+      "sha256": "c01a54d6eed94aaa71282970aac3ad497575de9a92cdd0cc02c4632db320d8da",
+      "bytes": 33022
+    },
+    "pkhex/PKHeX.Core/Resources/text/locale3DS/consoleregions/text_console3ds_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locale3DS/consoleregions/text_console3ds_en.txt",
+      "sha256": "91027de9da84b7d8d433fb42c6dc6d246c73be9830a961afb794b82108252a86",
+      "bytes": 109
+    },
+    "pkhex/PKHeX.Core/Resources/text/locale3DS/consoleregions/text_console3ds_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locale3DS/consoleregions/text_console3ds_es-419.txt",
+      "sha256": "9a57c6add9c693bc064c52a254367496202ac5b228e6ae2cbb4dd37e481429d9",
+      "bytes": 111
+    },
+    "pkhex/PKHeX.Core/Resources/text/locale3DS/consoleregions/text_console3ds_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locale3DS/consoleregions/text_console3ds_es.txt",
+      "sha256": "9a57c6add9c693bc064c52a254367496202ac5b228e6ae2cbb4dd37e481429d9",
+      "bytes": 111
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen2/text_gsc_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen2/text_gsc_00000_en.txt",
+      "sha256": "65e34f1753588cb8468d1e95612381992849f177a60889c0d2e0f12a19fc8bdd",
+      "bytes": 1100
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen2/text_gsc_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen2/text_gsc_00000_es-419.txt",
+      "sha256": "72a024d3155ac349482b3d28f56d211739f32ff2146652147583331a30dda7b8",
+      "bytes": 1093
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen2/text_gsc_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen2/text_gsc_00000_es.txt",
+      "sha256": "72a024d3155ac349482b3d28f56d211739f32ff2146652147583331a30dda7b8",
+      "bytes": 1093
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen3/text_cxd_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen3/text_cxd_00000_en.txt",
+      "sha256": "21b1d47085fa19b9c89d2c96086dae9ad25378355e783da0ed76e6281ab7dcc9",
+      "bytes": 5866
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen3/text_cxd_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen3/text_cxd_00000_es-419.txt",
+      "sha256": "875f1e78daab41349b0ec2b92b8e6fa78b8148c1b9e16e3f6d542a32e6a657b0",
+      "bytes": 6330
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen3/text_cxd_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen3/text_cxd_00000_es.txt",
+      "sha256": "875f1e78daab41349b0ec2b92b8e6fa78b8148c1b9e16e3f6d542a32e6a657b0",
+      "bytes": 6330
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen3/text_rsefrlg_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen3/text_rsefrlg_00000_en.txt",
+      "sha256": "ec67b29593cf8801bfac96f42578c29fc47627aac453e2fabd0f98422c1d2628",
+      "bytes": 3044
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen3/text_rsefrlg_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen3/text_rsefrlg_00000_es-419.txt",
+      "sha256": "36d31ce517c65ecf0d3f3b5329a2d30ea7bc89c060ea9b338bf1fbff24d4898b",
+      "bytes": 3079
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen3/text_rsefrlg_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen3/text_rsefrlg_00000_es.txt",
+      "sha256": "36d31ce517c65ecf0d3f3b5329a2d30ea7bc89c060ea9b338bf1fbff24d4898b",
+      "bytes": 3079
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_en.txt",
+      "sha256": "b57b76d2f4b7e3c08f75b3ef293b88f35d148313fd7b2017079bfcada21e5628",
+      "bytes": 2878
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es-419.txt",
+      "sha256": "b9c4a9082395d6cdc8840b138031b74be1050b6d216b47b7298f52989814d8a0",
+      "bytes": 2873
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt",
+      "sha256": "b9c4a9082395d6cdc8840b138031b74be1050b6d216b47b7298f52989814d8a0",
+      "bytes": 2873
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_02000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_02000_en.txt",
+      "sha256": "7126f68ff175ed558a43a6d92c8a45c37f40f47b68ad2074969d03f53d3a308e",
+      "bytes": 149
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_02000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_02000_es-419.txt",
+      "sha256": "73de49474912149095001a7e2eb14267431f932201dc2b34ede3e46a5e9fed17",
+      "bytes": 154
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_02000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_02000_es.txt",
+      "sha256": "73de49474912149095001a7e2eb14267431f932201dc2b34ede3e46a5e9fed17",
+      "bytes": 154
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_03000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_03000_en.txt",
+      "sha256": "206eb49d496dbf14d078e9fd27b2db854e1dee88631d3c9c02e385f7cf24fdf3",
+      "bytes": 1190
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_03000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_03000_es-419.txt",
+      "sha256": "e6f6285adbd3f974383ead3d72d7a04227642e1b2a3899a80a0e655174dfc301",
+      "bytes": 1165
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen4/text_hgss_03000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen4/text_hgss_03000_es.txt",
+      "sha256": "e6f6285adbd3f974383ead3d72d7a04227642e1b2a3899a80a0e655174dfc301",
+      "bytes": 1165
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_00000_en.txt",
+      "sha256": "6fdb50a3306b3a72f61ca092d5acf15f3c4339a8bf6aa8e7d90bebd192326f4d",
+      "bytes": 2069
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_00000_es-419.txt",
+      "sha256": "4082290429fd583ef02887c842362363345649151c470356f6ecd921e7849144",
+      "bytes": 2203
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_00000_es.txt",
+      "sha256": "f06f4a75a5ce24d3ec8b72fdc934cc8a2fb3419a3ef347961c8f51989b9be26a",
+      "bytes": 2143
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_30000_en.txt",
+      "sha256": "f09ee199863ea0541649ad73abe617a01442fe1dc4597b1463a08b6c98687adb",
+      "bytes": 280
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_30000_es-419.txt",
+      "sha256": "c6f010dcddcc007950ac17df7662acd544353b1df53924be343c1ef64c8da1cb",
+      "bytes": 294
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_30000_es.txt",
+      "sha256": "25858a0f89100e3640efeab6aa4d06314c930e3a42f7e5c2491c1f28821e2c03",
+      "bytes": 277
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_40000_en.txt",
+      "sha256": "ca8532f311e091a4d8e2ed97112321a779a8370f42fa105933e86a1e7494b7c8",
+      "bytes": 1429
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_40000_es-419.txt",
+      "sha256": "cc2de5b93c4c1b940880027b03106ba98e9465f941921c12bca756290afdc1fc",
+      "bytes": 1935
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_40000_es.txt",
+      "sha256": "fbeec0261e5f1535867c9e43eaf37cb2dbbe74d050227140b57fda4b600f6a8d",
+      "bytes": 1727
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_60000_en.txt",
+      "sha256": "cfaf09d44cf398049d2858341cea423cf40fba3d54107e4b78520bab119ff76c",
+      "bytes": 41
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_60000_es-419.txt",
+      "sha256": "9b3ae7604e306c9d0118f423c8b41495552619e96bb63b34259f075807bf372a",
+      "bytes": 47
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen5/text_bw2_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen5/text_bw2_60000_es.txt",
+      "sha256": "5a22dae3c3f41dd9779fde63da1cb54430ff357b7fe5a23693887062b803b7f8",
+      "bytes": 49
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_00000_en.txt",
+      "sha256": "ea978f8fdb7e39d57af919a153ba635bf99163202ec808ac2b5c17b0c15066e1",
+      "bytes": 2795
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_00000_es-419.txt",
+      "sha256": "85e53c90966e6cf4925dce15c0066cf6371c30304d0071790848661c154f38f6",
+      "bytes": 2918
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_00000_es.txt",
+      "sha256": "39fee28b5ceae0b36f67fb6cdb3be22b68efe9d64f713be079985295e881fd4c",
+      "bytes": 2871
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_30000_en.txt",
+      "sha256": "a469a0065bf1104b05c36a3df9ce9ec60bfc782d9b8420adb8b9747eb82ed4cd",
+      "bytes": 169
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_30000_es-419.txt",
+      "sha256": "8c55ac058e3c707d2eded6bb26fc554a7dd1a9dc0a3d3976cf5ede1589855b8a",
+      "bytes": 140
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_30000_es.txt",
+      "sha256": "a9e8fcc15c7feda529718a9a0d33e1de1fff24d7523a6a7aac0bb5dd92eb3276",
+      "bytes": 135
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_40000_en.txt",
+      "sha256": "063ea4c699d94ad7f419c33e587e91950e00124e552d6b9f245168aa0f58b5fd",
+      "bytes": 1047
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_40000_es-419.txt",
+      "sha256": "2991f0e626c3f0c441ae6921910d266835f94a7bc406fb7e60519c9bee4a4acc",
+      "bytes": 1344
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_40000_es.txt",
+      "sha256": "c2fc505058448af3fb278c1146fb4c700d695534fdf2ff4f03fba81e7261afe3",
+      "bytes": 1649
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_60000_en.txt",
+      "sha256": "4be009cf9fc32a63d1dca465f98894384de0072d7cfb6b04f90d0663e068016f",
+      "bytes": 76
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_60000_es-419.txt",
+      "sha256": "41afb67ed5ebcd457670072b5c29eb984cb29e0d02b6138feeb57d417e8207fa",
+      "bytes": 74
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen6/text_xy_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen6/text_xy_60000_es.txt",
+      "sha256": "3dd2752e7d3a14a64d7d8a181ef68e99f1ec6ab4b956da054929a3172df2ae81",
+      "bytes": 77
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_gg_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_gg_00000_en.txt",
+      "sha256": "36adcd9408610ebbae4feceed30947006b97cbf5762380fd46e92a6aab4f719a",
+      "bytes": 626
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_gg_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_gg_00000_es-419.txt",
+      "sha256": "9879d32664f2ffe29432ba0b0dff4be9be89c0ff3f4f44a94eb2ac44a8b2c16d",
+      "bytes": 607
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_gg_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_gg_00000_es.txt",
+      "sha256": "0b7e5e876d15113460922c76fa66dc6ecaa86de69b071e9abdcdb511825c28f9",
+      "bytes": 588
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_gg_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_gg_40000_en.txt",
+      "sha256": "2f58271ef1a73d7fa69a5b42368dcaf8cd7bbe8435bfddf7b59153f1de0d1c94",
+      "bytes": 1167
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_gg_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_gg_40000_es-419.txt",
+      "sha256": "6cb9012fb7aefdbadc37eb57d17ae8cdbee9e55987c5fab2c2932529fc887b9f",
+      "bytes": 1276
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_gg_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_gg_40000_es.txt",
+      "sha256": "00bf80400fe2ff6bf874a09e6efa41d87df0be8b85d32a2b9c248ed839363ccd",
+      "bytes": 1261
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_00000_en.txt",
+      "sha256": "eaac1160b80e698fa1df7f8fb2bf1d3930abbeb2e347a06a87d9ea2cf6ee10f7",
+      "bytes": 1853
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_00000_es-419.txt",
+      "sha256": "8626b1571e77f7bd278964d29c6a6b698ba365e3325dcca23e7ca796e38b46c2",
+      "bytes": 1976
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_00000_es.txt",
+      "sha256": "1002c3d6f72a1419519c864adfb4198f1846bff165f10d8d4c9dc7cf9e9c8258",
+      "bytes": 1965
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_30000_en.txt",
+      "sha256": "c8d65de868ffb2a824a6f3069c9c5cb209297b0d28dc34efdbbf1c392e563f2b",
+      "bytes": 270
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_30000_es-419.txt",
+      "sha256": "516288ae189afe06db1c6a38a4f3dab6ca9ed140b7797ea2a8c642dc4efb322c",
+      "bytes": 189
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_30000_es.txt",
+      "sha256": "c8a9b1b1d18e4e6f114073bbd1d52754b67b30ccc63ef3a94a4dd1156756f83b",
+      "bytes": 197
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_40000_en.txt",
+      "sha256": "a638eae2f09a1550cf995238a57d76f81112341e95b7d56217dcf0fbddf5e136",
+      "bytes": 1435
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_40000_es-419.txt",
+      "sha256": "aca189f857970b329b8cb102ba449cd9a77ec443a80bd1ac1a6a8dea29f1734f",
+      "bytes": 1551
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_40000_es.txt",
+      "sha256": "6326586fcd326bd37104206ef834a1f6431f9bf8a6de29fd7ab06bfb830c5e03",
+      "bytes": 1533
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_60000_en.txt",
+      "sha256": "dac10357c9c7d9d1b7b5dffa2e7060c153ef3be47a84d35db2950841d86a70a1",
+      "bytes": 72
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_60000_es-419.txt",
+      "sha256": "d89c44f45e935db0a83a4ebe90b65accafeb8e617ee4965d5736b81d1b9abbe5",
+      "bytes": 68
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen7/text_sm_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen7/text_sm_60000_es.txt",
+      "sha256": "d89c44f45e935db0a83a4ebe90b65accafeb8e617ee4965d5736b81d1b9abbe5",
+      "bytes": 68
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_00000_en.txt",
+      "sha256": "6e48c36791220c59d06c2f0b3022e7df382e26ae4796571c4cafca05a8acf3e9",
+      "bytes": 2415
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_00000_es-419.txt",
+      "sha256": "fe286f86a7b883de537673b8d39f8a27c04dedfda814436723d74c79d27d6d15",
+      "bytes": 2857
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_00000_es.txt",
+      "sha256": "8949ea6bee4f88fd21feae655d65d98ae162fbdfeda4024dd95e09a023c13af2",
+      "bytes": 2868
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_30000_en.txt",
+      "sha256": "7566fedfd91515b95e17af823b4e7c285b914a5675b7bd74d7fbcc2d2e0ce326",
+      "bytes": 301
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_30000_es-419.txt",
+      "sha256": "988bb4a68fbe4e6f315a01d84e4ca2be60e0919cb2c4e96bd772cb3677368ff9",
+      "bytes": 209
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_30000_es.txt",
+      "sha256": "727dfaabb9f08e4b3d1a6d5dd0e04ddcc0f7c5f925ea77ae29ba3072d372a278",
+      "bytes": 217
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_40000_en.txt",
+      "sha256": "3076e09f5ff1b5a45dc6effae63aa4c6a783b5b7ed77dab96000c5d1e45489bc",
+      "bytes": 1459
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_40000_es-419.txt",
+      "sha256": "6b5ddaf47cf4590672730008868d0c4b2df25d511be0a1d041861609065da1a6",
+      "bytes": 1547
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_40000_es.txt",
+      "sha256": "58731ae1547b6255254dfae867374b3afbf22795c3958bc086b043a57a01ec23",
+      "bytes": 1529
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_60000_en.txt",
+      "sha256": "97b1a8c801fbcb567c4c0a3e0eecdb22b6111bee5de7509df8bacb05408dd27b",
+      "bytes": 73
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_60000_es-419.txt",
+      "sha256": "d89c44f45e935db0a83a4ebe90b65accafeb8e617ee4965d5736b81d1b9abbe5",
+      "bytes": 68
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8/text_swsh_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8/text_swsh_60000_es.txt",
+      "sha256": "d89c44f45e935db0a83a4ebe90b65accafeb8e617ee4965d5736b81d1b9abbe5",
+      "bytes": 68
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_00000_en.txt",
+      "sha256": "9c40e32c94ed5499f288cd520de8ea390d5867ca838967e7d37dc5dc2d247d9f",
+      "bytes": 2182
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_00000_es-419.txt",
+      "sha256": "735a88f765767498011df0186feba95827da62dd346b74a4e8bc43acd3de4213",
+      "bytes": 2390
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_00000_es.txt",
+      "sha256": "8446146e27ddcd4867fca670cfce42d0c5c79762c4f58afa3b4acfb80e85b4c7",
+      "bytes": 2331
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_30000_en.txt",
+      "sha256": "f44897d65307da7a0ab51b38aa014ffba344dbd1e4f21584a34a0a4513eff3b2",
+      "bytes": 353
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_30000_es-419.txt",
+      "sha256": "115ca4094d178aa7b2bfc2ab9042b7bf235f39746f62ab65c3c08833aaa72f8f",
+      "bytes": 228
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_30000_es.txt",
+      "sha256": "df78205946879f11e519b5ed480cb1533e08fe9baa93ed2c71f38b6c4f1f003c",
+      "bytes": 236
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_40000_en.txt",
+      "sha256": "1b448b371c9104d615f8ff30bcb46f38afa0564c3061aae0167709374ff0a493",
+      "bytes": 1257
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_40000_es-419.txt",
+      "sha256": "a26cb0fa0bde0a0b7412d1239048968197dae689402b6ff8e23385dedeb6f708",
+      "bytes": 1345
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_40000_es.txt",
+      "sha256": "edec937f6cb5ad60139295e26d5f4344b1b602f007091bce38ef07ae600afa50",
+      "bytes": 1327
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_60000_en.txt",
+      "sha256": "97b1a8c801fbcb567c4c0a3e0eecdb22b6111bee5de7509df8bacb05408dd27b",
+      "bytes": 73
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_60000_es-419.txt",
+      "sha256": "d89c44f45e935db0a83a4ebe90b65accafeb8e617ee4965d5736b81d1b9abbe5",
+      "bytes": 68
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8a/text_la_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8a/text_la_60000_es.txt",
+      "sha256": "d89c44f45e935db0a83a4ebe90b65accafeb8e617ee4965d5736b81d1b9abbe5",
+      "bytes": 68
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_00000_en.txt",
+      "sha256": "1da701f6549df99f974e1bf311d03e7d6d8dbc018b4521a478e77fa23bd805b8",
+      "bytes": 11372
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_00000_es-419.txt",
+      "sha256": "fed9cbdfab0a2b386ed359537ce2aad1112c6264bb46e468c64e33320df2c997",
+      "bytes": 12246
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_00000_es.txt",
+      "sha256": "fed9cbdfab0a2b386ed359537ce2aad1112c6264bb46e468c64e33320df2c997",
+      "bytes": 12246
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_30000_en.txt",
+      "sha256": "abbb3c7088ac9298f71f8d81694cf8f855de1b0672e7040a1d9d40d74a6fad5f",
+      "bytes": 338
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_30000_es-419.txt",
+      "sha256": "62ad04b07a9acddc6d73cb01972c789f94d7547555fbe4033c13f55db511d17b",
+      "bytes": 232
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_30000_es.txt",
+      "sha256": "62ad04b07a9acddc6d73cb01972c789f94d7547555fbe4033c13f55db511d17b",
+      "bytes": 232
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_40000_en.txt",
+      "sha256": "8c42feee214031a2cf959d8734d3b6f5cb04c4655af42af2b62a326dc2e8d1b7",
+      "bytes": 1211
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_40000_es-419.txt",
+      "sha256": "05980c1706678d34c9627aa7774d721be3bd5bd4681d581d64b334b5bfa596cb",
+      "bytes": 1281
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_40000_es.txt",
+      "sha256": "05980c1706678d34c9627aa7774d721be3bd5bd4681d581d64b334b5bfa596cb",
+      "bytes": 1281
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_60000_en.txt",
+      "sha256": "42fa35380ff09852f0f3d7f4ed3c90f66bcf32e7c637e5bc02aac597b60c4699",
+      "bytes": 126
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_60000_es-419.txt",
+      "sha256": "827c0cb10ef6f818924ed7dfd7e3a7d82cc16a0e394d56657c2cc6047844f8af",
+      "bytes": 122
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen8b/text_bdsp_60000_es.txt",
+      "sha256": "827c0cb10ef6f818924ed7dfd7e3a7d82cc16a0e394d56657c2cc6047844f8af",
+      "bytes": 122
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_00000_en.txt",
+      "sha256": "69177437a0b6e1cdef39745922c0cc88a127ca1b3d5c18e111958f1447fbf21d",
+      "bytes": 2055
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_00000_es-419.txt",
+      "sha256": "ee2de67689bea9ee7a113b174583282506e62010ccf1b69d0f08b32eaa397aac",
+      "bytes": 2032
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_00000_es.txt",
+      "sha256": "620e03206ed8cab0fe5a30f80a4d7a3535d01ab665a1940aceb25e7cfa624dd1",
+      "bytes": 2033
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_30000_en.txt",
+      "sha256": "d294e585885f1743f848c72742db6399a7b19ebfbc7c90addada9242814663ea",
+      "bytes": 379
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_30000_es-419.txt",
+      "sha256": "7218e26c67f61e50dcc1205e859bb9f29f341dd98bbcb43299971f2993f62be5",
+      "bytes": 253
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_30000_es.txt",
+      "sha256": "00409a3a040af4bdf7d6999b485bbf258a00727216b5cc62a5febb47a4bc3bc9",
+      "bytes": 261
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_40000_en.txt",
+      "sha256": "7d16023ed47cc53d0909ddced9e91ac0706578b65f4cada9dc777788017464de",
+      "bytes": 1269
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_40000_es-419.txt",
+      "sha256": "aa857c65d29bc4cd992dc76c45494b9e09a29b19fa1d10e1d720ff97ac3ab467",
+      "bytes": 1357
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_40000_es.txt",
+      "sha256": "aa857c65d29bc4cd992dc76c45494b9e09a29b19fa1d10e1d720ff97ac3ab467",
+      "bytes": 1357
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_60000_en.txt",
+      "sha256": "1112efa4cf69a9d465cd61f67f57e33293b2470ca0f9051b3117ac260a0aa022",
+      "bytes": 84
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_60000_es-419.txt",
+      "sha256": "301636f2b6c66ba3a9372ddb5175d0aed9f334f0459d349078f3c6fa1b75f709",
+      "bytes": 74
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9/text_sv_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9/text_sv_60000_es.txt",
+      "sha256": "301636f2b6c66ba3a9372ddb5175d0aed9f334f0459d349078f3c6fa1b75f709",
+      "bytes": 74
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_00000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_00000_en.txt",
+      "sha256": "6bb1dbbc4ad37bf8a36116251d916edfdae5fa2f65cd3c4908cbff2990ba296d",
+      "bytes": 3829
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_00000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_00000_es-419.txt",
+      "sha256": "b90febcfce38bc922a7ba3d16ee97b0b84bd83c6da576bcd44bc7e1eef11d914",
+      "bytes": 4648
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_00000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_00000_es.txt",
+      "sha256": "678d34535b36bdda265ebe5d2908c7ed9a1cf279f194fc2a2198a6266a58c169",
+      "bytes": 4546
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_30000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_30000_en.txt",
+      "sha256": "9548216e4066d5ab4e64ae2903b12c7f3352d592d45d473c6b67a08575499400",
+      "bytes": 569
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_30000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_30000_es-419.txt",
+      "sha256": "74bc213239170edf9fd8c73141a87a8b901554231c085fd40b0e6f7a1ffc0b78",
+      "bytes": 452
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_30000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_30000_es.txt",
+      "sha256": "4c785dc94cc845d15542c8d5bb32cd296ddcbf06afb8186a07eed4ef02e1c839",
+      "bytes": 466
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_40000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_40000_en.txt",
+      "sha256": "587cac87024b85b00e8235f6e3e85f00cde9d3dee3d2ecc87d86ee2ba3dc04bb",
+      "bytes": 1078
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_40000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_40000_es-419.txt",
+      "sha256": "33da1b9ff2a57d60c469db4fbf793b0a810809065b3e704a8658e808a7196160",
+      "bytes": 1722
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_40000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_40000_es.txt",
+      "sha256": "a9bb0d4731c070d35026f4388934f28011070edf36dd761093c379d1d7b2c7be",
+      "bytes": 1152
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_60000_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_60000_en.txt",
+      "sha256": "8fdf9ff89f8d11134f387dc0488876a574140b9ef0208f601b99db0373167ee5",
+      "bytes": 92
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_60000_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_60000_es-419.txt",
+      "sha256": "de45c189e6233fff6c72a78324f8ab9c9185b21de4be632f2025f4490bf4cd84",
+      "bytes": 85
+    },
+    "pkhex/PKHeX.Core/Resources/text/locations/gen9a/text_za_60000_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/locations/gen9a/text_za_60000_es.txt",
+      "sha256": "de45c189e6233fff6c72a78324f8ab9c9185b21de4be632f2025f4490bf4cd84",
+      "bytes": 85
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/en/text_Abilities_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/en/text_Abilities_en.txt",
+      "sha256": "ca7af8978374ee70ad6f503f3ee90c2119b2da48e530d9f65649e0a86161fc7d",
+      "bytes": 3542
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/en/text_Forms_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/en/text_Forms_en.txt",
+      "sha256": "ed05882b779f5a0efd0f0c4ae74e49d6e4c1b8ab8a6ad0189bf4b595e3eb14f7",
+      "bytes": 3136
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/en/text_Moves_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/en/text_Moves_en.txt",
+      "sha256": "0530e3b28b58bd674769375bb25fb2afd35ef49a522283e33ece6d1f2bcdb719",
+      "bytes": 10599
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/en/text_Natures_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/en/text_Natures_en.txt",
+      "sha256": "5d90399f2a935b6f340250d7185e10a4a1603e54c9a2991dc71044361ea312cc",
+      "bytes": 161
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/en/text_Species_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/en/text_Species_en.txt",
+      "sha256": "cffb48727a4321f171abad8fd8d3e0342fccfa7a1684f371b2535feecaed6798",
+      "bytes": 8903
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/en/text_Types_en.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/en/text_Types_en.txt",
+      "sha256": "0f0d332936a67e0b1e31b20533d996a091b23f51d83f8147d6503170229ea3a8",
+      "bytes": 121
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es-419/text_Abilities_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es-419/text_Abilities_es-419.txt",
+      "sha256": "8f8cea8ae1609aa80678b8c8a53b664be5052808cdf81c628e693b1eccc995c4",
+      "bytes": 3898
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es-419/text_Forms_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es-419/text_Forms_es-419.txt",
+      "sha256": "5f6e71fadf494c84ed32e9f70ca15ab49e750fdc647adaf1c9de1415b5dbfa9a",
+      "bytes": 3327
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es-419/text_Moves_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es-419/text_Moves_es-419.txt",
+      "sha256": "799dfa0cd1623061d031df634d8c6a41d7f10581cf0d71744ddc4954a38912bc",
+      "bytes": 11943
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es-419/text_Natures_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es-419/text_Natures_es-419.txt",
+      "sha256": "c51751c0a4406e068e2c0112cebf603ff7897e76d21b82965cd9f88c145d54d3",
+      "bytes": 193
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es-419/text_Species_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es-419/text_Species_es-419.txt",
+      "sha256": "4ae407b51eb94afe57341fbc06839d37a2417402a2c727ae3b83a62610771451",
+      "bytes": 8883
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es-419/text_Types_es-419.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es-419/text_Types_es-419.txt",
+      "sha256": "e2b443d15d34279ad2057013d633a9b76eef085c2167deb884a5b428144166d6",
+      "bytes": 137
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es/text_Abilities_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es/text_Abilities_es.txt",
+      "sha256": "ab7ac0dda521b75b3dcb5eaacf1d85ef5e36e57a7cd61aef01b2d94a4aa4e1a3",
+      "bytes": 3830
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es/text_Forms_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es/text_Forms_es.txt",
+      "sha256": "93c288a59c5365d3a987bf3cb5eec1bff782fe90a4aef66c66f528d67288217f",
+      "bytes": 3320
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es/text_Moves_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es/text_Moves_es.txt",
+      "sha256": "6aa990e6b180e377cf884c26e3d476f55a21700af81ea3cc9f0baf5cadd7704a",
+      "bytes": 11504
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es/text_Natures_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es/text_Natures_es.txt",
+      "sha256": "47bbbddaa315d03c93284856e9e988f8f1ad860bcda7ed14e90b0dadaf9f4ab4",
+      "bytes": 176
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es/text_Species_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es/text_Species_es.txt",
+      "sha256": "4ae407b51eb94afe57341fbc06839d37a2417402a2c727ae3b83a62610771451",
+      "bytes": 8883
+    },
+    "pkhex/PKHeX.Core/Resources/text/other/es/text_Types_es.txt": {
+      "url": "https://raw.githubusercontent.com/kwsch/PKHeX/cd20cbed02fb817663cd52ee711418a5d4563a4c/PKHeX.Core/Resources/text/other/es/text_Types_es.txt",
+      "sha256": "1d86e7eb75d63e47cad7ea3da232b12b921eb5f63689b6c8f45f77c9fe4da634",
+      "bytes": 135
+    }
+  },
+  "warnings": []
+}

@@ -40,7 +40,7 @@ for(const lang of cfg.languages){
   assert(tokens(v).every(t=>tokens(base.messages[k]).includes(t)||tokens(packs.fr.messages[k]||'').includes(t)),'Unknown placeholder: '+k);
  }
  const missing=keys.filter(k=>!Object.hasOwn(pack.messages||{},k));
- if(lang.id==='it'&&lang.enabled){
+ if(['it','es'].includes(lang.id)&&lang.enabled){
   assert.equal(missing.length,0,'Incomplete Italian UI');
   for(const k of keys){assert(pack.messages[k].trim(),'Empty Italian message: '+k);assert.deepEqual(tokens(pack.messages[k]),tokens(base.messages[k]),'Italian placeholders: '+k);}
  }
@@ -73,7 +73,10 @@ async function boot(saved,browser,explicit,registry=cfg,extra={}){
 }
 assert.equal((await boot(null,'fr-FR')).context.BB2_LANG,'fr');
 assert.equal((await boot(null,'it-IT')).context.BB2_LANG,'it');
-assert.equal((await boot('fr','en-GB','es')).context.BB2_LANG,'fr');
+assert.equal((await boot(null,'es-ES')).context.BB2_LANG,'es');
+assert.equal((await boot('fr','en-GB','es')).context.BB2_LANG,'es');
+const disabled=structuredClone(cfg);disabled.languages.find(l=>l.id==='es').enabled=false;
+assert.equal((await boot('fr','en-GB','es',disabled)).context.BB2_LANG,'fr');
 assert.equal((await boot('fr','fr-FR','en')).context.BB2_LANG,'en');
 const testCfg=structuredClone(cfg),es=testCfg.languages.find(l=>l.id==='es')||{id:'es',locale:'es-ES',base:'en'};
 Object.assign(es,{enabled:true,ui:{path:'synthetic-ui'},sections:{trainers:{path:'synthetic-patch'}}});

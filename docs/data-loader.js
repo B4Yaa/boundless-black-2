@@ -140,6 +140,13 @@
     window.BB2_EXPLORE_ZONES = zones;
     if (english) {
       english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
+      if(BB2_I18N.runtimeEntry){
+        const local=await store.entry(BB2_I18N.runtimeEntry);
+        if(!Array.isArray(local.zones)||local.zones.length!==english.zones.length||local.zones.some((z,i)=>z.id!==english.zones[i].id))throw Error('Invalid localized zone catalogue');
+        english.zones=local.zones;
+        english.evoItems=local.evoItems;
+        english.evoItemAliases=local.evoItemAliases;
+      }
       english.dex=dex;
       window.BB2_EN = english;
     }

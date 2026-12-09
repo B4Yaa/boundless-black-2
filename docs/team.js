@@ -8,7 +8,7 @@ const card=document.querySelector('.bb2-mini-team'),panel=document.getElementByI
 if(!card||!panel||!dex)return;
 const EN=BB2_I18N.usesEnglishData;
 const lang=window.BB2_LANG;
-const overlayLang=['fr','en','it'].includes(lang)?lang:(EN?'en':'fr');
+const overlayLang=['fr','en','it','es'].includes(lang)?lang:(EN?'en':'fr');
 const t=(k,p)=>BB2_I18N.t(`team.${k}`,p);   // clés team.* des ui.json FR et EN
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const img=(src,alt,cls)=>{const i=el('img',cls);i.src=src;i.alt=alt;i.loading='lazy';i.decoding='async';return i;};

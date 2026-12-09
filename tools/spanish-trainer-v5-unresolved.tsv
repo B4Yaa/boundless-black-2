@@ -1,0 +1,252 @@
+﻿section	slot	BB2_trainer_ID	location_EN	class_EN	label_EN	label_FR	draft_ES	status	verified_ES	source	current_ES	reason
+trainers	9470		Castelia City	Team Galactic	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	12534	823	Nimbasa Gym	Leader	Valerie	Valériane	Valeria	candidate			Valeria	No unique aligned original name/class in context
+trainers	13024	868	Route 6	Leader	Clemont	Lem	Lem	candidate			Lem	No unique aligned original name/class in context
+trainers	15351	869	Mistralton Gym	Leader	Korrina	Cornélia	Corelia	candidate			Corelia	No unique aligned original name/class in context
+trainers	15873	853	Reversal Mountain	Team Galactic	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	17107		Seaside Cave	Team Galactic	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	18414		Shopping Mall	Champion	Diantha	Dianthéa	Dianta	candidate			Dianta	No unique aligned original name/class in context
+trainers	19195		Opelucid City	Champion	Leon	Tarak	Lionel	candidate			Lionel	No unique aligned original name/class in context
+trainers	20032		Humilau Gym	Leader	Nessa	Donna	Cathy	candidate			Cathy	No unique aligned original name/class in context
+trainers	25807		Wellspring Cave	Team Skull	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	25838		Wellspring Cave	Team Skull	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	26029	837	Striaton City	⒆⒇ Trainer	Gladion	Gladio	Gladio	candidate			Gladio	No unique aligned original name/class in context
+trainers	26275		Dreamyard	Team Skull	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	26363		Dreamyard	Team Skull	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	26485		Dreamyard	Team Skull Admin	Plumeria	Apocyne	Francine	candidate			Francine	No unique aligned original name/class in context
+trainers	27905		P2 Laboratory	Aether President	Lusamine	Elsa-Mina	Samina	candidate			Samina	No unique aligned original name/class in context
+trainers	27960		Nuvema Town	Aether Employee	Employee	Employé	Empleado	candidate			Empleado	No unique aligned original name/class in context
+trainers	27990		Nuvema Town	Aether Employee	Employee	Employé	Empleado	candidate			Empleado	No unique aligned original name/class in context
+trainers	31292	1251	Ecruteak City	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			Lira	No unique aligned original name/class in context
+trainers	31325		Ecruteak City	⒆⒇ Trainer	AZ	A.Z.	A. Z.	candidate			A. Z.	No unique aligned original name/class in context
+trainers	33584		Slowpoke Well	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	33635		Slowpoke Well	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	33666		Slowpoke Well	Team Flare Admin	Mable	Myosotis	Melia	candidate			Melia	No unique aligned original name/class in context
+trainers	33714	1113	Ilex Forest	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			Lira	No unique aligned original name/class in context
+trainers	34687		Goldenrod City	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	35068		Goldenrod City	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	36018		Mahogany Town	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	36184		Mahogany Town	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	36282	1180	Mahogany Town	⒆⒇ Trainer	Calem	Kalem	Kalm	candidate			Kalm	No unique aligned original name/class in context
+trainers	36314		Mahogany Town	Team Flare Admin	Aliana	Ancolie	Amapola	candidate			Amapola	No unique aligned original name/class in context
+trainers	36343		Mahogany Town	Team Flare	Grunt	Sbire	Recluta	candidate			Recluta	No unique aligned original name/class in context
+trainers	38783		Ultra Deep Sea	Mother Beast	Lusamine	Elsa-Mina	Samina	candidate			Samina	No unique aligned original name/class in context
+venues	42426		Pokémon World Tournament	Pokémon Trainer	Hugh	Matis	Matís	candidate			Matís	No unique aligned original name/class in context
+venues	43540		Pokémon World Tournament	Trainer	41 trainers	41 Dresseurs	41 entrenadores	candidate			41 entrenadores	No unique aligned original name/class in context
+venues	50542		Pokémon World Tournament	Champion	Diantha	Dianthéa	Dianta	candidate			Dianta	No unique aligned original name/class in context
+venues	50610		Pokémon World Tournament	Champion	Leon	Tarak	Lionel	candidate			Lionel	No unique aligned original name/class in context
+venues	50680		Pokémon World Tournament	Leader	Viola	Violette	Violeta	candidate			Violeta	No unique aligned original name/class in context
+venues	50756		Pokémon World Tournament	Leader	Grant	Lino	Lino	candidate			Lino	No unique aligned original name/class in context
+venues	50832		Pokémon World Tournament	Leader	Korrina	Cornélia	Corelia	candidate			Corelia	No unique aligned original name/class in context
+venues	50904		Pokémon World Tournament	Leader	Ramos	Amaro	Amaro	candidate			Amaro	No unique aligned original name/class in context
+venues	50979		Pokémon World Tournament	Leader	Clemont	Lem	Lem	candidate			Lem	No unique aligned original name/class in context
+venues	51048		Pokémon World Tournament	Leader	Valerie	Valériane	Valeria	candidate			Valeria	No unique aligned original name/class in context
+venues	51119		Pokémon World Tournament	Leader	Olympia	Astera	Ástrid	candidate			Ástrid	No unique aligned original name/class in context
+venues	51193		Pokémon World Tournament	Leader	Wulfric	Urup	Édel	candidate			Édel	No unique aligned original name/class in context
+venues	51267		Pokémon World Tournament	Captain	Ilima	Althéo	Liam	candidate			Liam	No unique aligned original name/class in context
+venues	51330		Pokémon World Tournament	Captain	Lana	Néphie	Nereida	candidate			Nereida	No unique aligned original name/class in context
+venues	51477		Pokémon World Tournament	Captain	Mallow	Barbara	Lulú	candidate			Lulú	No unique aligned original name/class in context
+venues	51551		Pokémon World Tournament	Captain	Sophocles	Chrys	Chris	candidate			Chris	No unique aligned original name/class in context
+venues	51625		Pokémon World Tournament	Captain	Acerola	Margie	Zarala	candidate			Zarala	No unique aligned original name/class in context
+venues	51701		Pokémon World Tournament	Captain	Mina	Oléa	Rika	candidate			Rika	No unique aligned original name/class in context
+venues	51771		Pokémon World Tournament	Kahuna	Hala	Pectorius	Kaudan	candidate			Kaudan	No unique aligned original name/class in context
+venues	51841		Pokémon World Tournament	Kahuna	Olivia	Alyxia	Mayla	candidate			Mayla	No unique aligned original name/class in context
+venues	52046		Pokémon World Tournament	⒆⒇ Trainer	Ethan	Luth	Eco	candidate			Eco	No unique aligned original name/class in context
+venues	52114		Pokémon World Tournament	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			Lira	No unique aligned original name/class in context
+venues	52182		Pokémon World Tournament	⒆⒇ Trainer	Kris	Christy	Cristi	candidate			Cristi	No unique aligned original name/class in context
+venues	52249		Pokémon World Tournament	⒆⒇ Trainer	Brendan	Brice	Bruno	candidate			Bruno	No unique aligned original name/class in context
+venues	52319		Pokémon World Tournament	⒆⒇ Trainer	May	Flora	Aura	candidate			Aura	No unique aligned original name/class in context
+venues	52387		Pokémon World Tournament	⒆⒇ Trainer	Lucas	Louka	León	candidate			León	No unique aligned original name/class in context
+venues	52658		Pokémon World Tournament	⒆⒇ Trainer	Calem	Kalem	Kalm	candidate			Kalm	No unique aligned original name/class in context
+venues	53212		Pokémon World Tournament	⒆⒇ Trainer	Rei	Oscar	Luka	candidate			Luka	No unique aligned original name/class in context
+venues	53284		Pokémon World Tournament	⒆⒇ Trainer	Akari	Lucia	Kira	candidate			Kira	No unique aligned original name/class in context
+venues	53490		Pokémon World Tournament	Champion	Nate	Mélis	Rizzo	candidate			Rizzo	No unique aligned original name/class in context
+venues	53841		Pokémon World Tournament	⒆⒇ Trainer	Wally	Timmy	Blasco	candidate			Blasco	No unique aligned original name/class in context
+venues	53907		Pokémon World Tournament	⒆⒇ Trainer	Barry	René	Israel	candidate			Israel	No unique aligned original name/class in context
+venues	54178		Pokémon World Tournament	⒆⒇ Trainer	Hugh	Matis	Matís	candidate			Matís	No unique aligned original name/class in context
+venues	54596		Pokémon World Tournament	⒆⒇ Trainer	Hau	Tili	Tilo	candidate			Tilo	No unique aligned original name/class in context
+venues	54665		Pokémon World Tournament	⒆⒇ Trainer	Gladion	Gladio	Gladio	candidate			Gladio	No unique aligned original name/class in context
+venues	54727		Pokémon World Tournament	⒆⒇ Trainer	Lillie	Lilie	Lylia	candidate			Lylia	No unique aligned original name/class in context
+venues	54797		Pokémon World Tournament	⒆⒇ Trainer	Hop	Nabil	Paul	candidate			Paul	No unique aligned original name/class in context
+venues	54864		Pokémon World Tournament	⒆⒇ Trainer	Bede	Travis	Berto	candidate			Berto	No unique aligned original name/class in context
+venues	54937		Pokémon World Tournament	⒆⒇ Trainer	Marnie	Rosemary	Roxy	candidate			Roxy	No unique aligned original name/class in context
+venues	55010		Pokémon World Tournament	⒆⒇ Trainer	Nemona	Menzi	Mencía	candidate			Mencía	No unique aligned original name/class in context
+venues	55081		Pokémon World Tournament	⒆⒇ Trainer	Arven	Pepper	Damián	candidate			Damián	No unique aligned original name/class in context
+venues	55153		Pokémon World Tournament	⒆⒇ Trainer	Penny	Pania	Noa	candidate			Noa	No unique aligned original name/class in context
+venues	55284		Pokémon World Tournament	Aqua Leader	Archie	Arthur	Aquiles	candidate			Aquiles	No unique aligned original name/class in context
+venues	55491		Pokémon World Tournament	Champion	Ghetsis	Ghetis	Ghechis	candidate			Ghechis	No unique aligned original name/class in context
+venues	55778		Pokémon World Tournament	Aether President	Lusamine	Elsa-Mina	Samina	candidate			Samina	No unique aligned original name/class in context
+venues	55848		Pokémon World Tournament	Chairman	Rose	Shehroz	Rose	candidate			Rose	No unique aligned original name/class in context
+venues	55918		Pokémon World Tournament	⒆⒇ Wielder	Volo	Percupio	Volus	candidate			Volus	No unique aligned original name/class in context
+venues	55986		Pokémon World Tournament	Professor	Oak	Chen	Oak	candidate			Oak	No unique aligned original name/class in context
+venues	56053		Pokémon World Tournament	Professor	Elm	Orme	Elm	candidate			Elm	No unique aligned original name/class in context
+venues	56122		Pokémon World Tournament	Professor	Rowan	Sorbier	Serbal	candidate			Serbal	No unique aligned original name/class in context
+venues	56192		Pokémon World Tournament	Professor	Juniper	Keteleeria	Encina	candidate			Encina	No unique aligned original name/class in context
+venues	56261		Pokémon World Tournament	Professor	Sycamore	Platane	Ciprés	candidate			Ciprés	No unique aligned original name/class in context
+venues	56329		Pokémon World Tournament	Professor	Kukui	Euphorbe	Kukui	candidate			Kukui	No unique aligned original name/class in context
+venues	56470		Pokémon World Tournament	Professor	Sada	Olim	Albora	candidate			Albora	No unique aligned original name/class in context
+venues	56542		Pokémon World Tournament	Professor	Turo	Turum	Turo	candidate			Turo	No unique aligned original name/class in context
+venues	56638		Battle Subway	Youngster / Lass / School Kid ...	50 trainers	50 Dresseurs	50 entrenadores	candidate			50 entrenadores	No unique aligned original name/class in context
+venues	56771		Battle Subway	Hiker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	56802		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	56829		Battle Subway	Parasol Lady / Roughneck / Biker ...	16 trainers	16 Dresseurs	16 entrenadores	candidate			16 entrenadores	No unique aligned original name/class in context
+venues	56958		Battle Subway	Preschooler / Backpacker / Waiter ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	57091		Battle Subway	Hiker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	57122		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	57149		Battle Subway	Parasol Lady / Roughneck / Biker ...	16 trainers	16 Dresseurs	16 entrenadores	candidate			16 entrenadores	No unique aligned original name/class in context
+venues	57278		Battle Subway	Harlequin / Maid / Artist ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	57381		Battle Subway	Hiker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	57412		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	57439		Battle Subway	Parasol Lady / Roughneck / Biker ...	16 trainers	16 Dresseurs	16 entrenadores	candidate			16 entrenadores	No unique aligned original name/class in context
+venues	57568		Battle Subway	Harlequin / Maid / Artist ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	57671		Battle Subway	Janitor / Depot Agent / Clerk ♂ ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	57777		Battle Subway	Youngster / Lass / School Kid ...	37 trainers	37 Dresseurs	37 entrenadores	candidate			37 entrenadores	No unique aligned original name/class in context
+venues	57912		Battle Subway	Hiker / Worker	4 trainers	4 Dresseurs	4 entrenadores	candidate			4 entrenadores	No unique aligned original name/class in context
+venues	57966		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	58014		Battle Subway	Parasol Lady	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58063		Battle Subway	Roughneck	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58113		Battle Subway	Biker	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58165		Battle Subway	Artist	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58282		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	58319		Battle Subway	Cyclist / Clerk ♂ / Clerk ♀	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	58416		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	58451		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	58499		Battle Subway	Parasol Lady	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58548		Battle Subway	Roughneck	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58598		Battle Subway	Biker	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58650		Battle Subway	Baker / Harlequin / Maid	9 trainers	9 Dresseurs	9 entrenadores	candidate			9 entrenadores	No unique aligned original name/class in context
+venues	58785		Battle Subway	Artist	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	58902		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	58939		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	58992		Battle Subway	Cyclist / Clerk ♂ / Clerk ♀	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	59089		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	59124		Battle Subway	Janitor / Depot Agent / Doctor ...	18 trainers	18 Dresseurs	18 entrenadores	candidate			18 entrenadores	No unique aligned original name/class in context
+venues	59238		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	59275		Battle Subway	Artist	3 trainers	3 Dresseurs	3 entrenadores	candidate			3 entrenadores	No unique aligned original name/class in context
+venues	59392		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	59429		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	59482		Battle Subway	Cyclist / Clerk ♂ / Clerk ♀	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	59579		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	59614		Battle Subway	Janitor / Depot Agent / Doctor ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	59729		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	59766		Battle Subway	Scientist	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	59801		Battle Subway	Psychic	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	59841		Battle Subway	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	59885		Battle Subway	Janitor / Depot Agent / Doctor ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	59999		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	60036		Battle Subway	Scientist	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60071		Battle Subway	Psychic	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60111		Battle Subway	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60154		Battle Subway	Pokémon Ranger	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60205		Battle Subway	Ace Trainer	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60243		Battle Subway	Veteran	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	60293		Battle Subway	Clerk ♂	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	60407		Battle Subway	Scientist	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60442		Battle Subway	Psychic	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60482		Battle Subway	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60525		Battle Subway	Pokémon Ranger	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60576		Battle Subway	Ace Trainer	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	60614		Battle Subway	Veteran	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	60664		Battle Subway	Backpacker / Waiter / Waitress ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	60769		Battle Subway	Hiker / Worker	4 trainers	4 Dresseurs	4 entrenadores	candidate			4 entrenadores	No unique aligned original name/class in context
+venues	60819		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	60867		Battle Subway	Parasol Lady	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	60916		Battle Subway	Roughneck	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	60965		Battle Subway	Biker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61011		Battle Subway	Baker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61058		Battle Subway	Harlequin	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61109		Battle Subway	Maid	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61167		Battle Subway	Artist	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61205		Battle Subway	Nursery Aide	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61243		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61287		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61318		Battle Subway	Janitor	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61349		Battle Subway	Depot Agent	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61387		Battle Subway	Gentleman / Socialite	4 trainers	4 Dresseurs	4 entrenadores	candidate			4 entrenadores	No unique aligned original name/class in context
+venues	61450		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			2 entrenadores	No unique aligned original name/class in context
+venues	61500		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			Caril	No unique aligned original name/class in context
+venues	61535		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			Caril	No unique aligned original name/class in context
+venues	61574		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			Fero	No unique aligned original name/class in context
+venues	61624		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			Fero	No unique aligned original name/class in context
+venues	61673		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			Fero	No unique aligned original name/class in context
+venues	61698		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			Caril	No unique aligned original name/class in context
+venues	61725		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			Fero	No unique aligned original name/class in context
+venues	61753		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			Caril	No unique aligned original name/class in context
+venues	61778		Battle Subway	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			Rizzo	No unique aligned original name/class in context
+venues	61856		Battle Subway	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			Rizzo	No unique aligned original name/class in context
+venues	61926		Battle Subway	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			Rizzo	No unique aligned original name/class in context
+venues	62467		Battle Subway	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			Lira	No unique aligned original name/class in context
+venues	62481		Battle Subway	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			Lira	No unique aligned original name/class in context
+venues	62495		Battle Subway	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			Lira	No unique aligned original name/class in context
+venues	62616		Black City	Psychic / Scientist	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	62648		Black City	School Kid / Waiter / Waitress	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	62681		Black City	Youngster / Lass / Backpacker	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	62714		Black City	Rich Boy / Lady	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	62743		Black City	Psychic / Scientist	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	62775		Black City	School Kid / Waiter / Waitress	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	62808		Black City	Youngster / Lass / Backpacker	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	62837		Black City	Rich Boy / Lady	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	62866		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	62906		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	62949		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	62990		Black City	Rich Boy / Lady	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	63019		Black City	Rich Boy / Lady / Gentleman ...	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	63049		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63090		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63131		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63172		Black City	Rich Boy / Lady / Gentleman ...	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	63203		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63244		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63285		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63325		Black City	Gentleman / Socialite	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	63357		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63396		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63432		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			20 entrenadores	No unique aligned original name/class in context
+venues	63470		Black City	Gentleman / Socialite	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	63502		Black City	Doctor	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	63546	184	Black City	Boss Trainer	Abed	Julien		missing			Fernando	No unique aligned original name/class in context
+venues	63597	186	Black City	Boss Trainer	Bess	Cassandra		missing			Cassandra	No unique aligned original name/class in context
+venues	63646	188	Black City	Boss Trainer	Carlen	Bratislav		missing			Pau	No unique aligned original name/class in context
+venues	63695	190	Black City	Boss Trainer	Danelle	Jasna		missing			Ariadna	No unique aligned original name/class in context
+venues	63746	192	Black City	Boss Trainer	Ellas	Javor		missing			Corson	No unique aligned original name/class in context
+venues	63795	194	Black City	Boss Trainer	Freira	Alcyon		missing			Araceli	No unique aligned original name/class in context
+venues	63842	196	Black City	Boss Trainer	Gaius	Marcello		missing			Elot	No unique aligned original name/class in context
+venues	63894	198	Black City	Boss Trainer	Harmony	Renatta		missing			Pilarín	No unique aligned original name/class in context
+venues	63945	200	Black City	Boss Trainer	Ira	Pavle		missing			Sión	No unique aligned original name/class in context
+venues	63993	202	Black City	Boss Trainer	Benga	Guajava	Guayo	candidate			Guayo	No unique aligned original name/class in context
+venues	64102		White Forest	Pokéfan / Baker / Nursery Aide ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64134		White Forest	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64167		White Forest	Roughneck / Hiker / Worker ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64199		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64231		White Forest	Pokéfan / Baker / Nursery Aide ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64264		White Forest	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64295		White Forest	Roughneck / Hiker / Worker ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64328		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64360		White Forest	Pokéfan / Baker / Nursery Aide ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	64400		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64442		White Forest	Roughneck / Hiker / Worker ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	64483		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64515		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64547		White Forest	Pokéfan / Baker / Nursery Aide ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	64588		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64631		White Forest	Roughneck / Hiker / Worker ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	64670		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			6 entrenadores	No unique aligned original name/class in context
+venues	64703		White Forest	Pokéfan / Baker / Nursery Aide ...	23 trainers	23 Dresseurs	23 entrenadores	candidate			23 entrenadores	No unique aligned original name/class in context
+venues	64744		White Forest	Backpacker / Roughneck / Hiker ...	25 trainers	25 Dresseurs	25 entrenadores	candidate			25 entrenadores	No unique aligned original name/class in context
+venues	64787		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64830		White Forest	Pokémon Breeder	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	64861		White Forest	Pokéfan / Baker / Nursery Aide ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	64904		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			12 entrenadores	No unique aligned original name/class in context
+venues	64947		White Forest	Roughneck / Hiker / Worker ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			24 entrenadores	No unique aligned original name/class in context
+venues	64986		White Forest	Pokémon Breeder	8 trainers	8 Dresseurs	8 entrenadores	candidate			8 entrenadores	No unique aligned original name/class in context
+venues	65017		White Forest	Nurse	10 trainers	10 Dresseurs	10 entrenadores	candidate			10 entrenadores	No unique aligned original name/class in context
+venues	65061	183	White Forest	Boss Trainer	Abigail	Marilou		missing			Amapola	No unique aligned original name/class in context
+venues	65107	185	White Forest	Boss Trainer	Brent	Mac		missing			Karnack	No unique aligned original name/class in context
+venues	65155	187	White Forest	Boss Trainer	Carleigh	Saria		missing			Marián	No unique aligned original name/class in context
+venues	65202	189	White Forest	Boss Trainer	Daneil	Dimitar		missing			Leopold	No unique aligned original name/class in context
+venues	65252	191	White Forest	Boss Trainer	Elie	Nadia		missing			Natasha	No unique aligned original name/class in context
+venues	65305	193	White Forest	Boss Trainer	Frederick	Miloje		missing			Achero	No unique aligned original name/class in context
+venues	65352	195	White Forest	Boss Trainer	Gail	Marianne		missing			Lilly	No unique aligned original name/class in context
+venues	65401	197	White Forest	Boss Trainer	Harmon	Yamato		missing			Cirilo	No unique aligned original name/class in context
+venues	65450	199	White Forest	Boss Trainer	Iria	Lyra		missing			Laila	No unique aligned original name/class in context
+venues	65497	504	White Forest	Boss Trainer	Jariel	Harry		missing			Sísifo	No unique aligned original name/class in context

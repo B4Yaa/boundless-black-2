@@ -19,7 +19,7 @@ function decode(s){
 // Ne garde que ce qui est valide ; une donnée hors bornes est ignorée.
 function clean(d){
  if(!d||typeof d!=='object'||d.v!==1)return null;
- const out={lang:['fr','en','it'].includes(d.l)?d.l:null,team:null,badges:null};
+ const out={lang:['fr','en','it','es'].includes(d.l)?d.l:null,team:null,badges:null};
  if(Array.isArray(d.p)&&d.p.length<=6)out.team=d.p.filter(m=>m&&typeof m==='object').map(m=>({
   name:typeof m.n==='string'?m.n.slice(0,24):'',   // 24 : noms d'espèce longs (« Ursaking Lune Vermeille »)
   level:int(m.l,1,100),shiny:m.s===1,gender:int(m.g,0,1),img:safeImg(m.i)}));
@@ -33,7 +33,7 @@ const show=new Set((args.get('show')||'team,badges').split(',').filter(x=>x==='t
 if(!show.size)show.add('team').add('badges');
 root.classList.toggle('is-column',args.get('layout')==='column');
 const browserLang=navigator.language?.toLowerCase().split('-')[0];
-const lang=data?.lang||(['fr','en','it'].includes(args.get('l'))?args.get('l'):null)||(['fr','en','it'].includes(browserLang)?browserLang:'en');
+const lang=data?.lang||(['fr','en','it','es'].includes(args.get('l'))?args.get('l'):null)||(['fr','en','it','es'].includes(browserLang)?browserLang:'en');
 document.documentElement.lang=lang;
 document.documentElement.classList.toggle('is-live',live);
 

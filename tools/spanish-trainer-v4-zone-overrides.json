@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "sourceHash": "5a291ff194ec955e42a6b317ab7f07dcdf730f0b3f7c347e5cc8654ec7ff2542",
+  "note": "Review only. Apply after grouped zone titles; no IDs, keys or tracking data changed.",
+  "rows": [
+    {
+      "target": [
+        "mont-renenvers-exterieur-1",
+        "trainers",
+        "9",
+        "title"
+      ],
+      "english": "Black Belt · Corey",
+      "translation": "Karateka · Lito",
+      "trainerSlot": "15707",
+      "originalTrainerIds": "523",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "mont-renenvers-interieur-1",
+        "trainers",
+        "9",
+        "title"
+      ],
+      "english": "Black Belt · Corey",
+      "translation": "Karateka · Lito",
+      "trainerSlot": "15707",
+      "originalTrainerIds": "523",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "baie-vaguelone-1",
+        "trainers",
+        "1",
+        "title"
+      ],
+      "english": "Swimmer ♂ · Matt",
+      "translation": "Nadador · Marco",
+      "trainerSlot": "16504",
+      "originalTrainerIds": "314",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-1-1",
+        "trainers",
+        "5",
+        "title"
+      ],
+      "english": "Ace Trainer · Cheyenne",
+      "translation": "Entre. guay · Maura",
+      "trainerSlot": "27000",
+      "originalTrainerIds": "412",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-23-1",
+        "trainers",
+        "6",
+        "title"
+      ],
+      "english": "Black Belt · Benjamin",
+      "translation": "Karateka · Pastor",
+      "trainerSlot": "21466",
+      "originalTrainerIds": "481",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "autel-abondance-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Youngster · Wes",
+      "translation": "Joven · Samuel",
+      "trainerSlot": "21745",
+      "originalTrainerIds": "559",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-premiere-grotte-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-grotte-avec-eau-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-grotte-de-golemastoc-avec-eau-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-prairie-fleurie-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-exterieur-avec-eau-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-versant-des-combattants-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-grotte-des-dragons-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-derniere-grotte-matis-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entre. guay · Tina",
+      "trainerSlot": "21883",
+      "originalTrainerIds": "596",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "vestiges-du-reve-exterieur-1",
+        "trainers",
+        "0",
+        "title"
+      ],
+      "english": "Youngster · Keita",
+      "translation": "Joven · Kepa",
+      "trainerSlot": "26066",
+      "originalTrainerIds": "593",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "vestiges-du-reve-laboratoire-en-ruines-1",
+        "trainers",
+        "0",
+        "title"
+      ],
+      "english": "Youngster · Keita",
+      "translation": "Joven · Kepa",
+      "trainerSlot": "26066",
+      "originalTrainerIds": "593",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-2-1",
+        "trainers",
+        "4",
+        "title"
+      ],
+      "english": "Youngster · Mikey",
+      "translation": "Joven · Mauri",
+      "trainerSlot": "26694",
+      "originalTrainerIds": "407",
+      "status": "candidate"
+    }
+  ]
+}

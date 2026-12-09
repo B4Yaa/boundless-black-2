@@ -1,0 +1,1818 @@
+{
+  "schema": 1,
+  "sourceHash": "5a291ff194ec955e42a6b317ab7f07dcdf730f0b3f7c347e5cc8654ec7ff2542",
+  "note": "Apply after V2 and V4 contextual overrides.",
+  "rows": [
+    {
+      "section": "trainers",
+      "slot": "31057",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31119",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31233",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31701",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "33745",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "36651",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "36975",
+      "field": "text",
+      "english": "Grunt",
+      "translation": "Soldado",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "12",
+        "13",
+        "101",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192",
+        "193",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "216",
+        "218",
+        "219",
+        "220",
+        "222",
+        "223",
+        "224",
+        "227",
+        "228",
+        "353",
+        "404",
+        "499",
+        "601"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "7830",
+      "field": "text",
+      "english": "Naoko",
+      "translation": "Samantha",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "387"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31400",
+      "field": "text",
+      "english": "Naoko",
+      "translation": "Umeko",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "160"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32930",
+      "field": "text",
+      "english": "Nathan",
+      "translation": "Leandro",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "42"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "8908",
+      "field": "text",
+      "english": "Morning Sun",
+      "translation": "Maya",
+      "status": "candidate",
+      "source": "WikiDex https://www.wikidex.net/wiki/Maya_(personaje); French Aurore and matching protagonist sprite",
+      "originalIds": []
+    },
+    {
+      "section": "trainers",
+      "slot": "22410",
+      "field": "text",
+      "english": "Morning Sun",
+      "translation": "Aurore",
+      "status": "candidate",
+      "source": "Unverified ordinary NPC; retain French proper name, not literal Morning Sun translation",
+      "originalIds": []
+    },
+    {
+      "section": "trainers",
+      "slot": "29803",
+      "field": "text",
+      "english": "Morning Sun",
+      "translation": "Aurore",
+      "status": "candidate",
+      "source": "Unverified ordinary NPC; retain French proper name, not literal Morning Sun translation",
+      "originalIds": []
+    },
+    {
+      "section": "trainers",
+      "slot": "37531",
+      "field": "text",
+      "english": "Scott",
+      "translation": "Scott",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "413"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "33861",
+      "field": "text",
+      "english": "Keith",
+      "translation": "Alejo",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "6"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "29978",
+      "field": "text",
+      "english": "Randall",
+      "translation": "Ramiro",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "86"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "33182",
+      "field": "text",
+      "english": "Andrew",
+      "translation": "Inti",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "201"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32594",
+      "field": "text",
+      "english": "Joey",
+      "translation": "Chano",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "8",
+        "279",
+        "280",
+        "510"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10753",
+      "field": "text",
+      "english": "Irene",
+      "translation": "Mariana",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "296"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "34011",
+      "field": "text",
+      "english": "Irene",
+      "translation": "Mar",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "120"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "34344",
+      "field": "text",
+      "english": "Walt",
+      "translation": "Tobías",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "388",
+        "619",
+        "620",
+        "621"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11773",
+      "field": "text",
+      "english": "Lois",
+      "translation": "Noemi",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "293"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35856",
+      "field": "text",
+      "english": "Lois",
+      "translation": "Noemí",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "116"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "12955",
+      "field": "text",
+      "english": "Richard",
+      "translation": "Renato",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "292"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31638",
+      "field": "text",
+      "english": "Richard",
+      "translation": "Darío",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "281"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "34375",
+      "field": "text",
+      "english": "Beverly",
+      "translation": "Julia",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "182",
+        "436",
+        "437",
+        "611"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13923",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "545"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13982",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "546"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14039",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "547"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14072",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "548"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14196",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "682"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14228",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "683"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15605",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "520"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15806",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "786"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16469",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "313"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16677",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "279"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16719",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "280"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "17206",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "133"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19474",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "43"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19516",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "44"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19673",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "350"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19715",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "351"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19747",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "352"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19787",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "353"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19818",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "354"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19852",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "355"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21382",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "479"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21425",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "480"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21587",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "485"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21630",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "486"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21807",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "594"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21881",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "596"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21954",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "598"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21994",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "599"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22106",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "602"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22139",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "603"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22254",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "606"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22317",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "608"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22377",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "610"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25138",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "635"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25178",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "636"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25870",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "493"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26945",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "411"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26998",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "412"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13924",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "545"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13983",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "546"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14040",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "547"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14073",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "548"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14197",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "682"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14229",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "683"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15606",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "520"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15807",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "786"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16470",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "313"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16678",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "279"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16720",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "280"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "17207",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "133"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19475",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "43"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19517",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "44"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19674",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "350"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19716",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "351"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19748",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "352"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19788",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "353"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19819",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "354"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19853",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "355"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21383",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "479"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21426",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "480"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21588",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "485"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21631",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "486"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21808",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "594"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21882",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "596"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21955",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "598"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21995",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "599"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22107",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "602"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22140",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "603"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22255",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "606"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22318",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "608"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22378",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "610"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25139",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "635"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25179",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "636"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25871",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "493"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26946",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "411"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26999",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "412"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "36734",
+      "field": "text",
+      "english": "Cody",
+      "translation": "Tato",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "112"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31889",
+      "field": "text",
+      "english": "Greg",
+      "translation": "Gregorio",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "386"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32962",
+      "field": "text",
+      "english": "Daniel",
+      "translation": "Sadoc",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "384"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "37584",
+      "field": "text",
+      "english": "Joyce",
+      "translation": "Rita",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "36"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35562",
+      "field": "text",
+      "english": "Kiyo",
+      "translation": "Kiyo",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "158"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "29583",
+      "field": "text",
+      "english": "Derek",
+      "translation": "Jonay",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "44",
+        "438",
+        "439",
+        "610"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "33056",
+      "field": "text",
+      "english": "Ray",
+      "translation": "Sixto",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "390"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "33121",
+      "field": "text",
+      "english": "Phillip",
+      "translation": "Ricky",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "203"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35762",
+      "field": "text",
+      "english": "Ron",
+      "translation": "Ronan",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "132"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32742",
+      "field": "text",
+      "english": "Justin",
+      "translation": "Justino",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "18"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32528",
+      "field": "text",
+      "english": "Don",
+      "translation": "Rafa",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "249"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "30652",
+      "field": "text",
+      "english": "Grant",
+      "translation": "Maxi",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "732"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "31501",
+      "field": "text",
+      "english": "Miki",
+      "translation": "Satsuki",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "164"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "33376",
+      "field": "text",
+      "english": "Al",
+      "translation": "Suso",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "68"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35731",
+      "field": "text",
+      "english": "Beckett",
+      "translation": "Ben",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "130"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "34488",
+      "field": "text",
+      "english": "Cathy",
+      "translation": "Paloma",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "71"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24617",
+      "field": "text",
+      "english": "Ralph",
+      "translation": "Melas",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "639"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32829",
+      "field": "text",
+      "english": "Ralph",
+      "translation": "Joserra",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "57",
+        "462",
+        "463",
+        "515"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "34564",
+      "field": "text",
+      "english": "Samantha",
+      "translation": "Samanta",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "70"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32562",
+      "field": "text",
+      "english": "Mikey",
+      "translation": "Mauro",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "47"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35453",
+      "field": "text",
+      "english": "Shane",
+      "translation": "Otto",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "129"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "29603",
+      "field": "text",
+      "english": "Ruth",
+      "translation": "Isabel",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "45"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "32495",
+      "field": "text",
+      "english": "Wade",
+      "translation": "Tomy",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "4",
+        "460",
+        "461",
+        "512"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35506",
+      "field": "alt",
+      "english": "Super Nerd",
+      "translation": "Científico",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "539"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35529",
+      "field": "alt",
+      "english": "Super Nerd",
+      "translation": "Científico",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "538"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35507",
+      "field": "text",
+      "english": "Super Nerd",
+      "translation": "Científico",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "539"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35530",
+      "field": "text",
+      "english": "Super Nerd",
+      "translation": "Científico",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "538"
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "35701",
+      "field": "text",
+      "english": "Brent",
+      "translation": "Toni",
+      "status": "candidate",
+      "source": "HGSS aligned EN/ES records + exact English name/class in region",
+      "originalIds": [
+        "131",
+        "172",
+        "173",
+        "530"
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "38934",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "32",
+        "625"
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "39023",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entrenador Guay",
+      "status": "candidate",
+      "source": "BW2 aligned EN/ES IDs + V4 exact BB2 name and class",
+      "originalIds": [
+        "31",
+        "624"
+      ]
+    }
+  ]
+}

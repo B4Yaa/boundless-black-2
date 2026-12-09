@@ -79,5 +79,9 @@ for(const mon of game.mons){
  }
 }
 const registry=read('docs/i18n/languages.json');
-assert(!registry.languages.find(x=>x.id==='it').enabled&&!registry.languages.find(x=>x.id==='es').enabled);
+for(const lang of registry.languages.filter(x=>x.enabled&&x.catalogue)){
+ const labels=read('docs/'+lang.catalogue.path);const localized=round(ctx.BB2DexCatalogue.create(game,en,fr,labels));
+ assert.equal(localized.mons.length,1317);assert.deepEqual(localized.mons.map(m=>m.k),e.mons.map(m=>m.k));
+ for(const [id,m] of Object.entries(localized.moves))assert.deepEqual(m.slice(1),e.moves[id].slice(1));
+}
 console.log('OK: V5.2 shared catalogue, 1,317 stable keys, 919 moves, 413 abilities, identical FR/EN legacy rendering, sparse language fallback, 128 battle form overrides, 5,049 deferred TM flags.');

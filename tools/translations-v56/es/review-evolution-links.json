@@ -9,8 +9,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Armadura Auspiciosa",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2345"
   },
   {
     "id": "[\"Auspicious Armor\",\"items\",\"0\"]",
@@ -23,8 +24,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Armadura Auspiciosa",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2345"
   },
   {
     "id": "[\"Malicious Armor\",\"condition\"]",
@@ -36,8 +38,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Armadura Maldita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1862"
   },
   {
     "id": "[\"Malicious Armor\",\"items\",\"0\"]",
@@ -50,8 +53,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Armadura Maldita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1862"
   },
   {
     "id": "[\"Peat Block, night\",\"condition\"]",
@@ -63,8 +67,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Bloque de Turba, de noche",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1693; BB2 condition preserved"
   },
   {
     "id": "[\"Peat Block, night\",\"items\",\"0\"]",
@@ -77,8 +82,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Bloque de Turba",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1693"
   },
   {
     "id": "[\"Unremarkable Cup\",\"condition\"]",
@@ -90,8 +96,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cuenco Mediocre",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2404; explicit BB2 English alias"
   },
   {
     "id": "[\"Unremarkable Cup\",\"items\",\"0\"]",
@@ -104,8 +111,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cuenco Mediocre",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2404; explicit BB2 English alias"
   },
   {
     "id": "[\"Galarica Cuff\",\"condition\"]",
@@ -117,8 +125,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Brazal Galanuez",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1583"
   },
   {
     "id": "[\"Galarica Cuff\",\"items\",\"0\"]",
@@ -131,8 +140,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Brazal Galanuez",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1583"
   },
   {
     "id": "[\"Galarica Wreath\",\"condition\"]",
@@ -144,8 +154,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Corona Galanuez",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1593"
   },
   {
     "id": "[\"Galarica Wreath\",\"items\",\"0\"]",
@@ -158,8 +169,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Corona Galanuez",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1593"
   },
   {
     "id": "[\"Strawberry Sweet\",\"condition\"]",
@@ -171,8 +183,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Confite Fresa",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1110"
   },
   {
     "id": "[\"Strawberry Sweet\",\"items\",\"0\"]",
@@ -185,8 +198,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Confite Fresa",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1110"
   },
   {
     "id": "[\"Level up holding Razor Fang, night\",\"condition\"]",
@@ -198,8 +212,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Subir de nivel con Colmillo Agudo equipado, de noche",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 328; BB2 condition preserved"
   },
   {
     "id": "[\"Level up holding Razor Fang, night\",\"items\",\"0\"]",
@@ -212,8 +227,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Colmillo Agudo",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 328"
   },
   {
     "id": "[\"Level up holding Razor Claw, day\",\"condition\"]",
@@ -225,8 +241,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Subir de nivel con Garra Afilada equipado, de día",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 327; BB2 condition preserved"
   },
   {
     "id": "[\"Level up holding Razor Claw, day\",\"items\",\"0\"]",
@@ -239,8 +256,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Garra Afilada",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 327"
   },
   {
     "id": "[\"Level up holding Razor Claw, night\",\"condition\"]",
@@ -252,8 +270,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Subir de nivel con Garra Afilada equipado, de noche",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 327; BB2 condition preserved"
   },
   {
     "id": "[\"Level up holding Razor Claw, night\",\"items\",\"0\"]",
@@ -266,8 +285,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Garra Afilada",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 327"
   },
   {
     "id": "[\"Level up holding Oval Stone, day\",\"condition\"]",
@@ -279,8 +299,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Subir de nivel con Piedra Oval equipado, de día",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 111; BB2 condition preserved"
   },
   {
     "id": "[\"Level up holding Oval Stone, day\",\"items\",\"0\"]",
@@ -293,8 +314,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Oval",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 111"
   },
   {
     "id": "[\"Metal Alloy\",\"condition\"]",
@@ -306,8 +328,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Metal Compuesto",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2483"
   },
   {
     "id": "[\"Metal Alloy\",\"items\",\"0\"]",
@@ -320,8 +343,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Metal Compuesto",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2483"
   },
   {
     "id": "[\"Black Augurite\",\"condition\"]",
@@ -333,8 +357,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Mineral Negro",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1692"
   },
   {
     "id": "[\"Black Augurite\",\"items\",\"0\"]",
@@ -347,8 +372,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Mineral Negro",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1692"
   },
   {
     "id": "[\"Dawn Stone\",\"condition\"]",
@@ -360,8 +386,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Alba",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 110"
   },
   {
     "id": "[\"Dawn Stone\",\"items\",\"0\"]",
@@ -374,8 +401,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Alba",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 110"
   },
   {
     "id": "[\"Dawn Stone, female\",\"condition\"]",
@@ -387,8 +415,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Alba, hembra",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 110; BB2 condition preserved"
   },
   {
     "id": "[\"Dawn Stone, female\",\"items\",\"0\"]",
@@ -401,8 +430,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Alba",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 110"
   },
   {
     "id": "[\"Dawn Stone, male\",\"condition\"]",
@@ -414,8 +444,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Alba, macho",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 110; BB2 condition preserved"
   },
   {
     "id": "[\"Dawn Stone, male\",\"items\",\"0\"]",
@@ -428,8 +459,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Alba",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 110"
   },
   {
     "id": "[\"Water Stone\",\"condition\"]",
@@ -441,8 +473,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Agua",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 85"
   },
   {
     "id": "[\"Water Stone\",\"items\",\"0\"]",
@@ -455,8 +488,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Agua",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 85"
   },
   {
     "id": "[\"Fire Stone\",\"condition\"]",
@@ -468,8 +502,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Fuego",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 83"
   },
   {
     "id": "[\"Fire Stone\",\"items\",\"0\"]",
@@ -482,8 +517,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Fuego",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 83"
   },
   {
     "id": "[\"Thunderstone\",\"condition\"]",
@@ -495,8 +531,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Trueno",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 84"
   },
   {
     "id": "[\"Thunderstone\",\"items\",\"0\"]",
@@ -509,8 +546,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Trueno",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 84"
   },
   {
     "id": "[\"Ice Stone\",\"condition\"]",
@@ -522,8 +560,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Hielo",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 850"
   },
   {
     "id": "[\"Ice Stone\",\"items\",\"0\"]",
@@ -536,8 +575,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Hielo",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 850"
   },
   {
     "id": "[\"Moon Stone\",\"condition\"]",
@@ -549,8 +589,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Lunar",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 82"
   },
   {
     "id": "[\"Moon Stone\",\"items\",\"0\"]",
@@ -563,8 +604,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Lunar",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 82"
   },
   {
     "id": "[\"Dusk Stone\",\"condition\"]",
@@ -576,8 +618,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Noche",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 109"
   },
   {
     "id": "[\"Dusk Stone\",\"items\",\"0\"]",
@@ -590,8 +633,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Noche",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 109"
   },
   {
     "id": "[\"Leaf Stone\",\"condition\"]",
@@ -603,8 +647,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Hoja",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 86"
   },
   {
     "id": "[\"Leaf Stone\",\"items\",\"0\"]",
@@ -617,8 +662,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Hoja",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 86"
   },
   {
     "id": "[\"Sun Stone\",\"condition\"]",
@@ -630,8 +676,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Solar",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 81"
   },
   {
     "id": "[\"Sun Stone\",\"items\",\"0\"]",
@@ -644,8 +691,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Solar",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 81"
   },
   {
     "id": "[\"Shiny Stone\",\"condition\"]",
@@ -657,8 +705,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Día",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 108"
   },
   {
     "id": "[\"Shiny Stone\",\"items\",\"0\"]",
@@ -671,8 +720,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Piedra Día",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 108"
   },
   {
     "id": "[\"Gimmighoul Coin\",\"condition\"]",
@@ -684,8 +734,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Moneda de Gimmighoul",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2138"
   },
   {
     "id": "[\"Gimmighoul Coin\",\"items\",\"0\"]",
@@ -698,8 +749,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Moneda de Gimmighoul",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2138"
   },
   {
     "id": "[\"Tart Apple\",\"condition\"]",
@@ -711,8 +763,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manzana Ácida",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1118"
   },
   {
     "id": "[\"Tart Apple\",\"items\",\"0\"]",
@@ -725,8 +778,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manzana Ácida",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1118"
   },
   {
     "id": "[\"Syrupy Apple\",\"condition\"]",
@@ -738,8 +792,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manzana Melosa",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2403"
   },
   {
     "id": "[\"Syrupy Apple\",\"items\",\"0\"]",
@@ -752,8 +807,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manzana Melosa",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2403"
   },
   {
     "id": "[\"Sweet Apple\",\"condition\"]",
@@ -765,8 +821,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manzana Dulce",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1117"
   },
   {
     "id": "[\"Sweet Apple\",\"items\",\"0\"]",
@@ -779,8 +836,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manzana Dulce",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1117"
   },
   {
     "id": "[\"Holding Absolite\",\"condition\"]",
@@ -792,8 +850,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Absolita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 678; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Absolite\",\"items\",\"0\"]",
@@ -806,8 +865,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Absolita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 678"
   },
   {
     "id": "[\"Holding Absolite Z\",\"condition\"]",
@@ -819,8 +879,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Absolita Z equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2639; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Absolite Z\",\"items\",\"0\"]",
@@ -833,8 +894,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Absolita Z",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2639"
   },
   {
     "id": "[\"Holding Skarmorite\",\"condition\"]",
@@ -846,8 +908,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Skarmorita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2566; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Skarmorite\",\"items\",\"0\"]",
@@ -860,8 +923,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Skarmorita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2566"
   },
   {
     "id": "[\"Holding Alakazite\",\"condition\"]",
@@ -873,8 +937,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Alakazamita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 680; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Alakazite\",\"items\",\"0\"]",
@@ -887,8 +952,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Alakazamita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 680"
   },
   {
     "id": "[\"Holding Feraligite\",\"condition\"]",
@@ -900,8 +966,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Feraligatrita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2565; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Feraligite\",\"items\",\"0\"]",
@@ -914,8 +981,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Feraligatrita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2565"
   },
   {
     "id": "[\"Holding Altarianite\",\"condition\"]",
@@ -927,8 +995,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Altarianita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 756; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Altarianite\",\"items\",\"0\"]",
@@ -941,8 +1010,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Altarianita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 756"
   },
   {
     "id": "[\"Holding Greninjite\",\"condition\"]",
@@ -954,8 +1024,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Greninjanita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2578; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Greninjite\",\"items\",\"0\"]",
@@ -968,8 +1039,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Greninjanita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2578"
   },
   {
     "id": "[\"Holding Scraftinite\",\"condition\"]",
@@ -981,8 +1053,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Scraftita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2573; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Scraftinite\",\"items\",\"0\"]",
@@ -995,8 +1068,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Scraftita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2573"
   },
   {
     "id": "[\"Holding Chesnaughtite\",\"condition\"]",
@@ -1008,8 +1082,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Chesnaughtita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2576; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Chesnaughtite\",\"items\",\"0\"]",
@@ -1022,8 +1097,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Chesnaughtita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2576"
   },
   {
     "id": "[\"Holding Abomasite\",\"condition\"]",
@@ -1035,8 +1111,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Abomasnowita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 675; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Abomasite\",\"items\",\"0\"]",
@@ -1049,8 +1126,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Abomasnowita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 675"
   },
   {
     "id": "[\"Holding Rusted Shield\",\"condition\"]",
@@ -1062,8 +1140,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Escudo Oxidado equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1105; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Rusted Shield\",\"items\",\"0\"]",
@@ -1076,8 +1155,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Escudo Oxidado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1105"
   },
   {
     "id": "[\"Holding Banettite\",\"condition\"]",
@@ -1089,8 +1169,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Banettita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 669; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Banettite\",\"items\",\"0\"]",
@@ -1103,8 +1184,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Banettita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 669"
   },
   {
     "id": "[\"Holding Blazikenite\",\"condition\"]",
@@ -1116,8 +1198,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Blazikenita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 665; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Blazikenite\",\"items\",\"0\"]",
@@ -1130,8 +1213,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Blazikenita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 665"
   },
   {
     "id": "[\"Holding Hawluchanite\",\"condition\"]",
@@ -1143,8 +1227,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Hawluchanita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2584; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Hawluchanite\",\"items\",\"0\"]",
@@ -1157,8 +1242,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Hawluchanita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2584"
   },
   {
     "id": "[\"Holding Scolipite\",\"condition\"]",
@@ -1170,8 +1256,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Scolipedita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2572; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Scolipite\",\"items\",\"0\"]",
@@ -1184,8 +1271,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Scolipedita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2572"
   },
   {
     "id": "[\"Holding Cameruptite\",\"condition\"]",
@@ -1197,8 +1285,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Cameruptita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 768; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Cameruptite\",\"items\",\"0\"]",
@@ -1211,8 +1300,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cameruptita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 768"
   },
   {
     "id": "[\"Holding Garchompite\",\"condition\"]",
@@ -1224,8 +1314,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Garchompita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 684; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Garchompite\",\"items\",\"0\"]",
@@ -1238,8 +1329,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Garchompita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 684"
   },
   {
     "id": "[\"Holding Garchompite Z\",\"condition\"]",
@@ -1251,8 +1343,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Garchompita Z equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2641; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Garchompite Z\",\"items\",\"0\"]",
@@ -1265,8 +1358,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Garchompita Z",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2641"
   },
   {
     "id": "[\"Holding Medichamite\",\"condition\"]",
@@ -1278,8 +1372,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Medichamita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 666; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Medichamite\",\"items\",\"0\"]",
@@ -1292,8 +1387,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Medichamita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 666"
   },
   {
     "id": "[\"Holding Scizorite\",\"condition\"]",
@@ -1305,8 +1401,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Scizorita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 671; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Scizorite\",\"items\",\"0\"]",
@@ -1319,8 +1416,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Scizorita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 671"
   },
   {
     "id": "[\"Holding Crabominite\",\"condition\"]",
@@ -1332,8 +1430,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Crabominablita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2645; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Crabominite\",\"items\",\"0\"]",
@@ -1346,8 +1445,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Crabominablita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2645"
   },
   {
     "id": "[\"Holding Beedrillite\",\"condition\"]",
@@ -1359,8 +1459,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Beedrillita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 771; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Beedrillite\",\"items\",\"0\"]",
@@ -1373,8 +1474,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Beedrillita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 771"
   },
   {
     "id": "[\"Holding Darkranite\",\"condition\"]",
@@ -1386,8 +1488,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Darkrainita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2569; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Darkranite\",\"items\",\"0\"]",
@@ -1400,8 +1503,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Darkrainita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2569"
   },
   {
     "id": "[\"Holding Diancite\",\"condition\"]",
@@ -1413,8 +1517,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Diancita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 765; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Diancite\",\"items\",\"0\"]",
@@ -1427,8 +1532,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Diancita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 765"
   },
   {
     "id": "[\"Holding Charizardite X\",\"condition\"]",
@@ -1440,8 +1546,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Charizardita X equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 661; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Charizardite X\",\"items\",\"0\"]",
@@ -1454,8 +1561,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Charizardita X",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 661"
   },
   {
     "id": "[\"Holding Charizardite Y\",\"condition\"]",
@@ -1467,8 +1575,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Charizardita Y equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 679; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Charizardite Y\",\"items\",\"0\"]",
@@ -1481,8 +1590,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Charizardita Y",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 679"
   },
   {
     "id": "[\"Holding Dragoninite\",\"condition\"]",
@@ -1494,8 +1604,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Dragonitita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2563; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Dragoninite\",\"items\",\"0\"]",
@@ -1508,8 +1619,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Dragonitita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2563"
   },
   {
     "id": "[\"Holding Salamencite\",\"condition\"]",
@@ -1521,8 +1633,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Salamencita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 770; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Salamencite\",\"items\",\"0\"]",
@@ -1535,8 +1648,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Salamencita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 770"
   },
   {
     "id": "[\"Holding Drampanite\",\"condition\"]",
@@ -1548,8 +1662,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Drampanita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2586; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Drampanite\",\"items\",\"0\"]",
@@ -1562,8 +1677,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Drampanita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2586"
   },
   {
     "id": "[\"Holding Houndoominite\",\"condition\"]",
@@ -1575,8 +1691,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Houndoomita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 667; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Houndoominite\",\"items\",\"0\"]",
@@ -1589,8 +1706,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Houndoomita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 667"
   },
   {
     "id": "[\"Holding Gengarite\",\"condition\"]",
@@ -1602,8 +1720,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Gengarita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 657; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Gengarite\",\"items\",\"0\"]",
@@ -1616,8 +1735,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Gengarita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 657"
   },
   {
     "id": "[\"Holding Victreebelite\",\"condition\"]",
@@ -1629,8 +1749,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Victreebelita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2561; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Victreebelite\",\"items\",\"0\"]",
@@ -1643,8 +1764,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Victreebelita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2561"
   },
   {
     "id": "[\"Holding Slowbronite\",\"condition\"]",
@@ -1656,8 +1778,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Slowbronita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 761; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Slowbronite\",\"items\",\"0\"]",
@@ -1670,8 +1793,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Slowbronita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 761"
   },
   {
     "id": "[\"Holding Floettite\",\"condition\"]",
@@ -1683,8 +1807,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Floettita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2580; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Floettite\",\"items\",\"0\"]",
@@ -1697,8 +1822,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Floettita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2580"
   },
   {
     "id": "[\"Holding Venusaurite\",\"condition\"]",
@@ -1710,8 +1836,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Venusaurita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 660; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Venusaurite\",\"items\",\"0\"]",
@@ -1724,8 +1851,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Venusaurita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 660"
   },
   {
     "id": "[\"Holding Glimmoranite\",\"condition\"]",
@@ -1737,8 +1865,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Glimmoranita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2651; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Glimmoranite\",\"items\",\"0\"]",
@@ -1751,8 +1880,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Glimmoranita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2651"
   },
   {
     "id": "[\"Holding Aggronite\",\"condition\"]",
@@ -1764,8 +1894,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Aggronita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 668; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Aggronite\",\"items\",\"0\"]",
@@ -1778,8 +1909,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Aggronita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 668"
   },
   {
     "id": "[\"Holding Galladite\",\"condition\"]",
@@ -1791,8 +1923,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Galladita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 757; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Galladite\",\"items\",\"0\"]",
@@ -1805,8 +1938,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Galladita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 757"
   },
   {
     "id": "[\"Holding Gardevoirite\",\"condition\"]",
@@ -1818,8 +1952,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Gardevoirita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 658; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Gardevoirite\",\"items\",\"0\"]",
@@ -1832,8 +1967,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Gardevoirita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 658"
   },
   {
     "id": "[\"Holding Blue Orb\",\"condition\"]",
@@ -1845,8 +1981,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Prisma Azul equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 536; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Blue Orb\",\"items\",\"0\"]",
@@ -1859,8 +1996,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Prisma Azul",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 536"
   },
   {
     "id": "[\"Holding Red Orb\",\"condition\"]",
@@ -1872,8 +2010,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Prisma Rojo equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 535; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Red Orb\",\"items\",\"0\"]",
@@ -1886,8 +2025,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Prisma Rojo",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 535"
   },
   {
     "id": "[\"Holding Baxcalibrite\",\"condition\"]",
@@ -1899,8 +2039,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Baxcaliburita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2649; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Baxcalibrite\",\"items\",\"0\"]",
@@ -1913,8 +2054,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Baxcaliburita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2649"
   },
   {
     "id": "[\"Holding Golurkite\",\"condition\"]",
@@ -1926,8 +2068,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Golurkita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2643; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Golurkite\",\"items\",\"0\"]",
@@ -1940,8 +2083,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Golurkita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2643"
   },
   {
     "id": "[\"Holding Barbaracite\",\"condition\"]",
@@ -1953,8 +2097,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Barbaraclita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2582; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Barbaracite\",\"items\",\"0\"]",
@@ -1967,8 +2112,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Barbaraclita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2582"
   },
   {
     "id": "[\"Holding Delphoxite\",\"condition\"]",
@@ -1980,8 +2126,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Delphoxita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2577; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Delphoxite\",\"items\",\"0\"]",
@@ -1994,8 +2141,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Delphoxita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2577"
   },
   {
     "id": "[\"Holding Heatranite\",\"condition\"]",
@@ -2007,8 +2155,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Heatranita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2568; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Heatranite\",\"items\",\"0\"]",
@@ -2021,8 +2170,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Heatranita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2568"
   },
   {
     "id": "[\"Holding Falinksite\",\"condition\"]",
@@ -2034,8 +2184,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Falinksita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2588; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Falinksite\",\"items\",\"0\"]",
@@ -2048,8 +2199,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Falinksita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2588"
   },
   {
     "id": "[\"Holding Sceptilite\",\"condition\"]",
@@ -2061,8 +2213,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Sceptilita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 754; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Sceptilite\",\"items\",\"0\"]",
@@ -2075,8 +2228,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Sceptilita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 754"
   },
   {
     "id": "[\"Holding Kangaskhanite\",\"condition\"]",
@@ -2088,8 +2242,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Kangaskhanita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 676; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Kangaskhanite\",\"items\",\"0\"]",
@@ -2102,8 +2257,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Kangaskhanita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 676"
   },
   {
     "id": "[\"Holding Dragalgite\",\"condition\"]",
@@ -2115,8 +2271,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Dragalgita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2583; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Dragalgite\",\"items\",\"0\"]",
@@ -2129,8 +2286,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Dragalgita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2583"
   },
   {
     "id": "[\"Holding Swampertite\",\"condition\"]",
@@ -2142,8 +2300,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Swampertita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 753; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Swampertite\",\"items\",\"0\"]",
@@ -2156,8 +2315,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Swampertita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 753"
   },
   {
     "id": "[\"Holding Latiasite\",\"condition\"]",
@@ -2169,8 +2329,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Latiasita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 685; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Latiasite\",\"items\",\"0\"]",
@@ -2183,8 +2344,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Latiasita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 685"
   },
   {
     "id": "[\"Holding Latiosite\",\"condition\"]",
@@ -2196,8 +2358,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Latiosita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 686; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Latiosite\",\"items\",\"0\"]",
@@ -2210,8 +2373,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Latiosita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 686"
   },
   {
     "id": "[\"Holding Lopunnite\",\"condition\"]",
@@ -2223,8 +2387,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Lopunnita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 769; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Lopunnite\",\"items\",\"0\"]",
@@ -2237,8 +2402,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Lopunnita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 769"
   },
   {
     "id": "[\"Holding Lucarionite\",\"condition\"]",
@@ -2250,8 +2416,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Lucarita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 674; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Lucarionite\",\"items\",\"0\"]",
@@ -2264,8 +2431,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Lucarita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 674"
   },
   {
     "id": "[\"Holding Lucarionite Z\",\"condition\"]",
@@ -2277,8 +2445,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Lucarita Z equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2642; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Lucarionite Z\",\"items\",\"0\"]",
@@ -2291,8 +2460,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Lucarita Z",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2642"
   },
   {
     "id": "[\"Holding Chandelurite\",\"condition\"]",
@@ -2304,8 +2474,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Chandelurita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2575; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Chandelurite\",\"items\",\"0\"]",
@@ -2318,8 +2489,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Chandelurita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2575"
   },
   {
     "id": "[\"Holding Gyaradosite\",\"condition\"]",
@@ -2331,8 +2503,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Gyaradosita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 677; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Gyaradosite\",\"items\",\"0\"]",
@@ -2345,8 +2518,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Gyaradosita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 677"
   },
   {
     "id": "[\"Holding Magearnite\",\"condition\"]",
@@ -2358,8 +2532,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Magearnita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2647; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Magearnite\",\"items\",\"0\"]",
@@ -2372,8 +2547,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Magearnita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2647"
   },
   {
     "id": "[\"Holding Mewtwonite X\",\"condition\"]",
@@ -2385,8 +2561,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Mewtwoita X equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 663; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Mewtwonite X\",\"items\",\"0\"]",
@@ -2399,8 +2576,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Mewtwoita X",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 663"
   },
   {
     "id": "[\"Holding Mewtwonite Y\",\"condition\"]",
@@ -2412,8 +2590,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Mewtwoita Y equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 664; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Mewtwonite Y\",\"items\",\"0\"]",
@@ -2426,8 +2605,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Mewtwoita Y",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 664"
   },
   {
     "id": "[\"Holding Excadrite\",\"condition\"]",
@@ -2439,8 +2619,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Excadrillita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2571; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Excadrite\",\"items\",\"0\"]",
@@ -2453,8 +2634,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Excadrillita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2571"
   },
   {
     "id": "[\"Holding Meowsticite\",\"condition\"]",
@@ -2466,8 +2648,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Meowsticita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2644; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Meowsticite\",\"items\",\"0\"]",
@@ -2480,8 +2663,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Meowsticita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2644"
   },
   {
     "id": "[\"Holding Froslassite\",\"condition\"]",
@@ -2493,8 +2677,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Froslassita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2567; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Froslassite\",\"items\",\"0\"]",
@@ -2507,8 +2692,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Froslassita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2567"
   },
   {
     "id": "[\"Holding Mawilite\",\"condition\"]",
@@ -2520,8 +2706,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Mawilita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 682; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Mawilite\",\"items\",\"0\"]",
@@ -2534,8 +2721,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Mawilita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 682"
   },
   {
     "id": "[\"Holding Grimmsnarlite G\",\"condition\"]",
@@ -2547,8 +2735,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Grimmsnarlite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Grimmsnarlite G\",\"items\",\"0\"]",
@@ -2561,8 +2750,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Grimmsnarlite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Orbeetlite G\",\"condition\"]",
@@ -2574,8 +2764,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Orbeetlite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Orbeetlite G\",\"items\",\"0\"]",
@@ -2588,8 +2779,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Orbeetlite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Gengarite G\",\"condition\"]",
@@ -2601,8 +2793,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Gengarite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Gengarite G\",\"items\",\"0\"]",
@@ -2615,8 +2808,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Gengarite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Eeveeite G\",\"condition\"]",
@@ -2628,8 +2822,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Eeveeite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Eeveeite G\",\"items\",\"0\"]",
@@ -2642,8 +2837,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Eeveeite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Alcremite G\",\"condition\"]",
@@ -2655,8 +2851,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Alcremite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Alcremite G\",\"items\",\"0\"]",
@@ -2669,8 +2866,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Alcremite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Corviknightite G\",\"condition\"]",
@@ -2682,8 +2880,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Corviknightite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Corviknightite G\",\"items\",\"0\"]",
@@ -2696,8 +2895,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Corviknightite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Charizardite G\",\"condition\"]",
@@ -2709,8 +2909,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Charizardite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Charizardite G\",\"items\",\"0\"]",
@@ -2723,8 +2924,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Charizardite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Sandacondite G\",\"condition\"]",
@@ -2736,8 +2938,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Sandacondite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Sandacondite G\",\"items\",\"0\"]",
@@ -2750,8 +2953,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Sandacondite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Duraludonite G\",\"condition\"]",
@@ -2763,8 +2967,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Duraludonite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Duraludonite G\",\"items\",\"0\"]",
@@ -2777,8 +2982,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Duraludonite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Venusaurite G\",\"condition\"]",
@@ -2790,8 +2996,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Venusaurite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Venusaurite G\",\"items\",\"0\"]",
@@ -2804,8 +3011,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Venusaurite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Rillaboomite G\",\"condition\"]",
@@ -2817,8 +3025,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Rillaboomite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Rillaboomite G\",\"items\",\"0\"]",
@@ -2831,8 +3040,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Rillaboomite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Kinglerite G\",\"condition\"]",
@@ -2844,8 +3054,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Kinglerite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Kinglerite G\",\"items\",\"0\"]",
@@ -2858,8 +3069,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Kinglerite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Laprasite G\",\"condition\"]",
@@ -2871,8 +3083,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Laprasite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Laprasite G\",\"items\",\"0\"]",
@@ -2885,8 +3098,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Laprasite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Inteleonite G\",\"condition\"]",
@@ -2898,8 +3112,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Inteleonite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Inteleonite G\",\"items\",\"0\"]",
@@ -2912,8 +3127,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Inteleonite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Machampite G\",\"condition\"]",
@@ -2925,8 +3141,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Machampite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Machampite G\",\"items\",\"0\"]",
@@ -2939,8 +3156,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Machampite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Melmetalite G\",\"condition\"]",
@@ -2952,8 +3170,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Melmetalite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Melmetalite G\",\"items\",\"0\"]",
@@ -2966,8 +3185,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Melmetalite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Meowthite G\",\"condition\"]",
@@ -2979,8 +3199,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Meowthite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Meowthite G\",\"items\",\"0\"]",
@@ -2993,8 +3214,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Meowthite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Garbodorite G\",\"condition\"]",
@@ -3006,8 +3228,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Garbodorite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Garbodorite G\",\"items\",\"0\"]",
@@ -3020,8 +3243,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Garbodorite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Coalossalite G\",\"condition\"]",
@@ -3033,8 +3257,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Coalossalite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Coalossalite G\",\"items\",\"0\"]",
@@ -3047,8 +3272,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Coalossalite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Copperajite G\",\"condition\"]",
@@ -3060,8 +3286,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Copperajite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Copperajite G\",\"items\",\"0\"]",
@@ -3074,8 +3301,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Copperajite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Butterfreeite G\",\"condition\"]",
@@ -3087,8 +3315,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Butterfreeite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Butterfreeite G\",\"items\",\"0\"]",
@@ -3101,8 +3330,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Butterfreeite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Pikachunite G\",\"condition\"]",
@@ -3114,8 +3344,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Pikachunite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Pikachunite G\",\"items\",\"0\"]",
@@ -3128,8 +3359,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Pikachunite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Cinderacite G\",\"condition\"]",
@@ -3141,8 +3373,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Cinderacite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Cinderacite G\",\"items\",\"0\"]",
@@ -3155,8 +3388,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cinderacite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Snorlaxite G\",\"condition\"]",
@@ -3168,8 +3402,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Snorlaxite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Snorlaxite G\",\"items\",\"0\"]",
@@ -3182,8 +3417,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Snorlaxite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Toxtricite G\",\"condition\"]",
@@ -3195,8 +3431,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Toxtricite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Toxtricite G\",\"items\",\"0\"]",
@@ -3209,8 +3446,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Toxtricite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Centiskorchite G\",\"condition\"]",
@@ -3222,8 +3460,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Centiskorchite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Centiskorchite G\",\"items\",\"0\"]",
@@ -3236,8 +3475,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Centiskorchite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Urshifite G\",\"condition\"]",
@@ -3249,8 +3489,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Urshifite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Urshifite G\",\"items\",\"0\"]",
@@ -3263,8 +3504,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Urshifite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Hatterenite G\",\"condition\"]",
@@ -3276,8 +3518,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Hatterenite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Hatterenite G\",\"items\",\"0\"]",
@@ -3290,8 +3533,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Hatterenite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Drednawite G\",\"condition\"]",
@@ -3303,8 +3547,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Drednawite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Drednawite G\",\"items\",\"0\"]",
@@ -3317,8 +3562,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Drednawite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Blastoisinite G\",\"condition\"]",
@@ -3330,8 +3576,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Blastoisinite G equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Blastoisinite G\",\"items\",\"0\"]",
@@ -3344,8 +3591,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Blastoisinite G",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Terapagosite\",\"condition\"]",
@@ -3357,8 +3605,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Terapagosite equipado",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Terapagosite\",\"items\",\"0\"]",
@@ -3371,8 +3620,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Terapagosite",
+    "status": "candidate",
+    "origin": "BB2-exclusive item name retained pending community terminology review"
   },
   {
     "id": "[\"Holding Meganiumite\",\"condition\"]",
@@ -3384,8 +3634,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Meganiumita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2564; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Meganiumite\",\"items\",\"0\"]",
@@ -3398,8 +3649,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Meganiumita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2564"
   },
   {
     "id": "[\"Holding Clefablite\",\"condition\"]",
@@ -3411,8 +3663,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Clefablita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2560; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Clefablite\",\"items\",\"0\"]",
@@ -3425,8 +3678,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Clefablita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2560"
   },
   {
     "id": "[\"Holding Metagrossite\",\"condition\"]",
@@ -3438,8 +3692,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Metagrossita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 759; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Metagrossite\",\"items\",\"0\"]",
@@ -3452,8 +3707,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Metagrossita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 759"
   },
   {
     "id": "[\"Holding Audinite\",\"condition\"]",
@@ -3465,8 +3721,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Audinita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 758; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Audinite\",\"items\",\"0\"]",
@@ -3479,8 +3736,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Audinita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 758"
   },
   {
     "id": "[\"Holding Tatsugirinite\",\"condition\"]",
@@ -3492,8 +3750,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Tatsugirita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2650; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Tatsugirinite\",\"items\",\"0\"]",
@@ -3506,8 +3765,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Tatsugirita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2650"
   },
   {
     "id": "[\"Holding Pyroarite\",\"condition\"]",
@@ -3519,8 +3779,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Pyroarita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2579; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Pyroarite\",\"items\",\"0\"]",
@@ -3533,8 +3794,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Pyroarita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2579"
   },
   {
     "id": "[\"Holding Eelektrossite\",\"condition\"]",
@@ -3546,8 +3808,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Eelektrossita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2574; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Eelektrossite\",\"items\",\"0\"]",
@@ -3560,8 +3823,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Eelektrossita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2574"
   },
   {
     "id": "[\"Holding Glalitite\",\"condition\"]",
@@ -3573,8 +3837,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Glalita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 764; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Glalitite\",\"items\",\"0\"]",
@@ -3587,8 +3852,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Glalita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 764"
   },
   {
     "id": "[\"Holding Ampharosite\",\"condition\"]",
@@ -3600,8 +3866,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Ampharosita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 659; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Ampharosite\",\"items\",\"0\"]",
@@ -3614,8 +3881,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Ampharosita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 659"
   },
   {
     "id": "[\"Holding Aerodactylite\",\"condition\"]",
@@ -3627,8 +3895,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Aerodactylita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 673; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Aerodactylite\",\"items\",\"0\"]",
@@ -3641,8 +3910,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Aerodactylita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 673"
   },
   {
     "id": "[\"Holding Raichunite X\",\"condition\"]",
@@ -3654,8 +3924,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Raichunita X equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2636; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Raichunite X\",\"items\",\"0\"]",
@@ -3668,8 +3939,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Raichunita X",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2636"
   },
   {
     "id": "[\"Holding Raichunite Y\",\"condition\"]",
@@ -3681,8 +3953,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Raichunita Y equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2637; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Raichunite Y\",\"items\",\"0\"]",
@@ -3695,8 +3968,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Raichunita Y",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2637"
   },
   {
     "id": "[\"Holding Emboarite\",\"condition\"]",
@@ -3708,8 +3982,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Emboarita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2570; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Emboarite\",\"items\",\"0\"]",
@@ -3722,8 +3997,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Emboarita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2570"
   },
   {
     "id": "[\"Holding Pidgeotite\",\"condition\"]",
@@ -3735,8 +4011,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Pidgeotita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 763; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Pidgeotite\",\"items\",\"0\"]",
@@ -3749,8 +4026,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Pidgeotita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 763"
   },
   {
     "id": "[\"Holding Golisopite\",\"condition\"]",
@@ -3762,8 +4040,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Golisopodita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2646; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Golisopite\",\"items\",\"0\"]",
@@ -3776,8 +4055,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Golisopodita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2646"
   },
   {
     "id": "[\"Holding Pinsirite\",\"condition\"]",
@@ -3789,8 +4069,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Pinsirita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 672; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Pinsirite\",\"items\",\"0\"]",
@@ -3803,8 +4084,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Pinsirita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 672"
   },
   {
     "id": "[\"Holding Heracronite\",\"condition\"]",
@@ -3816,8 +4098,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Heracrossita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 681; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Heracronite\",\"items\",\"0\"]",
@@ -3830,8 +4113,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Heracrossita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 681"
   },
   {
     "id": "[\"Holding Scovillainite\",\"condition\"]",
@@ -3843,8 +4127,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Scovillainita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2648; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Scovillainite\",\"items\",\"0\"]",
@@ -3857,8 +4142,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Scovillainita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2648"
   },
   {
     "id": "[\"Holding Malamarite\",\"condition\"]",
@@ -3870,8 +4156,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Malamarita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2581; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Malamarite\",\"items\",\"0\"]",
@@ -3884,8 +4171,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Malamarita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2581"
   },
   {
     "id": "[\"Holding Sharpedonite\",\"condition\"]",
@@ -3897,8 +4185,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Sharpedonita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 760; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Sharpedonite\",\"items\",\"0\"]",
@@ -3911,8 +4200,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Sharpedonita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 760"
   },
   {
     "id": "[\"Holding Starminite\",\"condition\"]",
@@ -3924,8 +4214,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Starmita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2562; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Starminite\",\"items\",\"0\"]",
@@ -3938,8 +4229,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Starmita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2562"
   },
   {
     "id": "[\"Holding Steelixite\",\"condition\"]",
@@ -3951,8 +4243,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Steelixita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 762; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Steelixite\",\"items\",\"0\"]",
@@ -3965,8 +4258,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Steelixita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 762"
   },
   {
     "id": "[\"Holding Blastoisinite\",\"condition\"]",
@@ -3978,8 +4272,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Blastoisita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 662; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Blastoisinite\",\"items\",\"0\"]",
@@ -3992,8 +4287,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Blastoisita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 662"
   },
   {
     "id": "[\"Holding Tyranitarite\",\"condition\"]",
@@ -4005,8 +4301,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Tyranitarita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 670; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Tyranitarite\",\"items\",\"0\"]",
@@ -4019,8 +4316,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Tyranitarita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 670"
   },
   {
     "id": "[\"Holding Sablenite\",\"condition\"]",
@@ -4032,8 +4330,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Sableynita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 755; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Sablenite\",\"items\",\"0\"]",
@@ -4046,8 +4345,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Sableynita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 755"
   },
   {
     "id": "[\"Holding Ultranecrozium Z\",\"condition\"]",
@@ -4059,8 +4359,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Ultranecrostal Z equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 924; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Ultranecrozium Z\",\"items\",\"0\"]",
@@ -4073,8 +4374,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Ultranecrostal Z",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 924"
   },
   {
     "id": "[\"Holding Zeraorite\",\"condition\"]",
@@ -4086,8 +4388,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Zeraoranita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2587; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Zeraorite\",\"items\",\"0\"]",
@@ -4100,8 +4403,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Zeraoranita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2587"
   },
   {
     "id": "[\"Holding Zygardite\",\"condition\"]",
@@ -4113,8 +4417,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Zygardita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2585; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Zygardite\",\"items\",\"0\"]",
@@ -4127,8 +4432,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Zygardita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2585"
   },
   {
     "id": "[\"Holding Manectite\",\"condition\"]",
@@ -4140,8 +4446,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Manectricita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 683; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Manectite\",\"items\",\"0\"]",
@@ -4154,8 +4461,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Manectricita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 683"
   },
   {
     "id": "[\"Holding Chimechite\",\"condition\"]",
@@ -4167,8 +4475,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Chimechita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2638; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Chimechite\",\"items\",\"0\"]",
@@ -4181,8 +4490,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Chimechita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2638"
   },
   {
     "id": "[\"Holding Rusted Sword\",\"condition\"]",
@@ -4194,8 +4504,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Espada Oxidada equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1104; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Rusted Sword\",\"items\",\"0\"]",
@@ -4208,8 +4519,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Espada Oxidada",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1104"
   },
   {
     "id": "[\"Holding Staraptite\",\"condition\"]",
@@ -4221,8 +4533,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Con Staraptorita equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2640; BB2 condition preserved"
   },
   {
     "id": "[\"Holding Staraptite\",\"items\",\"0\"]",
@@ -4235,8 +4548,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Staraptorita",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 2640"
   },
   {
     "id": "[\"Cracked Pot\",\"condition\"]",
@@ -4248,8 +4562,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Tetera Agrietada",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1254"
   },
   {
     "id": "[\"Cracked Pot\",\"items\",\"0\"]",
@@ -4262,8 +4577,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Tetera Agrietada",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1254"
   },
   {
     "id": "[\"Trade for Karrablast, or Linking Cord\",\"condition\"]",
@@ -4275,8 +4591,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio por Karrablast o Cordón Unión",
+    "status": "candidate",
+    "origin": "Spanish UI/BB2 terminology draft"
   },
   {
     "id": "[\"Trade for Karrablast, or Linking Cord\",\"items\",\"0\"]",
@@ -4289,8 +4606,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade for Shelmet, or Linking Cord\",\"condition\"]",
@@ -4302,8 +4620,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio por Shelmet o Cordón Unión",
+    "status": "candidate",
+    "origin": "Spanish UI/BB2 terminology draft"
   },
   {
     "id": "[\"Trade for Shelmet, or Linking Cord\",\"items\",\"0\"]",
@@ -4316,8 +4635,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord\",\"condition\"]",
@@ -4329,8 +4649,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión",
+    "status": "candidate",
+    "origin": "Spanish UI/BB2 terminology draft"
   },
   {
     "id": "[\"Trade or Linking Cord\",\"items\",\"0\"]",
@@ -4343,8 +4664,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Up-Grade\",\"condition\"]",
@@ -4356,8 +4678,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Mejora equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 253; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Up-Grade\",\"items\",\"0\"]",
@@ -4370,8 +4693,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Up-Grade\",\"items\",\"1\"]",
@@ -4384,8 +4708,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Mejora",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 253"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Prism Scale\",\"condition\"]",
@@ -4397,8 +4722,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Escama Bella equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 538; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Prism Scale\",\"items\",\"0\"]",
@@ -4411,8 +4737,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Prism Scale\",\"items\",\"1\"]",
@@ -4425,8 +4752,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Escama Bella",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 538"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Dubious Disc\",\"condition\"]",
@@ -4438,8 +4766,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Disco Extraño equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 325; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Dubious Disc\",\"items\",\"0\"]",
@@ -4452,8 +4781,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Dubious Disc\",\"items\",\"1\"]",
@@ -4466,8 +4796,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Disco Extraño",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 325"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Whipped Dream\",\"condition\"]",
@@ -4479,8 +4810,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Dulce de Nata equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 647; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Whipped Dream\",\"items\",\"0\"]",
@@ -4493,8 +4825,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Whipped Dream\",\"items\",\"1\"]",
@@ -4507,8 +4840,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Dulce de Nata",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 647"
   },
   {
     "id": "[\"Trade or Linking Cord, holding DeepSeaTooth\",\"condition\"]",
@@ -4520,8 +4854,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Diente Marino equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 227; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding DeepSeaTooth\",\"items\",\"0\"]",
@@ -4534,8 +4869,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding DeepSeaTooth\",\"items\",\"1\"]",
@@ -4548,8 +4884,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Diente Marino",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 227"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Magmarizer\",\"condition\"]",
@@ -4561,8 +4898,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Magmatizador equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 324; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Magmarizer\",\"items\",\"0\"]",
@@ -4575,8 +4913,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Magmarizer\",\"items\",\"1\"]",
@@ -4589,8 +4928,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Magmatizador",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 324"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Metal Coat\",\"condition\"]",
@@ -4602,8 +4942,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Revest. Metálico equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 234; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Metal Coat\",\"items\",\"0\"]",
@@ -4616,8 +4957,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Metal Coat\",\"items\",\"1\"]",
@@ -4630,8 +4972,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Revest. Metálico",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 234"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Protector\",\"condition\"]",
@@ -4643,8 +4986,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Protector equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 322; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Protector\",\"items\",\"0\"]",
@@ -4657,8 +5001,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Protector\",\"items\",\"1\"]",
@@ -4671,8 +5016,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Protector",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 322"
   },
   {
     "id": "[\"Trade or Linking Cord, holding King's Rock\",\"condition\"]",
@@ -4684,8 +5030,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Roca del Rey equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 222; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding King's Rock\",\"items\",\"0\"]",
@@ -4698,8 +5045,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding King's Rock\",\"items\",\"1\"]",
@@ -4712,8 +5060,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Roca del Rey",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 222"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Sachet\",\"condition\"]",
@@ -4725,8 +5074,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Saquito Fragante equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 648; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Sachet\",\"items\",\"0\"]",
@@ -4739,8 +5089,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Sachet\",\"items\",\"1\"]",
@@ -4753,8 +5104,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Saquito Fragante",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 648"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Reaper Cloth\",\"condition\"]",
@@ -4766,8 +5118,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Tela Terrible equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 326; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Reaper Cloth\",\"items\",\"0\"]",
@@ -4780,8 +5133,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Reaper Cloth\",\"items\",\"1\"]",
@@ -4794,8 +5148,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Tela Terrible",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 326"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Dragon Scale\",\"condition\"]",
@@ -4807,8 +5162,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Escama de Dragón equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 236; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Dragon Scale\",\"items\",\"0\"]",
@@ -4821,8 +5177,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Dragon Scale\",\"items\",\"1\"]",
@@ -4835,8 +5192,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Escama de Dragón",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 236"
   },
   {
     "id": "[\"Trade or Linking Cord, holding DeepSeaScale\",\"condition\"]",
@@ -4848,8 +5206,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Escama Marina equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 228; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding DeepSeaScale\",\"items\",\"0\"]",
@@ -4862,8 +5221,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding DeepSeaScale\",\"items\",\"1\"]",
@@ -4876,8 +5236,9 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Escama Marina",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 228"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Electirizer\",\"condition\"]",
@@ -4889,8 +5250,9 @@
         "condition"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Intercambio o Cordón Unión, con Electrizador equipado",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 323; BB2 condition preserved"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Electirizer\",\"items\",\"0\"]",
@@ -4903,8 +5265,9 @@
         "0"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cordón Unión",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 1612"
   },
   {
     "id": "[\"Trade or Linking Cord, holding Electirizer\",\"items\",\"1\"]",
@@ -4917,7 +5280,8 @@
         "1"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Electrizador",
+    "status": "candidate",
+    "origin": "PKHeX items/text_Items_{lang}.txt line 323"
   }
 ]
