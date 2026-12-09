@@ -111,6 +111,7 @@ function setRegion(r){
  for(const k in svgs)svgs[k].style.display=k===r?'':'none';
  if(offBox)offBox.hidden=r!=='unys';   // les lieux « Hors carte » sont ceux d'Unys
  try{localStorage.setItem(KEY,r);}catch{}
+ window.bb2Stat?.('carte/'+r);   // région affichée (nom fixe de REGIONS)
  if(input.value)run();
 }
 region.addEventListener('change',()=>setRegion(region.value));

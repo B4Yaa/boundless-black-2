@@ -106,12 +106,14 @@ chan?.addEventListener('message',e=>{
  window.bb2Profile?.syncNow?.();
 });
 function openLive(opt,w,h,status){
+ window.bb2Stat?.('obs/direct');
  const win=window.open(new URL('overlay.html#live=1&l='+(EN?'en':'fr')+opt,document.baseURI).href,'bb2-overlay'+opt,`popup,width=${w},height=${h}`);
  if(!win)status.textContent=t('obs_live_blocked');
 }
 const liveSize=(opt,h)=>[opt.includes('column')?400:opt.includes('badges')&&!opt.includes('team')?360:780,h+40];
 // Copie un lien ; si le presse-papiers est refusé, le lien s'affiche pour être copié à la main.
 async function copyLink(link,status){
+ window.bb2Stat?.('obs/lien');
  try{await navigator.clipboard.writeText(link);status.textContent=t('obs_copied');}
  catch{
   const box=el('input','tm-obs-link');box.readOnly=true;box.value=link;box.setAttribute('aria-label',t('obs_link'));
@@ -145,7 +147,7 @@ function obsBar(list){
  let preview=null;
  demo.addEventListener('click',()=>{
   const open=demo.getAttribute('aria-expanded')!=='true';demo.setAttribute('aria-expanded',String(open));
-  if(open&&!preview){preview=obsDemo(list);bar.append(preview);}
+  if(open&&!preview){preview=obsDemo(list);bar.append(preview);window.bb2Stat?.('obs/options');}
   if(preview)preview.hidden=!open;
  });
  bar.append(go,btn,demo,status,el('p','tm-obs-note',t('obs_live_note')),el('p','tm-obs-note',t('obs_note')));
