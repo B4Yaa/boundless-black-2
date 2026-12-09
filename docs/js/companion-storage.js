@@ -12,7 +12,11 @@ function sortPreview(mons,eggs,by){return [...mons].sort((a,b)=>(boxEntry(a,by)?
 // Normalize saved tab IDs against the current navigation (new tabs are appended).
 function normalizeTabOrder(saved,defaults){const allowed=new Set(defaults),seen=new Set();return [...(Array.isArray(saved)?saved:[]),...defaults].filter(k=>allowed.has(k)&&!seen.has(k)&&seen.add(k));}
 function moveTab(order,source,target,after=false){if(source===target||!order.includes(source)||!order.includes(target))return [...order];const next=order.filter(k=>k!==source);next.splice(next.indexOf(target)+(after?1:0),0,source);return next;}
-const api={normalizeTabOrder,moveTab,plan,sortPreview,unownForm,boxEntry,boxName,boxSpritePaths,MAX_PER,MAX_ALL};if(typeof indexedDB==='undefined'){root.BB2Storage=api;return;}
+// Favorites use exact form keys, not PC slots: moving a Pokémon never changes its selection.
+const MAX_FAVORITES=12;
+function favoriteCandidates(team,boxes,by){const seen=new Set(),out=[];for(const [source,mons] of [['team',team],['boxes',boxes]])for(const m of Array.isArray(mons)?mons:[]){if(!m||m.shiny!==true||m.egg||!boxEntry(m,by)||seen.has(m.key))continue;seen.add(m.key);out.push({...m,source});}return out;}
+function favoriteSelection(saved,candidates){const allowed=new Set(candidates.map(m=>m.key));return [...new Set(Array.isArray(saved)?saved:[])].filter(k=>allowed.has(k)).slice(0,MAX_FAVORITES);}
+const api={normalizeTabOrder,moveTab,plan,sortPreview,unownForm,boxEntry,boxName,boxSpritePaths,favoriteCandidates,favoriteSelection,MAX_FAVORITES,MAX_PER,MAX_ALL};if(typeof indexedDB==='undefined'){root.BB2Storage=api;return;}
 let opening;
 function db(){if(!opening)opening=new Promise((resolve,reject)=>{const r=indexedDB.open('bb2-local-backups-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('saves',{keyPath:'id'});r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();opening=null;};resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('IndexedDB blocked'));}).catch(e=>{opening=null;throw e;});return opening;}
 async function list(){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('saves'),r=tx.objectStore('saves').getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>reject(r.error);});}

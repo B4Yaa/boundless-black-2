@@ -14,3 +14,6 @@
 .tabs [data-tab].plus-drop-after::after{right:-2px}
 .tabs .plus-tab-reset{font-size:17px;line-height:1;padding:6px 9px;color:var(--muted);margin-left:2px}
 .tabs .plus-tab-reset:hover{color:var(--accent);background:var(--head)}
+
+/* Favorite shiny selection reuses the PC box grid and existing theme. */
+.plus-share-controls{justify-content:space-between}.plus-favorite-controls input[type=search]{flex:1 1 190px;width:auto}.plus-favorite-count{color:var(--accent);white-space:nowrap}.plus-favorite-slot{padding-top:23px}.plus-favorite-mark{position:absolute;top:5px;right:8px;color:var(--muted);font-size:15px;line-height:1;font-weight:700}.plus-favorite-slot[aria-pressed=true]{border-color:#f3cc68;background:var(--head)}.plus-favorite-slot[aria-pressed=true] .plus-favorite-mark{color:#f3cc68}.plus-favorite-slot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.plus-favorite-grid>p{grid-column:1/-1}.plus-favorite-controls .cp-btn{white-space:normal}
