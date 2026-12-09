@@ -1424,22 +1424,27 @@
         const firstRt = loadedReg?.routes?.[0];
         if (firstRt) {
           state.oppRouteId = firstRt.id;
-          if (firstRt.trainers[0]) loadTrainerIntoOpponent(firstRt.trainers[0], 0);
+          if (firstRt.trainers[0]) loadTrainerIntoOpponent(firstRt.trainers[0], resolveVariantForDiff(firstRt.trainers[0], 0, state.oppDiff));
         }
         renderAll();
         return;
       }
       if (el.id === 'c-opp-route') {
         state.oppRouteId = el.value;
+        state.oppSearch = '';
         const reg = adapter.regions.find((r) => r.id === state.oppRegion);
         const rt = reg?.routes.find((r) => r.id === state.oppRouteId);
-        if (rt && rt.trainers[0]) loadTrainerIntoOpponent(rt.trainers[0], 0);
+        if (rt && rt.trainers[0]) {
+          loadTrainerIntoOpponent(rt.trainers[0], resolveVariantForDiff(rt.trainers[0], 0, state.oppDiff));
+        }
         renderAll();
         return;
       }
       if (el.id === 'c-opp-tr') {
         const tr = adapter.getAllTrainers(getTrainerSource()).find((x) => x.uid === el.value);
-        if (tr) loadTrainerIntoOpponent(tr, 0);
+        if (tr) {
+          loadTrainerIntoOpponent(tr, resolveVariantForDiff(tr, 0, state.oppDiff));
+        }
         renderAll();
         return;
       }
@@ -1535,7 +1540,19 @@
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
           if (id === 'c-box-q') state.boxFilter = el.value;
-          if (id === 'c-opp-q') state.oppSearch = el.value;
+          if (id === 'c-opp-q') {
+            state.oppSearch = el.value;
+            const q = state.oppSearch.trim().toLowerCase();
+            if (q) {
+              const sourceTrainers = adapter.getAllTrainers(getTrainerSource());
+              const hits = sourceTrainers.filter((t) =>
+                t.displayName.toLowerCase().includes(q) || t.routeName.toLowerCase().includes(q)
+              ).slice(0, 80);
+              if (hits.length && !hits.some((t) => t.uid === state.oppTrainerUid)) {
+                loadTrainerIntoOpponent(hits[0], resolveVariantForDiff(hits[0], 0, state.oppDiff));
+              }
+            }
+          }
           if (id === 'c-opp-pool-q') state.oppPoolFilter = el.value;
           renderAll();
           const next = document.getElementById(id);

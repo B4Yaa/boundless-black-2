@@ -66,7 +66,7 @@
     },
     "languages": {
       "path": "i18n/languages.json",
-      "sha256": "7cc53d98758389f9d4fdf415962bba3b96e4801e38ae90ce0f2a582d4edc699a"
+      "sha256": "86d8544b7373f635d15503e50268d3d869d0b7267fc5c026a0aed58dbe550006"
     },
     "dexGame": {
       "path": "data/dex-game.json",
@@ -86,7 +86,7 @@
     },
     "trainersGame": {
       "path": "data/trainers-game.json",
-      "sha256": "2fc81a4d03afca8c15bd30fbf84efc9b1e20451e16c4f19c5ad61208f901acad"
+      "sha256": "9d9939cb307c978ca506405a019d8a61639f5eed1265d8b21fe2feb4f57d2e03"
     },
     "wildGame": {
       "path": "data/wild-game.json",
@@ -110,7 +110,7 @@
     },
     "trainerPresentation": {
       "path": "data/trainer-presentation.json",
-      "sha256": "78090dd50bbe66ba855cdcd74e35e27f741cc0271dde0b734856b01d5a5ac338"
+      "sha256": "350d0c557d0926b2a105d9abfbe120fa43b3b2a5feb434c1b2636acc0f4d9aa6"
     }
   },
   "lazySections": [

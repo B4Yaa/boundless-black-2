@@ -489,6 +489,16 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   gap: 4px;
   flex-wrap: wrap;
 }
+/* Mode switching (Normal/Challenge) lives exclusively in the top filters bar */
+.tr-zones .trainer > .who .vchip[data-mode] {
+  display: none !important;
+}
+.tr-zones .trainer > .who .vchips:not(:has(.vchip:not([data-mode]))) {
+  display: none !important;
+}
+.tr-zones .trainer > .who .vchips:not(:has(.vchip:not([data-mode]))) + .bb2-tracker-cell {
+  margin-left: auto;
+}
 .tr-zones .trainer > .who .bb2-tracker-cell {
   display: inline-flex !important;
   align-items: center;
@@ -838,7 +848,7 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
 #explore-zone .trainer > .who .tr-calc-btn {
   margin-left: auto;
 }
-.tr-zones .trainer > .who .vchips ~ .tr-calc-btn,
+.tr-zones .trainer > .who .vchips:has(.vchip:not([data-mode])) ~ .tr-calc-btn,
 .tr-zones .trainer > .who .bb2-tracker-cell ~ .tr-calc-btn,
 #explore-zone .trainer > .who .vchips ~ .tr-calc-btn {
   margin-left: 0;

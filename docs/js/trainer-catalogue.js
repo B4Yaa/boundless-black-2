@@ -1161,6 +1161,14 @@
             tname.after(b);
           }
         }
+        if (window.BB2_I18N?.domain) {
+          const tname = c.el.querySelector(':scope > .who .tname');
+          if (tname) {
+            const orig = norm(tname.textContent);
+            const tr = window.BB2_I18N.domain('characters', orig, orig);
+            if (tr && tr !== orig) tname.textContent = tr;
+          }
+        }
         attachCalcButton(c.el, 'trainers', globalArtIdx++);
         attachFoldControls(c.el);
         tgrid.appendChild(c.el);
@@ -1692,6 +1700,14 @@
     });
 
     root.querySelectorAll('.trainer').forEach((card) => {
+      if (window.BB2_I18N?.domain) {
+        const tname = card.querySelector(':scope > .who .tname');
+        if (tname) {
+          const orig = norm(tname.textContent);
+          const tr = window.BB2_I18N.domain('characters', orig, orig);
+          if (tr && tr !== orig) tname.textContent = tr;
+        }
+      }
       attachCalcButton(card, 'venues', card.dataset.calcArt);
     });
 

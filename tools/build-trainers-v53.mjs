@@ -125,7 +125,7 @@ export function generate(repo,snapshot,candidate){
      party.members.push({slot,pokedexKey:m.personalCandidate.pokedexKey,speciesId:m.speciesId,form:m.form,personalId:m.personalId,
       rawLevel:m.rawLevel,guideDifficultyDelta:old.delta,guideNameFr:old.nameFr,guideLevelText:old.levelText,
       guideMoveNamesFr:old.moveNamesFr,guideMoveIds:old.moveIds,moveSlots:rawSlots,moveIds:m.moveIds,movesSource:m.movesSource,status,
-      abilityId:m.abilityId,possibleAbilityIds:m.possibleAbilityIds,itemId:m.itemId,natureId:m.natureId,ivs:m.ivs,evs:m.evs});
+      abilityId:m.abilityId,possibleAbilityIds:m.possibleAbilityIds,itemId:m.itemId,natureId:m.natureId,ivs:m.ivs??(Number.isInteger(m.iv)&&m.iv>=0&&m.iv<=31?[m.iv,m.iv,m.iv,m.iv,m.iv,m.iv]:null),evs:m.evs});
     }
     cat.parties.push(party);results.push({...entry,status:'matched',trainerId:tr.id,evidence:party.evidence});
    }
