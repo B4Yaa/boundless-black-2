@@ -914,18 +914,23 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('focus',()=>{
  if(handle&&syncMode!=='paused'&&!pendingRead)scheduleSync(0);
 });
-file.addEventListener('change',async()=>{
- const f=file.files[0];file.value='';if(!f||manualBusy||choosing)return;
+async function importManualSave(f){
+ if(!f||manualBusy||choosing)return false;
  manualBusy=true;error.hidden=true;updateButtons();pick.textContent=BB2_T("Analyse…");
  try{
   await ensureSaveReader();
   const decoded=decodeSave(f,await f.arrayBuffer());
-  if(!confirmTrainer(decoded))return;
+  if(!confirmTrainer(decoded))return false;
   // An explicit manual import ends the previous automatic connection.
   disconnectSync();
-  applySave(f,decoded);
- }catch(e){error.textContent=BB2_T(e.message)||BB2_T("Impossible de lire la sauvegarde.");error.hidden=false;}
+  applySave(f,decoded);return true;
+ }catch(e){error.textContent=BB2_T(e.message)||BB2_T("Impossible de lire la sauvegarde.");error.hidden=false;throw e;}
  finally{manualBusy=false;updateButtons();pick.textContent=state.imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");}
+}
+window.bb2Profile.importManualSave=importManualSave;
+file.addEventListener('change',async()=>{
+ const f=file.files[0];file.value='';
+ try{await importManualSave(f);}catch{/* Error is displayed in the Profile. */}
 });
 window.addEventListener('storage',e=>{
  if(e.key===SYNC_SIGNAL){disconnectSync(false);}

@@ -6,6 +6,22 @@
   const STATUS_LIST = ['', 'brn', 'par', 'psn', 'tox', 'slp', 'frz'];
   const VIEW_KEY = 'bb2_calc_view_v1';
 
+  // Same-origin embedded calculator; standalone and external links still work.
+  function guideNavigation() {
+    try {
+      const nav = window.parent !== window && window.parent.BB2CalcNavigation;
+      return nav && nav.owns(window) ? nav : null;
+    } catch { return null; }
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    const href = a.getAttribute('href');
+    if (href !== '../index.html' && href !== '../index.html#profile') return;
+    if (guideNavigation()?.returnToGuide(window, href.endsWith('#profile'))) e.preventDefault();
+  });
+
+
   function esc(s) {
     return String(s ?? '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
   }
@@ -108,10 +124,15 @@
     langSel.value = adapter.lang;
     document.documentElement.lang=adapter.lang;
     langSel.addEventListener('change', () => {
-      try { localStorage.setItem('bb2-language-v1', langSel.value); } catch {}
       const u = new URL(location.href);
       u.searchParams.set('lang', langSel.value);
-      location.href = u.toString();
+      if (guideNavigation()?.changeLanguage(window, u.href)) {
+        // Do not reload or change the language of the live guide behind Calc.
+        location.replace(u.href);
+      } else {
+        try { localStorage.setItem('bb2-language-v1', langSel.value); } catch {}
+        location.href = u.href;
+      }
     });
 
     document.getElementById('c-go-profile').textContent = T('calc.import_profile');
@@ -300,6 +321,11 @@
       const file = ev.target.files && ev.target.files[0];
       if (!file || !window.BB2SaveReader) return;
       try {
+        const nav = guideNavigation();
+        if (nav) {
+          if (await nav.importSave(window, file)) refreshSavedTeam(true);
+          return;
+        }
         const buf = await file.arrayBuffer();
         const known = new Set(adapter.speciesList.map((m) => Number(m.k.split('-')[0])));
         const decoded=window.BB2SaveReader.read(new Uint8Array(buf), known);
@@ -315,8 +341,25 @@
         renderAll();
       } catch (err) {
         alert(err.message);
+      } finally { ev.target.value = ''; }
+    });
+
+    function refreshSavedTeam(force = false) {
+      const next = adapter.loadSavedBoxAndTeam();
+      const partyChanged = JSON.stringify(saveData?.party || []) !== JSON.stringify(next?.party || []);
+      const boxChanged = JSON.stringify(saveData?.boxes || []) !== JSON.stringify(next?.boxes || []);
+      const trainerChanged = saveData?.trainer !== next?.trainer;
+      saveData = next;
+      if (force || (state.p1Mode === 'save' && (partyChanged || trainerChanged))) {
+        state.myTeam = initMyTeamFromSave(next);
+        state.myActiveIdx = 0;
+        state.p1 = cloneMon(state.myTeam[0]);
+        if (force && next?.party.length) state.p1Mode = 'save';
       }
-      ev.target.value = '';
+      if (force || partyChanged || boxChanged || trainerChanged) renderAll();
+    }
+    window.addEventListener('storage', e => {
+      if (e.key === 'bb2_calc_save_v1' || e.key === null) refreshSavedTeam();
     });
 
     function getTrainerSource() {
