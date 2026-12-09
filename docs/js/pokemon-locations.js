@@ -268,7 +268,7 @@
    return h+'</section>';
  }
 
- window.bb2Obtention={render};
+ window.bb2Obtention={render,hasSpecial:k=>direct(k).some(r=>r.kind!=='wild')};
 
  // Navigation entre le Pokédex et les rencontres
  const input=document.getElementById('search-q-wild');

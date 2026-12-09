@@ -1379,6 +1379,8 @@
     enhanceExploreCard,
     syncTrackerState,
     openCompactTracker,
+    getChapterHints:()=>placeRecords.map(r=>({name:r.zoneText,region:r.region,chapter:r.chapter,phases:r.phases})),
+    revealCard(card){if(!uiRefs||!card)return;st.reg='all';st.ch='all';st.bossOnly=false;st.q='';st.status='all';if(uiRefs.q)uiRefs.q.value='';buildChapterBar();syncBars();applyFilters();if(!card.classList.contains('is-expanded'))card.querySelector('.tr-fold-btn')?.click();},
     refreshExploreModeStats: refreshStatTablesInScope,
   });
 

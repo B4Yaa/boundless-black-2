@@ -631,6 +631,7 @@
   window.bb2Wild = Object.freeze({
     mount,
     enhanceExploreWild,
+    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}syncBars();applyFilters();return routeRecords[index]?.el;},
   });
 
   window.addEventListener('bb2:ready', mount);

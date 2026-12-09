@@ -29,20 +29,30 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
  const dex=catalogue.create(game,lang.base==='fr'?fr:en,fr,lang.catalogue?json(lang.catalogue.path):null);
  const patches=lang.sections?.core?json(lang.sections.core.path):{};
  const messages=json(lang.ui.path).messages;
- const context={BB2_T:s=>s,BB2_I18N:{t:(k,params={})=>messages[k].replace(/\{(\w+)\}/g,(_,p)=>params[p]??p)},localStorage:{getItem:()=>null},window:{},document:{getElementById:()=>({textContent:JSON.stringify(dex)}),querySelectorAll:()=>cards.map(({kind,name,slot})=>({dataset:{legendKind:kind},querySelector:()=>({dataset:{bb2Fr:name},textContent:lang.base==='fr'?name:(patches[slot]?.text??basePatches[slot]?.text??name)})}))}};
+ const context={q:{value:''},dex:{scrollTop:0},buttons:new Map(['owned','seen','all'].map(k=>[k,{focus:()=>{}}])),applyFilter:()=>{},BB2_T:s=>s,BB2_I18N:{t:(k,params={})=>messages[k].replace(/\{(\w+)\}/g,(_,p)=>params[p]??p)},localStorage:{getItem:()=>null},window:{scrollTo:()=>{}},document:{querySelector:()=>({click:()=>{}}),getElementById:()=>({textContent:JSON.stringify(dex)}),querySelectorAll:()=>cards.map(({kind,name,slot})=>({dataset:{legendKind:kind},querySelector:()=>({dataset:{bb2Fr:name},textContent:lang.base==='fr'?name:(patches[slot]?.text??basePatches[slot]?.text??name)})}))}};
  vm.createContext(context);
  vm.runInContext(source.slice(0,source.indexOf(boundary))+source.slice(source.indexOf(filterStart),source.indexOf(filterEnd))+'\nconst badgeValue=()=>false;\n'+source.slice(source.indexOf(summaryStart),source.indexOf(summaryEnd))+`
+ globalThis.testNavigation=()=>{
+  state={...empty(),imported:{caught:[1,144],seen:[1,144,4]}};build();refreshProfileRows();
+  const snapshot=()=>({filter,legendOnly,keys:data.filter(m=>matches({dataset:{k:m.k}})).map(m=>m.k)});
+  openProfileDex('legend');const legend=snapshot();selectDexFilter('owned');const reset=snapshot();
+  openProfileDex('seen');const seen=snapshot();openProfileDex('caught');const caught=snapshot();
+  return {legend,reset,seen,caught};
+ };
  globalThis.test=(imported,manual={},huntClaims={})=>{
-  state={...empty(),imported,manual,huntClaims};build();
+  state={...empty(),imported,manual,huntClaims};build();refreshProfileRows();
   const caught=getSpecialCaught();
   const keys=['1008-0','1008-1','1008-2','1008-3'];
-  const select=(f,shiny=false)=>{filter=f;shinyFilter=shiny;return keys.filter(k=>matches({dataset:{k}}));};
-  return {checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary()};
+  const select=(f,shiny=false,legend=false,sourceKeys=keys)=>{filter=f;shinyFilter=shiny;legendOnly=legend;return sourceKeys.filter(k=>matches({dataset:{k}}));};
+  const allKeys=data.map(m=>m.k);
+  return {checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
  };
 })();`,context);
  const test=(...args)=>JSON.parse(JSON.stringify(context.test(...args)));
+ const nav=JSON.parse(JSON.stringify(context.testNavigation()));assert.equal(nav.legend.filter,'owned');assert(nav.legend.legendOnly);assert.deepEqual(nav.legend.keys,['144-0']);assert.equal(nav.reset.filter,'owned');assert(!nav.reset.legendOnly);assert(nav.reset.keys.includes('1-0'));assert.equal(nav.seen.filter,'seen');assert(!nav.seen.legendOnly);assert(nav.seen.keys.includes('4-0'));assert.equal(nav.caught.filter,'owned');assert(!nav.caught.legendOnly);assert.deepEqual(nav.caught.keys,nav.reset.keys);
  const expect=(result,keys)=>assert.deepEqual(result.special.map(String).sort(),keys.map(String).sort(),lang.id);
- const empty=test(save());assert.equal(empty.total,107,lang.id);assert.equal(empty.summary.legendTotal,107);
+ const empty=test(save());assert.deepEqual(empty.legendRows,[]);assert.deepEqual(empty.allCaptured,[]);assert.deepEqual(empty.allSeen,[]);assert.equal(empty.total,107,lang.id);assert.equal(empty.summary.legendTotal,107);
+ const scoped=test(save({caught:[1,144],seen:[1,144,4]}));assert.deepEqual(scoped.legendRows,["144-0"]);assert(scoped.allCaptured.includes("1-0"));assert(scoped.allSeen.includes("4-0"));assert(!scoped.allCaptured.includes("4-0"));
  const complete=test(save({present:dex.mons.map(m=>m.k)}));assert.equal(complete.special.length,107,lang.id);assert.equal(complete.summary.legendary,107);
  expect(test(save({caught:[144],shinySpecies:[150]})),[144,150]);
  assert.deepEqual(test(save({caught:[144],shinySpecies:[150]})).national,[144]);
@@ -77,10 +87,10 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
  const z50=test(save({caught:[1008],confirmed:['1008-2'],shinySpecies:[1008],shinyForms:['1008-2']}));
  assert.deepEqual(z50.checked,['1008-0','1008-2']);assert.deepEqual(z50.actual,['1008-2']);
  assert.deepEqual(z50.shinyRows,['1008-2']);assert.equal(z50.summary.forms,1);assert.equal(z50.summary.legendary,1);
- const both=test(save({caught:[1008],confirmed:['1008-1','1008-2'],shinySpecies:[1008],shinyForms:['1008-1','1008-2']}));
+ const both=test(save({caught:[1008],seen:[1008],confirmed:['1008-1','1008-2'],shinySpecies:[1008],shinyForms:['1008-1','1008-2']}));
  assert.deepEqual(both.checked,zygardeKeys);assert.deepEqual(both.actual,['1008-1','1008-2']);
  assert.deepEqual(both.shinyRows,['1008-1','1008-2']);assert.deepEqual(both.shinyFilter,both.shinyRows);
- assert.equal(both.summary.forms,3);assert.equal(both.summary.legendary,2);assert.equal(both.summary.overallComplete,6);
+ assert.deepEqual(both.legendRows.sort(),["1008-1","1008-2"]);assert.equal(both.allCaptured.length,4);assert.equal(both.allSeen.length,4);assert.equal(both.summary.forms,3);assert.equal(both.summary.legendary,2);assert.equal(both.summary.overallComplete,6);
  assert.equal(both.summary.overallTotal,empty.summary.overallTotal);
  assert.deepEqual(test(save({caught:[1008]})).checked,[]);
  assert.deepEqual(test(save({confirmed:['1008-4','1008-5']})).checked,[]);
@@ -108,7 +118,7 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
   const bytes=fs.readFileSync(process.argv[2]);readerContext.bytes=Array.from(bytes);readerContext.ids=[...known];
   vm.runInContext('globalThis.decoded=BB2SaveReader.read(Uint8Array.from(bytes),new Set(ids))',readerContext);
   const decoded=readerContext.decoded;
-  const result=test(decoded);const stats={legendary:result.special.length,total:result.total,shiny:result.shiny.length,national:result.national.length,groups:result.groups,forms:result.summary.forms,checked:result.checked,shinyRows:result.shinyRows};
+  const result=test(decoded);assert.equal(result.legendRows.length,result.special.length);const stats={legendary:result.special.length,total:result.total,shiny:result.shiny.length,national:result.national.length,groups:result.groups,forms:result.summary.forms,checked:result.checked,shinyRows:result.shinyRows};
   if(realResult)assert.deepEqual(stats,realResult,lang.id);else realResult=stats;
   console.log(`OK ${lang.id}: local save ${stats.legendary}/${stats.total} special captures, ${stats.shiny} shiny species, ${stats.national} national species, ${stats.forms}/292 alternate forms; Zygarde checked: ${stats.checked.join(", ")}; shiny rows: ${stats.shinyRows.join(", ")}.`);
  }

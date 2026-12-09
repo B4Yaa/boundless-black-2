@@ -1,0 +1,52 @@
+/* Companion tools share the wiki palette and responsive layout. */
+.cp-btn,.cp-link{font:inherit;cursor:pointer;color:var(--ink);background:var(--head);border:1px solid var(--line);border-radius:8px;padding:7px 12px;line-height:1.35}
+.cp-btn:hover,.cp-btn:focus-visible,.cp-link:hover,.cp-link:focus-visible{border-color:var(--accent);outline:none}
+.cp-link{color:var(--accent);font-size:13px;text-align:left;background:transparent;padding:4px 8px}
+.cp-search-trigger{font-size:12px;white-space:nowrap}
+.cp-dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px;width:min(760px,calc(100vw - 24px));max-height:85dvh;padding:18px;overflow:auto;box-shadow:0 12px 48px #0008}
+.cp-dialog::backdrop{background:#0009}
+.cp-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cp-dialog h2,.cp-panel h2{font-size:18px;margin:0 0 6px}
+.cp-dialog h3{font-size:15px;margin:18px 0 8px}
+.cp-input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+.cp-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cp-muted{font-size:13px;color:var(--muted);margin:8px 0}
+.cp-results{display:grid;gap:6px;max-height:48dvh;overflow:auto;padding:2px}
+.cp-result{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 12px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.cp-result[aria-selected=true],.cp-result:hover{border-color:var(--accent);background:var(--head)}
+.cp-result small{margin:0}
+.cp-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.cp-profile-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}
+.cp-profile-tools h2{margin:0;margin-right:auto}
+#profile .pf-companion-stat{position:relative}
+#profile .pf-companion-stat>span.pf-muted{padding-right:44px}
+.cp-controls,.cp-compare-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cp-controls select{width:auto;max-width:100%}
+.cp-select-mon{flex:1 1 200px;display:grid;gap:8px;min-width:0}
+.cp-table-wrap{overflow:auto}
+.cp-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:8px 0}
+.cp-table :is(td,th){border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;overflow-wrap:anywhere}
+.cp-table :is(td,th):first-child{text-align:left}
+.cp-table th{color:var(--muted);font-weight:650}
+.cp-weak{color:var(--very-rare-ink);background:var(--very-rare)}
+.cp-resist,.cp-immune,.cp-best{color:var(--common-ink);background:var(--common);font-weight:700}
+.cp-offense{color:var(--accent)}
+.cp-warning{color:var(--rare-ink);font-size:13px}
+.cp-zone,.cp-evo{padding:10px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.cp-zone p{margin:5px 0;font-size:13px}
+.cp-pills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.cp-evo small{display:block}
+@media(max-width:600px){.cp-dialog{padding:12px}.cp-table :is(td,th){padding:5px 3px;font-size:11px}.cp-search-trigger{padding:5px 8px}.cp-profile-tools h2{width:100%}}
+@media(min-width:980px){#profile #pf-root{grid-template-areas:"head head" "card stats" "card overall" "tools tools" "badges badges" "gens forms" "special note"}#profile .cp-profile-tools{grid-area:tools}}
+@media(min-width:1500px){#profile #pf-root{grid-template-areas:"head head head" "card stats stats" "card overall overall" "tools tools tools" "badges badges badges" "gens forms special" "gens forms note"}}
+.cp-badge-filter{display:flex;align-items:center;gap:6px;font-size:13px}
+
+/* Autocomplete suggestions stay inside the dialog's scroll area. */
+.cp-compare-pickers{align-items:flex-start}
+.cp-select-mon{gap:4px}
+.cp-compare-options{max-height:230px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px;overscroll-behavior:contain}
+.cp-compare-options[hidden]{display:none}
+.cp-compare-option{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:13px}
+.cp-compare-option .cp-muted{margin:0;min-width:42px;font-variant-numeric:tabular-nums}
+.cp-compare-option:hover,.cp-compare-option[aria-selected=true]{background:var(--head);outline:1px solid var(--accent);outline-offset:-1px}
+.cp-compare-empty{padding:8px;margin:0}

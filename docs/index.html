@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/wild-module.css?v=4edfd6d1124ab909">
 <link rel="stylesheet" href="css/venues-module.css?v=8cf4cd87ec05101e">
 <link rel="stylesheet" href="css/shiny-rates.css?v=1ef77fc25c639160">
+<link rel="stylesheet" href="css/companion.css?v=87e4337e69a793bd">
 <link rel="icon" type="image/png" href="img/ae391b597d2758a3.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pokémon Boundless Black 2 — Wiki, Pokédex & Guide","description":"Documentation de Pokémon Boundless Black 2 en français, anglais et italien : rencontres sauvages, équipes des dresseurs, objets, taux shiny et suivi de progression.","url":"https://b4yaa.github.io/boundless-black-2/docs/","inLanguage":["fr","en","it"],"isPartOf":{"@type":"WebSite","name":"Boundless Black 2 — Documentation","url":"https://b4yaa.github.io/boundless-black-2/"}}</script>
 <link rel="preload" as="script" href="js/language-init.js?v=20fe613554c996e7">
@@ -37,21 +38,22 @@
 <link rel="preload" as="script" href="js/pokedex.js?v=2de26c94b2f20d22">
 <link rel="preload" as="script" href="js/natures.js?v=0c2cc977c4a17e43">
 <link rel="preload" as="script" href="js/shiny-rates.js?v=055e76fb4e7584a0">
-<link rel="preload" as="script" href="js/navigation.js?v=3a578ac57d3ac550">
+<link rel="preload" as="script" href="js/navigation.js?v=2b98bf44569eb811">
 <link rel="preload" as="script" href="js/stats.js?v=7f1dfd5a02dc9267">
-<link rel="preload" as="script" href="js/search-and-layout.js?v=8afe8dedd7582f6f">
-<link rel="preload" as="script" href="js/pokemon-locations.js?v=8132b303b571f3a3">
+<link rel="preload" as="script" href="js/search-and-layout.js?v=6ce783ccc6fd8848">
+<link rel="preload" as="script" href="js/pokemon-locations.js?v=7c931bf022468666">
 <link rel="preload" as="script" href="js/evolution-items.js?v=e2c296722bd1b8d8">
 <link rel="preload" as="script" href="item-auto.js?v=2bad4d46d5aac3b3">
-<link rel="preload" as="script" href="explore-zones.js?v=65d2d8f8768bddbd">
+<link rel="preload" as="script" href="explore-zones.js?v=3fc0e3ae49409c15">
 <link rel="preload" as="script" href="carte.js?v=69afa48341b5715d">
 <link rel="preload" as="script" href="profile-save-reader.js?v=556d51595a66c87e">
 <link rel="preload" as="script" href="js/badges.js?v=54c9c9484b3dbd82">
-<link rel="preload" as="script" href="profile.js?v=6030c97e6de82d25">
-<link rel="preload" as="script" href="bb2-ui-extras.js?v=152b6a862c84d80f">
-<link rel="preload" as="script" href="team.js?v=f643021ce15dbb9c">
+<link rel="preload" as="script" href="profile.js?v=9c3a033366e8f0ac">
+<link rel="preload" as="script" href="bb2-ui-extras.js?v=a1576bacca6400ed">
+<link rel="preload" as="script" href="team.js?v=f13eb2e3ad2e4770">
 <link rel="preload" as="script" href="shiny-hunt.js?v=45fc43b62748f3c4">
 <link rel="preload" as="script" href="js/calc-navigation.js?v=2bfdd879dbeffcd0">
+<link rel="preload" as="script" href="js/companion.js?v=dfb3c00e88aff078">
 </head><body>
 <div id="bb2-data-status" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:var(--bg,#17191e);color:var(--ink,#e8ebf3);padding:24px;text-align:center;font:inherit">Loading documentation… / Chargement de la documentation…</div>
 <header class="topbar"><a class="hack" href="../index.html">Boundless Black 2</a><nav class="site-links"><a aria-current="page" href="../docs/index.html">Documentation</a><a href="#carte" data-tab="carte">Carte</a><a href="profile/" data-page="profile">Profil</a><a href="calc/index.html">Calc</a><a href="../credits/index.html" data-bb2-i18n="1">Crédits</a><label class="bb2-lang-label" aria-label="Langue / Language"><select id="bb2-language" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option><option value="it">IT</option></select></label></nav>
@@ -85,28 +87,29 @@
 <template id="bb2-boot-scripts">
 <script src="js/language-init.js?v=20fe613554c996e7"></script><script src="js/items-catalogue.js?v=c040b5600ddb3446"></script><script src="js/tms.js?v=c52c3361b97cf678"></script><script src="js/pokedex.js?v=2de26c94b2f20d22"></script><script src="js/natures.js?v=0c2cc977c4a17e43"></script>
 <script src="js/shiny-rates.js?v=055e76fb4e7584a0"></script>
-<script src="js/navigation.js?v=3a578ac57d3ac550"></script>
+<script src="js/navigation.js?v=2b98bf44569eb811"></script>
 <script src="js/stats.js?v=7f1dfd5a02dc9267"></script>
-<script src="js/search-and-layout.js?v=8afe8dedd7582f6f"></script>
-<script id="bb2-obtention" src="js/pokemon-locations.js?v=8132b303b571f3a3"></script>
+<script src="js/search-and-layout.js?v=6ce783ccc6fd8848"></script>
+<script id="bb2-obtention" src="js/pokemon-locations.js?v=7c931bf022468666"></script>
 
 <script id="bb2-evo-items" src="js/evolution-items.js?v=e2c296722bd1b8d8"></script>
 
-<script src="item-auto.js?v=2bad4d46d5aac3b3"></script><script src="explore-zones.js?v=65d2d8f8768bddbd"></script>
+<script src="item-auto.js?v=2bad4d46d5aac3b3"></script><script src="explore-zones.js?v=3fc0e3ae49409c15"></script>
 <script src="carte.js?v=69afa48341b5715d"></script>
 <script src="profile-save-reader.js?v=556d51595a66c87e"></script>
 <script src="js/badges.js?v=54c9c9484b3dbd82"></script>
-<script src="profile.js?v=6030c97e6de82d25"></script>
-<script src="bb2-ui-extras.js?v=152b6a862c84d80f"></script>
-<script src="team.js?v=f643021ce15dbb9c"></script>
+<script src="profile.js?v=9c3a033366e8f0ac"></script>
+<script src="bb2-ui-extras.js?v=a1576bacca6400ed"></script>
+<script src="team.js?v=f13eb2e3ad2e4770"></script>
 
 <script src="shiny-hunt.js?v=45fc43b62748f3c4"></script>
 <script src="js/calc-navigation.js?v=2bfdd879dbeffcd0"></script>
+<script src="js/companion.js?v=dfb3c00e88aff078"></script>
 </template>
 <script src="js/core.js?v=3e24840fec99e454"></script>
 <script src="bb2-i18n.js?v=e92d880418d2a548"></script>
 <script src="js/dex-catalogue.js?v=066e85e6d0f591f1"></script>
-<script src="js/trainer-catalogue.js?v=08ec41797fa94839"></script>
-<script src="js/wild-catalogue.js?v=71c4194553f749b3"></script>
+<script src="js/trainer-catalogue.js?v=acfd1cb36391407b"></script>
+<script src="js/wild-catalogue.js?v=821a2d91509aa887"></script>
 <script src="data-loader.js?v=d4bf9beb078dcb75"></script>
 </body></html>

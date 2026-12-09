@@ -264,8 +264,7 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
 {const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label',BB2_I18N.t('navigation.guide_section'));
  for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;
   for(const b of g.querySelectorAll('[data-tab]:not([data-tab="profile"])'))og.append(new Option(b.firstChild.textContent,b.dataset.tab));if(og.children.length)sel.append(og)}   // FR : le Profil est dans l'en-tête, pas dans le menu du guide
- nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click();scrollTo(0,0)});
- // Un onglet choisi à la main repart du haut ; les clics simulés (Précédent/Suivant, liens) gardent leur position.
- nav.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('[data-tab]'))scrollTo(0,0)});
+ nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click()});
+ // Vertical position is restored by navigation.js for each tab.
  const sync=()=>{const b=nav.querySelector('[aria-selected="true"]');if(b)sel.value=b.dataset.tab};
  const show0=show;show=(...a)=>{show0(...a);sync()};sync()}

@@ -79,7 +79,7 @@ function page(list,imported){
  }
  const grid=el('div','tm-grid');
  for(const m of list)grid.append(monCard(m));
- wrap.append(grid,obsBar(list));
+ wrap.append(grid);const analysis=window.BB2Companion?.teamPanel(list);if(analysis)wrap.append(analysis);wrap.append(obsBar(list));
 }
 
 // Overlay OBS (overlay.html) : l'équipe et les badges voyagent dans le fragment du lien, jamais envoyé au serveur.
@@ -243,7 +243,7 @@ function head(){
  if(on){card.setAttribute('aria-current','page');doc?.removeAttribute('aria-current');}else card.removeAttribute('aria-current');
 }
 const show0=show;show=(...a)=>{show0(...a);head();};
-card.addEventListener('click',()=>scrollTo(0,0));
+// Tab navigation restores the previous vertical position.
 addEventListener('bb2-profile-progress',render);
 render();head();
 })();

@@ -34,7 +34,7 @@ function miniProfile(){
  unknown.innerHTML='<svg viewBox="0 0 48 56" aria-hidden="true"><path fill="currentColor" d="M24 2C12.4 2 3 11.4 3 23c0 6.9 3.4 13.1 8.6 17v9.5c0 2.5 2 4.5 4.5 4.5h15.8c2.5 0 4.5-2 4.5-4.5V40c5.2-3.9 8.6-10.1 8.6-17C45 11.4 35.6 2 24 2Zm0 6c5.2 0 9.5 4.3 9.5 9.5 0 2.6-1 4.9-2.8 6.6-1.4 1.4-3.1 2.3-4.9 2.8V31h-3.6v-6.6l1.5-.3c1.7-.4 3.2-1.2 4.2-2.3.9-.9 1.4-2.1 1.4-3.5A5.5 5.5 0 0 0 24 12.8a5.5 5.5 0 0 0-5.5 5.5h-4A9.5 9.5 0 0 1 24 8Zm-2 28h4v4h-4v-4Z"/></svg>';
  portrait.append(image,unknown);
  card.append(info,portrait);
- card.addEventListener('click',()=>{old.click();scrollTo(0,0);});
+ card.addEventListener('click',()=>old.click());
  top.append(card);
 
  const group=old.closest('.tabgroup');
