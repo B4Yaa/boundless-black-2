@@ -10,8 +10,9 @@
       ]
     ],
     "french": "Pavonnay",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Engobe",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 118"
   },
   {
     "id": "[\"locations\",\"Floccesy Town\"]",
@@ -24,8 +25,9 @@
       ]
     ],
     "french": "Amaillide",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Ocre",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 123"
   },
   {
     "id": "[\"locations\",\"Virbank City\"]",
@@ -38,8 +40,9 @@
       ]
     ],
     "french": "Ondes-sur-Mer",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Hormigón",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 119"
   },
   {
     "id": "[\"locations\",\"Castelia City\"]",
@@ -52,8 +55,9 @@
       ]
     ],
     "french": "Volucité",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Porcelana",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 9"
   },
   {
     "id": "[\"locations\",\"Nimbasa City\"]",
@@ -66,8 +70,9 @@
       ]
     ],
     "french": "Méanville",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Mayólica",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 10"
   },
   {
     "id": "[\"locations\",\"Driftveil City\"]",
@@ -80,8 +85,9 @@
       ]
     ],
     "french": "Port Yoneuve",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Fayenza",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 11"
   },
   {
     "id": "[\"locations\",\"Mistralton City\"]",
@@ -94,8 +100,9 @@
       ]
     ],
     "french": "Parsemille",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Loza",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 12"
   },
   {
     "id": "[\"locations\",\"Icirrus City\"]",
@@ -108,8 +115,9 @@
       ]
     ],
     "french": "Flocombe",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Teja",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 13"
   },
   {
     "id": "[\"locations\",\"Opelucid City\"]",
@@ -122,8 +130,9 @@
       ]
     ],
     "french": "Janusia",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Caolín",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 14"
   },
   {
     "id": "[\"locations\",\"Lacunosa Town\"]",
@@ -136,8 +145,9 @@
       ]
     ],
     "french": "Entrelasque",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Ladrillo",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 42"
   },
   {
     "id": "[\"locations\",\"Undella Town\"]",
@@ -150,8 +160,9 @@
       ]
     ],
     "french": "Vaguelone",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Arenisca",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 43"
   },
   {
     "id": "[\"locations\",\"Humilau City\"]",
@@ -164,8 +175,9 @@
       ]
     ],
     "french": "Papeloa",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Marga",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 120"
   },
   {
     "id": "[\"locations\",\"Lentimas Town\"]",
@@ -178,8 +190,9 @@
       ]
     ],
     "french": "Arpentières",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Chamota",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 124"
   },
   {
     "id": "[\"locations\",\"Nacrene City\"]",
@@ -192,8 +205,9 @@
       ]
     ],
     "french": "Maillard",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Esmalte",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 8"
   },
   {
     "id": "[\"locations\",\"Striaton City\"]",
@@ -206,8 +220,9 @@
       ]
     ],
     "french": "Ogoesse",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Gres",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 7"
   },
   {
     "id": "[\"locations\",\"Accumula Town\"]",
@@ -220,8 +235,9 @@
       ]
     ],
     "french": "Arabelle",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Terracota",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 6"
   },
   {
     "id": "[\"locations\",\"Nuvema Town\"]",
@@ -234,8 +250,9 @@
       ]
     ],
     "french": "Renouet",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Arcilla",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 5"
   },
   {
     "id": "[\"locations\",\"Black City / White Forest\"]",
@@ -248,8 +265,9 @@
       ]
     ],
     "french": "Ville Noire / Forêt Blanche",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ciudad Negra / Bosque Blanco",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "[\"locations\",\"Floccesy Ranch\"]",
@@ -262,8 +280,9 @@
       ]
     ],
     "french": "Ranch d'Amaillide",
-    "translation": null,
-    "status": "missing"
+    "translation": "Rancho Ocre",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 131"
   },
   {
     "id": "[\"locations\",\"Virbank Complex\"]",
@@ -276,8 +295,9 @@
       ]
     ],
     "french": "Z.I. d'Ondes-sur-Mer",
-    "translation": null,
-    "status": "missing"
+    "translation": "Polígono Hormigón",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 132"
   },
   {
     "id": "[\"locations\",\"Castelia Sewers\"]",
@@ -290,8 +310,9 @@
       ]
     ],
     "french": "Égouts de Volucité",
-    "translation": null,
-    "status": "missing"
+    "translation": "Cloacas Porcelana",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 130"
   },
   {
     "id": "[\"locations\",\"Relic Passage\"]",
@@ -304,8 +325,9 @@
       ]
     ],
     "french": "Chemin Enfoui",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pasadizo Ancestral",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 137"
   },
   {
     "id": "[\"locations\",\"Relic Castle\"]",
@@ -318,8 +340,9 @@
       ]
     ],
     "french": "Château Enfoui",
-    "translation": null,
-    "status": "missing"
+    "translation": "Castillo Ancestral",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 36"
   },
   {
     "id": "[\"locations\",\"Lostlorn Forest\"]",
@@ -332,8 +355,9 @@
       ]
     ],
     "french": "Bois des Illusions",
-    "translation": null,
-    "status": "missing"
+    "translation": "Bosque Perdidos",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 73"
   },
   {
     "id": "[\"locations\",\"Chargestone Cave\"]",
@@ -346,8 +370,9 @@
       ]
     ],
     "french": "Grotte Électrolithe",
-    "translation": null,
-    "status": "missing"
+    "translation": "Cueva Electrorroca",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 38"
   },
   {
     "id": "[\"locations\",\"Mistralton Cave\"]",
@@ -360,8 +385,9 @@
       ]
     ],
     "french": "Grotte Parsemille",
-    "translation": null,
-    "status": "missing"
+    "translation": "Cueva Loza",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 55"
   },
   {
     "id": "[\"locations\",\"Celestial Tower\"]",
@@ -374,8 +400,9 @@
       ]
     ],
     "french": "Tour des Cieux",
-    "translation": null,
-    "status": "missing"
+    "translation": "Torre de los Cielos",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 57"
   },
   {
     "id": "[\"locations\",\"Reversal Mountain\"]",
@@ -388,8 +415,9 @@
       ]
     ],
     "french": "Mont Renenvers",
-    "translation": null,
-    "status": "missing"
+    "translation": "Montaña Reversia",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 133"
   },
   {
     "id": "[\"locations\",\"Strange House\"]",
@@ -402,8 +430,9 @@
       ]
     ],
     "french": "Manoir de l'Étrange",
-    "translation": null,
-    "status": "missing"
+    "translation": "Villa Horroris",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 134"
   },
   {
     "id": "[\"locations\",\"Seaside Cave\"]",
@@ -416,8 +445,9 @@
       ]
     ],
     "french": "Grotte Littorale",
-    "translation": null,
-    "status": "missing"
+    "translation": "Gruta Marina",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 142"
   },
   {
     "id": "[\"locations\",\"Giant Chasm\"]",
@@ -430,8 +460,9 @@
       ]
     ],
     "french": "Grotte Cyclopéenne",
-    "translation": null,
-    "status": "missing"
+    "translation": "Boquete Gigante",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 62"
   },
   {
     "id": "[\"locations\",\"Abundant Shrine\"]",
@@ -444,8 +475,9 @@
       ]
     ],
     "french": "Autel Abondance",
-    "translation": null,
-    "status": "missing"
+    "translation": "Santuario Abundancia",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 71"
   },
   {
     "id": "[\"locations\",\"Victory Road\"]",
@@ -458,8 +490,9 @@
       ]
     ],
     "french": "Route Victoire",
-    "translation": null,
-    "status": "missing"
+    "translation": "Calle Victoria",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 41"
   },
   {
     "id": "[\"locations\",\"Pinwheel Forest\"]",
@@ -472,8 +505,9 @@
       ]
     ],
     "french": "Forêt d'Empoigne",
-    "translation": null,
-    "status": "missing"
+    "translation": "Bosque Azulejo",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 34"
   },
   {
     "id": "[\"locations\",\"Wellspring Cave\"]",
@@ -486,8 +520,9 @@
       ]
     ],
     "french": "Veine Souterraine",
-    "translation": null,
-    "status": "missing"
+    "translation": "Cueva Manantial",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 54"
   },
   {
     "id": "[\"locations\",\"Dreamyard\"]",
@@ -500,8 +535,9 @@
       ]
     ],
     "french": "Vestiges du Rêve",
-    "translation": null,
-    "status": "missing"
+    "translation": "Solar de los Sueños",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 33"
   },
   {
     "id": "[\"locations\",\"P2 Laboratory\"]",
@@ -514,8 +550,9 @@
       ]
     ],
     "french": "Labo P2",
-    "translation": null,
-    "status": "missing"
+    "translation": "Laboratorio P+P",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 64"
   },
   {
     "id": "[\"locations\",\"Twist Mountain\"]",
@@ -528,8 +565,9 @@
       ]
     ],
     "french": "Mont Foré",
-    "translation": null,
-    "status": "missing"
+    "translation": "Monte Tuerca",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 39"
   },
   {
     "id": "[\"locations\",\"Clay Tunnel\"]",
@@ -542,8 +580,9 @@
       ]
     ],
     "french": "Route Bardane",
-    "translation": null,
-    "status": "missing"
+    "translation": "Túnel Yakón",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 138"
   },
   {
     "id": "[\"locations\",\"Moor of Icirrus\"]",
@@ -556,8 +595,9 @@
       ]
     ],
     "french": "Tourbière Flocombe",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pantano Teja",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 58"
   },
   {
     "id": "[\"locations\",\"Dragonspiral Tower\"]",
@@ -570,8 +610,9 @@
       ]
     ],
     "french": "Tour Dragospire",
-    "translation": null,
-    "status": "missing"
+    "translation": "Torre Duodraco",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 40"
   },
   {
     "id": "[\"locations\",\"Pokémon League\"]",
@@ -584,8 +625,9 @@
       ]
     ],
     "french": "Ligue Pokémon",
-    "translation": null,
-    "status": "missing"
+    "translation": "Liga Pokémon",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 45"
   },
   {
     "id": "[\"locations\",\"Route 1\"]",
@@ -598,8 +640,9 @@
       ]
     ],
     "french": "Route 1",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 1",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 15"
   },
   {
     "id": "[\"locations\",\"Route 2\"]",
@@ -612,8 +655,9 @@
       ]
     ],
     "french": "Route 2",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 2",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 16"
   },
   {
     "id": "[\"locations\",\"Route 3\"]",
@@ -626,8 +670,9 @@
       ]
     ],
     "french": "Route 3",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 3",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 17"
   },
   {
     "id": "[\"locations\",\"Route 4\"]",
@@ -640,8 +685,9 @@
       ]
     ],
     "french": "Route 4",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 4",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 18"
   },
   {
     "id": "[\"locations\",\"Route 5\"]",
@@ -654,8 +700,9 @@
       ]
     ],
     "french": "Route 5",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 5",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 19"
   },
   {
     "id": "[\"locations\",\"Route 6\"]",
@@ -668,8 +715,9 @@
       ]
     ],
     "french": "Route 6",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 6",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 20"
   },
   {
     "id": "[\"locations\",\"Route 7\"]",
@@ -682,8 +730,9 @@
       ]
     ],
     "french": "Route 7",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 7",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 21"
   },
   {
     "id": "[\"locations\",\"Route 8\"]",
@@ -696,8 +745,9 @@
       ]
     ],
     "french": "Route 8",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 8",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 22"
   },
   {
     "id": "[\"locations\",\"Route 9\"]",
@@ -710,8 +760,9 @@
       ]
     ],
     "french": "Route 9",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 9",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 23"
   },
   {
     "id": "[\"locations\",\"Route 10\"]",
@@ -724,8 +775,9 @@
       ]
     ],
     "french": "Route 10",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 10",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 24"
   },
   {
     "id": "[\"locations\",\"Route 11\"]",
@@ -738,8 +790,9 @@
       ]
     ],
     "french": "Route 11",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 11",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 25"
   },
   {
     "id": "[\"locations\",\"Route 12\"]",
@@ -752,8 +805,9 @@
       ]
     ],
     "french": "Route 12",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 12",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 26"
   },
   {
     "id": "[\"locations\",\"Route 13\"]",
@@ -766,8 +820,9 @@
       ]
     ],
     "french": "Route 13",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 13",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 27"
   },
   {
     "id": "[\"locations\",\"Route 14\"]",
@@ -780,8 +835,9 @@
       ]
     ],
     "french": "Route 14",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 14",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 28"
   },
   {
     "id": "[\"locations\",\"Route 15\"]",
@@ -794,8 +850,9 @@
       ]
     ],
     "french": "Route 15",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 15",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 29"
   },
   {
     "id": "[\"locations\",\"Route 16\"]",
@@ -808,8 +865,9 @@
       ]
     ],
     "french": "Route 16",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 16",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 30"
   },
   {
     "id": "[\"locations\",\"Route 17\"]",
@@ -822,8 +880,9 @@
       ]
     ],
     "french": "Route 17",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 17",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 31"
   },
   {
     "id": "[\"locations\",\"Route 18\"]",
@@ -836,8 +895,9 @@
       ]
     ],
     "french": "Route 18",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 18",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 32"
   },
   {
     "id": "[\"locations\",\"Route 19\"]",
@@ -850,8 +910,9 @@
       ]
     ],
     "french": "Route 19",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 19",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 125"
   },
   {
     "id": "[\"locations\",\"Route 20\"]",
@@ -864,8 +925,9 @@
       ]
     ],
     "french": "Route 20",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 20",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 126"
   },
   {
     "id": "[\"locations\",\"Route 21\"]",
@@ -878,8 +940,9 @@
       ]
     ],
     "french": "Route 21",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 21",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 127"
   },
   {
     "id": "[\"locations\",\"Route 22\"]",
@@ -892,8 +955,9 @@
       ]
     ],
     "french": "Route 22",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 22",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 128"
   },
   {
     "id": "[\"locations\",\"Route 23\"]",
@@ -906,8 +970,9 @@
       ]
     ],
     "french": "Route 23",
-    "translation": null,
-    "status": "missing"
+    "translation": "Ruta 23",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 129"
   },
   {
     "id": "[\"locations\",\"Driftveil Drawbridge\"]",
@@ -920,8 +985,9 @@
       ]
     ],
     "french": "Pont Yoneuve",
-    "translation": null,
-    "status": "missing"
+    "translation": "Puente de Fayenza",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 66"
   },
   {
     "id": "[\"locations\",\"Village Bridge\"]",
@@ -934,8 +1000,9 @@
       ]
     ],
     "french": "Pont du Hameau",
-    "translation": null,
-    "status": "missing"
+    "translation": "Puente Villa",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 68"
   },
   {
     "id": "[\"locations\",\"Marvelous Bridge\"]",
@@ -948,8 +1015,9 @@
       ]
     ],
     "french": "Pont de l'Inconnu",
-    "translation": null,
-    "status": "missing"
+    "translation": "Puente Progreso",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 69"
   },
   {
     "id": "[\"locations\",\"Desert Resort\"]",
@@ -962,8 +1030,9 @@
       ]
     ],
     "french": "Désert Délassant",
-    "translation": null,
-    "status": "missing"
+    "translation": "Zona Desierto",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 35"
   },
   {
     "id": "[\"locations\",\"Undella Bay\"]",
@@ -976,8 +1045,9 @@
       ]
     ],
     "french": "Baie Vaguelone",
-    "translation": null,
-    "status": "missing"
+    "translation": "Bahía Arenisca",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 72"
   },
   {
     "id": "[\"locations\",\"Nature Preserve\"]",
@@ -990,8 +1060,9 @@
       ]
     ],
     "french": "Réserve Naturelle",
-    "translation": null,
-    "status": "missing"
+    "translation": "Reserva Natural",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 148"
   },
   {
     "id": "[\"locations\",\"Faraway Island\"]",
@@ -1004,8 +1075,9 @@
       ]
     ],
     "french": "Île Lointaine",
-    "translation": null,
-    "status": "missing"
+    "translation": "Isla Suprema",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "[\"locations\",\"Flower Paradise\"]",
@@ -1018,8 +1090,9 @@
       ]
     ],
     "french": "Paradis Fleuri",
-    "translation": null,
-    "status": "missing"
+    "translation": "Paraíso Floral",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen4/text_hgss_00000_{lang}.txt line 64"
   },
   {
     "id": "[\"locations\",\"Anville Town\"]",
@@ -1032,8 +1105,9 @@
       ]
     ],
     "french": "Rotombourg",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pueblo Biscuit",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 44"
   },
   {
     "id": "[\"locations\",\"Entralink\"]",
@@ -1046,8 +1120,9 @@
       ]
     ],
     "french": "Heylink",
-    "translation": null,
-    "status": "missing"
+    "translation": "Zona Nexo",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 70"
   },
   {
     "id": "[\"locations\",\"Poké Transfer Lab\"]",
@@ -1060,8 +1135,9 @@
       ]
     ],
     "french": "Laboratoire Fret",
-    "translation": null,
-    "status": "missing"
+    "translation": "Laboratorio Transfer",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 61"
   },
   {
     "id": "[\"locations\",\"PWT\"]",
@@ -1074,8 +1150,9 @@
       ]
     ],
     "french": "PWT",
-    "translation": null,
-    "status": "missing"
+    "translation": "PWT",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 37"
   },
   {
     "id": "[\"locations\",\"Pokéstar Studios\"]",
@@ -1088,8 +1165,9 @@
       ]
     ],
     "french": "Pokéwood",
-    "translation": null,
-    "status": "missing"
+    "translation": "Pokéwood",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 121"
   },
   {
     "id": "[\"locations\",\"Join Avenue\"]",
@@ -1102,8 +1180,9 @@
       ]
     ],
     "french": "Galerie Concorde",
-    "translation": null,
-    "status": "missing"
+    "translation": "Galería Unión",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 122"
   },
   {
     "id": "[\"locations\",\"Cave of Being\"]",
@@ -1116,8 +1195,9 @@
       ]
     ],
     "french": "Caverne des Esprits",
-    "translation": null,
-    "status": "missing"
+    "translation": "Cueva Psique",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 143"
   },
   {
     "id": "[\"locations\",\"Liberty Garden\"]",
@@ -1130,8 +1210,9 @@
       ]
     ],
     "french": "Île Liberté",
-    "translation": null,
-    "status": "missing"
+    "translation": "Isla Libertad",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 63"
   },
   {
     "id": "[\"locations\",\"White Treehollow\"]",
@@ -1143,8 +1224,9 @@
         "White Treehollow"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Cavernogal Blanco",
+    "status": "candidate",
+    "origin": "PKHeX locations/gen5/text_bw2_00000_{lang}.txt line 140"
   },
   {
     "id": "[\"locations\",\"Various locations\"]",
@@ -1156,8 +1238,9 @@
         "Various locations"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Varios lugares",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "[\"colors\",\"red\"]",
@@ -1169,8 +1252,9 @@
         "red"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "rojas",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "[\"colors\",\"blue\"]",
@@ -1182,8 +1266,9 @@
         "blue"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "azules",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "[\"colors\",\"yellow\"]",
@@ -1195,8 +1280,9 @@
         "yellow"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "amarillas",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "[\"colors\",\"green\"]",
@@ -1208,7 +1294,8 @@
         "green"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "verdes",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   }
 ]

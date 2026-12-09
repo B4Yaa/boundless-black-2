@@ -105,7 +105,7 @@ function trainers(p,tokens){
    for(const g of s.groups){let groupCount=0;
     for(const row of g.rows){
      const alias=norm(row.el.dataset.itemAliases||'');
-     const hit=categoryHit&&(exact?row.name===exact:matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias),tokens));
+     const hit=categoryHit&&(exact?(row.name===exact||(window.BB2_LANG==='es'&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias),tokens));
      showMatch(row.el,hit);
      if(hit)groupCount++;
     }

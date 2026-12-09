@@ -1,0 +1,619 @@
+﻿section	slot	BB2_trainer_ID	location_EN	class_EN	label_EN	label_FR	draft_ES	status	verified_ES	source	reason
+trainers	7800		Route 20	Pokémon Ranger	Leaf	Abdel	Hoja	candidate			No consistent BW2 identity/class alignment
+trainers	7830		Route 20	Pokémon Ranger	Naoko	Carla		missing			No consistent BW2 identity/class alignment
+trainers	7870		Route 20	Pokémon Ranger	Bret	Juste		missing			No consistent BW2 identity/class alignment
+trainers	7899		Route 20	Pokémon Ranger	Malory	Ann		missing			No consistent BW2 identity/class alignment
+trainers	8204		Floccesy Town	Pokémon Trainer	Alder	Goyah	Mirto	candidate			No consistent BW2 identity/class alignment
+trainers	8270		Trainers' School	Pokémon Trainer	Trevor	Trovato		missing			No consistent BW2 identity/class alignment
+trainers	8307		Trainers' School	Pokémon Trainer	Shauna	Sannah		missing			No consistent BW2 identity/class alignment
+trainers	8702	822	Virbank Gym	Lt.	Lt.	Major		missing			No consistent BW2 identity/class alignment
+trainers	8703	822	Virbank Gym	Lt.	Surge	Bob		missing			No consistent BW2 identity/class alignment
+trainers	8908		Pokéstar Studios	⒆⒇ Trainer	Morning Sun	Aurore	Sol Matinal	candidate			No consistent BW2 identity/class alignment
+trainers	9470		Castelia City	Team Galactic	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	10753		Route 4	Pokémon Breeder	Irene	Joanie		missing			No consistent BW2 identity/class alignment
+trainers	10789		Route 4	Pokémon Trainer	Colress	Nikolaï	Acromo	candidate			No consistent BW2 identity/class alignment
+trainers	10952		Desert Resort	Pokémon Ranger	Jaden	Baptiste		missing			No consistent BW2 identity/class alignment
+trainers	10982		Desert Resort	Pokémon Ranger	Anja	Mylène		missing			No consistent BW2 identity/class alignment
+trainers	11271		Nimbasa City	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			No consistent BW2 identity/class alignment
+trainers	11342		Nimbasa City	Pokémon Trainer	Echoed Voice	Écho	Eco Voz	candidate			No consistent BW2 identity/class alignment
+trainers	11551	833	Nimbasa City	Wattson	Wattson	Voltère	Erico	candidate			No consistent BW2 identity/class alignment
+trainers	11773		Route 5	Pokémon Ranger	Lois	Sally		missing			No consistent BW2 identity/class alignment
+trainers	11864		Route 5	Pokémon Trainer	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+trainers	12141		Lostlorn Forest	Pokémon Ranger	Serenity	Zia		missing			No consistent BW2 identity/class alignment
+trainers	12171		Lostlorn Forest	Pokémon Ranger	Forrest	Ladislas		missing			No consistent BW2 identity/class alignment
+trainers	12201		Lostlorn Forest	Pokémon Breeder	Galen	Lewis		missing			No consistent BW2 identity/class alignment
+trainers	12534	823	Nimbasa Gym	Leader	Valerie	Valériane	Valeria	candidate			No consistent BW2 identity/class alignment
+trainers	12588		Driftveil City	Pokémon Trainer	Rood	Auric	Rood	candidate			No consistent BW2 identity/class alignment
+trainers	12955		Route 6	Pokémon Ranger	Richard	Renaud		missing			No consistent BW2 identity/class alignment
+trainers	12995		Route 6	Pokémon Breeder	April	Gladis		missing			No consistent BW2 identity/class alignment
+trainers	13024	868	Route 6	Leader	Clemont	Lem	Lem	candidate			No consistent BW2 identity/class alignment
+trainers	13489		Plasma Frigate (Driftveil)	Pokémon Trainer	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+trainers	13867		Chargestone Cave	Pokémon Ranger	Briana	Emmanuelle		missing			No consistent BW2 identity/class alignment
+trainers	13896		Chargestone Cave	Pokémon Ranger	Louis	Iwan		missing			No consistent BW2 identity/class alignment
+trainers	14522		Route 7	Pokémon Breeder	Marcus	Ramzi		missing			No consistent BW2 identity/class alignment
+trainers	15351	869	Mistralton Gym	Leader	Korrina	Cornélia	Corelia	candidate			No consistent BW2 identity/class alignment
+trainers	15538		Reversal Mountain	Pokémon Ranger	Lewis	Mattéo		missing			No consistent BW2 identity/class alignment
+trainers	15566		Reversal Mountain	Pokémon Ranger	Eliza	Solange		missing			No consistent BW2 identity/class alignment
+trainers	15873	853	Reversal Mountain	Team Galactic	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	16403	856	Undella Town	Leader	Misty	Ondine	Misty	candidate			No consistent BW2 identity/class alignment
+trainers	17008		Seaside Cave	Pokémon Ranger	Johan	Jonah		missing			No consistent BW2 identity/class alignment
+trainers	17038		Seaside Cave	Pokémon Ranger	Mikiko	Carol		missing			No consistent BW2 identity/class alignment
+trainers	17107		Seaside Cave	Team Galactic	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	17150	852	Seaside Cave	Team Plasma	Colress	Nikolaï	Acromo	candidate			No consistent BW2 identity/class alignment
+trainers	17451		Route 13	Pokémon Ranger	Dianne	Diana		missing			No consistent BW2 identity/class alignment
+trainers	18091		Route 11	Pokémon Breeder	Magnolia	Evelyne		missing			No consistent BW2 identity/class alignment
+trainers	18115		Route 11	Pokémon Ranger	Thalia	Cléo		missing			No consistent BW2 identity/class alignment
+trainers	18156		Route 11	Pokémon Ranger	Crofton	Hiro		missing			No consistent BW2 identity/class alignment
+trainers	18414		Shopping Mall	Champion	Diantha	Dianthéa	Dianta	candidate			No consistent BW2 identity/class alignment
+trainers	19195		Opelucid City	Champion	Leon	Tarak	Lionel	candidate			No consistent BW2 identity/class alignment
+trainers	19611		Route 22	Pokémon Breeder	Addison	Spencer		missing			No consistent BW2 identity/class alignment
+trainers	20032		Humilau Gym	Leader	Nessa	Donna	Cathy	candidate			No consistent BW2 identity/class alignment
+trainers	21528		Route 23	Pokémon Ranger	Lena	Rena		missing			No consistent BW2 identity/class alignment
+trainers	21556		Route 23	Pokémon Ranger	Steve	Steeven		missing			No consistent BW2 identity/class alignment
+trainers	22410		Victory Road	Ace Trainer	Morning Sun	Aurore	Sol Matinal	candidate			No consistent BW2 identity/class alignment
+trainers	22641		Victory Road	Pokémon Ranger	Elle	Charla		missing			No consistent BW2 identity/class alignment
+trainers	24589		Pinwheel Forest: inner forest	Pokémon Trainer	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+trainers	24617		Pinwheel Forest: inner forest	Pokémon Ranger	Ralph	Quentin		missing			No consistent BW2 identity/class alignment
+trainers	24646		Pinwheel Forest: inner forest	Pokémon Ranger	Dwayne	Godfroy		missing			No consistent BW2 identity/class alignment
+trainers	24673		Pinwheel Forest: inner forest	Pokémon Ranger	Melita	Crevette		missing			No consistent BW2 identity/class alignment
+trainers	24701		Pinwheel Forest: inner forest	Pokémon Ranger	Hillary	Josianne		missing			No consistent BW2 identity/class alignment
+trainers	25807		Wellspring Cave	Team Skull	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	25838		Wellspring Cave	Team Skull	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	25921		Striaton City	Pokémon Trainer	Chili	Armando	Zeón	candidate			No consistent BW2 identity/class alignment
+trainers	25956		Striaton City	Pokémon Trainer	Cress	Noa	Maíz	candidate			No consistent BW2 identity/class alignment
+trainers	25993		Striaton City	Pokémon Trainer	Cilan	Rachid	Millo	candidate			No consistent BW2 identity/class alignment
+trainers	26029	837	Striaton City	⒆⒇ Trainer	Gladion	Gladio	Gladio	candidate			No consistent BW2 identity/class alignment
+trainers	26275		Dreamyard	Team Skull	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	26363		Dreamyard	Team Skull	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	26485		Dreamyard	Team Skull Admin	Plumeria	Apocyne	Francine	candidate			No consistent BW2 identity/class alignment
+trainers	26909		Route 1	Pokémon Ranger	Audra	Alison		missing			No consistent BW2 identity/class alignment
+trainers	27704	832	Route 18	Crasher	Crasher	Champion		missing			No consistent BW2 identity/class alignment
+trainers	27705	832	Route 18	Crasher	Wake	Lovis le Teigneux		missing			No consistent BW2 identity/class alignment
+trainers	27840		P2 Laboratory	Pokémon Trainer	Colress	Nikolaï	Acromo	candidate			No consistent BW2 identity/class alignment
+trainers	27905		P2 Laboratory	Aether President	Lusamine	Elsa-Mina	Samina	candidate			No consistent BW2 identity/class alignment
+trainers	27960		Nuvema Town	Aether Employee	Employee	Employé	Empleado	candidate			No consistent BW2 identity/class alignment
+trainers	27990		Nuvema Town	Aether Employee	Employee	Employé	Empleado	candidate			No consistent BW2 identity/class alignment
+trainers	28726		Clay Tunnel	Pokémon Ranger	Maxwell	Benjamin		missing			No consistent BW2 identity/class alignment
+trainers	28770		Clay Tunnel	Pokémon Ranger	Katie	Alice		missing			No consistent BW2 identity/class alignment
+trainers	29052	855	Icirrus City	Brycen	Brycen	Zhu	Junco	candidate			No consistent BW2 identity/class alignment
+trainers	29347		Moor of Icirrus	Pokémon Ranger	Parker	Manfred		missing			No consistent BW2 identity/class alignment
+trainers	29386		Moor of Icirrus	Pokémon Ranger	Elaine	Simone		missing			No consistent BW2 identity/class alignment
+trainers	29424		Olivine City	Beauty	Charlotte	Oriane		missing			No consistent BW2 identity/class alignment
+trainers	29520		Route 39	Psychic	Nelson	Damien		missing			No consistent BW2 identity/class alignment
+trainers	29553		Route 39	Sailor	Eugene	Jacob		missing			No consistent BW2 identity/class alignment
+trainers	29583	1033	Route 39	Pokéfan	Derek	Djamil		missing			No consistent BW2 identity/class alignment
+trainers	29603		Route 39	Pokéfan	Ruth	Tatiana		missing			No consistent BW2 identity/class alignment
+trainers	29640	1035	Olivine Lighthouse	Gentleman	Alfred	Louis		missing			No consistent BW2 identity/class alignment
+trainers	29673		Olivine Lighthouse	Sailor	Huey	Logan		missing			No consistent BW2 identity/class alignment
+trainers	29697		Olivine Lighthouse	Sailor	Kent	Noé		missing			No consistent BW2 identity/class alignment
+trainers	29730		Olivine Lighthouse	Bird Keeper	Denis	Tony		missing			No consistent BW2 identity/class alignment
+trainers	29763		Olivine Lighthouse	Bird Keeper	Theo	Tom		missing			No consistent BW2 identity/class alignment
+trainers	29803		Olivine Lighthouse	Lass	Morning Sun	Aurore	Sol Matinal	candidate			No consistent BW2 identity/class alignment
+trainers	29823	1041	Olivine Lighthouse	Gentleman	Preston	Tancred		missing			No consistent BW2 identity/class alignment
+trainers	29853		Olivine Lighthouse	Sailor	Terrell	Alberto		missing			No consistent BW2 identity/class alignment
+trainers	29885		Olivine Lighthouse	Sailor	Roberto	Jonas		missing			No consistent BW2 identity/class alignment
+trainers	29926		Route 40	Swimmer♂	Simon	Vladimir		missing			No consistent BW2 identity/class alignment
+trainers	29955		Route 40	Swimmer♀	Elaine	Simone		missing			No consistent BW2 identity/class alignment
+trainers	29978		Route 40	Swimmer♂	Randall	Boris		missing			No consistent BW2 identity/class alignment
+trainers	30020		Route 40	Swimmer♀	Paula	Anna		missing			No consistent BW2 identity/class alignment
+trainers	30053		Route 41	Swimmer♂	Charlie	Helmut		missing			No consistent BW2 identity/class alignment
+trainers	30085		Route 41	Swimmer♂	George	Johan		missing			No consistent BW2 identity/class alignment
+trainers	30117		Route 41	Swimmer♂	Berke	Sigmund		missing			No consistent BW2 identity/class alignment
+trainers	30172		Route 41	Swimmer♂	Ronald	Otto		missing			No consistent BW2 identity/class alignment
+trainers	30214		Route 41	Swimmer♀	Kaylee	Ludmila		missing			No consistent BW2 identity/class alignment
+trainers	30265		Route 41	Swimmer♀	Denise	Ute		missing			No consistent BW2 identity/class alignment
+trainers	30297		Route 41	Swimmer♀	Kara	Birgit		missing			No consistent BW2 identity/class alignment
+trainers	30369		Cianwood City	Black Belt	Yoshi	Hiro		missing			No consistent BW2 identity/class alignment
+trainers	30431		Cianwood City	Black Belt	Nob	Ryu		missing			No consistent BW2 identity/class alignment
+trainers	30454		Cianwood City	Black Belt	Lung	Ping		missing			No consistent BW2 identity/class alignment
+trainers	30622		Route 47	Hiker	Devin	Gabin		missing			No consistent BW2 identity/class alignment
+trainers	30652		Route 47	Camper	Grant	Titouan		missing			No consistent BW2 identity/class alignment
+trainers	30674		Route 47	Young Couple	Duff & Eda	Ludo & Dalia		missing			No consistent BW2 identity/class alignment
+trainers	30713		Route 47	Double Team	Thom & Kae	Serge & Dom		missing			No consistent BW2 identity/class alignment
+trainers	30754		Route 38	Beauty	Valerie	Cléo	Valeria	candidate			No consistent BW2 identity/class alignment
+trainers	30784		Route 38	School Kid	Chad	Mathys		missing			No consistent BW2 identity/class alignment
+trainers	30841		Route 38	Lass	Dana	Rekka		missing			No consistent BW2 identity/class alignment
+trainers	30872		Route 38	Sailor	Harry	Isaac		missing			No consistent BW2 identity/class alignment
+trainers	30925		Ecruteak City	Medium	Georgina	Marilou		missing			No consistent BW2 identity/class alignment
+trainers	30958		Ecruteak City	Medium	Grace	Rika		missing			No consistent BW2 identity/class alignment
+trainers	30982		Ecruteak City	Medium	Edith	Serena		missing			No consistent BW2 identity/class alignment
+trainers	31016		Ecruteak City	Medium	Martha	Marthe		missing			No consistent BW2 identity/class alignment
+trainers	31057		Ecruteak City	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	31119		Ecruteak City	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	31233		Ecruteak City	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	31292	1251	Ecruteak City	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			No consistent BW2 identity/class alignment
+trainers	31325		Ecruteak City	⒆⒇ Trainer	AZ	A.Z.	A. Z.	candidate			No consistent BW2 identity/class alignment
+trainers	31400	1267	Ecruteak City	Kimono Girl	Naoko	Umeko		missing			No consistent BW2 identity/class alignment
+trainers	31434	1268	Ecruteak City	Kimono Girl	Sayo	Sakura		missing			No consistent BW2 identity/class alignment
+trainers	31467	1269	Ecruteak City	Kimono Girl	Kuni	Komomo		missing			No consistent BW2 identity/class alignment
+trainers	31501	1270	Ecruteak City	Kimono Girl	Miki	Satsuki		missing			No consistent BW2 identity/class alignment
+trainers	31536	1271	Ecruteak City	Kimono Girl	Zuki	Tamao		missing			No consistent BW2 identity/class alignment
+trainers	31572	1070	Ecruteak City	Leader	Morty	Mortimer	Morti	candidate			No consistent BW2 identity/class alignment
+trainers	31638		Burned Tower	Firebreather	Richard	Bilou		missing			No consistent BW2 identity/class alignment
+trainers	31671		Burned Tower	Firebreather	Ned	Pipo		missing			No consistent BW2 identity/class alignment
+trainers	31701		Bell Tower	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	31752		Bell Tower	Pokémon Trainer	Hilda	Ludvina		missing			No consistent BW2 identity/class alignment
+trainers	31821		Bell Tower	Pokémon Trainer	Hilbert	Ludwig		missing			No consistent BW2 identity/class alignment
+trainers	31889		Route 37	Psychic	Greg	Ulrik		missing			No consistent BW2 identity/class alignment
+trainers	31922		Route 37	Beauty	Callie	Rafika		missing			No consistent BW2 identity/class alignment
+trainers	31951		Route 37	Beauty	Kassandra	Eulalie		missing			No consistent BW2 identity/class alignment
+trainers	31981	1074	Route 37	Twins	Tori & Til	Lison & Lisa		missing			No consistent BW2 identity/class alignment
+trainers	32021		Route 36	Psychic	Mark	Freddy		missing			No consistent BW2 identity/class alignment
+trainers	32050		Route 36	School Kid	Alan	Aimé		missing			No consistent BW2 identity/class alignment
+trainers	32081		Violet City	Bird Keeper	Abe	Ben		missing			No consistent BW2 identity/class alignment
+trainers	32115		Violet City	Bird Keeper	Rod	Élie		missing			No consistent BW2 identity/class alignment
+trainers	32148	1086	Violet City	Leader	Falkner	Albert	Pegaso	candidate			No consistent BW2 identity/class alignment
+trainers	32213		Sprout Tower	Sage	Chow	Quentin		missing			No consistent BW2 identity/class alignment
+trainers	32243		Sprout Tower	Sage	Nico	Horst		missing			No consistent BW2 identity/class alignment
+trainers	32272		Sprout Tower	Sage	Edmond	Briand		missing			No consistent BW2 identity/class alignment
+trainers	32301		Sprout Tower	Sage	Jin	Alfonse		missing			No consistent BW2 identity/class alignment
+trainers	32329		Sprout Tower	Sage	Neal	Achille		missing			No consistent BW2 identity/class alignment
+trainers	32360		Sprout Tower	Sage	Troy	Batiste		missing			No consistent BW2 identity/class alignment
+trainers	32455		Sprout Tower	Elder	Li	Jehan		missing			No consistent BW2 identity/class alignment
+trainers	32495		Route 31	Bug Catcher	Wade	Francis		missing			No consistent BW2 identity/class alignment
+trainers	32528		Route 30	Bug Catcher	Don	Jean-Raoul		missing			No consistent BW2 identity/class alignment
+trainers	32562	1001	Route 30	Youngster	Mikey	Mandé		missing			No consistent BW2 identity/class alignment
+trainers	32594	1186	Route 30	Youngster	Joey	Farouk		missing			No consistent BW2 identity/class alignment
+trainers	32688	1002	Route 32	Youngster	Albert	Roméo		missing			No consistent BW2 identity/class alignment
+trainers	32719	1003	Route 32	Fisherman	Henry	César		missing			No consistent BW2 identity/class alignment
+trainers	32742	1004	Route 32	Fisherman	Justin	Loïc		missing			No consistent BW2 identity/class alignment
+trainers	32775	1005	Route 32	Youngster	Gordon	Momo		missing			No consistent BW2 identity/class alignment
+trainers	32799		Route 32	Picnicker	Liz	Élisabeth		missing			No consistent BW2 identity/class alignment
+trainers	32829	1088	Route 32	Fisherman	Ralph	Auffray		missing			No consistent BW2 identity/class alignment
+trainers	32860		Route 32	Camper	Roland	Raymond		missing			No consistent BW2 identity/class alignment
+trainers	32887		Route 32	Bird Keeper	Peter	Joe		missing			No consistent BW2 identity/class alignment
+trainers	32930		Ruins of Alph	Psychic	Nathan	Jason		missing			No consistent BW2 identity/class alignment
+trainers	32962		Union Cave	Hiker	Daniel	Abélard		missing			No consistent BW2 identity/class alignment
+trainers	32993		Union Cave	Hiker	Russel	Sammy		missing			No consistent BW2 identity/class alignment
+trainers	33025		Union Cave	Firebreather	Bill	Luigi		missing			No consistent BW2 identity/class alignment
+trainers	33056		Union Cave	Firebreather	Ray	Andréa		missing			No consistent BW2 identity/class alignment
+trainers	33089		Union Cave	Poké Maniac	Larry	Raynal		missing			No consistent BW2 identity/class alignment
+trainers	33121		Union Cave	Hiker	Phillip	Gérard		missing			No consistent BW2 identity/class alignment
+trainers	33150		Union Cave	Hiker	Leonard	Michel		missing			No consistent BW2 identity/class alignment
+trainers	33182		Union Cave	Poké Maniac	Andrew	Evan		missing			No consistent BW2 identity/class alignment
+trainers	33213		Union Cave	Poké Maniac	Calvin	Denis		missing			No consistent BW2 identity/class alignment
+trainers	33241		Union Cave	Ace Trainer	Nick	Gerry		missing			No consistent BW2 identity/class alignment
+trainers	33272	1102	Union Cave	Ace Trainer	Gwen	Gurvan		missing			No consistent BW2 identity/class alignment
+trainers	33343		Route 33	Hiker	Anthony	Olwen		missing			No consistent BW2 identity/class alignment
+trainers	33376		Azalea Town	Bug Catcher	Al	Jean-Loïc		missing			No consistent BW2 identity/class alignment
+trainers	33410		Azalea Town	Bug Catcher	Benny	Foulque		missing			No consistent BW2 identity/class alignment
+trainers	33443		Azalea Town	Bug Catcher	Josh	Arnaud		missing			No consistent BW2 identity/class alignment
+trainers	33476	1107	Azalea Town	Twins	Amy & Mimi	Lia & Liz		missing			No consistent BW2 identity/class alignment
+trainers	33517	1108	Azalea Town	Leader	Bugsy	Hector	Antón	candidate			No consistent BW2 identity/class alignment
+trainers	33584		Slowpoke Well	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	33635		Slowpoke Well	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	33666		Slowpoke Well	Team Flare Admin	Mable	Myosotis	Melia	candidate			No consistent BW2 identity/class alignment
+trainers	33714	1113	Ilex Forest	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			No consistent BW2 identity/class alignment
+trainers	33745		Ilex Forest	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	33822	1006	Route 34	Youngster	Samuel	Gontran		missing			No consistent BW2 identity/class alignment
+trainers	33861		Route 34	Policeman	Keith	Nicolas		missing			No consistent BW2 identity/class alignment
+trainers	33918		Route 34	Picnicker	Gina	Albertine		missing			No consistent BW2 identity/class alignment
+trainers	33982		Route 34	Camper	Todd	Matthias		missing			No consistent BW2 identity/class alignment
+trainers	34011	1121	Route 34	Ace Trainer	Irene	Maria		missing			No consistent BW2 identity/class alignment
+trainers	34043	1122	Route 34	Ace Trainer	Jenn	Irène		missing			No consistent BW2 identity/class alignment
+trainers	34077	1123	Route 34	Ace Trainer	Kate	Amy		missing			No consistent BW2 identity/class alignment
+trainers	34110		Route 35	Policeman	Dirk	Baptiste		missing			No consistent BW2 identity/class alignment
+trainers	34140		Route 35	Picnicker	Kim	Kala		missing			No consistent BW2 identity/class alignment
+trainers	34168		Route 35	Camper	Elliot	Amilcar		missing			No consistent BW2 identity/class alignment
+trainers	34219		Route 35	Camper	Ivan	Yvan		missing			No consistent BW2 identity/class alignment
+trainers	34249	1128	Route 35	Harlequin	Irwin	Anthony		missing			No consistent BW2 identity/class alignment
+trainers	34279		Route 35	Bug Catcher	Arnie	Henri		missing			No consistent BW2 identity/class alignment
+trainers	34311		Route 35	Bird Keeper	Bryan	Greg		missing			No consistent BW2 identity/class alignment
+trainers	34344		Route 35	Firebreather	Walt	Bimbo		missing			No consistent BW2 identity/class alignment
+trainers	34375		National Park	Pokéfan	Beverly	Jade		missing			No consistent BW2 identity/class alignment
+trainers	34404		National Park	Lass	Krise	Jezebel		missing			No consistent BW2 identity/class alignment
+trainers	34459		National Park	School Kid	Jack	Timéo		missing			No consistent BW2 identity/class alignment
+trainers	34488		Goldenrod City	Lass	Cathy	Barbara		missing			No consistent BW2 identity/class alignment
+trainers	34517		Goldenrod City	Lass	Carrie	Jennifer		missing			No consistent BW2 identity/class alignment
+trainers	34564		Goldenrod City	Beauty	Samantha	Carla		missing			No consistent BW2 identity/class alignment
+trainers	34687		Goldenrod City	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	34980		Goldenrod City	Team Flare Admin	Bryony	Brasénie		missing			No consistent BW2 identity/class alignment
+trainers	35068		Goldenrod City	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	35333	1141	Goldenrod City	Leader	Whitney	Blanche	Blanca	candidate			No consistent BW2 identity/class alignment
+trainers	35392		Route 42	Hiker	Benjamin	Moïse		missing			No consistent BW2 identity/class alignment
+trainers	35424	1154	Route 42	Fisherman	Tully	Conan		missing			No consistent BW2 identity/class alignment
+trainers	35453		Route 42	Poké Maniac	Shane	Seb		missing			No consistent BW2 identity/class alignment
+trainers	35482		Mt. Mortar	Poké Maniac	Harrison	Augustin		missing			No consistent BW2 identity/class alignment
+trainers	35508		Mt. Mortar	Super Nerd	Markus	Gauvain		missing			No consistent BW2 identity/class alignment
+trainers	35531		Mt. Mortar	Super Nerd	Hugh	Guillaume	Matís	candidate			No consistent BW2 identity/class alignment
+trainers	35562	1259	Mt. Mortar	Black Belt	Kiyo	Fei		missing			No consistent BW2 identity/class alignment
+trainers	35604	1019	Route 43	Fisherman	Marvin	Eugène		missing			No consistent BW2 identity/class alignment
+trainers	35637		Route 43	Camper	Spencer	Rémi		missing			No consistent BW2 identity/class alignment
+trainers	35669		Route 43	Picnicker	Tiffany	Flavie		missing			No consistent BW2 identity/class alignment
+trainers	35701		Route 43	Poké Maniac	Brent	Wilfrid		missing			No consistent BW2 identity/class alignment
+trainers	35731		Route 43	Poké Maniac	Beckett	Robert		missing			No consistent BW2 identity/class alignment
+trainers	35762		Route 43	Poké Maniac	Ron	Thomas		missing			No consistent BW2 identity/class alignment
+trainers	35791	1020	Lake of Rage	Fisherman	Andre	Panis		missing			No consistent BW2 identity/class alignment
+trainers	35824	1021	Lake of Rage	Fisherman	Raymond	Lucas		missing			No consistent BW2 identity/class alignment
+trainers	35856	1023	Lake of Rage	Ace Trainer	Lois	Sally		missing			No consistent BW2 identity/class alignment
+trainers	35888		Mahogany Town	Skier	Diana	Luna		missing			No consistent BW2 identity/class alignment
+trainers	35921		Mahogany Town	Boarder	Patton	Elliot		missing			No consistent BW2 identity/class alignment
+trainers	35943		Mahogany Town	Boarder	Deandre	Esteban		missing			No consistent BW2 identity/class alignment
+trainers	35966		Mahogany Town	Boarder	Gerardo	Kylian		missing			No consistent BW2 identity/class alignment
+trainers	35997		Mahogany Town	Skier	Jill	Calipso		missing			No consistent BW2 identity/class alignment
+trainers	36018		Mahogany Town	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	36184		Mahogany Town	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	36249		Mahogany Town	Team Flare	Xerosic	Xanthin		missing			No consistent BW2 identity/class alignment
+trainers	36282	1180	Mahogany Town	⒆⒇ Trainer	Calem	Kalem	Kalm	candidate			No consistent BW2 identity/class alignment
+trainers	36314		Mahogany Town	Team Flare Admin	Aliana	Ancolie	Amapola	candidate			No consistent BW2 identity/class alignment
+trainers	36343		Mahogany Town	Team Flare	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	36367	1153	Mahogany Town	Leader	Pryce	Frédo	Fred	candidate			No consistent BW2 identity/class alignment
+trainers	36436		Route 44	Psychic	Phil	Gabriel		missing			No consistent BW2 identity/class alignment
+trainers	36467	1025	Route 44	Fisherman	Edgar	Marius		missing			No consistent BW2 identity/class alignment
+trainers	36496	1026	Route 44	Ace Trainer	Cybil	Alizée		missing			No consistent BW2 identity/class alignment
+trainers	36526		Route 44	Ace Trainer	Allen	Abib		missing			No consistent BW2 identity/class alignment
+trainers	36559	1183	Route 44	Fisherman	Wilton	Renan		missing			No consistent BW2 identity/class alignment
+trainers	36591		Route 44	Poké Maniac	Zach	Franck		missing			No consistent BW2 identity/class alignment
+trainers	36621		Route 44	Bird Keeper	Vance	Alban		missing			No consistent BW2 identity/class alignment
+trainers	36651		Blackthorn City	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	36684	1208	Blackthorn City	Ace Trainer	Paulo	Pablo		missing			No consistent BW2 identity/class alignment
+trainers	36714	1209	Blackthorn City	Ace Trainer	Lola	Linda		missing			No consistent BW2 identity/class alignment
+trainers	36734	1210	Blackthorn City	Ace Trainer	Cody	Yves		missing			No consistent BW2 identity/class alignment
+trainers	36767	1211	Blackthorn City	Ace Trainer	Fran	Alix		missing			No consistent BW2 identity/class alignment
+trainers	36789	1212	Blackthorn City	Ace Trainer	Mike	Marin		missing			No consistent BW2 identity/class alignment
+trainers	36811	1213	Blackthorn City	Leader	Clair	Sandra	Débora	candidate			No consistent BW2 identity/class alignment
+trainers	36874	1199	Dragon's Den	Ace Trainer	Kobe	Tilio		missing			No consistent BW2 identity/class alignment
+trainers	36904	1200	Dragon's Den	Ace Trainer	Piper	Enola		missing			No consistent BW2 identity/class alignment
+trainers	36938	1201	Dragon's Den	Twins	Clea & Gil	Line & Lana		missing			No consistent BW2 identity/class alignment
+trainers	36975		Dragon's Den	Team Rocket	Grunt	Sbire	Recluta	candidate			No consistent BW2 identity/class alignment
+trainers	36996		Dragon's Den	Executive	Proton	Lance	Protón	candidate			No consistent BW2 identity/class alignment
+trainers	37035		Route 45	Hiker	Erik	Juste		missing			No consistent BW2 identity/class alignment
+trainers	37068	1162	Route 45	Ace Trainer	Ryan	Jean		missing			No consistent BW2 identity/class alignment
+trainers	37099		Route 45	Hiker	Parry	Noa		missing			No consistent BW2 identity/class alignment
+trainers	37120	1164	Route 45	Ace Trainer	Kelly	Karin		missing			No consistent BW2 identity/class alignment
+trainers	37151	1165	Route 45	Black Belt	Kenji	Jacky		missing			No consistent BW2 identity/class alignment
+trainers	37183		Route 45	Hiker	Timothy	Firmin		missing			No consistent BW2 identity/class alignment
+trainers	37215		Route 45	Hiker	Michael	Lucien		missing			No consistent BW2 identity/class alignment
+trainers	37248		Route 46	Hiker	Bailey	Edgar		missing			No consistent BW2 identity/class alignment
+trainers	37290		Route 46	Camper	Ted	Laurent		missing			No consistent BW2 identity/class alignment
+trainers	37353	1187	Route 27	Ace Trainer	Megan	Leia		missing			No consistent BW2 identity/class alignment
+trainers	37383	1188	Route 27	Ace Trainer	Blake	Félix		missing			No consistent BW2 identity/class alignment
+trainers	37417		Route 27	Bird Keeper	Jose	Brett		missing			No consistent BW2 identity/class alignment
+trainers	37439	1190	Route 27	Ace Trainer	Brian	Hatem		missing			No consistent BW2 identity/class alignment
+trainers	37470		Route 27	Psychic	Eli	Nataniel		missing			No consistent BW2 identity/class alignment
+trainers	37501	1192	Route 27	Ace Trainer	Reena	Audrey		missing			No consistent BW2 identity/class alignment
+trainers	37531	1193	Route 26	Fisherman	Scott	Matéo		missing			No consistent BW2 identity/class alignment
+trainers	37562		Route 26	Psychic	Vernon	Anselme		missing			No consistent BW2 identity/class alignment
+trainers	37584	1195	Route 26	Ace Trainer	Joyce	Cathy		missing			No consistent BW2 identity/class alignment
+trainers	37612	1196	Route 26	Ace Trainer	Gaven	Sean		missing			No consistent BW2 identity/class alignment
+trainers	37643	1197	Route 26	Ace Trainer	Jake	Jack		missing			No consistent BW2 identity/class alignment
+trainers	37673	1198	Route 26	Ace Trainer	Jamie	Carina		missing			No consistent BW2 identity/class alignment
+trainers	37770		Indigo Plateau	Elite Four	Will	Clément	Mento	candidate			No consistent BW2 identity/class alignment
+trainers	37893		Indigo Plateau	Elite Four	Bruno	Aldo	Bruno	candidate			No consistent BW2 identity/class alignment
+trainers	37960		Indigo Plateau	Elite Four	Karen	Marion	Karen	candidate			No consistent BW2 identity/class alignment
+trainers	38026	1243	Indigo Plateau	Champion	Lance	Peter	Lance	candidate			No consistent BW2 identity/class alignment
+trainers	38224		Distortion World	Galactic Boss	Cyrus	Hélio		missing			No consistent BW2 identity/class alignment
+trainers	38783		Ultra Deep Sea	Mother Beast	Lusamine	Elsa-Mina	Samina	candidate			No consistent BW2 identity/class alignment
+trainers	8701	822	Virbank Gym	Lt.	Lt.	Major		missing			No consistent BW2 identity/class alignment
+trainers	27703	832	Route 18	Crasher	Crasher	Champion		missing			No consistent BW2 identity/class alignment
+venues	40865	227,229,26,67	Big Stadium	Linebacker	Bob	Milo		missing			Conflicting Spanish names/classes for matched IDs
+venues	42426		Pokémon World Tournament	Pokémon Trainer	Hugh	Matis	Matís	candidate			No consistent BW2 identity/class alignment
+venues	42480		Pokémon World Tournament	Leader	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	42522		Pokémon World Tournament	Scientist	Colress	Nikolaï	Acromo	candidate			No consistent BW2 identity/class alignment
+venues	42570		Pokémon World Tournament	Leader	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	42627		Pokémon World Tournament	Leader	Roxie	Strykna	Hiedra	candidate			No consistent BW2 identity/class alignment
+venues	42688		Pokémon World Tournament	Leader	Burgh	Artie	Camus	candidate			No consistent BW2 identity/class alignment
+venues	42759		Pokémon World Tournament	Leader	Elesa	Inezia	Camila	candidate			No consistent BW2 identity/class alignment
+venues	42823		Pokémon World Tournament	Leader	Clay	Bardane	Yakón	candidate			No consistent BW2 identity/class alignment
+venues	42894		Pokémon World Tournament	Trainer	X	Blaise		missing			No consistent BW2 identity/class alignment
+venues	42961		Pokémon World Tournament	Trainer	Makina	Victoria		missing			No consistent BW2 identity/class alignment
+venues	43093		Pokémon World Tournament	Trainer	Theodora	Mona		missing			No consistent BW2 identity/class alignment
+venues	43156		Pokémon World Tournament	Trainer	Allan	Wakiza		missing			No consistent BW2 identity/class alignment
+venues	43221		Pokémon World Tournament	Trainer	Jocelyn	Jane		missing			No consistent BW2 identity/class alignment
+venues	43285		Pokémon World Tournament	Trainer	Dmitri	Alessandro		missing			No consistent BW2 identity/class alignment
+venues	43345		Pokémon World Tournament	Trainer	Levina	Katia		missing			No consistent BW2 identity/class alignment
+venues	43407		Pokémon World Tournament	Trainer	Rylan	Julio		missing			No consistent BW2 identity/class alignment
+venues	43472		Pokémon World Tournament	Trainer	Destiny	Cory		missing			No consistent BW2 identity/class alignment
+venues	43540		Pokémon World Tournament	Trainer	41 trainers	41 Dresseurs	41 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	43579		Pokémon World Tournament	Leader	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	43641		Pokémon World Tournament	Leader	Roxie	Strykna	Hiedra	candidate			No consistent BW2 identity/class alignment
+venues	43710		Pokémon World Tournament	Leader	Burgh	Artie	Camus	candidate			No consistent BW2 identity/class alignment
+venues	43786		Pokémon World Tournament	Leader	Elesa	Inezia	Camila	candidate			No consistent BW2 identity/class alignment
+venues	43857		Pokémon World Tournament	Leader	Clay	Bardane	Yakón	candidate			No consistent BW2 identity/class alignment
+venues	43933		Pokémon World Tournament	Leader	Skyla	Carolina	Gerania	candidate			No consistent BW2 identity/class alignment
+venues	44005		Pokémon World Tournament	Leader	Drayden	Watson	Lirio	candidate			No consistent BW2 identity/class alignment
+venues	44073		Pokémon World Tournament	Leader	Marlon	Amana	Ciprián	candidate			No consistent BW2 identity/class alignment
+venues	44145		Pokémon World Tournament	Leader	Chili	Armando	Zeón	candidate			No consistent BW2 identity/class alignment
+venues	44218		Pokémon World Tournament	Leader	Cress	Noa	Maíz	candidate			No consistent BW2 identity/class alignment
+venues	44289		Pokémon World Tournament	Leader	Cilan	Rachid	Millo	candidate			No consistent BW2 identity/class alignment
+venues	44361		Pokémon World Tournament	Leader	Lenora	Aloé	Aloe	candidate			No consistent BW2 identity/class alignment
+venues	44421		Pokémon World Tournament	Leader	Brycen	Zhu	Junco	candidate			No consistent BW2 identity/class alignment
+venues	44495		Pokémon World Tournament	Leader	Brock	Pierre	Brock	candidate			No consistent BW2 identity/class alignment
+venues	44567		Pokémon World Tournament	Leader	Misty	Ondine	Misty	candidate			No consistent BW2 identity/class alignment
+venues	44641		Pokémon World Tournament	Leader	Lt. Surge	Major Bob	Teniente Surge	candidate			No consistent BW2 identity/class alignment
+venues	44781		Pokémon World Tournament	Leader	Sabrina	Morgane	Sabrina	candidate			No consistent BW2 identity/class alignment
+venues	44851		Pokémon World Tournament	Leader	Blaine	Auguste	Blaine	candidate			No consistent BW2 identity/class alignment
+venues	44993		Pokémon World Tournament	Leader	Janine	Jeannine	Sachiko	candidate			No consistent BW2 identity/class alignment
+venues	45062		Pokémon World Tournament	Leader	Falkner	Albert	Pegaso	candidate			No consistent BW2 identity/class alignment
+venues	45133		Pokémon World Tournament	Leader	Bugsy	Hector	Antón	candidate			No consistent BW2 identity/class alignment
+venues	45206		Pokémon World Tournament	Leader	Whitney	Blanche	Blanca	candidate			No consistent BW2 identity/class alignment
+venues	45267		Pokémon World Tournament	Leader	Morty	Mortimer	Morti	candidate			No consistent BW2 identity/class alignment
+venues	45483		Pokémon World Tournament	Leader	Pryce	Frédo	Fred	candidate			No consistent BW2 identity/class alignment
+venues	45560		Pokémon World Tournament	Leader	Clair	Sandra	Débora	candidate			No consistent BW2 identity/class alignment
+venues	45701		Pokémon World Tournament	Leader	Brawly	Bastien	Marcial	candidate			No consistent BW2 identity/class alignment
+venues	45771		Pokémon World Tournament	Leader	Wattson	Voltère	Erico	candidate			No consistent BW2 identity/class alignment
+venues	45842		Pokémon World Tournament	Leader	Flannery	Adriane	Candela	candidate			No consistent BW2 identity/class alignment
+venues	45976		Pokémon World Tournament	Leader	Winona	Alizée	Alana	candidate			No consistent BW2 identity/class alignment
+venues	46047		Pokémon World Tournament	Leader	Tate	Lévy	Vito	candidate			No consistent BW2 identity/class alignment
+venues	46121		Pokémon World Tournament	Leader	Liza	Tatia	Leti	candidate			No consistent BW2 identity/class alignment
+venues	46261		Pokémon World Tournament	Leader	Roark	Pierrick	Roco	candidate			No consistent BW2 identity/class alignment
+venues	46335		Pokémon World Tournament	Leader	Gardenia	Flo	Gardenia	candidate			No consistent BW2 identity/class alignment
+venues	46404		Pokémon World Tournament	Leader	Fantina	Kiméra	Fantina	candidate			No consistent BW2 identity/class alignment
+venues	46476		Pokémon World Tournament	Leader	Maylene	Mélina	Brega	candidate			No consistent BW2 identity/class alignment
+venues	46549		Pokémon World Tournament	Leader	Wake	Lovis le Teigneux	Mananti	candidate			No consistent BW2 identity/class alignment
+venues	46622		Pokémon World Tournament	Leader	Byron	Charles	Acerón	candidate			No consistent BW2 identity/class alignment
+venues	46693		Pokémon World Tournament	Leader	Candice	Gladys	Inverna	candidate			No consistent BW2 identity/class alignment
+venues	46769		Pokémon World Tournament	Leader	Volkner	Tanguy	Lectro	candidate			No consistent BW2 identity/class alignment
+venues	46837		Pokémon World Tournament	Leader	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	46898		Pokémon World Tournament	Leader	Roxie	Strykna	Hiedra	candidate			No consistent BW2 identity/class alignment
+venues	46966		Pokémon World Tournament	Leader	Burgh	Artie	Camus	candidate			No consistent BW2 identity/class alignment
+venues	47040		Pokémon World Tournament	Leader	Elesa	Inezia	Camila	candidate			No consistent BW2 identity/class alignment
+venues	47112		Pokémon World Tournament	Leader	Clay	Bardane	Yakón	candidate			No consistent BW2 identity/class alignment
+venues	47188		Pokémon World Tournament	Leader	Skyla	Carolina	Gerania	candidate			No consistent BW2 identity/class alignment
+venues	47260		Pokémon World Tournament	Leader	Drayden	Watson	Lirio	candidate			No consistent BW2 identity/class alignment
+venues	47326		Pokémon World Tournament	Leader	Marlon	Amana	Ciprián	candidate			No consistent BW2 identity/class alignment
+venues	47401		Pokémon World Tournament	Leader	Chili	Armando	Zeón	candidate			No consistent BW2 identity/class alignment
+venues	47472		Pokémon World Tournament	Leader	Cress	Noa	Maíz	candidate			No consistent BW2 identity/class alignment
+venues	47542		Pokémon World Tournament	Leader	Cilan	Rachid	Millo	candidate			No consistent BW2 identity/class alignment
+venues	47615		Pokémon World Tournament	Leader	Lenora	Aloé	Aloe	candidate			No consistent BW2 identity/class alignment
+venues	47673		Pokémon World Tournament	Leader	Brycen	Zhu	Junco	candidate			No consistent BW2 identity/class alignment
+venues	47744		Pokémon World Tournament	Leader	Brock	Pierre	Brock	candidate			No consistent BW2 identity/class alignment
+venues	47816		Pokémon World Tournament	Leader	Misty	Ondine	Misty	candidate			No consistent BW2 identity/class alignment
+venues	47889		Pokémon World Tournament	Leader	Lt. Surge	Major Bob	Teniente Surge	candidate			No consistent BW2 identity/class alignment
+venues	48031		Pokémon World Tournament	Leader	Sabrina	Morgane	Sabrina	candidate			No consistent BW2 identity/class alignment
+venues	48098		Pokémon World Tournament	Leader	Blaine	Auguste	Blaine	candidate			No consistent BW2 identity/class alignment
+venues	48240		Pokémon World Tournament	Leader	Falkner	Albert	Pegaso	candidate			No consistent BW2 identity/class alignment
+venues	48313		Pokémon World Tournament	Leader	Bugsy	Hector	Antón	candidate			No consistent BW2 identity/class alignment
+venues	48388		Pokémon World Tournament	Leader	Whitney	Blanche	Blanca	candidate			No consistent BW2 identity/class alignment
+venues	48451		Pokémon World Tournament	Leader	Morty	Mortimer	Morti	candidate			No consistent BW2 identity/class alignment
+venues	48666		Pokémon World Tournament	Leader	Pryce	Frédo	Fred	candidate			No consistent BW2 identity/class alignment
+venues	48743		Pokémon World Tournament	Leader	Clair	Sandra	Débora	candidate			No consistent BW2 identity/class alignment
+venues	48810		Pokémon World Tournament	Leader	Janine	Jeannine	Sachiko	candidate			No consistent BW2 identity/class alignment
+venues	48952		Pokémon World Tournament	Leader	Brawly	Bastien	Marcial	candidate			No consistent BW2 identity/class alignment
+venues	49021		Pokémon World Tournament	Leader	Wattson	Voltère	Erico	candidate			No consistent BW2 identity/class alignment
+venues	49090		Pokémon World Tournament	Leader	Flannery	Adriane	Candela	candidate			No consistent BW2 identity/class alignment
+venues	49221		Pokémon World Tournament	Leader	Winona	Alizée	Alana	candidate			No consistent BW2 identity/class alignment
+venues	49290		Pokémon World Tournament	Leader	Tate	Lévy	Vito	candidate			No consistent BW2 identity/class alignment
+venues	49363		Pokémon World Tournament	Leader	Liza	Tatia	Leti	candidate			No consistent BW2 identity/class alignment
+venues	49498		Pokémon World Tournament	Leader	Roark	Pierrick	Roco	candidate			No consistent BW2 identity/class alignment
+venues	49573		Pokémon World Tournament	Leader	Gardenia	Flo	Gardenia	candidate			No consistent BW2 identity/class alignment
+venues	49640		Pokémon World Tournament	Leader	Fantina	Kiméra	Fantina	candidate			No consistent BW2 identity/class alignment
+venues	49711		Pokémon World Tournament	Leader	Maylene	Mélina	Brega	candidate			No consistent BW2 identity/class alignment
+venues	49785		Pokémon World Tournament	Leader	Wake	Lovis le Teigneux	Mananti	candidate			No consistent BW2 identity/class alignment
+venues	49856		Pokémon World Tournament	Leader	Byron	Charles	Acerón	candidate			No consistent BW2 identity/class alignment
+venues	49925		Pokémon World Tournament	Leader	Candice	Gladys	Inverna	candidate			No consistent BW2 identity/class alignment
+venues	50001		Pokémon World Tournament	Leader	Volkner	Tanguy	Lectro	candidate			No consistent BW2 identity/class alignment
+venues	50137		Pokémon World Tournament	Champion	Lance	Peter	Lance	candidate			No consistent BW2 identity/class alignment
+venues	50204		Pokémon World Tournament	Champion	Steven	Pierre Rochard	Máximo	candidate			No consistent BW2 identity/class alignment
+venues	50275		Pokémon World Tournament	Champion	Wallace	Marc	Plubio	candidate			No consistent BW2 identity/class alignment
+venues	50404		Pokémon World Tournament	Champion	Alder	Goyah	Mirto	candidate			No consistent BW2 identity/class alignment
+venues	50542		Pokémon World Tournament	Champion	Diantha	Dianthéa	Dianta	candidate			No consistent BW2 identity/class alignment
+venues	50610		Pokémon World Tournament	Champion	Leon	Tarak	Lionel	candidate			No consistent BW2 identity/class alignment
+venues	50680		Pokémon World Tournament	Leader	Viola	Violette	Violeta	candidate			No consistent BW2 identity/class alignment
+venues	50756		Pokémon World Tournament	Leader	Grant	Lino	Lino	candidate			No consistent BW2 identity/class alignment
+venues	50832		Pokémon World Tournament	Leader	Korrina	Cornélia	Corelia	candidate			No consistent BW2 identity/class alignment
+venues	50904		Pokémon World Tournament	Leader	Ramos	Amaro	Amaro	candidate			No consistent BW2 identity/class alignment
+venues	50979		Pokémon World Tournament	Leader	Clemont	Lem	Lem	candidate			No consistent BW2 identity/class alignment
+venues	51048		Pokémon World Tournament	Leader	Valerie	Valériane	Valeria	candidate			No consistent BW2 identity/class alignment
+venues	51119		Pokémon World Tournament	Leader	Olympia	Astera	Ástrid	candidate			No consistent BW2 identity/class alignment
+venues	51193		Pokémon World Tournament	Leader	Wulfric	Urup	Édel	candidate			No consistent BW2 identity/class alignment
+venues	51267		Pokémon World Tournament	Captain	Ilima	Althéo	Liam	candidate			No consistent BW2 identity/class alignment
+venues	51330		Pokémon World Tournament	Captain	Lana	Néphie	Nereida	candidate			No consistent BW2 identity/class alignment
+venues	51477		Pokémon World Tournament	Captain	Mallow	Barbara	Lulú	candidate			No consistent BW2 identity/class alignment
+venues	51551		Pokémon World Tournament	Captain	Sophocles	Chrys	Chris	candidate			No consistent BW2 identity/class alignment
+venues	51625		Pokémon World Tournament	Captain	Acerola	Margie	Zarala	candidate			No consistent BW2 identity/class alignment
+venues	51701		Pokémon World Tournament	Captain	Mina	Oléa	Rika	candidate			No consistent BW2 identity/class alignment
+venues	51771		Pokémon World Tournament	Kahuna	Hala	Pectorius	Kaudan	candidate			No consistent BW2 identity/class alignment
+venues	51841		Pokémon World Tournament	Kahuna	Olivia	Alyxia	Mayla	candidate			No consistent BW2 identity/class alignment
+venues	52046		Pokémon World Tournament	⒆⒇ Trainer	Ethan	Luth	Eco	candidate			No consistent BW2 identity/class alignment
+venues	52114		Pokémon World Tournament	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			No consistent BW2 identity/class alignment
+venues	52182		Pokémon World Tournament	⒆⒇ Trainer	Kris	Christy	Cristi	candidate			No consistent BW2 identity/class alignment
+venues	52249		Pokémon World Tournament	⒆⒇ Trainer	Brendan	Brice	Bruno	candidate			No consistent BW2 identity/class alignment
+venues	52319		Pokémon World Tournament	⒆⒇ Trainer	May	Flora	Aura	candidate			No consistent BW2 identity/class alignment
+venues	52387		Pokémon World Tournament	⒆⒇ Trainer	Lucas	Louka	León	candidate			No consistent BW2 identity/class alignment
+venues	52456		Pokémon World Tournament	⒆⒇ Trainer	Morning Sun	Aurore	Sol Matinal	candidate			No consistent BW2 identity/class alignment
+venues	52524		Pokémon World Tournament	Champion	Hilbert	Ludwig	Lucho	candidate			No consistent BW2 identity/class alignment
+venues	52590		Pokémon World Tournament	Champion	Hilda	Ludvina	Liza	candidate			No consistent BW2 identity/class alignment
+venues	52658		Pokémon World Tournament	⒆⒇ Trainer	Calem	Kalem	Kalm	candidate			No consistent BW2 identity/class alignment
+venues	53212		Pokémon World Tournament	⒆⒇ Trainer	Rei	Oscar	Luka	candidate			No consistent BW2 identity/class alignment
+venues	53284		Pokémon World Tournament	⒆⒇ Trainer	Akari	Lucia	Kira	candidate			No consistent BW2 identity/class alignment
+venues	53490		Pokémon World Tournament	Champion	Nate	Mélis	Rizzo	candidate			No consistent BW2 identity/class alignment
+venues	53563		Pokémon World Tournament	Champion	Echoed Voice	Écho	Eco Voz	candidate			No consistent BW2 identity/class alignment
+venues	53841		Pokémon World Tournament	⒆⒇ Trainer	Wally	Timmy	Blasco	candidate			No consistent BW2 identity/class alignment
+venues	53907		Pokémon World Tournament	⒆⒇ Trainer	Barry	René	Israel	candidate			No consistent BW2 identity/class alignment
+venues	53975		Pokémon World Tournament	Champion	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	54178		Pokémon World Tournament	⒆⒇ Trainer	Hugh	Matis	Matís	candidate			No consistent BW2 identity/class alignment
+venues	54248		Pokémon World Tournament	⒆⒇ Trainer	Shauna	Sannah	Xana	candidate			No consistent BW2 identity/class alignment
+venues	54387		Pokémon World Tournament	⒆⒇ Trainer	Trevor	Trovato	Trovato	candidate			No consistent BW2 identity/class alignment
+venues	54455		Pokémon World Tournament	⒆⒇ Trainer	Urbain	Boro		missing			No consistent BW2 identity/class alignment
+venues	54525		Pokémon World Tournament	⒆⒇ Trainer	Taunie	Cety		missing			No consistent BW2 identity/class alignment
+venues	54596		Pokémon World Tournament	⒆⒇ Trainer	Hau	Tili	Tilo	candidate			No consistent BW2 identity/class alignment
+venues	54665		Pokémon World Tournament	⒆⒇ Trainer	Gladion	Gladio	Gladio	candidate			No consistent BW2 identity/class alignment
+venues	54727		Pokémon World Tournament	⒆⒇ Trainer	Lillie	Lilie	Lylia	candidate			No consistent BW2 identity/class alignment
+venues	54797		Pokémon World Tournament	⒆⒇ Trainer	Hop	Nabil	Paul	candidate			No consistent BW2 identity/class alignment
+venues	54864		Pokémon World Tournament	⒆⒇ Trainer	Bede	Travis	Berto	candidate			No consistent BW2 identity/class alignment
+venues	54937		Pokémon World Tournament	⒆⒇ Trainer	Marnie	Rosemary	Roxy	candidate			No consistent BW2 identity/class alignment
+venues	55010		Pokémon World Tournament	⒆⒇ Trainer	Nemona	Menzi	Mencía	candidate			No consistent BW2 identity/class alignment
+venues	55081		Pokémon World Tournament	⒆⒇ Trainer	Arven	Pepper	Damián	candidate			No consistent BW2 identity/class alignment
+venues	55153		Pokémon World Tournament	⒆⒇ Trainer	Penny	Pania	Noa	candidate			No consistent BW2 identity/class alignment
+venues	55284		Pokémon World Tournament	Aqua Leader	Archie	Arthur	Aquiles	candidate			No consistent BW2 identity/class alignment
+venues	55351		Pokémon World Tournament	Magma Leader	Maxie	Max	Magno	candidate			No consistent BW2 identity/class alignment
+venues	55420		Pokémon World Tournament	Galactic Boss	Cyrus	Hélio	Helio	candidate			No consistent BW2 identity/class alignment
+venues	55491		Pokémon World Tournament	Champion	Ghetsis	Ghetis	Ghechis	candidate			No consistent BW2 identity/class alignment
+venues	55561		Pokémon World Tournament	Champion	Colress	Nikolaï	Acromo	candidate			No consistent BW2 identity/class alignment
+venues	55778		Pokémon World Tournament	Aether President	Lusamine	Elsa-Mina	Samina	candidate			No consistent BW2 identity/class alignment
+venues	55848		Pokémon World Tournament	Chairman	Rose	Shehroz	Rose	candidate			No consistent BW2 identity/class alignment
+venues	55918		Pokémon World Tournament	⒆⒇ Wielder	Volo	Percupio	Volus	candidate			No consistent BW2 identity/class alignment
+venues	55986		Pokémon World Tournament	Professor	Oak	Chen	Oak	candidate			No consistent BW2 identity/class alignment
+venues	56053		Pokémon World Tournament	Professor	Elm	Orme	Elm	candidate			No consistent BW2 identity/class alignment
+venues	56122		Pokémon World Tournament	Professor	Rowan	Sorbier	Serbal	candidate			No consistent BW2 identity/class alignment
+venues	56192		Pokémon World Tournament	Professor	Juniper	Keteleeria	Encina	candidate			No consistent BW2 identity/class alignment
+venues	56261		Pokémon World Tournament	Professor	Sycamore	Platane	Ciprés	candidate			No consistent BW2 identity/class alignment
+venues	56329		Pokémon World Tournament	Professor	Kukui	Euphorbe	Kukui	candidate			No consistent BW2 identity/class alignment
+venues	56470		Pokémon World Tournament	Professor	Sada	Olim	Albora	candidate			No consistent BW2 identity/class alignment
+venues	56542		Pokémon World Tournament	Professor	Turo	Turum	Turo	candidate			No consistent BW2 identity/class alignment
+venues	56638		Battle Subway	Youngster / Lass / School Kid ...	50 trainers	50 Dresseurs	50 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	56771		Battle Subway	Hiker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	56802		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	56829		Battle Subway	Parasol Lady / Roughneck / Biker ...	16 trainers	16 Dresseurs	16 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	56958		Battle Subway	Preschooler / Backpacker / Waiter ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57091		Battle Subway	Hiker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57122		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57149		Battle Subway	Parasol Lady / Roughneck / Biker ...	16 trainers	16 Dresseurs	16 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57278		Battle Subway	Harlequin / Maid / Artist ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57381		Battle Subway	Hiker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57412		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57439		Battle Subway	Parasol Lady / Roughneck / Biker ...	16 trainers	16 Dresseurs	16 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57568		Battle Subway	Harlequin / Maid / Artist ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57671		Battle Subway	Janitor / Depot Agent / Clerk ♂ ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57777		Battle Subway	Youngster / Lass / School Kid ...	37 trainers	37 Dresseurs	37 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57912		Battle Subway	Hiker / Worker	4 trainers	4 Dresseurs	4 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	57966		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58014		Battle Subway	Parasol Lady	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58063		Battle Subway	Roughneck	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58113		Battle Subway	Biker	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58165		Battle Subway	Artist	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58201		Battle Subway	Nursery Aide	March	Maywenn		missing			No consistent BW2 identity/class alignment
+venues	58235		Battle Subway	Nursery Aide	Hazel	Eugénie		missing			No consistent BW2 identity/class alignment
+venues	58255		Battle Subway	Nursery Aide	Polka	Lucile		missing			No consistent BW2 identity/class alignment
+venues	58282		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58319		Battle Subway	Cyclist / Clerk ♂ / Clerk ♀	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58416		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58451		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58499		Battle Subway	Parasol Lady	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58548		Battle Subway	Roughneck	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58598		Battle Subway	Biker	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58650		Battle Subway	Baker / Harlequin / Maid	9 trainers	9 Dresseurs	9 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58785		Battle Subway	Artist	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58821		Battle Subway	Nursery Aide	March	Maywenn		missing			No consistent BW2 identity/class alignment
+venues	58855		Battle Subway	Nursery Aide	Hazel	Eugénie		missing			No consistent BW2 identity/class alignment
+venues	58875		Battle Subway	Nursery Aide	Polka	Lucile		missing			No consistent BW2 identity/class alignment
+venues	58902		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58939		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	58992		Battle Subway	Cyclist / Clerk ♂ / Clerk ♀	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59089		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59124		Battle Subway	Janitor / Depot Agent / Doctor ...	18 trainers	18 Dresseurs	18 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59238		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59275		Battle Subway	Artist	3 trainers	3 Dresseurs	3 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59311		Battle Subway	Nursery Aide	March	Maywenn		missing			No consistent BW2 identity/class alignment
+venues	59345		Battle Subway	Nursery Aide	Hazel	Eugénie		missing			No consistent BW2 identity/class alignment
+venues	59365		Battle Subway	Nursery Aide	Polka	Lucile		missing			No consistent BW2 identity/class alignment
+venues	59392		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59429		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59482		Battle Subway	Cyclist / Clerk ♂ / Clerk ♀	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59579		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59614		Battle Subway	Janitor / Depot Agent / Doctor ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59729		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59766		Battle Subway	Scientist	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59801		Battle Subway	Psychic	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59841		Battle Subway	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59885		Battle Subway	Janitor / Depot Agent / Doctor ...	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	59999		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60036		Battle Subway	Scientist	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60071		Battle Subway	Psychic	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60111		Battle Subway	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60154		Battle Subway	Pokémon Ranger	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60205		Battle Subway	Ace Trainer	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60243		Battle Subway	Veteran	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60293		Battle Subway	Clerk ♂	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60407		Battle Subway	Scientist	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60442		Battle Subway	Psychic	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60482		Battle Subway	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60525		Battle Subway	Pokémon Ranger	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60576		Battle Subway	Ace Trainer	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60614		Battle Subway	Veteran	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60664		Battle Subway	Backpacker / Waiter / Waitress ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60769		Battle Subway	Hiker / Worker	4 trainers	4 Dresseurs	4 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60819		Battle Subway	Fisherman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60867		Battle Subway	Parasol Lady	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60916		Battle Subway	Roughneck	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	60965		Battle Subway	Biker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61011		Battle Subway	Baker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61058		Battle Subway	Harlequin	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61109		Battle Subway	Maid	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61167		Battle Subway	Artist	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61205		Battle Subway	Nursery Aide	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61243		Battle Subway	Worker	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61287		Battle Subway	Policeman	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61318		Battle Subway	Janitor	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61349		Battle Subway	Depot Agent	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61387		Battle Subway	Gentleman / Socialite	4 trainers	4 Dresseurs	4 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61450		Battle Subway	Pilot	2 trainers	2 Dresseurs	2 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	61500		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			No consistent BW2 identity/class alignment
+venues	61535		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			No consistent BW2 identity/class alignment
+venues	61574		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			No consistent BW2 identity/class alignment
+venues	61624		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			No consistent BW2 identity/class alignment
+venues	61673		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			No consistent BW2 identity/class alignment
+venues	61698		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			No consistent BW2 identity/class alignment
+venues	61725		Battle Subway	Subway Boss	Emmet	Chamsin	Fero	candidate			No consistent BW2 identity/class alignment
+venues	61753		Battle Subway	Subway Boss	Ingo	Chammal	Caril	candidate			No consistent BW2 identity/class alignment
+venues	61778		Battle Subway	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			No consistent BW2 identity/class alignment
+venues	61856		Battle Subway	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			No consistent BW2 identity/class alignment
+venues	61926		Battle Subway	Pokémon Trainer	Nate	Mélis	Rizzo	candidate			No consistent BW2 identity/class alignment
+venues	62070		Battle Subway	Pokémon Trainer	Echoed Voice	Écho	Eco Voz	candidate			No consistent BW2 identity/class alignment
+venues	62148		Battle Subway	Pokémon Trainer	Echoed Voice	Écho	Eco Voz	candidate			No consistent BW2 identity/class alignment
+venues	62218		Battle Subway	Pokémon Trainer	Echoed Voice	Écho	Eco Voz	candidate			No consistent BW2 identity/class alignment
+venues	62362		Battle Subway	Pokémon Trainer	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	62380		Battle Subway	Pokémon Trainer	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	62398		Battle Subway	Pokémon Trainer	Cheren	Tcheren	Cheren	candidate			No consistent BW2 identity/class alignment
+venues	62467		Battle Subway	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			No consistent BW2 identity/class alignment
+venues	62481		Battle Subway	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			No consistent BW2 identity/class alignment
+venues	62495		Battle Subway	⒆⒇ Trainer	Lyra	Célesta	Lira	candidate			No consistent BW2 identity/class alignment
+venues	62509		Battle Subway	Pokémon Trainer	Hilbert	Ludwig	Lucho	candidate			No consistent BW2 identity/class alignment
+venues	62522		Battle Subway	Pokémon Trainer	Hilbert	Ludwig	Lucho	candidate			No consistent BW2 identity/class alignment
+venues	62535		Battle Subway	Pokémon Trainer	Hilbert	Ludwig	Lucho	candidate			No consistent BW2 identity/class alignment
+venues	62548		Battle Subway	Pokémon Trainer	Hilda	Ludvina	Liza	candidate			No consistent BW2 identity/class alignment
+venues	62561		Battle Subway	Pokémon Trainer	Hilda	Ludvina	Liza	candidate			No consistent BW2 identity/class alignment
+venues	62574		Battle Subway	Pokémon Trainer	Hilda	Ludvina	Liza	candidate			No consistent BW2 identity/class alignment
+venues	62616		Black City	Psychic / Scientist	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62648		Black City	School Kid / Waiter / Waitress	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62681		Black City	Youngster / Lass / Backpacker	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62714		Black City	Rich Boy / Lady	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62743		Black City	Psychic / Scientist	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62775		Black City	School Kid / Waiter / Waitress	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62808		Black City	Youngster / Lass / Backpacker	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62837		Black City	Rich Boy / Lady	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62866		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62906		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62949		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	62990		Black City	Rich Boy / Lady	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63019		Black City	Rich Boy / Lady / Gentleman ...	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63049		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63090		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63131		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63172		Black City	Rich Boy / Lady / Gentleman ...	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63203		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63244		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63285		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63325		Black City	Gentleman / Socialite	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63357		Black City	Psychic / Scientist	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63396		Black City	School Kid / Waiter / Waitress	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63432		Black City	Youngster / Lass / Backpacker	20 trainers	20 Dresseurs	20 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63470		Black City	Gentleman / Socialite	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	63502		Black City	Doctor	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64102		White Forest	Pokéfan / Baker / Nursery Aide ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64134		White Forest	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64167		White Forest	Roughneck / Hiker / Worker ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64199		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64231		White Forest	Pokéfan / Baker / Nursery Aide ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64264		White Forest	Black Belt / Battle Girl	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64295		White Forest	Roughneck / Hiker / Worker ...	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64328		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64360		White Forest	Pokéfan / Baker / Nursery Aide ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64400		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64442		White Forest	Roughneck / Hiker / Worker ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64483		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64515		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64547		White Forest	Pokéfan / Baker / Nursery Aide ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64588		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64631		White Forest	Roughneck / Hiker / Worker ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64670		White Forest	Pokémon Breeder	6 trainers	6 Dresseurs	6 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64703		White Forest	Pokéfan / Baker / Nursery Aide ...	23 trainers	23 Dresseurs	23 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64744		White Forest	Backpacker / Roughneck / Hiker ...	25 trainers	25 Dresseurs	25 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64787		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64830		White Forest	Pokémon Breeder	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64861		White Forest	Pokéfan / Baker / Nursery Aide ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64904		White Forest	Black Belt / Battle Girl	12 trainers	12 Dresseurs	12 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64947		White Forest	Roughneck / Hiker / Worker ...	24 trainers	24 Dresseurs	24 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	64986		White Forest	Pokémon Breeder	8 trainers	8 Dresseurs	8 entrenadores	candidate			No consistent BW2 identity/class alignment
+venues	65017		White Forest	Nurse	10 trainers	10 Dresseurs	10 entrenadores	candidate			No consistent BW2 identity/class alignment

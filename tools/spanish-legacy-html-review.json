@@ -1,0 +1,242 @@
+[
+  {
+    "id": "[\"ui\",\"<p class=\\\"dsame\\\">N’évolue pas.</p>\"]",
+    "english": "<p class=\"dsame\">Does not evolve.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"dsame\">N’évolue pas.</p>"
+      ]
+    ],
+    "french": "<p class=\"dsame\">N’évolue pas.</p>",
+    "translation": "<p class=\"dsame\">No evoluciona.</p>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<span class=\\\"nat-muted\\\">Nature neutre : aucune modification.</span>\"]",
+    "english": "<span class=\"nat-muted\">Neutral nature: no stat changes.</span>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<span class=\"nat-muted\">Nature neutre : aucune modification.</span>"
+      ]
+    ],
+    "french": "<span class=\"nat-muted\">Nature neutre : aucune modification.</span>",
+    "translation": "<span class=\"nat-muted\">Naturaleza neutra: sin cambios en las estadísticas.</span>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<section class=\\\"wide obtain-panel\\\"><h4>Comment l’obtenir ?</h4>\"]",
+    "english": "<section class=\"wide obtain-panel\"><h4>How to obtain</h4>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<section class=\"wide obtain-panel\"><h4>Comment l’obtenir ?</h4>"
+      ]
+    ],
+    "french": "<section class=\"wide obtain-panel\"><h4>Comment l’obtenir ?</h4>",
+    "translation": "<section class=\"wide obtain-panel\"><h4>Cómo obtenerlo</h4>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Rencontres sauvages · \"]",
+    "english": "<div class=\"ob-group\">Wild encounters · ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Rencontres sauvages · "
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Rencontres sauvages · ",
+    "translation": "<div class=\"ob-group\">Encuentros salvajes · ",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"ob-note\\\">Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.</p>\"]",
+    "english": "<p class=\"ob-note\">The link includes all story phases. Season filters remain available.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"ob-note\">Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.</p>"
+      ]
+    ],
+    "french": "<p class=\"ob-note\">Le lien affiche toutes les étapes de l’histoire. Les filtres de saison restent disponibles.</p>",
+    "translation": "<p class=\"ob-note\">El enlace incluye todas las fases de la historia. Los filtros de estación siguen disponibles.</p>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Rencontres spéciales</div>\"]",
+    "english": "<div class=\"ob-group\">Special encounters</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Rencontres spéciales</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Rencontres spéciales</div>",
+    "translation": "<div class=\"ob-group\">Encuentros especiales</div>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Pokémon de départ</div>\"]",
+    "english": "<div class=\"ob-group\">Starter Pokémon</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Pokémon de départ</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Pokémon de départ</div>",
+    "translation": "<div class=\"ob-group\">Pokémon iniciales</div>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"obtain-card\\\">Choix du Pokémon de départ à Pavonnay.</div>\"]",
+    "english": "<div class=\"obtain-card\">Starter choice in Aspertia City.</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"obtain-card\">Choix du Pokémon de départ à Pavonnay.</div>"
+      ]
+    ],
+    "french": "<div class=\"obtain-card\">Choix du Pokémon de départ à Pavonnay.</div>",
+    "translation": "<div class=\"obtain-card\">Elección del Pokémon inicial en Ciudad Engobe.</div>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Évolution ou transformation</div>\"]",
+    "english": "<div class=\"ob-group\">Evolution or transformation</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Évolution ou transformation</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Évolution ou transformation</div>",
+    "translation": "<div class=\"ob-group\">Evolución o transformación</div>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"ob-group\\\">Reproduction</div>\"]",
+    "english": "<div class=\"ob-group\">Breeding</div>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"ob-group\">Reproduction</div>"
+      ]
+    ],
+    "french": "<div class=\"ob-group\">Reproduction</div>",
+    "translation": "<div class=\"ob-group\">Crianza</div>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<div class=\\\"obtain-card\\\">Aucune rencontre directe répertoriée.\"]",
+    "english": "<div class=\"obtain-card\">No direct encounters listed.",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<div class=\"obtain-card\">Aucune rencontre directe répertoriée."
+      ]
+    ],
+    "french": "<div class=\"obtain-card\">Aucune rencontre directe répertoriée.",
+    "translation": "<div class=\"obtain-card\">No se indican encuentros directos.",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<p>Obtenir \"]",
+    "english": "<p>Obtain ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p>Obtenir "
+      ]
+    ],
+    "french": "<p>Obtenir ",
+    "translation": "<p>Obtén a ",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\" puis le faire se reproduire avec un Pokémon compatible à la Pension.</p>\"]",
+    "english": " and breed it with a compatible Pokémon at the Day Care.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        " puis le faire se reproduire avec un Pokémon compatible à la Pension.</p>"
+      ]
+    ],
+    "french": " puis le faire se reproduire avec un Pokémon compatible à la Pension.</p>",
+    "translation": " y críalo con un Pokémon compatible en la guardería.</p>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<p>Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple \"]",
+    "english": "<p>Possible method: breed a Pokémon in this family, such as ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p>Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple "
+      ]
+    ],
+    "french": "<p>Piste d’obtention : faire se reproduire un Pokémon de cette famille, par exemple ",
+    "translation": "<p>Método posible: cría un Pokémon de esta familia, como ",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"ob-note\\\">Méthode spécifique à cette forme non répertoriée. Voir aussi \"]",
+    "english": "<p class=\"ob-note\">No method listed for this form. See also ",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"ob-note\">Méthode spécifique à cette forme non répertoriée. Voir aussi "
+      ]
+    ],
+    "french": "<p class=\"ob-note\">Méthode spécifique à cette forme non répertoriée. Voir aussi ",
+    "translation": "<p class=\"ob-note\">No se indica ningún método para esta forma. Consulta también ",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  },
+  {
+    "id": "[\"ui\",\"<p class=\\\"ob-note\\\">Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.</p>\"]",
+    "english": "<p class=\"ob-note\">No acquisition method listed for this entry.</p>",
+    "kind": "legacy",
+    "targets": [
+      [
+        "ui",
+        "<p class=\"ob-note\">Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.</p>"
+      ]
+    ],
+    "french": "<p class=\"ob-note\">Aucune méthode d’obtention répertoriée pour cette fiche dans la documentation actuelle.</p>",
+    "translation": "<p class=\"ob-note\">No se indica ningún método de obtención para esta entrada.</p>",
+    "status": "candidate",
+    "origin": "Legacy HTML — manual integration and review required; never compiled by current workspace"
+  }
+]

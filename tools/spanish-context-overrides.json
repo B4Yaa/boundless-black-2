@@ -1,0 +1,7697 @@
+{
+  "schema": 1,
+  "sourceHash": "5a291ff194ec955e42a6b317ab7f07dcdf730f0b3f7c347e5cc8654ec7ff2542",
+  "note": "Review only. These rows cannot be represented by one shared translation in the existing grouped workspace. Apply only per slot during integration.",
+  "rows": [
+    {
+      "section": "core",
+      "slot": "83",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "136",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "161",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "237",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "293",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "343",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "418",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "469",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "520",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "548",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "599",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "647",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "673",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "699",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "724",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "749",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "773",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "829",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "880",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "990",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1098",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1124",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1150",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1177",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1204",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1234",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1291",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1317",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1343",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1369",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1395",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1448",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1476",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1556",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1631",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1683",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1709",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1799",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1852",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1923",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "1999",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2059",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2159",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2246",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2307",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2361",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2411",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2493",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2580",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2606",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2658",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2709",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2746",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2817",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2864",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2892",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2918",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "2997",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3072",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3122",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3210",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3264",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3344",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3422",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3458",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3576",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3658",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3713",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3761",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3788",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3816",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3870",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3897",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3924",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "3952",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4002",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4052",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4128",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4179",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4230",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4309",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4359",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4409",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4487",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4514",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4541",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4568",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4623",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4742",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4768",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4794",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4889",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "4970",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5017",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5036",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5079",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5102",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5147",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5172",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5197",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5222",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5247",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5272",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5296",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5343",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5368",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5392",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5416",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5461",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5509",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5534",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5579",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5601",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5647",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5691",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5717",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5764",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5811",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5854",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5880",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5928",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5973",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "5997",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6038",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6081",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6107",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6132",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6179",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6205",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6250",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6275",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6300",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6344",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6387",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6431",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6477",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6521",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6589",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6634",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6658",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6684",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6709",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6752",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6800",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6825",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6866",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6889",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6913",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6937",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "6960",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7005",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7055",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7107",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7132",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7158",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7184",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7210",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7237",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7286",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7334",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7360",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7386",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7412",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7438",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "7483",
+      "field": "text",
+      "english": "Grass",
+      "french": "Hautes herbes",
+      "fragment": "wild.html",
+      "translation": "Hierba alta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "68107",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "tms.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "68233",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "tms.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "68359",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "tms.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "68413",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "tms.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "68417",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "tms.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69373",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69376",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69379",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69383",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69387",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69617",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69620",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69623",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69626",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69629",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69726",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69729",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69732",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69736",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69879",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69886",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69889",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69893",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69897",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "69935",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70072",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70123",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70126",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70129",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70133",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70227",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70242",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70246",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70250",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70256",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70259",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70482",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70485",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70488",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70491",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70495",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70563",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70566",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70569",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70572",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70575",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70579",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70620",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70623",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70729",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70781",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70783",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70832",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70836",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "70878",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71020",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71023",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71025",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71082",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71084",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71104",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71135",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71138",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71258",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71271",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71275",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71280",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71298",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71313",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71374",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71421",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71424",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71435",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71438",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71441",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71489",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71492",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71589",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71593",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71597",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71613",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71617",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71621",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71624",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71627",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71673",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71783",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71786",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71799",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71802",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71824",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71828",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "71987",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72036",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72039",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72042",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72047",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72139",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72142",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72296",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72300",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72304",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72308",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72369",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72373",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72377",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72381",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72506",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72509",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72512",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72516",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72532",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72535",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72538",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72607",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72658",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72677",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72714",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72772",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72775",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72778",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72782",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72852",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72855",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72896",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72899",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "72902",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73154",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73167",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73213",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73216",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73219",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73283",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73286",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73288",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73347",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73351",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73356",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73360",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73366",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73369",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73374",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73511",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73571",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73600",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73604",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73606",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73610",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73622",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73625",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73629",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73633",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "core",
+      "slot": "73640",
+      "field": "text",
+      "english": "Grass",
+      "french": "Plante",
+      "fragment": "dex.html",
+      "translation": "Planta",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "7679",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "8282",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "8622",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "8631",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "9045",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "9100",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "9213",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "9514",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "9678",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "9842",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10098",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10104",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10111",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10121",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10129",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10146",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10290",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10450",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10804",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "10814",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11010",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11016",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11042",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11050",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11057",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11067",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11074",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11120",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11124",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11132",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11141",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11148",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11155",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11165",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11174",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11182",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11186",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11196",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11205",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11628",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11704",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11758",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "11810",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12177",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12221",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12476",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12486",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12549",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12593",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12604",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12614",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "12637",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "13140",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "13203",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "13657",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "13811",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "13820",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14080",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14110",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14119",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14128",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14359",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14403",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14481",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14493",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14504",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14514",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14789",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14912",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14918",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14927",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14934",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14940",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14947",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14957",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14964",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14971",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14981",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14990",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "14999",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15006",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15022",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15086",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15108",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15154",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15428",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15560",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15613",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15622",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15799",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15847",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15911",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15929",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15936",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15945",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "15964",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "16418",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "16496",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "16510",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "16862",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "16985",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "17183",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "17199",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "17318",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "17416",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "17714",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "18376",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "18472",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "18680",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19387",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19533",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19625",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19860",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19870",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19889",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19988",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "19999",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "20164",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "20595",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "20606",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21117",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21210",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21324",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21825",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21834",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21852",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21856",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21875",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21886",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21916",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21923",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21929",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "21948",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "22017",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "22060",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "22248",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23182",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23192",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23203",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23214",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23226",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23236",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23247",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23257",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23269",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23280",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23289",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23297",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23831",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23842",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23854",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23864",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23875",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23886",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23898",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23908",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23920",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23931",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23940",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "23948",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "24451",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "24859",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25308",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25320",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25433",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25455",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25475",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25688",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "25974",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26153",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26159",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26168",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26178",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26185",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26191",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26209",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26668",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26737",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26885",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26921",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "26952",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27032",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27066",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27152",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27234",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27303",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27313",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27697",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27802",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27867",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27877",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27972",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "27982",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28007",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28016",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28029",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28208",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28215",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28225",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28234",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28468",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "28517",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29519",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29526",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29535",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29545",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29597",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29665",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29776",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29859",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "29961",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30256",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30303",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30313",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30323",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30393",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30413",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30509",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30516",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30538",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30546",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30602",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "30796",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31415",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31425",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31517",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31779",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31888",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31895",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "31934",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32003",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32013",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32020",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32026",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32035",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32042",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32219",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32228",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32304",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32314",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32345",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32365",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32437",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32469",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32872",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32929",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32935",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32946",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "32953",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33071",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33095",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33286",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33425",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33449",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33602",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "33672",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "34069",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "34593",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "34603",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "34891",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "34908",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35076",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35103",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35198",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35208",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35336",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35514",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35585",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35737",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "35894",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36155",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36200",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36228",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36274",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36435",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36439",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36450",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36459",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "36750",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37143",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37295",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37409",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37469",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37476",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37483",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37493",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37523",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37561",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "trainers.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37567",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37576",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37751",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37776",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37783",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37792",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37802",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37810",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "37821",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "38103",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "38482",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "trainers",
+      "slot": "38773",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "trainers.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "39198",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "39225",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "39235",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "39357",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "39366",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41085",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41307",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41335",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41346",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41806",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41822",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41848",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "41886",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "42263",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "42402",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "42548",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "42560",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "42841",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43422",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43433",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43443",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43453",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43463",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43477",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43488",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43499",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "43520",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44258",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44574",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44772",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44782",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44785",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44796",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44807",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44819",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44831",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "44840",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "45438",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "45462",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "45708",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46048",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46053",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46066",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46078",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46087",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46099",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46111",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46122",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46125",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46137",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46148",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46159",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46171",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46180",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46493",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46527",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46648",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "46888",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "47461",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "47512",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "47823",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48032",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48035",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48046",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48057",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48069",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48078",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48088",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48230",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48255",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48608",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48632",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48869",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "48959",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49291",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49296",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49309",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49321",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49332",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49344",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49353",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49364",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49367",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49379",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49390",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49402",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49411",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49420",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49728",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49762",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "49906",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50080",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50115",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50194",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50210",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50265",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50281",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50532",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "50545",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51077",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51120",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51125",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51137",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51148",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51161",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51172",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51183",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "51969",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52036",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52138",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52206",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52274",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52287",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52343",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52356",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52732",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52824",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "52892",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53107",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53217",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53311",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53658",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53762",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53844",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "53855",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54061",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54483",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54554",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54624",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54741",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54869",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54879",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54891",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "54926",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "55225",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "55567",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "55611",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "55989",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "56020",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "56149",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "56250",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "56508",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "59800",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "venues.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "60070",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "venues.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "60441",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Kinésiste",
+      "fragment": "venues.html",
+      "translation": "Médium",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "63613",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "63753",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "63832",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "64053",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "65259",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    },
+    {
+      "section": "venues",
+      "slot": "65555",
+      "field": "text",
+      "english": "Psychic",
+      "french": "Psy",
+      "fragment": "venues.html",
+      "translation": "Psíquico",
+      "status": "candidate"
+    }
+  ]
+}

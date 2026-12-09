@@ -8,10 +8,10 @@ import {fileURLToPath} from 'node:url';
 const docs=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../docs');
 const source=f=>fs.readFileSync(path.join(docs,f),'utf8');
 const json=f=>JSON.parse(source(f));
-const packs=Object.fromEntries(['fr','en','it'].map(l=>[l,json(`i18n/${l}/ui.json`)]));
+const packs=Object.fromEntries(['fr','en','it','es'].map(l=>[l,json(`i18n/${l}/ui.json`)]));
 const legacy=json('i18n/en-runtime.json').ui;
-assert.deepEqual(Object.keys(packs.it.ui).sort(),Object.keys(legacy).sort(),'Italian legacy dictionary coverage');
-assert.deepEqual(Object.keys(packs.it.map).sort(),Object.keys(packs.en.map).sort(),'Italian map dictionary coverage');
+for(const lang of ['it','es'])assert.deepEqual(Object.keys(packs[lang].ui).sort(),Object.keys(legacy).sort(),lang+' legacy dictionary coverage');
+for(const lang of ['it','es'])assert.deepEqual(Object.keys(packs[lang].map).sort(),Object.keys(packs.en.map).sort(),lang+' map dictionary coverage');
 for(const [k,v] of Object.entries(legacy))assert(typeof v==='string'&&v.trim()&&typeof packs.it.ui[k]==='string'&&packs.it.ui[k].trim(),'Empty legacy label: '+k);
 for(const [lang,p] of Object.entries(packs))for(const [k,v] of Object.entries(p.map))assert(typeof v==='string'&&v.trim(),`Empty ${lang} map label: ${k}`);
 const files=fs.readdirSync(docs,{recursive:true}).map(f=>f.replace(/\\/g,'/')).filter(f=>f.endsWith('.js')&&f!=='calc/bb2-calc-engine.js');
@@ -88,7 +88,7 @@ for(const lang of Object.keys(packs)){
  }
  assert.equal(c.BB2_I18N.missing.length,0);
 }
-console.log(`OK: ${files.length} JS files scanned, ${calls} literal keyed calls, ${used.size} distinct checked keys, ${legacyCalls} legacy calls, ${mapCalls} map calls, FR/EN/IT charm renderer regression.`);
+console.log(`OK: ${files.length} JS files scanned, ${calls} literal keyed calls, ${used.size} distinct checked keys, ${legacyCalls} legacy calls, ${mapCalls} map calls, FR/EN/IT/ES charm renderer regression.`);
 // OBS static links and live waiting screen use the actual overlay script, with a small DOM fixture.
 for(const lang of Object.keys(packs))for(const live of [false,true]){
  const doc={createElement:()=>new NodeFixture(doc),getElementById:()=>root,documentElement:{classList:{toggle(){}}}};
@@ -103,7 +103,7 @@ for(const lang of Object.keys(packs))for(const live of [false,true]){
  if(live)assert.equal(root.children[0].textContent,packs[lang].messages['team.obs_live_waiting']);
  else assert.equal(root.children[0].children[0].children[1].children[1].children[0].textContent,packs[lang].messages['team.level_short']+' 50');
 }
-console.log('OK: 6 OBS translation fixtures (static link and live waiting, FR/EN/IT).');
+console.log('OK: 8 OBS translation fixtures (static link and live waiting, FR/EN/IT/ES).');
 // Verify the language actually written by the Team page to both types of OBS links.
 for(const lang of Object.keys(packs)){
  const c={BB2_LANG:lang,BB2_I18N:{usesEnglishData:lang!=='fr'},URL,TextEncoder,btoa,document:{baseURI:'https://example.test/docs/'},
@@ -118,4 +118,4 @@ for(const lang of Object.keys(packs)){
  assert.equal(JSON.parse(Buffer.from(encoded,'base64url').toString()).l,lang);
  assert.equal(new URLSearchParams(new URL(c.opened).hash.slice(1)).get('l'),lang);
 }
-console.log('OK: Team generates FR/EN/IT static and live OBS links.');
+console.log('OK: Team generates FR/EN/IT/ES static and live OBS links.');

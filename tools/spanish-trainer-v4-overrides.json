@@ -1,0 +1,2703 @@
+{
+  "schema": 1,
+  "sourceHash": "5a291ff194ec955e42a6b317ab7f07dcdf730f0b3f7c347e5cc8654ec7ff2542",
+  "note": "Review only. Apply per-slot after grouped translations and prior contextual overrides; never global name replacement. Original BW2 IDs are not universally BB2 IDs.",
+  "rows": [
+    {
+      "section": "trainers",
+      "slot": "7552",
+      "field": "text",
+      "english": "Terrell",
+      "translation": "Leal",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        164
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "7652",
+      "field": "text",
+      "english": "Albert",
+      "translation": "Aldo",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        173
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10098",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        569
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "10129",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        570
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "11010",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        668
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "11050",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        669
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "11120",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        510
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "11148",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        511
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "11182",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        512
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "14912",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        553
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "14934",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        554
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "14964",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        555
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "15006",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        556
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "15929",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        391
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "21852",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        595
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "21923",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        597
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "26153",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        741
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "26185",
+      "field": "text",
+      "english": "Psychic",
+      "translation": "Médium",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        742
+      ],
+      "previousContextTranslation": "Médium"
+    },
+    {
+      "section": "trainers",
+      "slot": "8570",
+      "field": "text",
+      "english": "Nathan",
+      "translation": "Milo",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        205
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11711",
+      "field": "alt",
+      "english": "Dancer",
+      "translation": "Breakdancer",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        255
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11712",
+      "field": "text",
+      "english": "Dancer",
+      "translation": "Breakdancer",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        255
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9684",
+      "field": "alt",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        464
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10057",
+      "field": "alt",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        568
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "12821",
+      "field": "alt",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        264
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13836",
+      "field": "alt",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        542
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24466",
+      "field": "alt",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        654
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26215",
+      "field": "alt",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        743
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9685",
+      "field": "text",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        464
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10058",
+      "field": "text",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        568
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "12822",
+      "field": "text",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        264
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13837",
+      "field": "text",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        542
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24467",
+      "field": "text",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        654
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26216",
+      "field": "text",
+      "english": "Scientist",
+      "translation": "Científica",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        743
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9733",
+      "field": "text",
+      "english": "Scott",
+      "translation": "Gustavo",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        466
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9883",
+      "field": "text",
+      "english": "Keith",
+      "translation": "Aleix",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        562
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9969",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        565
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9997",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        566
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10890",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        664
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10922",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        665
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "12037",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        259
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15838",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        789
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19548",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        306
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22482",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        613
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24545",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        656
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26835",
+      "field": "alt",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        406
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9970",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        565
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9998",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        566
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10891",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        664
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10923",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        665
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "12038",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        259
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15839",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        789
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19549",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        306
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22483",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        613
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24546",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        656
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26836",
+      "field": "text",
+      "english": "Backpacker",
+      "translation": "Mochilera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        406
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "9942",
+      "field": "text",
+      "english": "Randall",
+      "translation": "Ritter",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        564
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10099",
+      "field": "text",
+      "english": "Tully",
+      "translation": "Óscar",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        569
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10467",
+      "field": "text",
+      "english": "Andrew",
+      "translation": "Genaro",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        211
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10585",
+      "field": "text",
+      "english": "Joey",
+      "translation": "Sera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        216
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "10831",
+      "field": "text",
+      "english": "Walt",
+      "translation": "Félix",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        662
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11966",
+      "field": "alt",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        257
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11967",
+      "field": "text",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        257
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11654",
+      "field": "text",
+      "english": "Jenn",
+      "translation": "Ilda",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        253
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11713",
+      "field": "text",
+      "english": "Brian",
+      "translation": "Beni",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        255
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "11745",
+      "field": "text",
+      "english": "Preston",
+      "translation": "Marcio",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        256
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "12008",
+      "field": "text",
+      "english": "Ivan",
+      "translation": "Iñaki",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        258
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "18772",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        383
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "18856",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        385
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22033",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        600
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22213",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        605
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22536",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        615
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24762",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        644
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26600",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        403
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "27571",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        423
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "28420",
+      "field": "alt",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        535
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "18773",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        383
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "18857",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        385
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22034",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        600
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22214",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        605
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22537",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        615
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24763",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        644
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26601",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        403
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "27572",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        423
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "28421",
+      "field": "text",
+      "english": "Veteran",
+      "translation": "Veterana",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        535
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13710",
+      "field": "text",
+      "english": "Beverly",
+      "translation": "Julieta",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        538
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13805",
+      "field": "text",
+      "english": "Ronald",
+      "translation": "Roland",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        541
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13923",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        545
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13982",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        546
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14039",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        547
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14072",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        548
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14196",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        682
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14228",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        683
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15605",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        520
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15806",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        786
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16469",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        313
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16677",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        279
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16719",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        280
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "17206",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        133
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19474",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        43
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19516",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        44
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19673",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        350
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19715",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        351
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19747",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        352
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19787",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        353
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19818",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        354
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19852",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        355
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21382",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        479
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21425",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        480
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21587",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        485
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21630",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        486
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21807",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        594
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21881",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        596
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21954",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        598
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21994",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        599
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22106",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        602
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22139",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        603
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22254",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        606
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22317",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        608
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22377",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        610
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25138",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        635
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25178",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        636
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25870",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        493
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26945",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        411
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26998",
+      "field": "alt",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        412
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13924",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        545
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "13983",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        546
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14040",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        547
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14073",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        548
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14197",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        682
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14229",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        683
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15606",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        520
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15807",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        786
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16470",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        313
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16678",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        279
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16720",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        280
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "17207",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        133
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19475",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        43
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19517",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        44
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19674",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        350
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19716",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        351
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19748",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        352
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19788",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        353
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19819",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        354
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19853",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        355
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21383",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        479
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21426",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        480
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21588",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        485
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21631",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        486
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21808",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        594
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21882",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        596
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21955",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        598
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21995",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        599
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22107",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        602
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22140",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        603
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22255",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        606
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22318",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        608
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22378",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        610
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25139",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        635
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25179",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        636
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25871",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        493
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26946",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        411
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26999",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        412
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14306",
+      "field": "text",
+      "english": "Cody",
+      "translation": "Cayetano",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        270
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14375",
+      "field": "text",
+      "english": "Greg",
+      "translation": "Gonza",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        272
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14861",
+      "field": "text",
+      "english": "Daniel",
+      "translation": "Caín",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        551
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16647",
+      "field": "alt",
+      "english": "Socialite",
+      "translation": "Marquesa",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        278
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "16648",
+      "field": "text",
+      "english": "Socialite",
+      "translation": "Marquesa",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        278
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "14935",
+      "field": "text",
+      "english": "Joyce",
+      "translation": "Tánit",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        554
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15506",
+      "field": "text",
+      "english": "Kiyo",
+      "translation": "Mirco",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        513
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15674",
+      "field": "text",
+      "english": "Markus",
+      "translation": "Ralf",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        522
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15786",
+      "field": "text",
+      "english": "Derek",
+      "translation": "Christian",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        672
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "15808",
+      "field": "text",
+      "english": "Ray",
+      "translation": "Ezequiel",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        786
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "18339",
+      "field": "text",
+      "english": "Phillip",
+      "translation": "Filomeno",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        331
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "18815",
+      "field": "text",
+      "english": "Ron",
+      "translation": "Evaristo",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        384
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "19643",
+      "field": "text",
+      "english": "Justin",
+      "translation": "Javi",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        334
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21253",
+      "field": "text",
+      "english": "Don",
+      "translation": "Conrado",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        475
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21427",
+      "field": "text",
+      "english": "Grant",
+      "translation": "Rayco",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        480
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21466",
+      "field": "text",
+      "english": "Benjamin",
+      "translation": "Pastor",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        481
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21498",
+      "field": "text",
+      "english": "Tiffany",
+      "translation": "Vera",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        482
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21632",
+      "field": "text",
+      "english": "Miki",
+      "translation": "Carme",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        486
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21883",
+      "field": "text",
+      "english": "Jamie",
+      "translation": "Tina",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        596
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21924",
+      "field": "text",
+      "english": "Al",
+      "translation": "Jair",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        597
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "21956",
+      "field": "text",
+      "english": "Beckett",
+      "translation": "Beñat",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        598
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "22035",
+      "field": "text",
+      "english": "Cathy",
+      "translation": "Palo",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        600
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24393",
+      "field": "text",
+      "english": "Elliot",
+      "translation": "Eliot",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        652
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "24928",
+      "field": "text",
+      "english": "Samantha",
+      "translation": "Valeria",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        650
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "25316",
+      "field": "text",
+      "english": "Edgar",
+      "translation": "Edgar",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        393
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26694",
+      "field": "text",
+      "english": "Mikey",
+      "translation": "Mauri",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        407
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26788",
+      "field": "text",
+      "english": "Shane",
+      "translation": "Olao",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        405
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "26837",
+      "field": "text",
+      "english": "Jill",
+      "translation": "Clara",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        406
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "27297",
+      "field": "text",
+      "english": "Ruth",
+      "translation": "Sofía",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; unique consistent BB2 English name/class + original class ID (no article ID)",
+      "originalTrainerIds": [
+        417
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "27573",
+      "field": "text",
+      "english": "Gina",
+      "translation": "Nicolasa",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        423
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "28171",
+      "field": "text",
+      "english": "Patton",
+      "translation": "Rex",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        528
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "28277",
+      "field": "text",
+      "english": "Wade",
+      "translation": "Tommy",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        531
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "28310",
+      "field": "text",
+      "english": "Zach",
+      "translation": "Iván",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        532
+      ]
+    },
+    {
+      "section": "trainers",
+      "slot": "38334",
+      "field": "text",
+      "english": "Brent",
+      "translation": "Karnack",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        185
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "38864",
+      "field": "text",
+      "english": "Clerk ♂",
+      "translation": "Empresario",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; unique consistent BB2 English name/class + original class ID (no article ID)",
+      "originalTrainerIds": [
+        19,
+        623
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "42249",
+      "field": "text",
+      "english": "Clerk ♂",
+      "translation": "Empresario",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; unique consistent BB2 English name/class + original class ID (no article ID)",
+      "originalTrainerIds": [
+        805
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "38934",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        32,
+        625
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "39023",
+      "field": "text",
+      "english": "Ace Trainer",
+      "translation": "Entre. guay",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        31,
+        624
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "39512",
+      "field": "text",
+      "english": "Maid",
+      "translation": "Criada",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        141,
+        631
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40043",
+      "field": "alt",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        80
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40489",
+      "field": "alt",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        79
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40998",
+      "field": "alt",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        74
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "41518",
+      "field": "alt",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        76
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "42039",
+      "field": "alt",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        78
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40044",
+      "field": "text",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        80
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40490",
+      "field": "text",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        79
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40999",
+      "field": "text",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        74
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "41519",
+      "field": "text",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        76
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "42040",
+      "field": "text",
+      "english": "Backers",
+      "translation": "Hinchas",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        78
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40161",
+      "field": "alt",
+      "english": "Striker",
+      "translation": "Delantero",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        238,
+        240,
+        241,
+        58
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40162",
+      "field": "text",
+      "english": "Striker",
+      "translation": "Delantero",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        238,
+        240,
+        241,
+        58
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40615",
+      "field": "alt",
+      "english": "Linebacker",
+      "translation": "Quarterback",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        228,
+        230,
+        231,
+        63
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "40616",
+      "field": "text",
+      "english": "Linebacker",
+      "translation": "Quarterback",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        228,
+        230,
+        231,
+        63
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "41638",
+      "field": "alt",
+      "english": "Hoopster",
+      "translation": "Pívot",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        243,
+        245,
+        246,
+        68
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "41893",
+      "field": "alt",
+      "english": "Hoopster",
+      "translation": "Pívot",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        242,
+        244,
+        72,
+        9
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "41639",
+      "field": "text",
+      "english": "Hoopster",
+      "translation": "Pívot",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        243,
+        245,
+        246,
+        68
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "41894",
+      "field": "text",
+      "english": "Hoopster",
+      "translation": "Pívot",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        242,
+        244,
+        72,
+        9
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "42187",
+      "field": "text",
+      "english": "Dancer",
+      "translation": "Breakdancer",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        138
+      ]
+    },
+    {
+      "section": "venues",
+      "slot": "42219",
+      "field": "text",
+      "english": "Nursery Aide",
+      "translation": "Seño",
+      "status": "candidate",
+      "source": "IRES original Spanish trainer text; BB2 article trainer IDs + exact English name/class + original class ID",
+      "originalTrainerIds": [
+        803
+      ]
+    }
+  ]
+}

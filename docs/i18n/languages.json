@@ -76,8 +76,55 @@
       "label": "ES",
       "name": "Español",
       "locale": "es-ES",
-      "enabled": false,
-      "base": "en"
+      "enabled": true,
+      "base": "en",
+      "ui": {
+        "path": "i18n/es/ui.json",
+        "sha256": "b77deb212a2da1c06f549bb516167283e5a6eac3d1a5e635760d1b52d90f0f27",
+        "bytes": 97803
+      },
+      "catalogue": {
+        "path": "i18n/es/dex.json",
+        "sha256": "3235d737fa72cc29846e882a59fd858b345fe064d187c6f472100f171d522dd7",
+        "bytes": 111995
+      },
+      "sections": {
+        "core": {
+          "path": "i18n/es/core.json",
+          "sha256": "4e0f49a7d6ae3745c27172fa8bb01c6480bcb5309a7eba4d7d11b481f94c5516",
+          "bytes": 493672
+        },
+        "trainers": {
+          "path": "i18n/es/trainers.json",
+          "sha256": "0f374a849b1ebe8d2827956f8b9f6deb5c68bc2476605a0a8b4ab585c2f8cf27",
+          "bytes": 1535551
+        },
+        "venues": {
+          "path": "i18n/es/venues.json",
+          "sha256": "d54bcbaf5cf5af3e9c506183d63bd38b29f1e82109163c8fe3a811e4eef9f44e",
+          "bytes": 1618405
+        },
+        "key-items": {
+          "path": "i18n/es/key-items.json",
+          "sha256": "134eb91c65af7b3652cff56bafdcd818694dba433c7f8378c219455b51496efc",
+          "bytes": 141976
+        },
+        "level-caps": {
+          "path": "i18n/es/level-caps.json",
+          "sha256": "3fc306036fc1ec44d6b5e0d80b2a07505784a250d3952ec90946ce4a064f0185",
+          "bytes": 1046
+        },
+        "natures": {
+          "path": "i18n/es/natures.json",
+          "sha256": "3c672ab57896870b691f3f48fc087b9fc70fb092f989f6503535dff166d8282f",
+          "bytes": 641
+        }
+      },
+      "runtime": {
+        "path": "i18n/es/runtime.json",
+        "sha256": "5a6659609bcd1f4c04d71d7364e661f5ac1791a5ba5df7a628e490a03136d9f1",
+        "bytes": 795208
+      }
     }
   ]
 }

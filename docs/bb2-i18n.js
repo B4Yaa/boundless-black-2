@@ -123,6 +123,7 @@
  window.BB2_I18N=Object.freeze({
   load,t,domain,mapText,sectionPatches,
   get catalogueEntry(){return current.catalogue??null;},
+  get runtimeEntry(){return current.runtime??null;},
   get locale(){return current.locale;},get usesEnglishData(){return current.base==='en';},
   get missing(){return [...missing];}
  });

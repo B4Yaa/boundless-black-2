@@ -147,12 +147,13 @@
 
   function detectLang() {
     const qp = new URLSearchParams(location.search).get('lang');
-    if (qp && ['fr', 'en', 'it'].includes(qp.toLowerCase())) return qp.toLowerCase();
+    if (qp && ['fr', 'en', 'it', 'es'].includes(qp.toLowerCase())) return qp.toLowerCase();
     try {
       const saved = localStorage.getItem('bb2-language-v1') || localStorage.getItem('bb2_lang') || localStorage.getItem('bb2-lang');
-      if (saved && ['fr', 'en', 'it'].includes(saved.toLowerCase())) return saved.toLowerCase();
+      if (saved && ['fr', 'en', 'it', 'es'].includes(saved.toLowerCase())) return saved.toLowerCase();
     } catch {}
-    return (navigator.language||'en').split('-')[0] === 'fr' ? 'fr' : (navigator.language||'en').split('-')[0] === 'it' ? 'it' : 'en';
+    const browser=(navigator.language||'en').split('-')[0].toLowerCase();
+    return ['fr','en','it','es'].includes(browser)?browser:'en';
   }
 
   // Match the wiki's manifest-versioned requests. Unversioned URLs may
@@ -197,7 +198,7 @@
       fetchJson(datasetUrl(manifest.data.dexEn)),
       lang === 'en'
         ? Promise.resolve(null)
-        : fetchJson(lang === 'fr' ? datasetUrl(manifest.data.dexFr) : '../i18n/it/dex.json'),
+        : fetchJson(lang === 'fr' ? datasetUrl(manifest.data.dexFr) : '../i18n/'+lang+'/dex.json'),
       fetchJson('../i18n/' + lang + '/ui.json'),
       fetchJson(datasetUrl(manifest.data.itemsGame)),
       fetchJson(datasetUrl(manifest.data.specialTutors)),
@@ -205,7 +206,7 @@
     ]);
 
     const localDex = dexLocal || dexEn;
-    const baseUi = lang === 'it' ? await fetchJson('../i18n/en/ui.json') : uiJson;
+    const baseUi = ['it','es'].includes(lang) ? await fetchJson('../i18n/en/ui.json') : uiJson;
     const uiMsgs = {...(baseUi.messages||{}), ...(uiJson.messages||{})};
     const uiDomains = uiJson.domains || {};
 
@@ -448,7 +449,7 @@
       const id = Number(idStr);
       const enName = dexEn.moves[idStr] || verified.extraMoves?.[idStr]?.en;
       if (!enName) continue;
-      const locName = (localDex.moves && localDex.moves[idStr]) || (lang==='fr'?verified.extraMoves?.[idStr]?.fr:null) || enName;
+      const locName = (localDex.moves && localDex.moves[idStr]) || (lang==='fr'?verified.extraMoves?.[idStr]?.fr:null) || uiDomains.moves?.[enName] || enName;
       const typeEn = TYPES_EN[arr[0]] || 'Normal';
       const catEn = CATS_EN[arr[1]] || 'Status';
       const bp = arr[2] || 0;
@@ -549,7 +550,7 @@
     // 4. Lazy-loaded Trainers (Unova + Johto) & Venues datasets
     const venuesLabel = (uiMsgs['calc.region_venues'] && uiMsgs['calc.region_venues'] !== 'calc.region_venues')
       ? uiMsgs['calc.region_venues']
-      : (lang === 'fr' ? 'Lieux' : lang === 'it' ? 'Luoghi' : 'Venues');
+      : (lang === 'fr' ? 'Lieux' : lang === 'it' ? 'Luoghi' : lang === 'es' ? 'Lugares' : 'Venues');
     const regionsMap = {
       unova: { id: 'unova', label: T('trainers.region_unova'), loaded: false, routes: [] },
       johto: { id: 'johto', label: T('trainers.region_johto'), loaded: false, routes: [] },
@@ -562,7 +563,7 @@
     function translateSlot(el, fallbackFr, enDict, itDict) {
       const slot = el?.getAttribute('data-bb2-i18n');
       if (!slot) return fallbackFr;
-      if (lang === 'it' && itDict && itDict[slot]?.text) return norm(itDict[slot].text);
+      if (['it','es'].includes(lang) && itDict && itDict[slot]?.text) return norm(itDict[slot].text);
       if (lang !== 'fr' && enDict && enDict[slot]?.text) return norm(enDict[slot].text);
       return fallbackFr;
     }
@@ -575,7 +576,7 @@
       const slot = el.getAttribute('data-bb2-i18n');
       let txt = frText;
       if (slot) {
-        if (lang === 'it' && itDict && itDict[slot]?.text) txt = norm(itDict[slot].text);
+        if (['it','es'].includes(lang) && itDict && itDict[slot]?.text) txt = norm(itDict[slot].text);
         else if (lang !== 'fr' && enDict && enDict[slot]?.text) txt = norm(enDict[slot].text);
       } else if (uiDomains.locations && uiDomains.locations[frText]) {
         txt = uiDomains.locations[frText];
@@ -902,7 +903,7 @@
         getTrainersGame(),
         fetchText(datasetUrl(manifest.sections.trainers)),
         fetchJson(datasetUrl(manifest.englishSections.trainers)),
-        lang === 'it' ? fetchJson('../i18n/it/trainers.json') : Promise.resolve(null),
+        ['it','es'].includes(lang) ? fetchJson('../i18n/'+lang+'/trainers.json') : Promise.resolve(null),
       ]);
 
       const partyByArtGrid = new Map();
@@ -978,7 +979,7 @@
         getTrainersGame(),
         fetchText(datasetUrl(manifest.sections.venues)),
         fetchJson(datasetUrl(manifest.englishSections.venues)),
-        lang === 'it' ? fetchJson('../i18n/it/venues.json') : Promise.resolve(null),
+        ['it','es'].includes(lang) ? fetchJson('../i18n/'+lang+'/venues.json') : Promise.resolve(null),
       ]);
 
       const partyByArtGrid = new Map();

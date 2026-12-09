@@ -49,6 +49,12 @@
     NAT_LOOKUP.set(n.it.toLowerCase(), n);
   });
 
+  function findNature(value){
+    const name=norm(value).toLowerCase();
+    if(window.BB2_LANG==='es'){const local=NATURES.find(n=>norm(T(n.key)).toLowerCase()===name);if(local)return local;}
+    return NAT_LOOKUP.get(name);
+  }
+
   function calcHp(b, iv, ev, lv) {
     return b === 1 ? 1 : Math.floor(((2 * b + iv + Math.floor(ev / 4)) * lv) / 100) + lv + 10;
   }
@@ -114,7 +120,7 @@
     });
 
     const lang=doc.documentElement.lang;
-    tbl.title=({fr:'— : valeur non disponible dans la ROM ; ~ : total estimé avec une nature neutre.',it:'—: valore non disponibile nella ROM; ~: totale stimato con natura neutra.',en:'—: value unavailable in ROM data; ~: total estimated with a neutral nature.'})[lang]||'—: unavailable; ~: neutral nature estimate.';
+    tbl.title=({fr:'— : valeur non disponible dans la ROM ; ~ : total estimé avec une nature neutre.',es:'—: valor no disponible en la ROM; ~: total estimado con una naturaleza neutra.',it:'—: valore non disponibile nella ROM; ~: totale stimato con natura neutra.',en:'—: value unavailable in ROM data; ~: total estimated with a neutral nature.'})[lang]||'—: unavailable; ~: neutral nature estimate.';
     tbl.innerHTML =
       `<tr><th></th>${statLabels.map((x) => `<th>${x}</th>`).join('')}</tr>` +
       `<tr class="tr-row-iv"><td>${T('trainers.ivs')}</td>${ivs.map((v) => `<td>${v??'—'}</td>`).join('')}</tr>` +
@@ -189,7 +195,7 @@
   function label(id){
    const v=dex.moves[id],fallback=extra[id];
    if(v)return [v[0],v[1]];
-   if(fallback)return [en?fallback.en:fallback.fr,fallback.type];
+   if(fallback)return [en?window.BB2_I18N.domain('moves',fallback.en,fallback.en):fallback.fr,fallback.type];
    throw Error('Trainer catalogue: missing localized move '+id);
   }
   for(const {ids,source} of plan)if(source!=='level-up-derived')for(const id of ids){
@@ -282,7 +288,7 @@
       if (factsEl) {
         for (const f of factsEl.querySelectorAll('.fact')) {
           if (f.querySelector('.held')) continue;
-          const hit = NAT_LOOKUP.get(norm(f.textContent).toLowerCase());
+          const hit = findNature(f.textContent);
           if (hit) {
             if (!nat) nat = hit;
             f.classList.add('tr-nat');
@@ -1570,7 +1576,7 @@
             poke.dataset.vnSearch += ' ' + abNames.join(' ').toLowerCase();
           }
         }
-        const nat = NAT_LOOKUP.get(entry.natName.toLowerCase()) || null;
+        const nat = findNature(entry.natName) || null;
         if (entry.natName) {
           const natSpan = doc.createElement('span');
           natSpan.className = 'fact tr-nat';

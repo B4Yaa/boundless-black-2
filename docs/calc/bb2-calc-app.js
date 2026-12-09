@@ -106,6 +106,7 @@
     const T = adapter.T;
     document.title = T('calc.page_title');
     langSel.value = adapter.lang;
+    document.documentElement.lang=adapter.lang;
     langSel.addEventListener('change', () => {
       try { localStorage.setItem('bb2-language-v1', langSel.value); } catch {}
       const u = new URL(location.href);
@@ -542,7 +543,7 @@
 
       const assumed=monState.assumedStats;
       const assumptions=assumed&&(assumed.nature||assumed.ivs?.some(Boolean)||assumed.evs?.some(Boolean));
-      const assumptionNote=({fr:'Valeurs non fixées ou inconnues : les IV/EV et la nature supposés sont modifiables. Les dégâts sont une estimation.',en:'Unfixed or unavailable stats: assumed IVs/EVs and nature are editable. Damage is an estimate.',it:'Valori non fissati o non disponibili: IV/EV e natura presunti sono modificabili. Il danno è una stima.'})[adapter.lang];
+      const assumptionNote=({fr:'Valeurs non fixées ou inconnues : les IV/EV et la nature supposés sont modifiables. Les dégâts sont une estimation.',en:'Unfixed or unavailable stats: assumed IVs/EVs and nature are editable. Damage is an estimate.',es:'Valores no fijados o desconocidos: los IV/EV y la naturaleza supuestos se pueden modificar. El daño es una estimación.',it:'Valori non fissati o non disponibili: IV/EV e natura presunti sono modificabili. Il danno è una stima.'})[adapter.lang];
       const statRows = STAT_KEYS.map((sk, i) => {
         const tot = calcPoke.rawStats ? calcPoke.rawStats[sk] : calcPoke.stats[sk];
         const boostHtml = i === 0

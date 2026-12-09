@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "sourceHash": "5a291ff194ec955e42a6b317ab7f07dcdf730f0b3f7c347e5cc8654ec7ff2542",
+  "note": "Apply after V4 zone overrides.",
+  "rows": [
+    {
+      "target": [
+        "route-1-1",
+        "trainers",
+        "5",
+        "title"
+      ],
+      "english": "Ace Trainer · Cheyenne",
+      "translation": "Entrenador Guay · Maura",
+      "trainerSlot": "27000",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-premiere-grotte-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-grotte-avec-eau-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-grotte-de-golemastoc-avec-eau-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-prairie-fleurie-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-exterieur-avec-eau-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-versant-des-combattants-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-grotte-des-dragons-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-victoire-derniere-grotte-matis-1",
+        "trainers",
+        "2",
+        "title"
+      ],
+      "english": "Ace Trainer · Jamie",
+      "translation": "Entrenador Guay · Tina",
+      "trainerSlot": "21883",
+      "status": "candidate"
+    },
+    {
+      "target": [
+        "route-30-1",
+        "trainers",
+        "1",
+        "title"
+      ],
+      "english": "Youngster · Mikey",
+      "translation": "Joven · Mauro",
+      "trainerSlot": "32562",
+      "status": "candidate"
+    }
+  ]
+}

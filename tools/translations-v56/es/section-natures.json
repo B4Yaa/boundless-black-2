@@ -9,8 +9,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "La naturaleza de un Pokémon suele aumentar una estadística un 10% y reducir otra un 10%.",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "6ae3583e72a366dd76c9786a",
@@ -22,8 +23,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Estadística aumentada",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "84b31229ac75a09bb2fbfc44",
@@ -35,8 +37,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Estadística reducida",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "cebab1712b6256bce4ce01e6",
@@ -48,8 +51,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Naturalezas neutras",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "00e020e0eda8983b6de3c849",
@@ -61,8 +65,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Las 25 naturalezas",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "cad055078178ba878cf50166",
@@ -74,8 +79,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Naturaleza seleccionada",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "f6973bb07a0e3e9892db9516",
@@ -87,8 +93,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Firme",
+    "status": "candidate",
+    "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
     "id": "fc755282cc3b1fc371da0f5b",
@@ -100,8 +107,9 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Notas",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   },
   {
     "id": "027eeb175694af4281efb3b1",
@@ -113,7 +121,8 @@
         "text"
       ]
     ],
-    "translation": null,
-    "status": "missing"
+    "translation": "Las naturalezas nunca afectan a los PS. Fuerte, Dócil, Tímida, Rara y Seria son naturalezas neutras y no modifican ninguna estadística.",
+    "status": "candidate",
+    "origin": "Spanish draft — exact unambiguous English match; context review required"
   }
 ]
