@@ -1,11 +1,61 @@
 
 const tabs=[...document.querySelectorAll('[data-tab]')];
+// The dedicated Profile entry shares the wiki's runtime and storage. Keep its
+// asset base in /docs/ while the address bar uses the real /docs/profile/ URL.
+const bb2GuideURL=new URL('../',document.currentScript.src);
+const bb2ProfileURL=new URL('profile/',bb2GuideURL);
+const bb2IsProfileRoute=()=>location.pathname.replace(/index\.html$/,'')===bb2ProfileURL.pathname;
+let bb2ProfileBase=document.querySelector('base[data-bb2-profile-base]');
+const bb2Canonical=document.querySelector('link[rel="canonical"]');
+const bb2ProfilePanel=document.getElementById('profile');
+const bb2InitialProfile=bb2IsProfileRoute();
+const bb2GuideMeta={
+ title:document.documentElement.dataset.bb2GuideTitle||document.title,
+ description:document.documentElement.dataset.bb2GuideDescription||document.querySelector('meta[name="description"]')?.content||'',
+ url:bb2InitialProfile?new URL('../',bb2Canonical.href).href:bb2Canonical.href
+};
+const bb2ProfileCopy={
+ fr:{title:bb2ProfilePanel.dataset.bb2ProfileTitle,description:bb2ProfilePanel.dataset.bb2ProfileDescription},
+ en:{title:'Boundless Black 2 — Trainer Profile & Progress Tracker',description:'Import your Pokémon Boundless Black 2 save (.sav or .dsv) to track your Pokédex, defeated trainers, collected items, shiny Pokémon, badges and overall progress.',heading:'Boundless Black 2 progress tracker',body:'Import a .sav or .dsv save to sync your Pokédex, shiny Pokémon, defeated trainers, collected items, badges and overall completion. You can also view your team and use the shiny hunt counter.',privacy:'Your save is read locally, in read-only mode. Progress stays in your browser. Auto-sync is available in compatible browsers.'},
+ it:{title:'Pokémon Boundless Black 2 — Profilo e progressi',description:'Importa il salvataggio di Pokémon Boundless Black 2 (.sav o .dsv) per tenere traccia del Pokédex, degli allenatori sconfitti, degli strumenti, dei Pokémon cromatici, delle medaglie e dei progressi.',heading:'Progressi in Boundless Black 2',body:'Importa un salvataggio .sav o .dsv per sincronizzare il Pokédex, i Pokémon cromatici, gli allenatori sconfitti, gli strumenti raccolti, le medaglie e i progressi complessivi. Puoi anche consultare la squadra e usare il contatore per la caccia ai Pokémon cromatici.',privacy:'Il salvataggio viene letto localmente, in sola lettura. I progressi rimangono nel browser. La sincronizzazione automatica è disponibile nei browser compatibili.'}
+};
+const bb2ProfileText=bb2ProfileCopy[window.BB2_LANG]||bb2ProfileCopy.en;
+if(bb2ProfileText.heading){
+ const about=document.getElementById('bb2-profile-about');
+ about.querySelector('h2').textContent=bb2ProfileText.heading;
+ const paragraphs=about.querySelectorAll('p');paragraphs[0].textContent=bb2ProfileText.body;paragraphs[1].textContent=bb2ProfileText.privacy;
+}
+function bb2RouteMetadata(profile){
+ const meta=profile?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:bb2GuideMeta;
+ document.title=meta.title;bb2Canonical.href=meta.url;
+ for(const [selector,value] of [['meta[name="description"]',meta.description],['meta[property="og:title"]',meta.title],['meta[property="og:description"]',meta.description],['meta[property="og:url"]',meta.url]]){
+  const node=document.querySelector(selector);if(node)node.content=value;
+ }
+ const node=document.querySelector('script[type="application/ld+json"]');
+ if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url});node.textContent=JSON.stringify(data);}
+}
+function bb2ProfileRoute(id,quiet){
+ const guide=new URL(bb2GuideURL.href);guide.search=location.search;
+ if(id==='profile'){
+  if(!bb2ProfileBase){bb2ProfileBase=document.createElement('base');bb2ProfileBase.setAttribute('data-bb2-profile-base','');}
+  bb2ProfileBase.href=guide.href;
+  if(!bb2ProfileBase.isConnected)document.head.prepend(bb2ProfileBase);
+  const next=new URL(bb2ProfileURL.href);next.search=location.search;
+  if(location.href!==next.href)history.replaceState(null,'',next.href);
+  bb2RouteMetadata(true);
+ }else if(bb2IsProfileRoute()||bb2ProfileBase){
+  const hash=location.hash;guide.hash=quiet&&hash.slice(1).split('/')[0]===id?hash:'#'+id;
+  history.replaceState(null,'',guide.href);
+  bb2ProfileBase?.remove();bb2ProfileBase=null;bb2RouteMetadata(false);
+ }else if(!quiet)history.replaceState(null,'','#'+id);
+}
+
 function show(id,quiet){tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
  document.getElementById(b.dataset.tab).hidden=!on});
- document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));if(!quiet)history.replaceState(null,'','#'+id);window.BB2Lazy.ensure(id).catch(()=>{});}
+ document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));bb2ProfileRoute(id,quiet);window.BB2Lazy.ensure(id).catch(()=>{});}
 tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
-const wanted=location.hash.slice(1).split('/')[0];if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
+const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
 function starter(k){document.querySelectorAll('[data-starter-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.starterPick===k));
  document.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==k);

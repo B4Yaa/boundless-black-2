@@ -22,12 +22,44 @@ assert(template,'Missing startup template');
 const urls=[...template[1].matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(urls.length,new Set(urls).size,'Duplicate startup script');
 html=html.replace('</head>',urls.map(url=>`<link rel="preload" as="script" href="${url}">`).join('\n')+'\n</head>');
+// The indexable Profile route is a generated entry point, not a second app.
+// Regenerate it with the same command whenever the guide shell or assets change.
+const profileFile=path.join(docs,'profile','index.html');
+const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+const attr=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function required(pattern,label){const m=html.match(pattern);assert(m,'Missing '+label);return m[1];}
+const guideTitle=decode(required(/<title>([^<]+)<\/title>/,'guide title'));
+const guideDescription=decode(required(/<meta name="description" content="([^"]+)"\s*\/?>/,'guide description'));
+const guideCanonical=required(/<link href="([^"]+)" rel="canonical"\s*\/?>/,'guide canonical');
+const profileTitle=decode(required(/data-bb2-profile-title="([^"]+)"/,'profile title'));
+const profileDescription=decode(required(/data-bb2-profile-description="([^"]+)"/,'profile description'));
+const profileCanonical=new URL('profile/',guideCanonical).href;
+let profile=html
+ .replace('<html lang="fr">','<html lang="fr" data-bb2-guide-title="'+attr(guideTitle)+'" data-bb2-guide-description="'+attr(guideDescription)+'">')
+ .replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="../" data-bb2-profile-base>')
+ .replace(/<title>[^<]+<\/title>/,'<title>'+attr(profileTitle)+'</title>')
+ .replace(/(<meta name="description" content=")[^"]+("[^>]*>)/,'$1'+attr(profileDescription)+'$2')
+ .replace(/(<meta property="og:title" content=")[^"]+("[^>]*>)/,'$1'+attr(profileTitle)+'$2')
+ .replace(/(<meta property="og:description" content=")[^"]+("[^>]*>)/,'$1'+attr(profileDescription)+'$2')
+ .replace(/(<meta property="og:url" content=")[^"]+("[^>]*>)/,'$1'+profileCanonical+'$2')
+ .replace(/(<link href=")[^"]+(" rel="canonical"[^>]*>)/,'$1'+profileCanonical+'$2')
+ .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>a+JSON.stringify({...JSON.parse(data),name:profileTitle,description:profileDescription,url:profileCanonical})+b)
+ .replace('<main id="profile" role="tabpanel" hidden ','<main id="profile" role="tabpanel" ')
+ .replace('<main id="wild" role="tabpanel">','<main id="wild" role="tabpanel" hidden>')
+ .replace('aria-current="page" href="../docs/index.html"','href="../docs/index.html"')
+ .replace('href="profile/" data-page="profile"','aria-current="page" href="profile/" data-page="profile"')
+ .replace('aria-controls="wild" aria-selected="true"','aria-controls="wild" aria-selected="false"')
+ .replace('aria-controls="profile" aria-selected="false"','aria-controls="profile" aria-selected="true"');
+assert(profile.includes('<base href="../" data-bb2-profile-base>')&&profile.includes('href="'+profileCanonical+'" rel="canonical"'),'Profile entry generation failed');
 if(process.argv[2]==='--write'){
   if(current!==html)fs.writeFileSync(file,html);
   if(overlay!==overlayNext)fs.writeFileSync(overlayFile,overlayNext);
+  fs.mkdirSync(path.dirname(profileFile),{recursive:true});
+  if(!fs.existsSync(profileFile)||fs.readFileSync(profileFile,'utf8').replace(/\r\n/g,'\n')!==profile)fs.writeFileSync(profileFile,profile);
   console.log('OK: asset versions/preloads refreshed.');
 }else if(process.argv.length===2||process.argv[2]==='--check'){
   assert.equal(current,html,'Stale asset version or preload list. Run node tools/update-assets-v6.mjs --write');
   assert.equal(overlay,overlayNext,'Stale overlay asset version. Run node tools/update-assets-v6.mjs --write');
+  assert.equal(fs.readFileSync(profileFile,'utf8').replace(/\r\n/g,'\n'),profile,'Stale Profile entry. Run node tools/update-assets-v6.mjs --write');
   console.log(`OK: static asset fingerprints and ${urls.length} ordered startup preloads.`);
 }else throw Error('Usage: node tools/update-assets-v6.mjs [--check|--write]');
