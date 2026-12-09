@@ -358,6 +358,10 @@
   try {
     const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (sv && typeof sv === 'object') {
+      if(typeof sv.q==='string')st.q=sv.q.slice(0,200);
+      if(typeof sv.bossOnly==='boolean')st.bossOnly=sv.bossOnly;
+      if(typeof sv.compact==='boolean')st.compact=sv.compact;
+      if(['all','done','missing','auto','manual'].includes(sv.status))st.status=sv.status;
       if (sv.reg) st.reg = sv.reg;
       if (sv.ch) st.ch = sv.ch;
       if (sv.st != null) st.st = String(sv.st);
@@ -380,6 +384,7 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        q:st.q,bossOnly:st.bossOnly,compact:st.compact,status:st.status,
         reg: st.reg,
         ch: st.ch,
         st: st.st,
@@ -962,8 +967,8 @@
         }
         if (ok && !cardStatusOk(c.el)) ok = false;
         if (ok && w) {
-          const hitZone = zr.zoneText.includes(w);
-          const hitCard = (c.el.textContent || '').toLowerCase().includes(w);
+          const hitZone = Number.isFinite(BB2Search.score(zr.zoneText+' '+BB2Search.node(zr.h2),w));
+          const hitCard = Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass')),w));
           if (!hitZone && !hitCard) ok = false;
         }
         c.el.hidden = !ok;
@@ -1228,6 +1233,7 @@
       emptyMsg,
     };
 
+    uiRefs.q.value=st.q;
     setupTopbarOffset();
     bindDisplayBarEvents(uiRefs.sticky, () => {
       syncBars();
@@ -1295,20 +1301,20 @@
     });
 
     uiRefs.bossBtn.addEventListener('click', () => {
-      st.bossOnly = !st.bossOnly;
+      st.bossOnly = !st.bossOnly;saveState();
       syncBars();
       applyFilters();
     });
 
     uiRefs.compactBtn.addEventListener('click', () => {
       st.compact = !st.compact;
-      if (!st.compact) st.status = 'all';
+      if (!st.compact) st.status = 'all';saveState();
       syncBars();
       applyFilters();
     });
 
     uiRefs.statusSelect.addEventListener('change', () => {
-      st.status = uiRefs.statusSelect.value;
+      st.status = uiRefs.statusSelect.value;saveState();
       syncBars();
       applyFilters();
     });
@@ -1316,8 +1322,8 @@
     let qTimer;
     uiRefs.q.addEventListener('input', () => {
       clearTimeout(qTimer);
+      st.q=uiRefs.q.value;saveState();
       qTimer = setTimeout(() => {
-        st.q = uiRefs.q.value;
         applyFilters();
       }, 120);
     });
@@ -1366,7 +1372,7 @@
     st.q = '';
     st.status = 'all';
     st.compact = true;
-    if (uiRefs.q) uiRefs.q.value = '';
+    if (uiRefs.q) uiRefs.q.value = '';saveState();
     buildChapterBar();
     syncBars();
     applyFilters();
@@ -1380,7 +1386,7 @@
     syncTrackerState,
     openCompactTracker,
     getChapterHints:()=>placeRecords.map(r=>({name:r.zoneText,region:r.region,chapter:r.chapter,phases:r.phases})),
-    revealCard(card){if(!uiRefs||!card)return;st.reg='all';st.ch='all';st.bossOnly=false;st.q='';st.status='all';if(uiRefs.q)uiRefs.q.value='';buildChapterBar();syncBars();applyFilters();if(!card.classList.contains('is-expanded'))card.querySelector('.tr-fold-btn')?.click();},
+    revealCard(card){if(!uiRefs||!card)return;st.reg='all';st.ch='all';st.bossOnly=false;st.q='';st.status='all';if(uiRefs.q)uiRefs.q.value='';saveState();buildChapterBar();syncBars();applyFilters();if(!card.classList.contains('is-expanded'))card.querySelector('.tr-fold-btn')?.click();},
     refreshExploreModeStats: refreshStatTablesInScope,
   });
 
@@ -1403,6 +1409,7 @@
   try {
     const sv = JSON.parse(localStorage.getItem(VN_STORAGE_KEY) || 'null');
     if (sv && typeof sv === 'object') {
+      if(typeof sv.q==='string')vst.q=sv.q.slice(0,200);
       if (Number.isInteger(sv.vi) && sv.vi >= 0) vst.vi = sv.vi;
       if (typeof sv.filtersOpen === 'boolean') vst.filtersOpen = sv.filtersOpen;
       if (sv.width) vst.width = sv.width;
@@ -1417,6 +1424,7 @@
   function saveVenueState() {
     try {
       localStorage.setItem(VN_STORAGE_KEY, JSON.stringify({
+        q:vst.q,
         vi: vst.vi,
         filtersOpen: vst.filtersOpen,
         width: vst.width,
@@ -1815,7 +1823,7 @@
     const tierLbl = sticky.querySelector('#vn-tierLbl');
     const tierBar = sticky.querySelector('#vn-tierBar');
     const foldBar = sticky.querySelector('#vn-foldbar');
-    const qInput = sticky.querySelector('#vn-q');
+    const qInput = sticky.querySelector('#vn-q');qInput.value=vst.q;
 
     function rebuildVenueTierBar() {
       const activeSec = sections[vst.vi];
@@ -1862,12 +1870,12 @@
     function filterPoolCards(det, w) {
       const info = poolMetaMap.get(det);
       if (!info || !info.built) return;
-      const headerHit = !w || (det.dataset.vnHeaderSearch || '').includes(w);
+      const headerHit = !w || Number.isFinite(BB2Search.score(det.dataset.vnHeaderSearch||'',w));
       info.grid.querySelectorAll(':scope > .poke').forEach((p) => {
         if (!w || headerHit) {
           p.hidden = false;
         } else {
-          p.hidden = !(p.dataset.vnSearch || '').includes(w);
+          p.hidden = !Number.isFinite(BB2Search.score(p.dataset.vnSearch||'',w));
         }
       });
     }
@@ -1916,7 +1924,7 @@
             return;
           }
           const hay = isPool ? (card.dataset.vnSearch || '') : (card.textContent || '').toLowerCase();
-          const hit = hay.includes(w);
+          const hit = Number.isFinite(BB2Search.score(hay+' '+BB2Search.node(card.querySelector('.tname')),w));
           if (!hit) {
             card.dataset.vnQhide = '1';
             card.hidden = true;
@@ -2074,8 +2082,8 @@
     let qTimer = null;
     qInput.addEventListener('input', () => {
       clearTimeout(qTimer);
+      vst.q=qInput.value;saveVenueState();
       qTimer = setTimeout(() => {
-        vst.q = qInput.value;
         applyVenueFilter();
       }, 100);
     });

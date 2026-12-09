@@ -277,6 +277,7 @@
   try {
     const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (sv && typeof sv === 'object') {
+      if (typeof sv.q==='string') st.q=sv.q.slice(0,200);
       if (sv.reg) st.reg = sv.reg;
       if (sv.story) st.story = sv.story;
       if (sv.season) st.season = sv.season;
@@ -289,6 +290,7 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        q: st.q,
         reg: st.reg,
         story: st.story,
         season: st.season,
@@ -350,7 +352,7 @@
         continue;
       }
 
-      const zoneHit = !exact&&(!w || rr.zoneText.includes(w));
+      const zoneHit = !exact&&(!w || Number.isFinite(BB2Search.score(rr.zoneText+' '+BB2Search.node(rr.el.querySelector('h2')),w)));
       let anyMethodVis = false;
 
       const effectiveSeason=st.season;
@@ -370,15 +372,16 @@
             continue;
           }
           const rows = [...m.querySelectorAll('ol > li')];
-          const methodTitleHit = zoneHit || (m.querySelector('h3')?.textContent || '').toLowerCase().includes(w);
+          const methodTitleHit = zoneHit || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
           let anyRowVis = false;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
-            const nameTxt = (li.querySelector('.name')?.textContent || '').toLowerCase();
-            const searchOk = exact ? li.querySelector('.name')?.dataset.obtainKey===exact : methodTitleHit || nameTxt.includes(w);
+            const node=li.querySelector('.name');const nameTxt = (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ');
+            const nameHit=Number.isFinite(BB2Search.score(nameTxt,w));
+            const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             li.hidden = !(seasonOk && searchOk);
-            li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameTxt.includes(w)));
+            li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
             if (!li.hidden) anyRowVis = true;
           }
           // Handle ".same" reference methods (no ol > li)
@@ -555,6 +558,7 @@
       emptyMsg,
     };
 
+    uiRefs.q.value=st.q;
     setupTopbarOffset();
 
     uiRefs.ftog.addEventListener('click', () => {
@@ -601,8 +605,8 @@
     let qTimer;
     uiRefs.q.addEventListener('input', () => {
       clearTimeout(qTimer);
+      st.q=uiRefs.q.value;saveState();
       qTimer = setTimeout(() => {
-        st.q = uiRefs.q.value;
         if(legacySearch){legacySearch.value='';delete legacySearch.dataset.obtainKey;delete legacySearch.dataset.obtainRoute;delete legacySearch.dataset.obtainQuery;}
         applyFilters();
       }, 120);
@@ -618,7 +622,7 @@
         st.story = 'all';
         st.season = 'all';
         st.q = val;
-        uiRefs.q.value = val;
+        uiRefs.q.value = val;saveState();
         syncBars();
         applyFilters();
       });
@@ -631,7 +635,7 @@
   window.bb2Wild = Object.freeze({
     mount,
     enhanceExploreWild,
-    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}syncBars();applyFilters();return routeRecords[index]?.el;},
+    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}saveState();syncBars();applyFilters();return routeRecords[index]?.el;},
   });
 
   window.addEventListener('bb2:ready', mount);

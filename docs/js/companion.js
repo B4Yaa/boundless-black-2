@@ -38,8 +38,10 @@ function journalDiff(previous,next){
 const changed=d=>d.caught.length||d.shiny.length||d.badges.length||d.removed||d.leagues.length||Object.keys(d.delta).length;
 function findCompareMons(mons,query,limit=40){
  const value=norm(query),tokens=value.split(' ').filter(Boolean);
- const score=m=>{const names=[m.n,m.frName,m.enName].filter(Boolean).map(norm),id=String(m.d);
-  if(!tokens.every(token=>[...names,id].join(' ').includes(token)))return Infinity;
+ const score=m=>{const names=[m.n,m.frName,m.enName,...(root.BB2Search?.aliases('pokemon',m.k)||[])].filter(Boolean).map(norm),id=String(m.d);
+  const fuzzy=root.BB2Search?root.BB2Search.score([...names,id].join(' '),value):tokens.every(token=>[...names,id].join(' ').includes(token))?0:Infinity;
+  if(!Number.isFinite(fuzzy))return Infinity;
+  if(fuzzy)return 10+fuzzy;
   if(id===value||names.includes(value))return 0;
   if(names.some(n=>n.startsWith(value)))return 1;
   return 2;
@@ -83,14 +85,14 @@ const searchButton=btn(t('search')+'  Ctrl+K',openSearch,'cp-btn cp-search-trigg
 let activeSearch=null;
 function searchIndex(){
  const out=[];const add=(kind,name,extra,go,aliases='')=>{if(name)out.push({kind,name,extra,go,search:norm(name+' '+extra+' '+aliases+' '+t(kind)),nameNorm:norm(name)});};
- for(const m of D.mons)add('pokemon',m.n,'#'+m.d,()=>dexOpen(m.k),[m.frName,m.enName].filter(Boolean).join(' '));
- for(const route of document.querySelectorAll('#wild .route[data-obtain-route]:not([data-wl-alias])')){const i=Number(route.dataset.obtainRoute);add('zone',route.querySelector('h2')?.textContent.trim(),' ',()=>zoneOpen(i));}
- for(const card of document.querySelectorAll('#trainers .trainer')){const name=card.querySelector('.tname')?.textContent.trim(),place=card.closest('.place')?.querySelector('h2')?.textContent.trim()||'';add('trainer',name,place,()=>{tab('trainers');window.bb2Trainers.revealCard(card);scroll(card);},card.querySelector('.tclass')?.textContent||'');}
- for(const card of document.querySelectorAll('#key-items .item-card')){const name=card.querySelector('.kiwhere b')?.textContent.trim();add('item',name,'',()=>{window.bb2OpenEvolutionItem(name);scroll(card);},card.dataset.itemAliases||'');}
- for(const row of document.querySelectorAll('#tms .tm-row')){const name=row.querySelector('.tm-name b')?.textContent.trim();add('machine',name,'',()=>{tab('tms');for(const id of ['tm-kind','tm-method','tm-search']){const input=document.getElementById(id);input.value='';input.dispatchEvent(new Event(id==='tm-search'?'input':'change'));}scroll(row);},row.dataset.code);}
- for(const card of document.querySelectorAll('#legendaries .legend,#secrets .legend')){const name=card.querySelector('.lname')?.textContent.trim(),id=card.closest('main').id;add('legend',name,card.querySelector('.lfacts dd')?.textContent.trim()||'',()=>{tab(id);if(id==='legendaries'){window.bb2ResetLegendFilters?.();const q=document.getElementById('search-q-legendaries');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}scroll(card);});}
- for(const [id,m] of Object.entries(D.moves))add('move',m[0],D.types[m[1]],()=>openCatalogue('move',Number(id)));
- for(const [id,a] of Object.entries(D.abilities))add('ability',a[0],'',()=>openCatalogue('ability',Number(id)));
+ for(const m of D.mons)add('pokemon',m.n,'#'+m.d,()=>dexOpen(m.k),[m.frName,m.enName,...BB2Search.aliases('pokemon',m.k)].filter(Boolean).join(' '));
+ for(const route of document.querySelectorAll('#wild .route[data-obtain-route]:not([data-wl-alias])')){const i=Number(route.dataset.obtainRoute);add('zone',route.querySelector('h2')?.textContent.trim(),' ',()=>zoneOpen(i),BB2Search.node(route.querySelector('h2')));}
+ for(const card of document.querySelectorAll('#trainers .trainer')){const name=card.querySelector('.tname')?.textContent.trim(),place=card.closest('.place')?.querySelector('h2')?.textContent.trim()||'';add('trainer',name,place,()=>{tab('trainers');window.bb2Trainers.revealCard(card);scroll(card);},[card.querySelector('.tclass')?.textContent,BB2Search.node(card.querySelector('.tname')),BB2Search.node(card.querySelector('.tclass')),BB2Search.node(card.closest('.place')?.querySelector('h2'))].join(' '));}
+ for(const card of document.querySelectorAll('#key-items .item-card')){const name=card.querySelector('.kiwhere b')?.textContent.trim();add('item',name,'',()=>{window.bb2OpenEvolutionItem(name);scroll(card);},[card.dataset.itemAliases,BB2Search.label(name)].join(' '));}
+ for(const row of document.querySelectorAll('#tms .tm-row')){const name=row.querySelector('.tm-name b')?.textContent.trim();add('machine',name,'',()=>{tab('tms');for(const id of ['tm-kind','tm-method','tm-search']){const input=document.getElementById(id);input.value='';input.dispatchEvent(new Event(id==='tm-search'?'input':'change'));}scroll(row);},[row.dataset.code,BB2Search.node(row.querySelector('.tm-name b'))].join(' '));}
+ for(const card of document.querySelectorAll('#legendaries .legend,#secrets .legend')){const name=card.querySelector('.lname')?.textContent.trim(),id=card.closest('main').id;add('legend',name,card.querySelector('.lfacts dd')?.textContent.trim()||'',()=>{tab(id);if(id==='legendaries'){window.bb2ResetLegendFilters?.();const q=document.getElementById('search-q-legendaries');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}scroll(card);},BB2Search.node(card.querySelector('.lname'))+' '+BB2Search.node(card.querySelector('.lfacts dd')));}
+ for(const [id,m] of Object.entries(D.moves))add('move',m[0],D.types[m[1]],()=>openCatalogue('move',Number(id)),BB2Search.aliases('moves',id).join(' '));
+ for(const [id,a] of Object.entries(D.abilities))add('ability',a[0],'',()=>openCatalogue('ability',Number(id)),BB2Search.aliases('abilities',id).join(' '));
  return out;
 }
 function openCatalogue(kind,id){
@@ -107,7 +109,7 @@ function openSearch(){
  const q=el('input','cp-input');q.type='search';q.placeholder=t('search_hint');q.setAttribute('aria-label',t('search'));q.autocomplete='off';
  const info=el('p','cp-muted',t('search_loading')),list=el('div','cp-results');info.setAttribute('role','status');list.id='cp-search-results';list.setAttribute('role','listbox');q.setAttribute('role','combobox');q.setAttribute('aria-controls',list.id);q.setAttribute('aria-expanded','true');q.setAttribute('aria-autocomplete','list');
  d.append(q,info,list);let index=searchIndex(),selected=0,results=[],loading=true,failed=false;
- function paint(){const tokens=norm(q.value).split(' ').filter(Boolean),query=norm(q.value);results=tokens.length?index.filter(x=>tokens.every(w=>x.search.includes(w))).sort((a,b)=>{const score=x=>x.nameNorm===query?0:x.nameNorm.startsWith(query)?1:x.nameNorm.includes(query)?2:3;return score(a)-score(b);}).slice(0,60):[];selected=0;list.replaceChildren();
+ function paint(){const tokens=norm(q.value).split(' ').filter(Boolean),query=norm(q.value);results=tokens.length?index.map(x=>({x,match:BB2Search.score(x.search,query)})).filter(r=>Number.isFinite(r.match)).sort((a,b)=>{const rank=r=>r.match*10+(r.x.nameNorm===query?0:r.x.nameNorm.startsWith(query)?1:r.x.nameNorm.includes(query)?2:3);return rank(a)-rank(b);}).slice(0,60).map(r=>r.x):[];selected=0;list.replaceChildren();
   info.textContent=(loading?t('search_loading')+' · ':failed?t('search_partial')+' · ':'')+(tokens.length?fmt(results.length)+' '+t('results'):t('search_hint'));
   results.forEach((r,i)=>{const b=btn('',()=>choose(i),'cp-result');b.id='cp-search-result-'+i;b.setAttribute('role','option');b.append(el('strong','',r.name),el('small','cp-muted',t(r.kind)+(r.extra.trim()?' · '+r.extra:'')));list.append(b);});highlight();}
  function highlight(){[...list.children].forEach((b,i)=>b.setAttribute('aria-selected',String(i===selected)));if(list.children[selected])q.setAttribute('aria-activedescendant',list.children[selected].id);else q.removeAttribute('aria-activedescendant');}

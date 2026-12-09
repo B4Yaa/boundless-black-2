@@ -13,7 +13,7 @@ function init(){
  if(!root||!dex||!root.querySelector('.pf-heading')||document.getElementById('bb2-sh-dialog'))return false;
  const mons=BB2Core.getDex().mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
  if(!Array.isArray(mons)||!mons.length)throw new Error('Pokédex catalogue unavailable');
- const entries=mons.map(m=>({key:m.k,name:m.n,num:m.d,terms:norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,m.d,'#'+m.d].filter(Boolean).join(' '))}));
+ const entries=mons.map(m=>({key:m.k,name:m.n,num:m.d,terms:norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,...BB2Search.aliases('pokemon',m.k),m.d,'#'+m.d].filter(Boolean).join(' '))}));
  const byKey=new Map(entries.map(m=>[m.key,m]));
  const s={target:null,counts:{},step:1,key:null,pad:null,paused:false,history:[],size:null,position:null};
  let storageOK=true, capture=null, frame=0, prevPads=new Map(), ready=false, heldKeys=new Set();
@@ -214,7 +214,7 @@ function init(){
   search.value=m.name;results.hidden=true;cancelCapture();save();renderTarget();search.blur();
  }
  function suggestions(){
-  const q=norm(search.value), matches=q?entries.filter(m=>q.split(/\s+/).every(w=>m.terms.includes(w))).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))).slice(0,15):[];
+  const q=norm(search.value), matches=q?entries.map(m=>({m,score:BB2Search.score(m.terms,q)})).filter(r=>Number.isFinite(r.score)).sort((a,b)=>a.score-b.score||Number(norm(b.m.name).startsWith(q))-Number(norm(a.m.name).startsWith(q))).slice(0,15).map(r=>r.m):[];
   results.replaceChildren();
   if(q&&!matches.length)results.append(el('span','bb2-sh-no-results',BB2_I18N.t("hunt.no_pokemon_found")));
   for(const m of matches){const b=btn(m.name+' · #'+m.num,'bb2-sh-result');b.addEventListener('click',()=>select(m));results.append(b);}

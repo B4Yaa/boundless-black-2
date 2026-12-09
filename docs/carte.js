@@ -223,7 +223,7 @@ const show0=show;show=(...a)=>{show0(...a);head();};head();
 link?.addEventListener('click',e=>{if(plain(e)){e.preventDefault();scrollTo(0,0);}});
 prof?.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();document.querySelector('.tabs [data-tab="profile"]')?.click();scrollTo(0,0);});
 // « Documentation » sur sa propre page : premier onglet du guide, sans recharger la page.
-doc?.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();document.querySelector('.tabs [data-tab]')?.click();scrollTo(0,0);});
+doc?.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();document.querySelector('.tabs [data-tab="wild"]')?.click();scrollTo(0,0);});
 addEventListener('bb2-zone-progress',paint);
 addEventListener('bb2-profile-progress',paint);
 document.querySelector('[data-tab="carte"]')?.addEventListener('click',()=>{paint();hide();});

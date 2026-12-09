@@ -1,11 +1,11 @@
 {
   "ui": {
-    "entries": 1054,
-    "targets": 1054,
-    "candidate": 274,
+    "entries": 1082,
+    "targets": 1082,
+    "candidate": 302,
     "approved": 0,
     "missing": 780,
-    "candidateTargets": 274,
+    "candidateTargets": 302,
     "approvedTargets": 0,
     "missingTargets": 780
   },

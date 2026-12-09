@@ -6225,6 +6225,426 @@
     "status": "missing"
   },
   {
+    "id": "[\"messages\",\"calc.hp_show\"]",
+    "english": "HP Show",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hp_show"
+      ]
+    ],
+    "french": "Affichage PV",
+    "translation": "Mostra PS",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.damage_show\"]",
+    "english": "Damage Show",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.damage_show"
+      ]
+    ],
+    "french": "Affichage Dégâts",
+    "translation": "Mostra Danno",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.mode_pct\"]",
+    "english": "%",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.mode_pct"
+      ]
+    ],
+    "french": "%",
+    "translation": "%",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.mode_flat\"]",
+    "english": "Flat",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.mode_flat"
+      ]
+    ],
+    "french": "Brut",
+    "translation": "Flat",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.hp_flat\"]",
+    "english": "HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hp_flat"
+      ]
+    ],
+    "french": "PV",
+    "translation": "PS",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_options\"]",
+    "english": "Crit",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_options"
+      ]
+    ],
+    "french": "Critique",
+    "translation": "Brutto Colpo",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.show_crit\"]",
+    "english": "Crit",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.show_crit"
+      ]
+    ],
+    "french": "Crit",
+    "translation": "Crit",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.show_crit_chance\"]",
+    "english": "Crit Chance",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.show_crit_chance"
+      ]
+    ],
+    "french": "Chance Crit",
+    "translation": "Crit Chance",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_stat_avg\"]",
+    "english": "Avg (w/ Crit)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_stat_avg"
+      ]
+    ],
+    "french": "Moy. (avec Crit)",
+    "translation": "Media (con Crit)",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_base\"]",
+    "english": "Base",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_base"
+      ]
+    ],
+    "french": "Base",
+    "translation": "Base",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_chance_note\"]",
+    "english": "Crit chance: {pct} ({frac}) · {src}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_chance_note"
+      ]
+    ],
+    "french": "Chance de crit : {pct} ({frac}) · {src}",
+    "translation": "Probabilità crit: {pct} ({frac}) · {src}",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_blocked_note\"]",
+    "english": "Crit blocked (0%) · {src}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_blocked_note"
+      ]
+    ],
+    "french": "Crit bloqué (0%) · {src}",
+    "translation": "Crit bloccato (0%) · {src}",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.forced_use_tip\"]",
+    "english": "Gen 5 Expert AI strongly favors this pivot move when faster with bench available and no KO seen",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.forced_use_tip"
+      ]
+    ],
+    "french": "L'IA Expert 5G privilégie fortement cette capacité de pivot si plus rapide avec un banc disponible et sans KO",
+    "translation": "L'IA Esperta Gen 5 favorisce fortemente questa mossa di switch quando è più veloce, ha panchina viva e non vede KO",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_title\"]",
+    "english": "Battle Breakdown",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_title"
+      ]
+    ],
+    "french": "Résumé du Combat",
+    "translation": "Battle Breakdown",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_pos_bottom\"]",
+    "english": "Bottom",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_pos_bottom"
+      ]
+    ],
+    "french": "En bas",
+    "translation": "Sotto",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_pos_side\"]",
+    "english": "Side",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_pos_side"
+      ]
+    ],
+    "french": "Côté",
+    "translation": "Di lato",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_add_turn\"]",
+    "english": "Add Turn",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_add_turn"
+      ]
+    ],
+    "french": "Ajouter Tour",
+    "translation": "Aggiungi Turno",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_reset\"]",
+    "english": "Clear",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_reset"
+      ]
+    ],
+    "french": "Vider",
+    "translation": "Pulisci",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_empty\"]",
+    "english": "Click \"+ Add Turn\" to start logging this battle.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_empty"
+      ]
+    ],
+    "french": "Cliquez sur \"+ Ajouter Tour\" pour commencer le suivi du combat.",
+    "translation": "Clicca \"+ Aggiungi Turno\" per iniziare a segnare la battaglia.",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_select_turn\"]",
+    "english": "Select turn to attach field effects",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_select_turn"
+      ]
+    ],
+    "french": "Sélectionner le tour pour ajouter un effet de terrain",
+    "translation": "Seleziona il turno per aggiungere effetti campo",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_my_move\"]",
+    "english": "Your move",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_my_move"
+      ]
+    ],
+    "french": "Votre capacité",
+    "translation": "Tua mossa",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_opp_move\"]",
+    "english": "Foe move",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_opp_move"
+      ]
+    ],
+    "french": "Capacité adv.",
+    "translation": "Mossa nemica",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_opp_hp\"]",
+    "english": "Foe HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_opp_hp"
+      ]
+    ],
+    "french": "PV adv.",
+    "translation": "PS nemico",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_del_turn\"]",
+    "english": "Delete turn",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_del_turn"
+      ]
+    ],
+    "french": "Supprimer le tour",
+    "translation": "Elimina turno",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_fx_for_turn\"]",
+    "english": "Field Effect — Turn {n}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_fx_for_turn"
+      ]
+    ],
+    "french": "Effet de Terrain — Tour {n}",
+    "translation": "Effetto Campo — Turno {n}",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_fx_pick_turn\"]",
+    "english": "Select a turn to add a Field Effect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_fx_pick_turn"
+      ]
+    ],
+    "french": "Sélectionnez un tour pour ajouter un effet",
+    "translation": "Seleziona un turno per aggiungere un effetto campo",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_turns\"]",
+    "english": "Turns (e.g. 5)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_turns"
+      ]
+    ],
+    "french": "Tours (ex. 5)",
+    "translation": "Turni (es. 5)",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_add_fx\"]",
+    "english": "Add Effect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_add_fx"
+      ]
+    ],
+    "french": "Ajouter Effet",
+    "translation": "Aggiungi Effetto",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
     "id": "[\"messages\",\"calc.show_box\"]",
     "english": "Show Box",
     "kind": "message",

@@ -16,7 +16,7 @@ const mons=new Map(dex.mons.map(m=>[m.k,m]));
 const fmt=n=>Number(n).toLocaleString(BB2_I18N.locale);
 
 // Images : celles du Pokédex du site (normales), img/shiny/ pour les chromatiques.
-const dexImg=k=>document.querySelector(`#dex tr[data-k="${CSS.escape(k)}"] .dic img`)?.getAttribute('src')||'';
+const dexImg=k=>window.bb2Profile?.getNormalSprite?.(k)||document.querySelector(`#dex tr[data-k="${CSS.escape(k)}"] .dic img`)?.getAttribute('src')||'';
 const sprite=m=>m.shiny?'img/shiny/'+m.key+'.png':dexImg(m.key);
 const species=k=>mons.get(k)||mons.get(k.split('-')[0]+'-0');
 

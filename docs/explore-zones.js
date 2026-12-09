@@ -343,6 +343,7 @@ function refresh(){
  summary.number.textContent=n+' / '+keys.length+BB2_T(" objectifs terminés")+(keys.length&&n===keys.length?BB2_T(" · Zone complétée !"):'');
  refreshLaunchers();
 }
+function rememberExploreFilters(){try{localStorage.setItem('bb2-explore-filters-v1',JSON.stringify({all:onlyMissing,wild:onlyWildMissing}));}catch{}}
 let openingZone=false;
 async function open(i,button){
  if(active!==null||openingZone)return false;
@@ -355,7 +356,7 @@ async function open(i,button){
   if(wild.hidden||active!==null)return false;
  }
 
- active=i;onlyMissing=false;onlyWildMissing=false;controls=new Map();units=[];panels={};
+ active=i;try{const f=JSON.parse(localStorage.getItem('bb2-explore-filters-v1')||'{}');onlyMissing=f.all===true;onlyWildMissing=f.wild===true;}catch{onlyMissing=false;onlyWildMissing=false;}controls=new Map();units=[];panels={};
  const d=data[i];saved={x:wild.scrollLeft,y:window.scrollY,focus:button,bars:[...document.querySelectorAll('[data-for]')].map(a=>[a,a.hidden])};
  // Keep source elements untouched (including search and story filters).
  wild.hidden=true;for(const [a] of saved.bars)a.hidden=true;
@@ -368,17 +369,17 @@ async function open(i,button){
  const bar=el('progress','ex-progress');bar.max=100;
  const number=el('p','ex-muted'),stats=el('div','ex-stats');
  dashboard.append(line,bar,number,stats);main.append(dashboard);
- const actions=el('div','ex-actions'),label=el('label','ex-toggle'),missing=el('input');missing.type='checkbox';
+ const actions=el('div','ex-actions'),label=el('label','ex-toggle'),missing=el('input');missing.type='checkbox';missing.checked=onlyMissing;
  label.append(missing,el('span','',BB2_T("Masquer les objectifs terminés")));
- missing.addEventListener('change',()=>{onlyMissing=missing.checked;refresh();});
+ missing.addEventListener('change',()=>{onlyMissing=missing.checked;rememberExploreFilters();refresh();});
  const reset=btn(BB2_T("Réinitialiser la zone"),'ex-btn ex-reset');
  reset.addEventListener('click',()=>{
   if(!confirm(BB2_T("Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.")))return;
   for(const k of keySets[i])setManualDone(k,false);save();refresh();
  });
- const wildLabel=el('label','ex-toggle'),wildMissing=el('input');wildMissing.type='checkbox';
+ const wildLabel=el('label','ex-toggle'),wildMissing=el('input');wildMissing.type='checkbox';wildMissing.checked=onlyWildMissing;
  wildLabel.append(wildMissing,el('span','',BB2_I18N.t('companion.missing_wild')));
- wildMissing.addEventListener('change',()=>{onlyWildMissing=wildMissing.checked;refresh();});
+ wildMissing.addEventListener('change',()=>{onlyWildMissing=wildMissing.checked;rememberExploreFilters();refresh();});
  actions.append(label,wildLabel,reset);main.append(actions,headerNote(d));
  wildPanel(i,d);trainerPanel(d);itemPanel(d);tmPanel(d);legendPanel(d);
  for(const cat of Object.keys(panels)){
