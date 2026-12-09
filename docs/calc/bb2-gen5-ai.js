@@ -152,8 +152,67 @@
     return rows;
   }
 
+  const PIVOT_MOVES = new Set(['U-turn', 'Volt Switch', 'Flip Turn']);
+
+  /**
+   * Analyze opponent's 4 active moves for Gen 5 Expert AI hints:
+   * - seesKo: move's max damage >= player's current HP (AI KO pool — AI picks randomly among KO moves)
+   * - forcedUse: Effect 228 (U-turn / Volt Switch / Flip Turn) high-priority pivot condition
+   *   when no move sees a KO, AI has alive bench, move is >= 1x effective, AI is faster,
+   *   and AI has no other super-effective move.
+   */
+  function analyzeOpponentMoves(ctx) {
+    const { engine, p1Calc, p2Calc, r2, p1Spe, p2Spe, isTrickRoom, hasBench, adapter } = ctx;
+    const typeChart = engine?.TYPE_CHART?.[8];
+    const p1CurHp = Math.max(1, p1Calc?.originalCurHP ?? p1Calc?.maxHP?.() ?? 1);
+    const p1Types = p1Calc?.types || ['Normal'];
+    const p1Abil = p1Calc?.ability || '';
+    const aiFaster = isTrickRoom ? (p2Spe < p1Spe) : (p2Spe > p1Spe);
+
+    let anySeesKo = false;
+    let hasOtherSuperEffective = false;
+    const effByIdx = new Map();
+
+    for (const r of (r2 || [])) {
+      if (r.empty || !r.normal) continue;
+      if (r.normal.max >= p1CurHp) anySeesKo = true;
+      let eff = 1;
+      try {
+        const mv = adapter.buildCalcMove(r.enName, false);
+        if (mv && mv.category !== 'Status') {
+          eff = typeEffectiveness(typeChart, mv.type, p1Types, p1Abil);
+          if (eff > 1 && !PIVOT_MOVES.has(r.enName)) {
+            hasOtherSuperEffective = true;
+          }
+        }
+      } catch {}
+      effByIdx.set(r.idx, eff);
+    }
+
+    const out = {};
+    for (const r of (r2 || [])) {
+      if (r.empty || !r.normal) {
+        out[r.idx] = { seesKo: false, forcedUse: false };
+        continue;
+      }
+      const seesKo = r.normal.max >= p1CurHp;
+      const eff = effByIdx.get(r.idx) ?? 1;
+      const forcedUse = !!(
+        !anySeesKo &&
+        hasBench &&
+        PIVOT_MOVES.has(r.enName) &&
+        eff >= 1 &&
+        aiFaster &&
+        !hasOtherSuperEffective
+      );
+      out[r.idx] = { seesKo, forcedUse };
+    }
+    return out;
+  }
+
   global.BB2Gen5AI = Object.freeze({
     rankGen5SwitchIn,
     typeEffectiveness,
+    analyzeOpponentMoves,
   });
 })(typeof window !== 'undefined' ? window : globalThis);
