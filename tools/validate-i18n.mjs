@@ -24,6 +24,7 @@ assert.deepEqual(Object.keys(packs.fr.map).sort(),Object.keys(packs.en.map).sort
 const tokens=s=>[...s.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)\}/g)].map(m=>m[1]).sort();
 for(const k of keys){
  assert.equal(typeof packs.fr.messages[k],'string');
+ assert(packs.fr.messages[k].trim()&&packs.en.messages[k].trim(),'Empty base message: '+k);
  assert.equal(typeof packs.en.messages[k],'string');
  // The French search template has an agreement token, absent from English by design.
  assert.deepEqual(tokens(packs.fr.messages[k]).filter(t=>!(k==='search.found'&&t==='agreement')),tokens(packs.en.messages[k]),k);
@@ -39,6 +40,10 @@ for(const lang of cfg.languages){
   assert(tokens(v).every(t=>tokens(base.messages[k]).includes(t)||tokens(packs.fr.messages[k]||'').includes(t)),'Unknown placeholder: '+k);
  }
  const missing=keys.filter(k=>!Object.hasOwn(pack.messages||{},k));
+ if(lang.id==='it'&&lang.enabled){
+  assert.equal(missing.length,0,'Incomplete Italian UI');
+  for(const k of keys){assert(pack.messages[k].trim(),'Empty Italian message: '+k);assert.deepEqual(tokens(pack.messages[k]),tokens(base.messages[k]),'Italian placeholders: '+k);}
+ }
  console.log(`INFO ${lang.id}: ${keys.length-missing.length}/${keys.length} keyed UI messages; fallback for ${missing.length}`);
  for(const [id,e] of Object.entries(lang.sections||{})){
   const source=id==='core'?manifest.data.englishCore:manifest.englishSections[id];
@@ -53,14 +58,7 @@ for(const lang of cfg.languages){
   }
  }
 }
-const files=fs.readdirSync(root).filter(x=>x.endsWith('.js')&&!['bb2-en-data.js','explore-zones-data.js'].includes(x))
- .concat(fs.readdirSync(path.join(root,'js')).filter(x=>x.endsWith('.js')).map(x=>'js/'+x));
-for(const file of files){
- const source=fs.readFileSync(path.join(root,file),'utf8');
- for(const m of source.matchAll(/BB2_I18N\.t\(\s*(['"])([^'"]+)\1/g)){
-  assert(Object.hasOwn(packs.fr.messages,m[2]),'Unknown UI message '+file+': '+m[2]);
- }
-}
+await import('./validate-i18n-usage.mjs');
 // Test registry selection and fallback in an isolated runtime, without changing production files.
 const js=fs.readFileSync(path.join(root,'bb2-i18n.js'),'utf8');
 async function boot(saved,browser,explicit,registry=cfg,extra={}){

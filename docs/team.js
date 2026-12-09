@@ -7,6 +7,8 @@
 const card=document.querySelector('.bb2-mini-team'),panel=document.getElementById('team'),dex=window.BB2_DEX;
 if(!card||!panel||!dex)return;
 const EN=BB2_I18N.usesEnglishData;
+const lang=window.BB2_LANG;
+const overlayLang=['fr','en','it'].includes(lang)?lang:(EN?'en':'fr');
 const t=(k,p)=>BB2_I18N.t(`team.${k}`,p);   // clés team.* des ui.json FR et EN
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const img=(src,alt,cls)=>{const i=el('img',cls);i.src=src;i.alt=alt;i.loading='lazy';i.decoding='async';return i;};
@@ -28,7 +30,7 @@ function loadNames(){
 }
 // Noms de la ROM : on écarte les lignes à codes de contrôle et les emplacements vides.
 const clean=s=>typeof s==='string'&&s&&s!=='???'&&!/[\u0000-\u001fĀ-ſ]/.test(s)?s:'';
-const itemName=id=>clean(names?.items?.[id])||(id?'#'+id:'');
+const itemName=id=>{const name=clean(names?.items?.[id]);return name?BB2_I18N.domain('items',name,name):(id?'#'+id:'');};
 // Ball : 1 à 16 = même numéro d'objet ; 17 à 24 = Balls de Johto (492 à 499) ; 25 = Rêve Ball (576).
 const ballItem=b=>b<=16?b:b<=24?475+b:b===25?576:0;
 
@@ -84,7 +86,7 @@ function page(list,imported){
 // Format v1 : {v,l:langue,p:[{n:surnom sinon nom d'espèce dans la langue du site,l:niveau,s:chromatique,g:0 mâle|1 femelle|2 sans,i:image}],b:[masque Unys,masque Johto]}.
 function obsData(list){
  const masks=window.bb2Profile?.getBadgeMasks?.()||{u:0,j:0};
- return {v:1,l:EN?'en':'fr',p:list.slice(0,6).map(m=>({n:String(m.nickname||species(m.key)?.n||'').slice(0,24),l:m.level,s:m.shiny?1:0,g:m.gender===0||m.gender===1?m.gender:2,i:sprite(m)})),b:[masks.u,masks.j]};
+ return {v:1,l:overlayLang,p:list.slice(0,6).map(m=>({n:String(m.nickname||species(m.key)?.n||'').slice(0,24),l:m.level,s:m.shiny?1:0,g:m.gender===0||m.gender===1?m.gender:2,i:sprite(m)})),b:[masks.u,masks.j]};
 }
 function obsLink(list){
  const bytes=new TextEncoder().encode(JSON.stringify(obsData(list)));
@@ -107,7 +109,7 @@ chan?.addEventListener('message',e=>{
 });
 function openLive(opt,w,h,status){
  window.bb2Stat?.('obs/direct');
- const win=window.open(new URL('overlay.html#live=1&l='+(EN?'en':'fr')+opt,document.baseURI).href,'bb2-overlay'+opt,`popup,width=${w},height=${h}`);
+ const win=window.open(new URL('overlay.html#live=1&l='+overlayLang+opt,document.baseURI).href,'bb2-overlay'+opt,`popup,width=${w},height=${h}`);
  if(!win)status.textContent=t('obs_live_blocked');
 }
 const liveSize=(opt,h)=>[opt.includes('column')?400:opt.includes('badges')&&!opt.includes('team')?360:780,h+40];
@@ -181,7 +183,8 @@ function monCard(m){
  if(m.hiddenAbility||(sp?.h&&sp.h===m.ability))abv.append(el('small','tm-tag',t('hidden_ability')));
  row(brief,t('ability'),abv,ab?.[1]);
  row(brief,t('item'),m.heldItem?itemName(m.heldItem):t('no_item'));
- const nat=el('span','',names?.natures?.[m.nature]||'#'+m.nature),fx=natureEffect(m.nature);
+ const natureName=names?.natures?.[m.nature];
+ const nat=el('span','',EN&&natureName?BB2_I18N.t(`trainers.nat_${natureName.toLowerCase()}`):natureName||'#'+m.nature),fx=natureEffect(m.nature);
  if(fx){const lab=i=>t('stat_'+STATS[i]);nat.append(el('small','tm-nat',' +'+lab(fx.up)+' −'+lab(fx.down)));}
  row(brief,t('nature'),nat);
  const chips=el('ul','tm-chips');
@@ -195,7 +198,7 @@ function monCard(m){
  const bi=ballItem(m.ball);row(dl,t('ball'),bi?itemName(bi):'—');
  row(dl,t('friendship'),fmt(m.friendship)+' / 255');
  if(m.ot)row(dl,t('ot'),m.ot);
- const place=clean(names?.places?.[m.metLocation]),date=m.metDate?new Date(Date.UTC(...m.metDate.map((v,i)=>i===1?v-1:v))).toLocaleDateString(BB2_I18N.locale,{timeZone:'UTC'}):'';
+ const placeName=clean(names?.places?.[m.metLocation]),place=BB2_I18N.domain('locations',placeName,placeName),date=m.metDate?new Date(Date.UTC(...m.metDate.map((v,i)=>i===1?v-1:v))).toLocaleDateString(BB2_I18N.locale,{timeZone:'UTC'}):'';
  row(dl,t('met'),[t('level_short')+' '+m.metLevel,place,date].filter(Boolean).join(' · '));
  if(m.pokerus)row(dl,t('pokerus'),(m.pokerus&15)?t('pokerus_active'):t('pokerus_cured'));
  body.append(dl);

@@ -232,7 +232,7 @@
     "team.obs_live": "Overlay en direct",
     "team.obs_live_open": "Ouvrir en direct",
     "team.obs_live_note": "En direct : activez la « Synchronisation automatique » dans le Profil (Chrome ou Edge), ouvrez la fenêtre et laissez cet onglet ouvert ; chaque changement d'équipe ou de badge s'y affiche seul. Dans OBS : Sources → Capture de fenêtre → cette fenêtre, puis le filtre « Clé de couleur » (vert) retire le fond ; Alt + glisser rogne la barre du haut. Gardez la fenêtre visible, sans la réduire (un second écran convient bien).",
-    "team.obs_live_waiting": "En attente du site BB2 FR : gardez-le ouvert avec votre sauvegarde importée.",
+    "team.obs_live_waiting": "En attente du site BB2 : gardez-le ouvert avec votre sauvegarde importée.",
     "team.obs_live_blocked": "Fenêtre bloquée : autorisez les fenêtres pop-up pour ce site.",
     "trainers.filters": "Filtres",
     "trainers.search_placeholder": "Rechercher dresseur, zone, Pokémon ou capacité…",

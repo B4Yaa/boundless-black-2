@@ -2,6 +2,7 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
+// Team/OBS fingerprints updated for the i18n update; ROM data hashes remain unchanged.
 const expected={
   "docs/data/trainers-verified.json": "f9407675741cb766e6c3d18f0ca0df496616ebcbe8290abf36f78ab8c780a0d1",
   "docs/data/trainers-game.json": "9d9939cb307c978ca506405a019d8a61639f5eed1265d8b21fe2feb4f57d2e03",
@@ -13,10 +14,10 @@ const expected={
   "docs/data/team-names.json": "609b151b16d81ecce9c2365ef7c5888d97d3e7fe416d817b43cb28d64d905f60",
   "docs/i18n/en/dex.json": "bb6eb3e35ff72442f31a3d1658e3192bed88bfbc3d7716fb82838d85488ff306",
   "docs/i18n/fr/dex.json": "b64d87d67178253eaa3f9615f1f3c9280eb801570fbae1533e3e376427069b83",
-  "docs/team.js": "6c915278b7b7e924f2ad45cea4422479f1e7ac3540c1e4905fc98cd408ca0133",
+  "docs/team.js": "377b0a391b3f6734ff1aa98c2e2a24c3d8a82eb92c6252835a409be21896ea51",
   "docs/team.css": "5a4f1029a870f0096841cc011562fb39d66cd477b05af12e64d04a712d50911a",
-  "docs/overlay.js": "659a962fd03ad7ed226e56a86850e8052efa8d57bac5cd0263347a2e49196e0c",
-  "docs/overlay.html": "1879348e712544dc8ade99b7a7b3d67893bf081a6cdf52065f2eb27e97046733",
+  "docs/overlay.js": "2f01eded8a59a6f5ab3465be84ec78bb293d8be075bfa21d500e49347885f46a",
+  "docs/overlay.html": "ceea631c5eebff080eaf710e387c83a78663faa8b317298ef17cfb5b1b4af883",
   "docs/overlay.css": "b6211e096c1c21566ed0ba0996b63adffe89091b21e626b4265d1351b4ae1054",
   "docs/shiny-hunt.js": "45fc43b62748f3c41efeab7d0a1ec83f79e47d0f16b534cd0e60a79db9553a69",
   "docs/shiny-hunt.css": "2294ba69cc1b994425cdd1a585dc9ac511d45758587ff39eb1b1bef6d812be74",

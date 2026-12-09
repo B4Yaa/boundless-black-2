@@ -66,7 +66,7 @@
     },
     "languages": {
       "path": "i18n/languages.json",
-      "sha256": "86d8544b7373f635d15503e50268d3d869d0b7267fc5c026a0aed58dbe550006"
+      "sha256": "6fa106fb4525f5422e55ae9bfa89c386a6818f1ae530d5a28196bb0b9edc51f0"
     },
     "dexGame": {
       "path": "data/dex-game.json",

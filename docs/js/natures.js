@@ -3,8 +3,8 @@ window.BB2Lazy.onMount("natures",function(){
  const stats=[BB2_T("Attaque"),BB2_T("Défense"),BB2_T("Att. Spé."),BB2_T("Déf. Spé."),BB2_T("Vitesse")];
  const full=[BB2_T("Attaque"),BB2_T("Défense"),BB2_T("Attaque Spéciale"),BB2_T("Défense Spéciale"),BB2_T("Vitesse")];
  const names=[
- [BB2_T("Hardi"),BB2_T("Solo"),BB2_T("Rigide"),BB2_T("Mauvais"),'Brave'],
- [BB2_T("Assuré"),'Docile',BB2_T("Malin"),BB2_T("Lâche"),BB2_T("Relax")],
+ [BB2_T("Hardi"),BB2_T("Solo"),BB2_T("Rigide"),BB2_T("Mauvais"),BB2_I18N.t('trainers.nat_brave')],
+ [BB2_T("Assuré"),BB2_I18N.t('trainers.nat_docile'),BB2_T("Malin"),BB2_T("Lâche"),BB2_T("Relax")],
  [BB2_T("Modeste"),BB2_T("Doux"),BB2_T("Pudique"),BB2_T("Foufou"),BB2_T("Discret")],
  [BB2_T("Calme"),BB2_T("Gentil"),BB2_T("Prudent"),BB2_T("Bizarre"),BB2_T("Malpoli")],
  [BB2_T("Timide"),BB2_T("Pressé"),BB2_T("Jovial"),BB2_T("Naïf"),BB2_T("Sérieux")]

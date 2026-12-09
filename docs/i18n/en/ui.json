@@ -232,7 +232,7 @@
     "team.obs_live": "Live overlay",
     "team.obs_live_open": "Open live",
     "team.obs_live_note": "Live: turn on “Automatic sync” in the Profile (Chrome or Edge), open the window and keep this tab open; every team or badge change shows up on its own. In OBS: Sources → Window Capture → this window, then the “Color Key” filter (green) removes the background; Alt + drag crops the top bar. Keep the window visible, not minimised (a second screen works well).",
-    "team.obs_live_waiting": "Waiting for the BB2 FR site: keep it open with your save imported.",
+    "team.obs_live_waiting": "Waiting for the BB2 site: keep it open with your save imported.",
     "team.obs_live_blocked": "Window blocked: allow pop-ups for this site.",
     "trainers.filters": "Filters",
     "trainers.search_placeholder": "Search trainer, zone, Pokémon or move…",
