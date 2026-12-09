@@ -43,7 +43,17 @@ function save(){
  window.dispatchEvent(new Event('bb2-zone-progress'));
  if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':BB2_T("Stockage indisponible : la progression reste disponible uniquement pendant cette visite.");}
 }
-const manualDone=k=>progress[k]===true;
+// Mutually exclusive Bell Tower battles share one manual completion choice.
+// Read either legacy checkbox; editing either updates both, including clearing.
+const bellTowerChoiceKeys=new Set([
+ 'trainer:tour-carillon:dresseur-pokemon-ludvina:1',
+ 'trainer:tour-carillon:dresseur-pokemon-ludwig:1'
+]);
+const manualDone=k=>progress[k]===true||(bellTowerChoiceKeys.has(k)&&[...bellTowerChoiceKeys].some(key=>progress[key]===true));
+function setManualDone(key,value){
+ const keys=bellTowerChoiceKeys.has(key)?bellTowerChoiceKeys:[key];
+ for(const k of keys){if(value)progress[k]=true;else delete progress[k];}
+}
 const autoDone=k=>{
  if(k.startsWith('wild:')||k.startsWith('legend:'))
   return !!window.bb2Profile?.isWildCaught(zoneDex.get(k));
@@ -85,7 +95,7 @@ window.bb2ExploreProgress={
  getTrainerState:key=>trackedTrainerKeys.has(key)?{done:done(key),automatic:autoDone(key),manual:manualDone(key)}:null,
  setTrainerManual:(key,value)=>{
   if(!trackedTrainerKeys.has(key))return false;
-  if(value)progress[key]=true;else delete progress[key];
+  setManualDone(key,value);
   save();refresh();refreshLaunchers();return true;
  },
  getStats:()=>({complete:uniqueZoneIndices.filter(i=>keySets[i].length&&keySets[i].every(done)).length,total:uniqueZoneIndices.length}),
@@ -129,7 +139,7 @@ function bindCheck(key,label,unit,cat){
  if(!controls.has(key))controls.set(key,[]);
  controls.get(key).push(input);
  input.addEventListener('change',()=>{
-  if(input.checked)progress[key]=true;else delete progress[key];
+  setManualDone(key,input.checked);
   save();refresh();
  });
  units.push({key,unit,cat});return wrap;
@@ -364,7 +374,7 @@ async function open(i,button){
  const reset=btn(BB2_T("Réinitialiser la zone"),'ex-btn ex-reset');
  reset.addEventListener('click',()=>{
   if(!confirm(BB2_T("Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.")))return;
-  for(const k of keySets[i])delete progress[k];save();refresh();
+  for(const k of keySets[i])setManualDone(k,false);save();refresh();
  });
  actions.append(label,reset);main.append(actions,headerNote(d));
  wildPanel(i,d);trainerPanel(d);itemPanel(d);tmPanel(d);legendPanel(d);

@@ -69,3 +69,5 @@ execFileSync(process.execPath,[path.join(root,'tools/validate-trainers-v53.mjs')
 execFileSync(process.execPath,[path.join(root,'tools/validate-wild-v54.mjs')],{stdio:'inherit'});
 
 execFileSync(process.execPath,[path.join(root,'tools/validate-items-v55.mjs')],{stdio:'inherit'});
+
+execFileSync(process.execPath,[path.join(root,'tools/test-trainer-event-completion.mjs')],{stdio:'inherit'});

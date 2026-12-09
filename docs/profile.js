@@ -346,7 +346,75 @@ function isTrainerDefeated(key){
  return Array.isArray(ids)&&ids.includes(entry.id);
 }
 
-window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
+
+// Completion credit for story-only opponents that can no longer be fought.
+// Keep the ordinary battle detection separate: a skipped fight is not a win bit.
+// Explicit keys only; never credit an entire city, gym or trainer class.
+const eventTrainerCompletionGroups=[
+ {boss:'trainer:doc:doublonville:boss-de-la-team-flare-lysandre:1',keys:[
+  'trainer:doc:doublonville:team-flare-sbire:1',
+  'trainer:doc:doublonville:team-flare-sbire:2',
+  'trainer:doc:doublonville:admin-de-la-team-flare-brasenie:1',
+  'trainer:doc:doublonville:scientifique-garett:1',
+  'trainer:doc:doublonville:scientifique-trenton:1',
+  'trainer:doc:doublonville:scientifique-orson:1',
+  'trainer:doc:doublonville:scientifique-duncan:1'
+ ]},
+ {boss:'trainer:puits-ramoloss:admin-de-la-team-flare-myosotis:1',keys:[
+  'trainer:puits-ramoloss:team-flare-sbire:1',
+  'trainer:puits-ramoloss:team-flare-sbire:2'
+ ]},
+ // The final hideout stage (10), not the earlier Xanthin or Ancolie battle.
+ {variable:20847,value:10,keys:[
+  'trainer:doc:acajou:team-flare-sbire:1',
+  'trainer:doc:acajou:team-flare-sbire:2'
+ ]},
+ {boss:'trainer:vestiges-du-reve:boss-de-la-team-skull-guzma:1',keys:[
+  'trainer:vestiges-du-reve:team-skull-sbire:1',
+  'trainer:vestiges-du-reve:team-skull-sbire:2'
+ ]},
+ // The existing Opelucid story proof is later than the gym badge itself.
+ {event:'opelucid',keys:[
+  'trainer:doc:janusia:team-plasma-sbire:1',
+  'trainer:doc:janusia:team-plasma-sbire:2'
+ ]},
+ // After Ghetsis the frigate is no longer in its hostile story state.
+ // Do not credit the doctor or the separate post-game Colress fight.
+ {event:'ghetsis',keys:[
+  'trainer:doc:fregate-plasma-route-21:team-plasma-sbire:1',
+  'trainer:doc:fregate-plasma-route-21:team-plasma-sbire:2',
+  'trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:1',
+  'trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:2',
+  'trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:3',
+  'trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:4'
+ ]}
+];
+const eventTrainerCompletion=new Map(eventTrainerCompletionGroups.flatMap(group=>group.keys.map(key=>[key,group])));
+// Bell Tower: only one of the two rival battles can be fought. Capturing
+// Ho-Oh proves that the choice has been completed, even without a win bit.
+const bellTowerChoiceKeys=new Set([
+ 'trainer:tour-carillon:dresseur-pokemon-ludvina:1',
+ 'trainer:tour-carillon:dresseur-pokemon-ludwig:1'
+]);
+function isBellTowerChoiceCompleted(imported){
+ if(!imported)return false;
+ if([...bellTowerChoiceKeys].some(isTrainerDefeated))return true;
+ // Only imported evidence, never a manual dex checkbox or pending hunt.
+ return imported.caught?.includes(250)===true||
+  ['present','confirmed','shinyForms','shinyFormsConfirmed'].some(field=>imported[field]?.includes('250-0')===true)||
+  (imported.shinyConfirmed??imported.shinySpecies)?.includes(250)===true;
+}
+function isTrainerCompleted(key){
+ if(isTrainerDefeated(key))return true;
+ if(bellTowerChoiceKeys.has(key))return isBellTowerChoiceCompleted(state.imported);
+ const group=eventTrainerCompletion.get(key),imported=state.imported;
+ if(!group||!imported)return false;
+ if(group.boss)return isTrainerDefeated(group.boss);
+ if(group.event)return imported.storyEvents?.[group.event]===true;
+ return imported.trainerEventVars?.[group.variable]===group.value;
+}
+
+window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:107,forms:292,leagues:2
 });
