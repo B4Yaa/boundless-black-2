@@ -35,6 +35,7 @@
       moves: (m.moves || []).slice(0, 4),
       boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...(m.boosts || {}) },
       curHpPct: Number.isFinite(m.curHpPct) ? m.curHpPct : 100,
+      curHpFlat: Number.isFinite(m.curHpFlat) ? m.curHpFlat : null,
       status: m.status || '',
     };
   }
@@ -58,12 +59,18 @@
   }
 
   function loadViewPrefs() {
-    const def = { width: 'narrow', teamLayout: 'horizontal', vizOpen: false };
+    const def = { width: 'narrow', teamLayout: 'horizontal', hpDisplay: 'pct', dmgDisplay: 'pct', showCrit: false, showCritChance: false, bdPos: 'bottom', bdOpen: false, vizOpen: false };
     try {
       const raw = JSON.parse(localStorage.getItem(VIEW_KEY) || '{}');
       return {
         width: raw.width === 'wide' ? 'wide' : 'narrow',
         teamLayout: raw.teamLayout === 'vertical' ? 'vertical' : 'horizontal',
+        hpDisplay: raw.hpDisplay === 'flat' ? 'flat' : 'pct',
+        dmgDisplay: raw.dmgDisplay === 'flat' ? 'flat' : 'pct',
+        showCrit: !!raw.showCrit,
+        showCritChance: !!raw.showCritChance,
+        bdPos: raw.bdPos === 'side' ? 'side' : 'bottom',
+        bdOpen: false,
         vizOpen: false, // always collapsed on page load
       };
     } catch {
@@ -73,7 +80,15 @@
 
   function saveViewPrefs(v) {
     try {
-      localStorage.setItem(VIEW_KEY, JSON.stringify({ width: v.width, teamLayout: v.teamLayout }));
+      localStorage.setItem(VIEW_KEY, JSON.stringify({
+        width: v.width,
+        teamLayout: v.teamLayout,
+        hpDisplay: v.hpDisplay,
+        dmgDisplay: v.dmgDisplay,
+        showCrit: !!v.showCrit,
+        showCritChance: !!v.showCritChance,
+        bdPos: v.bdPos,
+      }));
     } catch {}
   }
 
@@ -200,7 +215,7 @@
       oppRouteId: initRegObj?.routes?.[0]?.id || '',
       oppTrainerUid: initRegObj?.routes?.[0]?.trainers?.[0]?.uid || '',
       oppVariantIdx: 0,
-      oppDiff: ['easy', 'normal', 'challenge'].includes(urlDiff) ? urlDiff : 'normal',
+      oppDiff: ['easy', 'normal', 'challenge'].includes(urlDiff) ? urlDiff : 'challenge',
       oppSearch: '',
       oppTeam: [],
       oppActiveIdx: 0,
@@ -211,6 +226,16 @@
       p2: defaultMon(adapter, '150-0'),
 
       selectedCalc: { side: 'p1', moveIdx: 0 },
+
+      breakdown: {
+        groups: [],
+        selectedTurnId: null,
+        nextGroupId: 1,
+        nextTurnId: 1,
+        turnCounter: 0,
+        fxPick: 'field.sun',
+        fxTurns: '5',
+      },
 
       field: {
         gameType: 'Singles', // 'Singles' | 'Doubles' | 'Triples'
@@ -237,8 +262,13 @@
       }
     }
 
+    function isBreakdownSideMode() {
+      return view.bdPos === 'side' && view.width !== 'wide';
+    }
+
     function applyViewClasses() {
       document.body.classList.toggle('c-wide', view.width === 'wide');
+      document.body.classList.toggle('c-bd-side', isBreakdownSideMode());
       vizBtn.setAttribute('aria-expanded', String(view.vizOpen));
       vizDrawer.hidden = !view.vizOpen;
     }
@@ -260,6 +290,34 @@
               <button type="button" class="c-chip" data-viz-team="vertical" aria-pressed="${view.teamLayout === 'vertical'}">${esc(T('calc.layout_vertical'))}</button>
             </div>
           </div>
+          <div class="c-viz-group">
+            <span class="c-viz-lbl">${esc(T('calc.bd_title'))}</span>
+            <div class="c-chips">
+              <button type="button" class="c-chip" data-viz-bdpos="bottom" aria-pressed="${view.bdPos === 'bottom'}">${esc(T('calc.bd_pos_bottom'))}</button>
+              <button type="button" class="c-chip" data-viz-bdpos="side" aria-pressed="${view.bdPos === 'side'}">${esc(T('calc.bd_pos_side'))}</button>
+            </div>
+          </div>
+          <div class="c-viz-group">
+            <span class="c-viz-lbl">${esc(T('calc.hp_show'))}</span>
+            <select class="c-select c-viz-sel" data-viz-sel="hpDisplay" aria-label="${esc(T('calc.hp_show'))}">
+              <option value="pct"${view.hpDisplay === 'pct' ? ' selected' : ''}>% (${esc(T('calc.mode_pct'))})</option>
+              <option value="flat"${view.hpDisplay === 'flat' ? ' selected' : ''}>- (${esc(T('calc.mode_flat'))})</option>
+            </select>
+          </div>
+          <div class="c-viz-group">
+            <span class="c-viz-lbl">${esc(T('calc.damage_show'))}</span>
+            <select class="c-select c-viz-sel" data-viz-sel="dmgDisplay" aria-label="${esc(T('calc.damage_show'))}">
+              <option value="pct"${view.dmgDisplay === 'pct' ? ' selected' : ''}>% (${esc(T('calc.mode_pct'))})</option>
+              <option value="flat"${view.dmgDisplay === 'flat' ? ' selected' : ''}>- (${esc(T('calc.mode_flat'))})</option>
+            </select>
+          </div>
+          <div class="c-viz-group">
+            <span class="c-viz-lbl">${esc(T('calc.crit_options'))}</span>
+            <div class="c-chips">
+              <button type="button" class="c-chip" data-viz-tog="showCrit" aria-pressed="${view.showCrit}">${esc(T('calc.show_crit'))}</button>
+              <button type="button" class="c-chip" data-viz-tog="showCritChance" aria-pressed="${view.showCritChance}">${esc(T('calc.show_crit_chance'))}</button>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -277,6 +335,7 @@
         saveViewPrefs(view);
         applyViewClasses();
         renderVizDrawer();
+        renderAll();
         return;
       }
       const tb = ev.target.closest('[data-viz-team]');
@@ -284,6 +343,33 @@
         view.teamLayout = tb.dataset.vizTeam;
         saveViewPrefs(view);
         renderVizDrawer();
+        renderAll();
+        return;
+      }
+      const bp = ev.target.closest('[data-viz-bdpos]');
+      if (bp) {
+        view.bdPos = bp.dataset.vizBdpos === 'side' ? 'side' : 'bottom';
+        saveViewPrefs(view);
+        applyViewClasses();
+        renderVizDrawer();
+        renderAll();
+        return;
+      }
+      const tog = ev.target.closest('[data-viz-tog]');
+      if (tog) {
+        const key = tog.dataset.vizTog;
+        view[key] = !view[key];
+        saveViewPrefs(view);
+        renderVizDrawer();
+        renderAll();
+      }
+    });
+
+    vizDrawer.addEventListener('change', (ev) => {
+      const sel = ev.target.closest('[data-viz-sel]');
+      if (sel) {
+        view[sel.dataset.vizSel] = sel.value === 'flat' ? 'flat' : 'pct';
+        saveViewPrefs(view);
         renderAll();
       }
     });
@@ -414,6 +500,9 @@
       const v = tr.variants[vIdx];
       state.oppFainted = new Set();
       state.oppActiveIdx = 0;
+      state.breakdown.groups = [];
+      state.breakdown.selectedTurnId = null;
+      state.breakdown.turnCounter = 0;
 
       if (v) {
         if (tr.isPool) {
@@ -505,6 +594,7 @@
             const maxHp = def.maxHP() || 1;
             const normal = adapter.summarizeRolls(resNorm, maxHp);
             const crit = adapter.summarizeRolls(resCrit, maxHp);
+            const critInfo = adapter.computeCritInfo(att, def, mvNorm, attState, defState, state.field);
             const headline = adapter.formatLocalizedHeadline(resNorm, attState, defState, state.field);
             return {
               idx,
@@ -513,6 +603,7 @@
               label: adapter.localizeMoveName(enMv),
               normal,
               crit,
+              critInfo,
               headline,
             };
           } catch {
@@ -532,6 +623,7 @@
       const r2 = calcSide(p2Calc, p1Calc, state.p2, state.p1, f2);
 
       let aiRows = [];
+      let hasBench = false;
       if (state.oppMode === 'trainer' && state.oppTeam.length) {
         aiRows = window.BB2Gen5AI.rankGen5SwitchIn({
           engine: adapter.engine,
@@ -543,9 +635,24 @@
           fieldState: state.field,
           adapter,
         });
+        hasBench = aiRows.some((r) => !r.fainted && !r.active);
       }
 
-      return { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows };
+      const oppMoveHints = window.BB2Gen5AI.analyzeOpponentMoves
+        ? window.BB2Gen5AI.analyzeOpponentMoves({
+            engine: adapter.engine,
+            p1Calc,
+            p2Calc,
+            r2,
+            p1Spe,
+            p2Spe,
+            isTrickRoom: !!state.field.isTrickRoom,
+            hasBench,
+            adapter,
+          })
+        : {};
+
+      return { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows, oppMoveHints };
     }
 
     function renderMonEditor(side, monState, calcPoke) {
@@ -667,8 +774,10 @@
             <select class="c-select" data-ed="${side}" data-prop="status">${statusOpts}</select>
           </div>
           <div class="c-field">
-            <label>${esc(T('calc.hp_pct'))} (${calcPoke.originalCurHP}/${calcPoke.maxHP()})</label>
-            <input class="c-input" type="number" min="1" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">
+            <label>${esc(view.hpDisplay === 'flat' ? T('calc.hp_flat') : T('calc.hp_pct'))} (${calcPoke.originalCurHP}/${calcPoke.maxHP()})</label>
+            ${view.hpDisplay === 'flat'
+              ? `<input class="c-input" type="number" min="1" max="${calcPoke.maxHP()}" value="${calcPoke.originalCurHP}" data-ed="${side}" data-prop="curHpFlat">`
+              : `<input class="c-input" type="number" min="1" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">`}
           </div>
         </div>
         ${assumptions ? `<p class="c-stat-assumption" style="font-size:11px;color:var(--muted);margin:8px 0 2px">${esc(assumptionNote)}</p>` : ''}
@@ -682,27 +791,275 @@
 
     function renderDamageLine(tag, summary, isCrit) {
       if (!summary) return '';
+      const isFlat = view.dmgDisplay === 'flat';
       if (summary.max === 0) {
-        return `<div class="c-dmg-line"><span class="c-dmg-tag${isCrit ? ' crit' : ''}">${esc(tag)}</span><span class="c-dmg-nums">${esc(T('calc.no_damage'))} (0%)</span></div>`;
+        return `<div class="c-dmg-line"><span class="c-dmg-tag${isCrit ? ' crit' : ''}">${esc(tag)}</span><span class="c-dmg-nums">${esc(T('calc.no_damage'))} (${isFlat ? '0' : '0%'})</span></div>`;
       }
       const isOhko = summary.minPct >= 100 || /OHKO/i.test(summary.koText);
       const koHtml = summary.koText
         ? `<span class="c-dmg-ko${isOhko ? ' ohko' : ''}">— ${esc(summary.koText)}</span>`
         : '';
+      const numsHtml = isFlat
+        ? `${esc(T('calc.dmg_min'))} <b>${summary.min}</b> · ${esc(T('calc.dmg_avg'))} <b>${summary.avg}</b> · ${esc(T('calc.dmg_max'))} <b>${summary.max}</b>`
+        : `${esc(T('calc.dmg_min'))} <b>${summary.min}</b> (${summary.minPct.toFixed(1)}%) · ${esc(T('calc.dmg_avg'))} <b>${summary.avg}</b> (${summary.avgPct.toFixed(1)}%) · ${esc(T('calc.dmg_max'))} <b>${summary.max}</b> (${summary.maxPct.toFixed(1)}%)`;
       return `
         <div class="c-dmg-line">
           <span class="c-dmg-tag${isCrit ? ' crit' : ''}">${esc(tag)}</span>
-          <span class="c-dmg-nums">
-            ${esc(T('calc.dmg_min'))} <b>${summary.min}</b> (${summary.minPct.toFixed(1)}%) ·
-            ${esc(T('calc.dmg_avg'))} <b>${summary.avg}</b> (${summary.avgPct.toFixed(1)}%) ·
-            ${esc(T('calc.dmg_max'))} <b>${summary.max}</b> (${summary.maxPct.toFixed(1)}%)
-          </span>
+          <span class="c-dmg-nums">${numsHtml}</span>
           ${koHtml}
         </div>`;
     }
 
+    function renderCritChanceLine(detail) {
+      if (!view.showCritChance || !detail || detail.empty || !detail.normal || !detail.crit || !detail.critInfo) return '';
+      if (detail.normal.max === 0 && detail.crit.max === 0) return '';
+      const ci = detail.critInfo;
+      const p = ci.chance;
+      const pctStr = (p * 100).toFixed(p === 0 || p === 1 ? 0 : p === 1 / 16 ? 2 : 1) + '%';
+      const statAvg = (1 - p) * detail.normal.avg + p * detail.crit.avg;
+      const statAvgPct = (1 - p) * detail.normal.avgPct + p * detail.crit.avgPct;
+      const isFlat = view.dmgDisplay === 'flat';
+      const avgDisplay = isFlat
+        ? `<b>${statAvg.toFixed(1)}</b>`
+        : `<b>${statAvg.toFixed(1)}</b> (${statAvgPct.toFixed(1)}%)`;
+      const srcTxt = ci.sources && ci.sources.length
+        ? ci.sources.join(', ')
+        : T('calc.crit_base');
+      const explain = ci.blocked
+        ? T('calc.crit_blocked_note', { src: srcTxt })
+        : T('calc.crit_chance_note', { pct: pctStr, frac: ci.fraction, src: srcTxt });
+      return `
+        <div class="c-dmg-line c-dmg-crit-stat">
+          <span class="c-dmg-tag crit-stat">${esc(T('calc.crit_stat_avg'))}</span>
+          <span class="c-dmg-nums">${avgDisplay}</span>
+          <span class="c-dmg-crit-note">— ${esc(explain)}</span>
+        </div>`;
+    }
+
+    const BD_FIELD_EFFECTS = [
+      'field.sun', 'field.rain', 'field.sandstorm', 'field.hail', 'field.snow',
+      'field.electric_terrain', 'field.grassy_terrain', 'field.misty_terrain', 'field.psychic_terrain',
+      'field.reflect', 'field.light_screen', 'field.aurora_veil', 'field.tailwind',
+      'field.trick_room', 'field.gravity', 'field.stealth_rock', 'field.spikes',
+    ];
+
+    function ensureActiveBreakdownGroup() {
+      const bd = state.breakdown;
+      const oppSlot = state.oppMode === 'trainer' ? state.oppActiveIdx : null;
+      const rec = adapter.monByKey.get(state.p2.key) || adapter.speciesList[0];
+      let grp = bd.groups.find((g) =>
+        !g.ko && (oppSlot !== null ? g.oppSlot === oppSlot : g.oppKey === state.p2.key)
+      );
+      if (!grp) {
+        grp = {
+          id: bd.nextGroupId++,
+          oppSlot,
+          oppKey: state.p2.key,
+          oppName: rec.locName,
+          oppLevel: state.p2.level,
+          oppSprite: rec.sprite || '',
+          ko: oppSlot !== null && state.oppFainted.has(oppSlot),
+          collapsed: false,
+          turns: [],
+        };
+        bd.groups.push(grp);
+      }
+      return grp;
+    }
+
+    function syncBreakdownKo(slot, isKo) {
+      const bd = state.breakdown;
+      const grp = bd.groups.find((g) => g.oppSlot === slot);
+      if (grp) {
+        grp.ko = isKo;
+        if (isKo) grp.collapsed = true;
+      }
+    }
+
+    function getLastBreakdownTurn() {
+      const groups = state.breakdown.groups;
+      for (let i = groups.length - 1; i >= 0; i--) {
+        const ts = groups[i].turns;
+        if (ts.length) return ts[ts.length - 1];
+      }
+      return null;
+    }
+
+    function addBreakdownTurn(groupId) {
+      const bd = state.breakdown;
+      const prevTurn = getLastBreakdownTurn();
+      const carriedEffects = [];
+      if (prevTurn && Array.isArray(prevTurn.effects)) {
+        for (const fx of prevTurn.effects) {
+          const raw = String(fx.turns || '').trim();
+          if (!raw || raw === '∞') {
+            carriedEffects.push({ key: fx.key, turns: raw });
+          } else {
+            const n = parseInt(raw, 10);
+            if (Number.isFinite(n) && n > 1) {
+              carriedEffects.push({ key: fx.key, turns: String(n - 1) });
+            }
+          }
+        }
+      }
+      const grp = bd.groups.find((g) => g.id === groupId) || ensureActiveBreakdownGroup();
+      const p1Rec = adapter.monByKey.get(state.p1.key) || adapter.speciesList[0];
+      const p2Calc = adapter.buildCalcPokemon(state.p2);
+      const hpVal = view.hpDisplay === 'flat'
+        ? String(p2Calc.originalCurHP)
+        : `${state.p2.curHpPct}%`;
+      const turn = {
+        id: bd.nextTurnId++,
+        num: ++bd.turnCounter,
+        myMon: p1Rec.locName,
+        myMove: '',
+        oppMove: '',
+        oppHp: hpVal,
+        effects: carriedEffects,
+      };
+      grp.turns.push(turn);
+      grp.collapsed = false;
+      bd.selectedTurnId = turn.id;
+    }
+
+    function findBreakdownTurn(turnId) {
+      for (const g of state.breakdown.groups) {
+        const t = g.turns.find((x) => x.id === turnId);
+        if (t) return { grp: g, turn: t };
+      }
+      return null;
+    }
+
+    const TRASH_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+    function renderBreakdownHtml() {
+      const bd = state.breakdown;
+      const sideMode = isBreakdownSideMode();
+      const totalTurns = bd.groups.reduce((acc, g) => acc + g.turns.length, 0);
+      const p1MoveOpts = (state.p1.moves || []).filter(Boolean).map((m) => adapter.localizeMoveName(m));
+      const p2MoveOpts = (state.p2.moves || []).filter(Boolean).map((m) => adapter.localizeMoveName(m));
+      const useTeamSelect = state.p1Mode === 'save' && state.myTeam.length > 0;
+      const teamNames = useTeamSelect
+        ? [...new Set(state.myTeam.map((m) => (adapter.monByKey.get(m.key) || adapter.speciesList[0]).locName))]
+        : [];
+
+      if (!view.bdOpen && sideMode) {
+        return `
+          <aside class="c-bd-rail">
+            <button type="button" class="c-bd-rail-btn" id="c-bd-toggle" aria-expanded="false" title="${esc(T('calc.bd_title'))}">
+              <span class="c-bd-rail-arrow">▸</span>
+              <span class="c-bd-rail-lbl">${esc(T('calc.bd_title'))}</span>
+              ${totalTurns ? `<span class="c-bd-count">${totalTurns}</span>` : ''}
+            </button>
+          </aside>`;
+      }
+
+      const headerHtml = `
+        <div class="c-bd-head">
+          <button type="button" class="c-bd-toggle" id="c-bd-toggle" aria-expanded="${view.bdOpen}">
+            <span>${view.bdOpen ? (sideMode ? '◂' : '▾') : '▸'} ${esc(T('calc.bd_title'))}</span>
+            <span class="c-bd-count">${totalTurns}</span>
+          </button>
+          <div class="c-chips">
+            ${view.bdOpen ? `
+              <button type="button" class="c-chip" id="c-bd-add-now">+ ${esc(T('calc.bd_add_turn'))}</button>
+              <button type="button" class="c-chip" id="c-bd-reset">${esc(T('calc.bd_reset'))}</button>
+            ` : ''}
+          </div>
+        </div>`;
+
+      if (!view.bdOpen) {
+        return `<section class="c-bd-panel collapsed">${headerHtml}</section>`;
+      }
+
+      const koSquares = bd.groups.filter((g) => g.ko && g.collapsed);
+      const visibleGroups = bd.groups.filter((g) => !(g.ko && g.collapsed));
+
+      const koStripHtml = koSquares.length
+        ? `<div class="c-bd-ko-strip">${koSquares.map((g) => `
+            <button type="button" class="c-bd-ko-sq" data-bd-tog-grp="${g.id}" title="${esc(g.oppName)} Lv${g.oppLevel} (${g.turns.length}t) — KO">
+              ${g.oppSprite ? `<img src="${esc(g.oppSprite)}" alt="">` : `<span>${esc(g.oppName.slice(0, 3))}</span>`}
+              <span class="c-bd-ko-sq-tag">KO</span>
+            </button>`).join('')}</div>`
+        : '';
+
+      const renderMyMonField = (t) => {
+        if (useTeamSelect) {
+          const opts = teamNames.includes(t.myMon) ? teamNames : [t.myMon, ...teamNames].filter(Boolean);
+          return `<select class="c-select c-bd-mon-sel" data-bd-t="${t.id}" data-bd-f="myMon" aria-label="${esc(T('calc.your_pokemon'))}">${opts.map((n) => `<option value="${esc(n)}"${n === t.myMon ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+        }
+        return `<input class="c-input c-bd-mon-inp" value="${esc(t.myMon)}" data-bd-t="${t.id}" data-bd-f="myMon" placeholder="${esc(T('calc.your_pokemon'))}">`;
+      };
+
+      const groupsHtml = visibleGroups.length
+        ? visibleGroups.map((g) => {
+            const idxNum = bd.groups.indexOf(g) + 1;
+            const turnsHtml = g.collapsed ? '' : `
+              <div class="c-bd-turns">
+                ${g.turns.map((t) => {
+                  const isSel = bd.selectedTurnId === t.id;
+                  const fxHtml = t.effects.map((fx, fi) =>
+                    `<span class="c-bd-fx">${esc(T(fx.key))}${fx.turns ? ` (${esc(fx.turns)}t)` : ''}<button type="button" data-bd-rm-fx="${t.id}:${fi}" aria-label="Remove">×</button></span>`
+                  ).join('');
+                  return `
+                    <div class="c-bd-turn${isSel ? ' selected' : ''}" data-bd-sel-turn="${t.id}">
+                      <div class="c-bd-turn-top">
+                        <button type="button" class="c-bd-tnum" data-bd-sel-turn="${t.id}" title="${esc(T('calc.bd_select_turn'))}">T${t.num}</button>
+                        ${renderMyMonField(t)}
+                        <input class="c-input c-bd-hp" value="${esc(t.oppHp)}" data-bd-t="${t.id}" data-bd-f="oppHp" placeholder="${esc(T('calc.bd_opp_hp'))}">
+                        <button type="button" class="c-bd-del" data-bd-del-turn="${g.id}:${t.id}" title="${esc(T('calc.bd_del_turn'))}" aria-label="${esc(T('calc.bd_del_turn'))}">${TRASH_SVG}</button>
+                      </div>
+                      <div class="c-bd-turn-moves">
+                        <input class="c-input c-bd-mv" list="dl-bd-p1mv" value="${esc(t.myMove)}" data-bd-t="${t.id}" data-bd-f="myMove" placeholder="${esc(T('calc.bd_my_move'))}">
+                        <input class="c-input c-bd-mv" list="dl-bd-p2mv" value="${esc(t.oppMove)}" data-bd-t="${t.id}" data-bd-f="oppMove" placeholder="${esc(T('calc.bd_opp_move'))}">
+                      </div>
+                      ${fxHtml ? `<div class="c-bd-fx-row">${fxHtml}</div>` : ''}
+                    </div>`;
+                }).join('')}
+                <button type="button" class="c-chip c-bd-add-btn" data-bd-add-turn="${g.id}">+ ${esc(T('calc.bd_add_turn'))}</button>
+              </div>`;
+            return `
+              <div class="c-bd-group${g.ko ? ' is-ko' : ''}">
+                <div class="c-bd-ghead" data-bd-tog-grp="${g.id}">
+                  <span class="c-bd-caret">${g.collapsed ? '▸' : '▾'}</span>
+                  ${g.oppSprite ? `<img src="${esc(g.oppSprite)}" alt="">` : ''}
+                  <span class="c-bd-gname">#${idxNum} · ${esc(g.oppName)} <small>Lv${g.oppLevel}</small></span>
+                  <span class="c-bd-gmeta">${g.turns.length}t</span>
+                  ${g.ko ? `<span class="c-bd-ko-tag">KO</span>` : ''}
+                </div>
+                ${turnsHtml}
+              </div>`;
+          }).join('')
+        : (!koSquares.length ? `<div class="c-bd-empty">${esc(T('calc.bd_empty'))}</div>` : '');
+
+      const selInfo = findBreakdownTurn(bd.selectedTurnId);
+      const fxOpts = BD_FIELD_EFFECTS.map((k) =>
+        `<option value="${k}"${bd.fxPick === k ? ' selected' : ''}>${esc(T(k))}</option>`
+      ).join('');
+      const fxBoxHtml = `
+        <div class="c-bd-fx-panel">
+          <div class="c-sublbl">${selInfo ? esc(T('calc.bd_fx_for_turn', { n: selInfo.turn.num })) : esc(T('calc.bd_fx_pick_turn'))}</div>
+          <div class="c-bd-fx-form">
+            <select class="c-select" id="c-bd-fx-sel"${selInfo ? '' : ' disabled'}>${fxOpts}</select>
+            <input class="c-input c-bd-fx-turns" id="c-bd-fx-turns" value="${esc(bd.fxTurns)}" placeholder="${esc(T('calc.bd_turns'))}"${selInfo ? '' : ' disabled'}>
+            <button type="button" class="c-btn primary" id="c-bd-fx-add"${selInfo ? '' : ' disabled'}>+ ${esc(T('calc.bd_add_fx'))}</button>
+          </div>
+        </div>`;
+
+      return `
+        <section class="c-bd-panel open pos-${sideMode ? 'side' : 'bottom'}">
+          ${headerHtml}
+          <div class="c-bd-body">
+            <div class="c-bd-list">${koStripHtml}${groupsHtml}</div>
+            ${fxBoxHtml}
+          </div>
+          <datalist id="dl-bd-p1mv">${p1MoveOpts.map((m) => `<option value="${esc(m)}"></option>`).join('')}</datalist>
+          <datalist id="dl-bd-p2mv">${p2MoveOpts.map((m) => `<option value="${esc(m)}"></option>`).join('')}</datalist>
+        </section>`;
+    }
+
     function renderAll() {
-      const { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows } = computeAllCalcs();
+      const { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows, oppMoveHints } = computeAllCalcs();
       const p1Rec = adapter.monByKey.get(state.p1.key) || adapter.speciesList[0];
       const p2Rec = adapter.monByKey.get(state.p2.key) || adapter.speciesList[0];
 
@@ -712,12 +1069,28 @@
       const spdCls1 = p1Spe === p2Spe ? 'tie' : p1Faster ? 'fast' : 'slow';
       const spdCls2 = p1Spe === p2Spe ? 'tie' : p2Faster ? 'fast' : 'slow';
 
-      const pctClass = (max) => max >= 100 ? 'ohko' : max >= 50 ? 'twohko' : 'low';
+      const pctClass = (maxPct, seesKo) => (seesKo || maxPct >= 100) ? 'ohko' : maxPct >= 50 ? 'twohko' : 'low';
+      const isFlatDmg = view.dmgDisplay === 'flat';
+      const fmtRange = (sum) => isFlatDmg
+        ? `${sum.min}–${sum.max}`
+        : `${sum.minPct.toFixed(1)}–${sum.maxPct.toFixed(1)}%`;
       const mvRowHtml = (side, arr) => arr.map((r) => {
         const sel = state.selectedCalc.side === side && state.selectedCalc.moveIdx === r.idx;
         const maxP = r.normal ? r.normal.maxPct : 0;
-        const pctTxt = r.empty || !r.normal ? '—' : `${r.normal.minPct.toFixed(1)}–${r.normal.maxPct.toFixed(1)}%`;
-        return `<button type="button" class="c-mv-btn${sel ? ' selected' : ''}" data-pick-calc="${side}:${r.idx}"><span>${esc(r.label)}</span><span class="pct ${pctClass(maxP)}">${pctTxt}</span></button>`;
+        const defCurHp = side === 'p1' ? (p2Calc.originalCurHP || p2Calc.maxHP()) : (p1Calc.originalCurHP || p1Calc.maxHP());
+        const hint = side === 'p2' ? (oppMoveHints[r.idx] || {}) : {};
+        const seesKo = !!(r.normal && r.normal.max > 0 && (hint.seesKo || r.normal.max >= defCurHp));
+        let dmgTxt = '—';
+        if (!r.empty && r.normal) {
+          dmgTxt = fmtRange(r.normal);
+          if (view.showCrit && r.crit && r.crit.max > 0) {
+            dmgTxt += ` / ${fmtRange(r.crit)}`;
+          }
+        }
+        const forcedBadge = hint.forcedUse
+          ? `<span class="c-forced-badge" title="${esc(T('calc.forced_use_tip'))}">#forced use</span>`
+          : '';
+        return `<button type="button" class="c-mv-btn${sel ? ' selected' : ''}" data-pick-calc="${side}:${r.idx}"><span class="c-mv-lbl">${esc(r.label)}${forcedBadge}</span><span class="pct ${pctClass(maxP, seesKo)}">${dmgTxt}</span></button>`;
       }).join('');
 
       const activeDetail = (state.selectedCalc.side === 'p1' ? r1 : r2)[state.selectedCalc.moveIdx] || r1[0];
@@ -978,7 +1351,8 @@
           `<label><input type="checkbox"${state.field[pfx + 'FlowerGift'] ? ' checked' : ''} data-f-chk="${pfx}FlowerGift"> ${esc(T('calc.flower_gift'))}</label>`
         : '';
 
-      root.innerHTML = `
+      const bdHtml = renderBreakdownHtml();
+      const calcMainHtml = `
         ${fmtBannerHtml}
         <section class="c-results">
           <div class="c-res-card">
@@ -1002,6 +1376,7 @@
           <div class="c-detail-grid">
             ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.normal_hit'), activeDetail.normal, false) : ''}
             ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.crit_hit'), activeDetail.crit, true) : ''}
+            ${renderCritChanceLine(activeDetail)}
           </div>
         </section>
 
@@ -1089,6 +1464,16 @@
           </div>
         </section>
       `;
+
+      if (isBreakdownSideMode()) {
+        if (view.bdOpen) {
+          root.innerHTML = `<div class="c-bd-layout-side"><aside class="c-bd-col">${bdHtml}</aside><div class="c-calc-col">${calcMainHtml}</div></div>`;
+        } else {
+          root.innerHTML = `<div class="c-bd-layout-rail">${bdHtml}<div class="c-calc-col">${calcMainHtml}</div></div>`;
+        }
+      } else {
+        root.innerHTML = `${calcMainHtml}${bdHtml}`;
+      }
     }
 
     function buildMoveMenuHtml(monKey, query) {
@@ -1396,8 +1781,14 @@
       if (koBtn) {
         ev.stopPropagation();
         const slot = Number(koBtn.dataset.toggleKo);
-        if (state.oppFainted.has(slot)) state.oppFainted.delete(slot);
-        else state.oppFainted.add(slot);
+        let isNowKo = false;
+        if (state.oppFainted.has(slot)) {
+          state.oppFainted.delete(slot);
+        } else {
+          state.oppFainted.add(slot);
+          isNowKo = true;
+        }
+        syncBreakdownKo(slot, isNowKo);
         renderAll();
         return;
       }
@@ -1409,6 +1800,93 @@
           syncActiveMonToTeam('p2');
           state.oppActiveIdx = slot;
           state.p2 = cloneMon(state.oppTeam[slot]);
+          if (view.bdOpen) ensureActiveBreakdownGroup();
+          renderAll();
+        }
+        return;
+      }
+
+      if (t.closest('#c-bd-toggle')) {
+        view.bdOpen = !view.bdOpen;
+        if (view.bdOpen && !state.breakdown.groups.length) ensureActiveBreakdownGroup();
+        applyViewClasses();
+        renderAll();
+        return;
+      }
+      const bdPosBtn = t.closest('[data-bd-pos]');
+      if (bdPosBtn) {
+        view.bdPos = bdPosBtn.dataset.bdPos === 'side' ? 'side' : 'bottom';
+        saveViewPrefs(view);
+        applyViewClasses();
+        renderAll();
+        return;
+      }
+      if (t.closest('#c-bd-add-now')) {
+        const grp = ensureActiveBreakdownGroup();
+        addBreakdownTurn(grp.id);
+        renderAll();
+        return;
+      }
+      if (t.closest('#c-bd-reset')) {
+        state.breakdown.groups = [];
+        state.breakdown.selectedTurnId = null;
+        state.breakdown.turnCounter = 0;
+        ensureActiveBreakdownGroup();
+        renderAll();
+        return;
+      }
+      const bdTogGrp = t.closest('[data-bd-tog-grp]');
+      if (bdTogGrp) {
+        const gid = Number(bdTogGrp.dataset.bdTogGrp);
+        const grp = state.breakdown.groups.find((g) => g.id === gid);
+        if (grp) { grp.collapsed = !grp.collapsed; renderAll(); }
+        return;
+      }
+      const bdAddTurn = t.closest('[data-bd-add-turn]');
+      if (bdAddTurn) {
+        addBreakdownTurn(Number(bdAddTurn.dataset.bdAddTurn));
+        renderAll();
+        return;
+      }
+      const bdDelTurn = t.closest('[data-bd-del-turn]');
+      if (bdDelTurn) {
+        ev.stopPropagation();
+        const [gid, tid] = bdDelTurn.dataset.bdDelTurn.split(':').map(Number);
+        const grp = state.breakdown.groups.find((g) => g.id === gid);
+        if (grp) {
+          grp.turns = grp.turns.filter((x) => x.id !== tid);
+          if (state.breakdown.selectedTurnId === tid) state.breakdown.selectedTurnId = null;
+          renderAll();
+        }
+        return;
+      }
+      const bdRmFx = t.closest('[data-bd-rm-fx]');
+      if (bdRmFx) {
+        ev.stopPropagation();
+        const [tid, fi] = bdRmFx.dataset.bdRmFx.split(':').map(Number);
+        const found = findBreakdownTurn(tid);
+        if (found) { found.turn.effects.splice(fi, 1); renderAll(); }
+        return;
+      }
+      if (t.closest('#c-bd-fx-add')) {
+        const found = findBreakdownTurn(state.breakdown.selectedTurnId);
+        if (found) {
+          const newFx = {
+            key: state.breakdown.fxPick,
+            turns: String(state.breakdown.fxTurns || '').trim(),
+          };
+          const existingIdx = found.turn.effects.findIndex((fx) => fx.key === newFx.key);
+          if (existingIdx >= 0) found.turn.effects[existingIdx] = newFx;
+          else found.turn.effects.push(newFx);
+          renderAll();
+        }
+        return;
+      }
+      const bdSelTurn = t.closest('[data-bd-sel-turn]');
+      if (bdSelTurn && !t.closest('input') && !t.closest('.c-bd-del') && !t.closest('[data-bd-rm-fx]')) {
+        const tid = Number(bdSelTurn.dataset.bdSelTurn);
+        if (state.breakdown.selectedTurnId !== tid) {
+          state.breakdown.selectedTurnId = tid;
           renderAll();
         }
         return;
@@ -1449,6 +1927,14 @@
 
     root.addEventListener('change', async (ev) => {
       const el = ev.target;
+
+      if (el.id === 'c-bd-fx-sel') { state.breakdown.fxPick = el.value; return; }
+      if (el.id === 'c-bd-fx-turns') { state.breakdown.fxTurns = el.value; return; }
+      if (el.dataset.bdT && el.dataset.bdF) {
+        const found = findBreakdownTurn(Number(el.dataset.bdT));
+        if (found) found.turn[el.dataset.bdF] = el.value;
+        return;
+      }
 
       if (el.id === 'c-opp-reg') {
         const newRegId = el.value;
@@ -1532,7 +2018,19 @@
       }
       if (el.dataset.prop) {
         const p = el.dataset.prop;
-        mon[p] = (p === 'level' || p === 'curHpPct') ? Number(el.value) : el.value;
+        if (p === 'curHpFlat') {
+          const calcPoke = adapter.buildCalcPokemon(mon);
+          const maxHp = Math.max(1, calcPoke.maxHP());
+          const val = Math.max(1, Math.min(maxHp, Math.round(Number(el.value) || 1)));
+          mon.curHpFlat = val;
+          mon.curHpPct = Math.max(1, Math.min(100, Math.round((val / maxHp) * 100)));
+        } else if (p === 'curHpPct') {
+          const val = Math.max(1, Math.min(100, Number(el.value) || 1));
+          mon.curHpPct = val;
+          mon.curHpFlat = null;
+        } else {
+          mon[p] = p === 'level' ? Number(el.value) : el.value;
+        }
         syncActiveMonToTeam(side);
         renderAll();
         return;
