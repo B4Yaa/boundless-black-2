@@ -1,6 +1,6 @@
 # Boundless Black 2 — Documentation communautaire / Community guide
 
-[**Ouvrir la documentation / Open the guide**](https://b4yaa.github.io/boundless-black-2-fr/docs/) · [Crédits / Credits](https://b4yaa.github.io/boundless-black-2-fr/credits/)
+[**Ouvrir la documentation / Open the guide**](https://b4yaa.github.io/boundless-black-2/docs/) · [Crédits / Credits](https://b4yaa.github.io/boundless-black-2/credits/)
 
 Guide communautaire bilingue (FR/EN) de Boundless Black 2, maintenu par B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Le rework utilise les données vérifiées de la ROM anglaise v1.0.9 et conserve les informations historiques du guide lorsqu’une correspondance reste incertaine.
 
