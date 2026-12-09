@@ -1245,7 +1245,9 @@
         },
       };
       const poke = new engine.Pokemon(gen, monRec.calcName, opts);
-      if (Number.isFinite(state.curHpPct) && state.curHpPct < 100 && state.curHpPct > 0) {
+      if (Number.isFinite(state.curHpFlat) && state.curHpFlat > 0) {
+        poke.originalCurHP = Math.max(1, Math.min(poke.maxHP(), Math.round(state.curHpFlat)));
+      } else if (Number.isFinite(state.curHpPct) && state.curHpPct < 100 && state.curHpPct > 0) {
         poke.originalCurHP = Math.max(1, Math.round((poke.maxHP() * state.curHpPct) / 100));
       }
       return poke;
@@ -1575,6 +1577,89 @@
       return itemEnByLocalLower.get(low) || itemEnByLower.get(low) || s;
     }
 
+    const HIGH_CRIT_MOVES = new Set([
+      'Aeroblast', 'Air Cutter', 'Aqua Cutter', 'Attack Order', 'Blaze Kick',
+      'Crabhammer', 'Cross Chop', 'Cross Poison', 'Dire Claw', 'Drill Run',
+      'Esper Wing', 'Ivy Cudgel', 'Karate Chop', 'Leaf Blade', 'Night Slash',
+      'Poison Tail', 'Psycho Cut', 'Razor Leaf', 'Razor Wind', 'Shadow Claw',
+      'Sky Attack', 'Slash', 'Snipe Shot', 'Spacial Rend', 'Stone Edge',
+      'Triple Arrows',
+    ]);
+    const ALWAYS_CRIT_MOVES = new Set([
+      'Frost Breath', 'Storm Throw', 'Wicked Blow', 'Surging Strikes', 'Flower Trick',
+    ]);
+    const GEN5_CRIT_TABLE = [
+      { chance: 1 / 16, fraction: '1/16' },
+      { chance: 1 / 8, fraction: '1/8' },
+      { chance: 1 / 4, fraction: '1/4' },
+      { chance: 1 / 3, fraction: '1/3' },
+      { chance: 1 / 2, fraction: '1/2' },
+    ];
+
+    function computeCritInfo(attPoke, defPoke, calcMove, attState, defState, fieldState) {
+      const attAbil = attPoke?.ability || attState?.ability || '';
+      const defAbil = defPoke?.ability || defState?.ability || '';
+      const ignoresAbil = attAbil === 'Mold Breaker' || attAbil === 'Teravolt' || attAbil === 'Turboblaze';
+      if (!ignoresAbil && (defAbil === 'Battle Armor' || defAbil === 'Shell Armor')) {
+        return {
+          stage: 0,
+          chance: 0,
+          fraction: '0',
+          blocked: true,
+          alwaysCrit: false,
+          sources: [localizeAbilityName(defAbil)],
+        };
+      }
+      const mvName = calcMove?.name || '';
+      if (calcMove?.willCrit || ALWAYS_CRIT_MOVES.has(mvName)) {
+        return {
+          stage: 4,
+          chance: 1,
+          fraction: '1/1',
+          blocked: false,
+          alwaysCrit: true,
+          sources: [localizeMoveName(mvName)],
+        };
+      }
+      let stage = 0;
+      const sources = [];
+      const item = fieldState?.isMagicRoom ? '' : (attPoke?.item || attState?.item || '');
+      const attRec = monByKey.get(attState?.key);
+      const speciesEn = (attRec?.enName || attPoke?.name || '').toLowerCase();
+
+      if (item === 'Scope Lens' || item === 'Razor Claw') {
+        stage += 1;
+        sources.push(`${localizeItemName(item)} (+1)`);
+      } else if ((item === 'Stick' || item === 'Leek') && speciesEn.includes('farfetch')) {
+        stage += 2;
+        sources.push(`${localizeItemName(item)} (+2)`);
+      } else if (item === 'Lucky Punch' && speciesEn.includes('chansey')) {
+        stage += 2;
+        sources.push(`${localizeItemName(item)} (+2)`);
+      }
+
+      if (attAbil === 'Super Luck') {
+        stage += 1;
+        sources.push(`${localizeAbilityName(attAbil)} (+1)`);
+      }
+
+      if (HIGH_CRIT_MOVES.has(mvName)) {
+        stage += 1;
+        sources.push(`${localizeMoveName(mvName)} (+1)`);
+      }
+
+      const clamped = Math.min(stage, GEN5_CRIT_TABLE.length - 1);
+      const entry = GEN5_CRIT_TABLE[clamped];
+      return {
+        stage,
+        chance: entry.chance,
+        fraction: entry.fraction,
+        blocked: false,
+        alwaysCrit: false,
+        sources,
+      };
+    }
+
     function localizeNature(enNat) {
       const idx = NATURES.indexOf(enNat);
       return idx >= 0 ? T(NATURE_I18N_KEYS[idx]) : enNat;
@@ -1618,6 +1703,7 @@
       localizeWeather,
       localizeTerrain,
       summarizeRolls,
+      computeCritInfo,
       formatLocalizedHeadline,
       getMegaInfo,
       getRequiredMegaItem,
