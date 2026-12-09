@@ -38,6 +38,8 @@
 .tabs{flex-wrap:wrap}
 .tabs button:focus-visible,.tabs a:focus-visible,.schip:focus-visible,.vchip:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 @media (max-width:640px){.topbar{position:static}}
+/* L'en-tête ne colle plus : les barres de filtres collent tout en haut, pas sous sa hauteur (--*-top-h). */
+@media (max-width:640px){html .wl-sticky,html .tr-sticky,html .vn-sticky,html #dex .dexbar{top:0}}
 /* FR : onglets regroupés par thème ; sur mobile, un menu déroulant à la place. */
 .tabs{gap:4px 14px}
 .tabgroup{display:flex;align-items:center;gap:4px}
