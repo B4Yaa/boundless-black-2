@@ -4,7 +4,7 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
 const expected={
   "docs/data/trainers-verified.json": "f9407675741cb766e6c3d18f0ca0df496616ebcbe8290abf36f78ab8c780a0d1",
-  "docs/data/trainers-game.json": "2fc81a4d03afca8c15bd30fbf84efc9b1e20451e16c4f19c5ad61208f901acad",
+  "docs/data/trainers-game.json": "9d9939cb307c978ca506405a019d8a61639f5eed1265d8b21fe2feb4f57d2e03",
   "docs/data/dex-game.json": "1613ad3272ea218d0f536c65046efc65c238889eea20ae17f15b4815987d69b9",
   "docs/data/explore-zones.json": "7c102c9900777bf203d8ce6dde1c0b44f71e7d68174379ef4cbd6e90d7166122",
   "docs/data/items-game.json": "1fc2a42704ea690e3488f41f279e7c7f429320a230f19b3d2012d0a2689b33fe",
@@ -33,6 +33,16 @@ console.log('OK: '+Object.keys(expected).length+' protected MAIN files unchanged
 const v=JSON.parse(read('docs/data/trainers-verified.json'));const members=Object.values(v.sections).flatMap(s=>s.grids.flatMap(g=>g.members));assert.equal(members.length,4703);assert.equal(members.filter(m=>JSON.stringify(m[6])!==JSON.stringify(m[7])).length,205);
 const game=JSON.parse(read('docs/data/trainers-game.json')),ui=JSON.parse(read('docs/data/trainer-presentation.json'));
 let weather=0;for(const [id,s] of Object.entries(game.sections)){const p=ui.sections[id].parties;assert.equal(s.parties.length,p.length);for(const [i,t] of s.parties.entries()){const {fieldEffects,...other}=p[i];assert.deepEqual(other,t);if(fieldEffects)weather++;}}assert.equal(weather,23);
+// PR10 only fills missing uniform IVs supported by both the ROM extraction and existing audit.
+const rawTrainers=new Map(JSON.parse(read('tools/rom-data/trainers.json')).map(t=>[t.id,t]));
+let uniform=0;for(const [sec,section] of Object.entries(game.sections))for(const p of section.parties)for(const m of p.members){
+ const raw=rawTrainers.get(p.trainerId)?.party[m.slot];
+ if(!raw?.ivs&&Number.isInteger(raw?.iv)&&raw.iv>=0&&raw.iv<=31&&Array.isArray(m.ivs)){
+  assert.deepEqual(m.ivs,Array(6).fill(raw.iv));
+  assert.deepEqual(m.ivs,ui.sections[sec].statGrids[p.articleIndex+':'+p.gridIndex][m.slot].ivs);uniform++;
+ }
+}assert.equal(uniform,1920);console.log('OK: 1920 scalar IVs checked against ROM and existing audited stats');
+
 for(const [sec,section] of Object.entries(v.sections)){
  const grids=ui.sections[sec].statGrids;assert.equal(Object.keys(grids).length,section.grids.length);
  for(const g of section.grids){const stats=grids[g.article+':'+g.grid];assert.equal(stats.length,g.members.length);for(const [i,m] of stats.entries()){

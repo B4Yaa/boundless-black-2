@@ -938,7 +938,8 @@
           const tclassEl = who?.querySelector('.tclass');
           const tnameEl = who?.querySelector('.tname');
           const clsName = translateSlot(tclassEl, norm(tclassEl?.textContent || ''), enTrainers, itTrainers);
-          const trName = translateSlot(tnameEl, norm(tnameEl?.textContent || ''), enTrainers, itTrainers);
+          let trName = translateSlot(tnameEl, norm(tnameEl?.textContent || ''), enTrainers, itTrainers);
+          if (uiDomains.characters && uiDomains.characters[trName]) trName = uiDomains.characters[trName];
           const byStarter = art.hasAttribute('data-by-starter');
 
           const variants = buildStandardVariants(
@@ -1029,7 +1030,8 @@
           const tclassEl = who?.querySelector('.tclass');
           const tnameEl = who?.querySelector('.tname');
           const clsName = translateSlot(tclassEl, norm(tclassEl?.textContent || ''), enVenues, itVenues);
-          const trName = translateSlot(tnameEl, norm(tnameEl?.textContent || ''), enVenues, itVenues);
+          let trName = translateSlot(tnameEl, norm(tnameEl?.textContent || ''), enVenues, itVenues);
+          if (uiDomains.characters && uiDomains.characters[trName]) trName = uiDomains.characters[trName];
           const byStarter = art.hasAttribute('data-by-starter');
           const ssetsBox = art.querySelector(':scope > .ssets');
           const formatHints = [...collectWhoFormatHints(who, enVenues), subEn, routeEn];

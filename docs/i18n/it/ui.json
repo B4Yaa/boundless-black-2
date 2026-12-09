@@ -2469,6 +2469,16 @@
       "Pokémon World Tournament / Battle Subway": "Pokémon World Tournament / Metrò Lotta",
       "White Treehollow": "Cavità dell’Albero Bianco",
       "Mistralton City.": "Ponentopoli."
+    },
+    "characters": {
+      "Red": "Rosso",
+      "Blue": "Blu",
+      "Cynthia": "Camilla",
+      "Bianca": "Belle",
+      "Chuck": "Furio",
+      "Roxanne": "Petra",
+      "Juan": "Rodolfo",
+      "Rival": "Rivale"
     }
   }
 }

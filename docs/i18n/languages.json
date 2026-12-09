@@ -37,8 +37,8 @@
       "base": "en",
       "ui": {
         "path": "i18n/it/ui.json",
-        "sha256": "90006ff5b7133c1f559e4c388e463f9eb440659c5b4e79cd536fdab2de633740",
-        "bytes": 128908
+        "sha256": "5a7fccf3026cbad9ce88d5c99d2c32bc1e8061cfced971e4cb53afba00deb0ee",
+        "bytes": 129130
       },
       "catalogue": {
         "path": "i18n/it/dex.json",
@@ -51,11 +51,11 @@
         },
         "trainers": {
           "path": "i18n/it/trainers.json",
-          "sha256": "f24dbf95a44e2ba7658d4d3a2ff2ef4fe5d0f66c3d9dde40fcf2cdb2e7096f8f"
+          "sha256": "78c220ce65e7d7424050770471e02c188931858f10d985338e5a0cf03cde4cd5"
         },
         "venues": {
           "path": "i18n/it/venues.json",
-          "sha256": "38c2f9961baa01bf9c80d80f352c6eedb2d85cfc334a528a99907c3ed3b156c2"
+          "sha256": "b9c2a385b735746846a9baa02826c27dcc0a3b11cdd9eb1cf918aa8ad3ed1309"
         },
         "key-items": {
           "path": "i18n/it/key-items.json",
