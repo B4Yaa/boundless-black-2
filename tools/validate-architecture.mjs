@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(docs,'index.html'),'utf8');
 assert(!/<style\b/i.test(html), 'Inline style block remains');
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
 for (const [,attrs,body] of scripts) {
-  if (/\btype\s*=\s*["']application\/json["']/i.test(attrs)) continue;
+  if (/\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs)) continue; // JSON and JSON-LD (SEO) are data, never executed
   assert(!body.trim(), 'Inline executable script remains');
   assert(/\bsrc\s*=/.test(attrs), 'Script without src');
 }
