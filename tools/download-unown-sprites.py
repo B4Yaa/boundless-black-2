@@ -27,7 +27,8 @@ def main():
             if target.is_file() and valid_png(target.read_bytes()):
                 print(f'OK existing: {target.name} ({"shiny" if shiny else "normal"})')
                 continue
-            url = f'{SOURCE}/gen5{"-shiny" if shiny else ""}/unown-{suffix}.png'
+            source_suffix = {'exclamation': 'em', 'question': 'qm'}.get(suffix, suffix) if not shiny else suffix
+            url = f'{SOURCE}/gen5{"-shiny" if shiny else ""}/unown-{source_suffix}.png'
             try:
                 with urlopen(Request(url, headers={'User-Agent': 'BB2 documentation sprite fetcher'}), timeout=12) as response:
                     data = response.read(1024 * 1024 + 1)

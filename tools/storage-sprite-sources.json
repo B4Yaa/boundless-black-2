@@ -1,0 +1,256 @@
+{
+  "source": "https://play.pokemonshowdown.com/sprites",
+  "mappingNote": "Conventional form order (PokeAPI form_order; Minior compact meteor + seven cores inferred from ROM stats). Not independently verified against BB2 graphics. Vivillon 0 is explicitly icy snow, pending in-game confirmation.",
+  "cosmetic": {
+    "201-1": "unown-b",
+    "201-2": "unown-c",
+    "201-3": "unown-d",
+    "201-4": "unown-e",
+    "201-5": "unown-f",
+    "201-6": "unown-g",
+    "201-7": "unown-h",
+    "201-8": "unown-i",
+    "201-9": "unown-j",
+    "201-10": "unown-k",
+    "201-11": "unown-l",
+    "201-12": "unown-m",
+    "201-13": "unown-n",
+    "201-14": "unown-o",
+    "201-15": "unown-p",
+    "201-16": "unown-q",
+    "201-17": "unown-r",
+    "201-18": "unown-s",
+    "201-19": "unown-t",
+    "201-20": "unown-u",
+    "201-21": "unown-v",
+    "201-22": "unown-w",
+    "201-23": "unown-x",
+    "201-24": "unown-y",
+    "201-25": "unown-z",
+    "201-26": "unown-exclamation",
+    "201-27": "unown-question",
+    "412-1": "burmy-sandy",
+    "412-2": "burmy-trash",
+    "421-1": "cherrim-sunshine",
+    "422-1": "shellos-east",
+    "423-1": "gastrodon-east",
+    "493-1": "arceus-fighting",
+    "493-2": "arceus-flying",
+    "493-3": "arceus-poison",
+    "493-4": "arceus-ground",
+    "493-5": "arceus-rock",
+    "493-6": "arceus-bug",
+    "493-7": "arceus-ghost",
+    "493-8": "arceus-steel",
+    "493-9": "arceus-fire",
+    "493-10": "arceus-water",
+    "493-11": "arceus-grass",
+    "493-12": "arceus-electric",
+    "493-13": "arceus-psychic",
+    "493-14": "arceus-ice",
+    "493-15": "arceus-dragon",
+    "493-16": "arceus-dark",
+    "585-1": "deerling-summer",
+    "585-2": "deerling-autumn",
+    "585-3": "deerling-winter",
+    "586-1": "sawsbuck-summer",
+    "586-2": "sawsbuck-autumn",
+    "586-3": "sawsbuck-winter",
+    "647-1": "keldeo-resolute",
+    "649-1": "genesect-douse",
+    "649-2": "genesect-shock",
+    "649-3": "genesect-burn",
+    "649-4": "genesect-chill",
+    "716-1": "flabebe-yellow",
+    "716-2": "flabebe-orange",
+    "716-3": "flabebe-blue",
+    "716-4": "flabebe-white",
+    "717-1": "floette-yellow",
+    "717-2": "floette-orange",
+    "717-3": "floette-blue",
+    "717-4": "floette-white",
+    "718-1": "florges-yellow",
+    "718-2": "florges-orange",
+    "718-3": "florges-blue",
+    "718-4": "florges-white",
+    "885-0": "vivillon-icysnow",
+    "885-1": "vivillon-polar",
+    "885-2": "vivillon-tundra",
+    "885-3": "vivillon-continental",
+    "885-4": "vivillon-garden",
+    "885-5": "vivillon-elegant",
+    "885-6": "vivillon",
+    "885-7": "vivillon-modern",
+    "885-8": "vivillon-marine",
+    "885-9": "vivillon-archipelago",
+    "885-10": "vivillon-highplains",
+    "885-11": "vivillon-sandstorm",
+    "885-12": "vivillon-river",
+    "885-13": "vivillon-monsoon",
+    "885-14": "vivillon-savanna",
+    "885-15": "vivillon-sun",
+    "885-16": "vivillon-ocean",
+    "885-17": "vivillon-jungle",
+    "885-18": "vivillon-fancy",
+    "885-19": "vivillon-pokeball",
+    "928-1": "minior",
+    "928-2": "minior-orange",
+    "928-3": "minior-yellow",
+    "928-4": "minior-green",
+    "928-5": "minior-blue",
+    "928-6": "minior-indigo",
+    "928-7": "minior-violet"
+  },
+  "catalogueShiny": {
+    "26-2": [
+      "raichu-megax",
+      "raichu-mega-x"
+    ],
+    "26-3": [
+      "raichu-megay",
+      "raichu-mega-y"
+    ],
+    "36-1": [
+      "clefable-mega"
+    ],
+    "71-1": [
+      "victreebel-mega"
+    ],
+    "121-1": [
+      "starmie-mega"
+    ],
+    "149-1": [
+      "dragonite-mega"
+    ],
+    "154-1": [
+      "meganium-mega"
+    ],
+    "160-1": [
+      "feraligatr-mega"
+    ],
+    "227-1": [
+      "skarmory-mega"
+    ],
+    "358-1": [
+      "chimecho-mega"
+    ],
+    "359-2": [
+      "absol-megaz",
+      "absol-mega-z"
+    ],
+    "398-1": [
+      "staraptor-mega"
+    ],
+    "445-2": [
+      "garchomp-megaz",
+      "garchomp-mega-z"
+    ],
+    "448-2": [
+      "lucario-megaz",
+      "lucario-mega-z"
+    ],
+    "478-1": [
+      "froslass-mega"
+    ],
+    "485-1": [
+      "heatran-mega"
+    ],
+    "491-1": [
+      "darkrai-mega"
+    ],
+    "500-1": [
+      "emboar-mega"
+    ],
+    "530-1": [
+      "excadrill-mega"
+    ],
+    "545-1": [
+      "scolipede-mega"
+    ],
+    "560-1": [
+      "scrafty-mega"
+    ],
+    "604-1": [
+      "eelektross-mega"
+    ],
+    "609-1": [
+      "chandelure-mega"
+    ],
+    "623-1": [
+      "golurk-mega"
+    ],
+    "811-1": [
+      "chesnaught-mega"
+    ],
+    "814-1": [
+      "delphox-mega"
+    ],
+    "712-1": [
+      "greninja-mega"
+    ],
+    "712-2": [
+      "greninja-ash"
+    ],
+    "802-1": [
+      "pyroar-mega"
+    ],
+    "717-6": [
+      "floette-mega"
+    ],
+    "868-2": [
+      "meowstic-mega",
+      "meowstic-m-mega",
+      "meowstic-male-mega"
+    ],
+    "868-3": [
+      "meowstic-f-mega",
+      "meowstic-mega-f",
+      "meowstic-female-mega"
+    ],
+    "816-1": [
+      "malamar-mega"
+    ],
+    "948-1": [
+      "barbaracle-mega"
+    ],
+    "738-1": [
+      "dragalge-mega"
+    ],
+    "922-1": [
+      "hawlucha-mega"
+    ],
+    "1008-5": [
+      "zygarde-mega"
+    ],
+    "908-1": [
+      "crabominable-mega"
+    ],
+    "742-1": [
+      "golisopod-mega"
+    ],
+    "946-1": [
+      "drampa-mega"
+    ],
+    "1013-1": [
+      "magearna-mega"
+    ],
+    "1032-1": [
+      "zeraora-mega"
+    ],
+    "864-1": [
+      "falinks-mega"
+    ],
+    "958-1": [
+      "basculegion-f",
+      "basculegion-female"
+    ],
+    "941-3": [
+      "tatsugiri-mega",
+      "tatsugiri-curly-mega"
+    ],
+    "941-4": [
+      "tatsugiri-droopy-mega",
+      "tatsugiri-mega-droopy"
+    ]
+  }
+}
