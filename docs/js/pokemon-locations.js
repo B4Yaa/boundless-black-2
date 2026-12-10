@@ -43,6 +43,8 @@
    routes.push(route);
    if(route.dataset.wlAlias!==undefined)return;
 
+   const label=txt(route,'header h2'),phase=(route.dataset.phase||'').split(' ').map(x=>phases[x]).filter(Boolean).join(' / ');
+   const methodNames=new Map();
    route.querySelectorAll('.method ol > li').forEach(row=>{
      const name=row.querySelector('.name');
      if(!name)return;
@@ -51,15 +53,16 @@
      if(!k)return;
 
      name.dataset.obtainKey=k;
+     const method=row.closest('.method');
+     if(!methodNames.has(method))methodNames.set(method,txt(method,'h3'));
 
      add(k,{
        kind:'wild',route:String(i),el:row,
-       label:txt(route,'header h2'),
-       method:txt(row.closest('.method'),'h3'),
+       label,
+       method:methodNames.get(method),
        odds:txt(row,'.odds'),
        level:txt(row,'.lv'),
-       phase:(route.dataset.phase||'').split(' ')
-         .map(x=>phases[x]).filter(Boolean).join(' / '),
+       phase,
        seasons:(row.dataset.seasons||'').split(' ')
          .filter(Boolean).map(x=>seasons[+x])
          .filter(Boolean).join(', ')
@@ -268,7 +271,7 @@
    return h+'</section>';
  }
 
- window.bb2Obtention={render};
+ window.bb2Obtention={render,hasSpecial:k=>direct(k).some(r=>r.kind!=='wild')};
 
  // Navigation entre le Pokédex et les rencontres
  const input=document.getElementById('search-q-wild');

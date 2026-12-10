@@ -19,7 +19,7 @@ for(const [g,rows] of Object.entries(groups))for(const r of rows)for(const p of 
  else assert(Object.values(runtime.evoItems).some(a=>a.includes(r.translation)),r.translation);
  count++;
 }
-assert.equal(count,98611); // V6 baseline plus five linked-form checklist UI messages
+assert.equal(count,98698); // V6 baseline, linked forms, companion tools and calculator UI
 assert.equal(dex.moves['89'],'Terremoto');assert.equal(ui.messages['items.shiny_charm_name'],'Amuleto Iris');
 assert.equal(runtime.zones.length,161);
 assert.equal(ui.domains.moves['V-create'],'V de Fuego');

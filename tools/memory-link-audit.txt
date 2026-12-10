@@ -1,0 +1,21 @@
+BB2 v1.0.9 FR — Memory Link trainer audit
+Source: events-2026-12-10_18-22-53-626-14cef712.rar, scripts_raw.json,
+scripts_decoded.json, map_scripts.json, event_texts.json.
+Search: 1,819 primary script containers + 25 auxiliary containers; inspect
+little-endian B2 02 and candidate operands (small memory selector + work variable).
+Confirmed by user in game: Bianca (script 634, Route 1, teams 706–708),
+Cheren (script 658, Route 5, teams 709–711) are gated by Memory Link.
+Other candidate containers: 14, 34, 208, 214, 228, 240, 242, 782, 1231.
+Reviewed script entries and battle references: the nearby battles in 208
+(rival, separate entry 2291), 214, 228, 240 are not the Memory Link-gated
+flashback entries. In 242 (Opelucid Gym), the conditional branch selects
+Drayden's pre-battle text 12 or 13, then converges before the battle at
+1589/1603. Text 13 names the linked player; text 12 does not. Other raw
+matches include flag IDs, relative offsets, trainer IDs and unrelated data.
+No additional Memory Link-exclusive trainer was identified. The exporter
+has incomplete opcode coverage, so this is not a formal proof of absence.
+
+Prop Case sprite source:
+https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/prop-case.png
+The installer downloads it once to docs/img/items-rom/prop-case.png.
+The site serves the image locally. The installer does not alter saves.

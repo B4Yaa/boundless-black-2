@@ -6510,6 +6510,426 @@
     "origin": "Spanish draft — linguistic and terminology review required"
   },
   {
+    "id": "[\"messages\",\"calc.hp_show\"]",
+    "english": "HP Show",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hp_show"
+      ]
+    ],
+    "french": "Affichage PV",
+    "translation": "Mostrar PS",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.damage_show\"]",
+    "english": "Damage Show",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.damage_show"
+      ]
+    ],
+    "french": "Affichage Dégâts",
+    "translation": "Mostrar Daño",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.mode_pct\"]",
+    "english": "%",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.mode_pct"
+      ]
+    ],
+    "french": "%",
+    "translation": "%",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.mode_flat\"]",
+    "english": "Flat",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.mode_flat"
+      ]
+    ],
+    "french": "Brut",
+    "translation": "Plano",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.hp_flat\"]",
+    "english": "HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.hp_flat"
+      ]
+    ],
+    "french": "PV",
+    "translation": "PS",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_options\"]",
+    "english": "Crit",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_options"
+      ]
+    ],
+    "french": "Critique",
+    "translation": "Crítico",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.show_crit\"]",
+    "english": "Crit",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.show_crit"
+      ]
+    ],
+    "french": "Crit",
+    "translation": "Crit",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.show_crit_chance\"]",
+    "english": "Crit Chance",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.show_crit_chance"
+      ]
+    ],
+    "french": "Chance Crit",
+    "translation": "Prob. Crit",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_stat_avg\"]",
+    "english": "Avg (w/ Crit)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_stat_avg"
+      ]
+    ],
+    "french": "Moy. (avec Crit)",
+    "translation": "Media (con Crit)",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_base\"]",
+    "english": "Base",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_base"
+      ]
+    ],
+    "french": "Base",
+    "translation": "Base",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_chance_note\"]",
+    "english": "Crit chance: {pct} ({frac}) · {src}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_chance_note"
+      ]
+    ],
+    "french": "Chance de crit : {pct} ({frac}) · {src}",
+    "translation": "Probabilidad de crítico: {pct} ({frac}) · {src}",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.crit_blocked_note\"]",
+    "english": "Crit blocked (0%) · {src}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.crit_blocked_note"
+      ]
+    ],
+    "french": "Crit bloqué (0%) · {src}",
+    "translation": "Crítico bloqueado (0%) · {src}",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.forced_use_tip\"]",
+    "english": "Gen 5 Expert AI strongly favors this pivot move when faster with bench available and no KO seen",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.forced_use_tip"
+      ]
+    ],
+    "french": "L'IA Expert 5G privilégie fortement cette capacité de pivot si plus rapide avec un banc disponible et sans KO",
+    "translation": "La IA Experta Gen 5 prioriza este movimiento de relevo si es más rápida, tiene equipo en reserva y no ve KO",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_title\"]",
+    "english": "Battle Breakdown",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_title"
+      ]
+    ],
+    "french": "Résumé du Combat",
+    "translation": "Desglose del Combate",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_pos_bottom\"]",
+    "english": "Bottom",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_pos_bottom"
+      ]
+    ],
+    "french": "En bas",
+    "translation": "Abajo",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_pos_side\"]",
+    "english": "Side",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_pos_side"
+      ]
+    ],
+    "french": "Côté",
+    "translation": "Lateral",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_add_turn\"]",
+    "english": "Add Turn",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_add_turn"
+      ]
+    ],
+    "french": "Ajouter Tour",
+    "translation": "Añadir Turno",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_reset\"]",
+    "english": "Clear",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_reset"
+      ]
+    ],
+    "french": "Vider",
+    "translation": "Limpiar",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_empty\"]",
+    "english": "Click \"+ Add Turn\" to start logging this battle.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_empty"
+      ]
+    ],
+    "french": "Cliquez sur \"+ Ajouter Tour\" pour commencer le suivi du combat.",
+    "translation": "Pulsa \"+ Añadir Turno\" para empezar a registrar el combate.",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_select_turn\"]",
+    "english": "Select turn to attach field effects",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_select_turn"
+      ]
+    ],
+    "french": "Sélectionner le tour pour ajouter un effet de terrain",
+    "translation": "Selecciona el turno para añadir efectos de campo",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_my_move\"]",
+    "english": "Your move",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_my_move"
+      ]
+    ],
+    "french": "Votre capacité",
+    "translation": "Tu movimiento",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_opp_move\"]",
+    "english": "Foe move",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_opp_move"
+      ]
+    ],
+    "french": "Capacité adv.",
+    "translation": "Mov. rival",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_opp_hp\"]",
+    "english": "Foe HP",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_opp_hp"
+      ]
+    ],
+    "french": "PV adv.",
+    "translation": "PS rival",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_del_turn\"]",
+    "english": "Delete turn",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_del_turn"
+      ]
+    ],
+    "french": "Supprimer le tour",
+    "translation": "Eliminar turno",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_fx_for_turn\"]",
+    "english": "Field Effect — Turn {n}",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_fx_for_turn"
+      ]
+    ],
+    "french": "Effet de Terrain — Tour {n}",
+    "translation": "Efecto de Campo — Turno {n}",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_fx_pick_turn\"]",
+    "english": "Select a turn to add a Field Effect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_fx_pick_turn"
+      ]
+    ],
+    "french": "Sélectionnez un tour pour ajouter un effet",
+    "translation": "Selecciona un turno para añadir un efecto",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_turns\"]",
+    "english": "Turns (e.g. 5)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_turns"
+      ]
+    ],
+    "french": "Tours (ex. 5)",
+    "translation": "Turnos (ej. 5)",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
+    "id": "[\"messages\",\"calc.bd_add_fx\"]",
+    "english": "Add Effect",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "calc.bd_add_fx"
+      ]
+    ],
+    "french": "Ajouter Effet",
+    "translation": "Añadir Efecto",
+    "status": "candidate",
+    "origin": "Existing live calculator translation — review required"
+  },
+  {
     "id": "[\"messages\",\"calc.show_box\"]",
     "english": "Show Box",
     "kind": "message",
@@ -8263,6 +8683,891 @@
     "translation": "{forms} formas alternativas completadas · {entries} fichas completadas.",
     "status": "candidate",
     "origin": "Zygarde linked-form checklist — live UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.seen\"]",
+    "english": "Seen (Profile)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.seen"
+      ]
+    ],
+    "french": "Vus (Profil)",
+    "translation": "Vistos (Perfil)",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.caught\"]",
+    "english": "Caught (Profile)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.caught"
+      ]
+    ],
+    "french": "Capturés (Profil)",
+    "translation": "Capturados (Perfil)",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.legendary\"]",
+    "english": "Legendary Pokémon caught",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.legendary"
+      ]
+    ],
+    "french": "Légendaires capturés",
+    "translation": "Pokémon legendarios capturados",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.missing_wild\"]",
+    "english": "Show missing Pokémon only",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.missing_wild"
+      ]
+    ],
+    "french": "Afficher uniquement les Pokémon manquants",
+    "translation": "Mostrar solo los Pokémon que faltan",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.close\"]",
+    "english": "Close",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.close"
+      ]
+    ],
+    "french": "Fermer",
+    "translation": "Cerrar",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.weakness\"]",
+    "english": "Team weakness analysis",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.weakness"
+      ]
+    ],
+    "french": "Analyse des faiblesses de l’équipe",
+    "translation": "Análisis de debilidades del equipo",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.type_note\"]",
+    "english": "Type matchups and known damaging moves. Abilities, items and battle effects are not simulated.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.type_note"
+      ]
+    ],
+    "french": "Analyse des types et des capacités offensives connues. Les talents, objets et effets de combat ne sont pas simulés.",
+    "translation": "Efectividad de tipos y movimientos ofensivos conocidos. No se simulan habilidades, objetos ni efectos de combate.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.type\"]",
+    "english": "Type",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.type"
+      ]
+    ],
+    "french": "Type",
+    "translation": "Tipo",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.weak\"]",
+    "english": "Weak",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.weak"
+      ]
+    ],
+    "french": "Faibles",
+    "translation": "Débiles",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.resist\"]",
+    "english": "Resist",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.resist"
+      ]
+    ],
+    "french": "Résistants",
+    "translation": "Resistentes",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.immune\"]",
+    "english": "Immune",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.immune"
+      ]
+    ],
+    "french": "Immunisés",
+    "translation": "Inmunes",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.offense\"]",
+    "english": "Offensive coverage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.offense"
+      ]
+    ],
+    "french": "Couverture offensive",
+    "translation": "Cobertura ofensiva",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.no_switch\"]",
+    "english": "Weaknesses with no resistance or immunity on the team:",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.no_switch"
+      ]
+    ],
+    "french": "Faiblesses sans résistance ni immunité dans l’équipe :",
+    "translation": "Debilidades sin resistencias ni inmunidades en el equipo:",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.search\"]",
+    "english": "Global search",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.search"
+      ]
+    ],
+    "french": "Recherche globale",
+    "translation": "Búsqueda global",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.search_hint\"]",
+    "english": "Search Pokémon, locations, trainers, items…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.search_hint"
+      ]
+    ],
+    "french": "Rechercher un Pokémon, un lieu, un dresseur, un objet…",
+    "translation": "Busca Pokémon, lugares, entrenadores, objetos…",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.search_loading\"]",
+    "english": "Loading trainers and items…",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.search_loading"
+      ]
+    ],
+    "french": "Chargement des dresseurs et objets…",
+    "translation": "Cargando entrenadores y objetos…",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.search_partial\"]",
+    "english": "Some results are unavailable",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.search_partial"
+      ]
+    ],
+    "french": "Certains résultats sont indisponibles",
+    "translation": "Algunos resultados no están disponibles",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.results\"]",
+    "english": "results shown",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.results"
+      ]
+    ],
+    "french": "résultats affichés",
+    "translation": "resultados mostrados",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.pokemon\"]",
+    "english": "Pokémon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.pokemon"
+      ]
+    ],
+    "french": "Pokémon",
+    "translation": "Pokémon",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.zone\"]",
+    "english": "Area",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.zone"
+      ]
+    ],
+    "french": "Zone",
+    "translation": "Zona",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.trainer\"]",
+    "english": "Trainer",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.trainer"
+      ]
+    ],
+    "french": "Dresseur",
+    "translation": "Entrenador",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.item\"]",
+    "english": "Item",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.item"
+      ]
+    ],
+    "french": "Objet",
+    "translation": "Objeto",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.machine\"]",
+    "english": "TM/HM",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.machine"
+      ]
+    ],
+    "french": "CT/CS",
+    "translation": "MT/MO",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.move\"]",
+    "english": "Move",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.move"
+      ]
+    ],
+    "french": "Capacité",
+    "translation": "Movimiento",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.ability\"]",
+    "english": "Ability",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.ability"
+      ]
+    ],
+    "french": "Talent",
+    "translation": "Habilidad",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.compare\"]",
+    "english": "Compare stats",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.compare"
+      ]
+    ],
+    "french": "Comparer les statistiques",
+    "translation": "Comparar estadísticas",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.choose\"]",
+    "english": "Choose a Pokémon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.choose"
+      ]
+    ],
+    "french": "Choisir un Pokémon",
+    "translation": "Elige un Pokémon",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.stat\"]",
+    "english": "Stat",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.stat"
+      ]
+    ],
+    "french": "Statistique",
+    "translation": "Estadística",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.total\"]",
+    "english": "Total",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.total"
+      ]
+    ],
+    "french": "Total",
+    "translation": "Total",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.compare_note\"]",
+    "english": "ROM base stats, without level, nature, IVs or EVs. Δ = Pokémon 2 minus Pokémon 1.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.compare_note"
+      ]
+    ],
+    "french": "Statistiques de base de la ROM, sans niveau, nature, IV ou EV. Δ = Pokémon 2 moins Pokémon 1.",
+    "translation": "Estadísticas base de la ROM, sin nivel, naturaleza, IV ni EV. Δ = Pokémon 2 menos Pokémon 1.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.assistant\"]",
+    "english": "Pokédex completion assistant",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.assistant"
+      ]
+    ],
+    "french": "Assistant de complétion du Pokédex",
+    "translation": "Asistente para completar la Pokédex",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.stage\"]",
+    "english": "Story stage",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.stage"
+      ]
+    ],
+    "french": "Étape de l’histoire",
+    "translation": "Etapa de la historia",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.season\"]",
+    "english": "Season",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.season"
+      ]
+    ],
+    "french": "Saison",
+    "translation": "Estación",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.all\"]",
+    "english": "All",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.all"
+      ]
+    ],
+    "french": "Toutes",
+    "translation": "Todas",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.assistant_note\"]",
+    "english": "Suggestions based on missing species, selected story stage and season. Some areas or methods may require additional badges, HMs or events.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.assistant_note"
+      ]
+    ],
+    "french": "Suggestions selon les espèces manquantes, l’étape et la saison sélectionnées. Certaines zones ou méthodes peuvent nécessiter des badges, des CS ou des événements supplémentaires.",
+    "translation": "Sugerencias según las especies que faltan, la etapa y la estación seleccionadas. Algunas zonas o métodos pueden requerir medallas, MO o eventos adicionales.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.missing\"]",
+    "english": "missing species",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.missing"
+      ]
+    ],
+    "french": "espèces manquantes",
+    "translation": "especies que faltan",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.recommended\"]",
+    "english": "Recommended areas (top 20)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.recommended"
+      ]
+    ],
+    "french": "Zones recommandées (20 premières)",
+    "translation": "Zonas recomendadas (20 primeras)",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.none\"]",
+    "english": "No results",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.none"
+      ]
+    ],
+    "french": "Aucun résultat",
+    "translation": "Sin resultados",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.evolutions\"]",
+    "english": "Possible evolutions",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.evolutions"
+      ]
+    ],
+    "french": "Évolutions possibles",
+    "translation": "Evoluciones posibles",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.evolution_note\"]",
+    "english": "Previously registered species: check that you still have the Pokémon and meet the condition.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.evolution_note"
+      ]
+    ],
+    "french": "Espèces déjà enregistrées : vérifiez que vous possédez encore le Pokémon et que la condition est remplie.",
+    "translation": "Especies ya registradas: comprueba que aún tienes el Pokémon y cumples la condición.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.journal\"]",
+    "english": "Progress journal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.journal"
+      ]
+    ],
+    "french": "Journal de progression",
+    "translation": "Diario de progreso",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.journal_note\"]",
+    "english": "Local history of changes observed on save imports. The last 200 entries are kept per trainer.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.journal_note"
+      ]
+    ],
+    "french": "Historique local des changements constatés lors des imports de sauvegarde. Les 200 dernières entrées sont conservées par dresseur.",
+    "translation": "Historial local de cambios detectados al importar partidas. Se conservan las últimas 200 entradas por entrenador.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.storage\"]",
+    "english": "Local storage unavailable.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.storage"
+      ]
+    ],
+    "french": "Stockage local indisponible.",
+    "translation": "Almacenamiento local no disponible.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.journal_empty\"]",
+    "english": "Import a save to start the journal.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.journal_empty"
+      ]
+    ],
+    "french": "Importez une sauvegarde pour commencer le journal.",
+    "translation": "Importa una partida para iniciar el diario.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.baseline\"]",
+    "english": "Starting point recorded.",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.baseline"
+      ]
+    ],
+    "french": "Point de départ enregistré.",
+    "translation": "Punto de partida registrado.",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.shiny\"]",
+    "english": "Shiny Pokémon",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.shiny"
+      ]
+    ],
+    "french": "Pokémon shiny",
+    "translation": "Pokémon variocolor",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.badges\"]",
+    "english": "Badges",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.badges"
+      ]
+    ],
+    "french": "Badges",
+    "translation": "Medallas",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.league\"]",
+    "english": "Leagues",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.league"
+      ]
+    ],
+    "french": "Ligues",
+    "translation": "Ligas",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.rollback\"]",
+    "english": "Species removed from Pokédex",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.rollback"
+      ]
+    ],
+    "french": "Espèces retirées du Pokédex",
+    "translation": "Especies eliminadas de la Pokédex",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.trainers\"]",
+    "english": "Trainers completed",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.trainers"
+      ]
+    ],
+    "french": "Dresseurs complétés",
+    "translation": "Entrenadores completados",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.items\"]",
+    "english": "Items collected",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.items"
+      ]
+    ],
+    "french": "Objets récupérés",
+    "translation": "Objetos recogidos",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.zones\"]",
+    "english": "Areas completed",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.zones"
+      ]
+    ],
+    "french": "Zones complétées",
+    "translation": "Zonas completadas",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.forms\"]",
+    "english": "Alternate forms",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.forms"
+      ]
+    ],
+    "french": "Formes alternatives",
+    "translation": "Formas alternativas",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.clear_journal\"]",
+    "english": "Clear journal",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.clear_journal"
+      ]
+    ],
+    "french": "Effacer le journal",
+    "translation": "Borrar diario",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.clear_confirm\"]",
+    "english": "Clear this trainer’s journal?",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.clear_confirm"
+      ]
+    ],
+    "french": "Effacer le journal de ce dresseur ?",
+    "translation": "¿Borrar el diario de este entrenador?",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.tools\"]",
+    "english": "Progress tools",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.tools"
+      ]
+    ],
+    "french": "Outils de progression",
+    "translation": "Herramientas de progreso",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.legend\"]",
+    "english": "Legendary / special encounter",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.legend"
+      ]
+    ],
+    "french": "Rencontre légendaire / spéciale",
+    "translation": "Encuentro legendario / especial",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.special_acquisition\"]",
+    "english": "Documented special encounters (check requirements)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.special_acquisition"
+      ]
+    ],
+    "french": "Rencontres spéciales documentées (conditions à vérifier)",
+    "translation": "Encuentros especiales documentados (comprueba los requisitos)",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
+  },
+  {
+    "id": "[\"messages\",\"companion.badge_filter\"]",
+    "english": "Consider badges (known chapters)",
+    "kind": "message",
+    "targets": [
+      [
+        "messages",
+        "companion.badge_filter"
+      ]
+    ],
+    "french": "Tenir compte des badges (chapitres connus)",
+    "translation": "Tener en cuenta las medallas (capítulos conocidos)",
+    "status": "candidate",
+    "origin": "Companion tools UI translation"
   },
   {
     "id": "[\"map\",\"Carte\"]",

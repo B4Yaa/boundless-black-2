@@ -1,4 +1,4 @@
-/* BB2 Shiny Hunt V2.2 — independent of the save reader and exploration storage. */
+/* BB2 Shiny Hunt V2.3 — independent of the save reader and exploration storage. */
 (()=>{
 'use strict';
 const KEY='bb2-shiny-hunt-v1';
@@ -8,15 +8,62 @@ const cap=n=>Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Number.isSafeInteger(n)
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const btn=(text,cls='bb2-sh-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
-function init(){
+function init(launch){
  const root=document.getElementById('pf-root'), dex=document.getElementById('dexdata');
  if(!root||!dex||!root.querySelector('.pf-heading')||document.getElementById('bb2-sh-dialog'))return false;
  const mons=BB2Core.getDex().mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
  if(!Array.isArray(mons)||!mons.length)throw new Error('Pokédex catalogue unavailable');
- const entries=mons.map(m=>({key:m.k,name:m.n,num:m.d,terms:norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,m.d,'#'+m.d].filter(Boolean).join(' '))}));
+ const entries=mons.map(m=>{
+  let terms;
+  return {key:m.k,name:m.n,num:m.d,get terms(){return terms??=norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,...BB2Search.aliases('pokemon',m.k),m.d,'#'+m.d].filter(Boolean).join(' '));}};
+ });
  const byKey=new Map(entries.map(m=>[m.key,m]));
  const s={target:null,counts:{},step:1,key:null,pad:null,paused:false,history:[],size:null,position:null};
- let storageOK=true, capture=null, frame=0, prevPads=new Map(), ready=false, heldKeys=new Set();
+ let storageOK=true, capture=null, frame=0, frameHost=null, prevPads=new Map(), ready=false, heldKeys=new Set();
+ let detached=null, opening=false, preferPopup=false;
+ const host=()=>detached?.win||window;
+ const hostDoc=()=>host().document;
+ const open=()=>!!detached||modal.open;
+ // Kept local to the tracker, like its independent UI; no translation pack migration.
+ const windowLabels={
+  fr:{detach:'Détacher',attach:'Rattacher',popup:'Fenêtre séparée',pip:'Toujours au premier plan',blocked:'Fenêtre bloquée. Autorisez les pop-ups puis réessayez.',tip:'Gardez la documentation ouverte. Le clavier nécessite le focus du tracker ; la manette dépend du navigateur.',classic:'Pour garder cette fenêtre au premier plan, utilisez PowerToys (Win + Ctrl + T).',cancel:'Annuler',confirm:'Confirmer'},
+  en:{detach:'Detach',attach:'Attach',popup:'Separate window',pip:'Always on top',blocked:'Window blocked. Allow pop-ups and try again.',tip:'Keep the documentation open. Keyboard shortcuts require tracker focus; controller input depends on the browser.',classic:'To keep this window on top, use PowerToys (Win + Ctrl + T).',cancel:'Cancel',confirm:'Confirm'},
+  it:{detach:'Sgancia',attach:'Riaggancia',popup:'Finestra separata',pip:'Sempre in primo piano',blocked:'Finestra bloccata. Consenti i pop-up e riprova.',tip:'Lascia aperta la documentazione. Le scorciatoie da tastiera richiedono il focus del contatore; il controller dipende dal browser.',classic:'Per tenere la finestra in primo piano, usa PowerToys (Win + Ctrl + T).',cancel:'Annulla',confirm:'Conferma'},
+  es:{detach:'Separar',attach:'Acoplar',popup:'Ventana independiente',pip:'Siempre visible',blocked:'Ventana bloqueada. Permite las ventanas emergentes y vuelve a intentarlo.',tip:'Mantén abierta la documentación. Los atajos de teclado requieren el foco del contador; el mando depende del navegador.',classic:'Para mantener la ventana en primer plano, usa PowerToys (Win + Ctrl + T).',cancel:'Cancelar',confirm:'Confirmar'}
+ };
+ const words=windowLabels[BB2_I18N.locale.split('-')[0]]||windowLabels.en;
+ // Browser-specific instructions stay with the detached-window UI translations.
+ const windowGuides={
+  fr:{title:'Fenêtre indépendante — Opera GX',lines:[
+   'Pour garder le tracker au premier plan sans barre d’adresse classique, activez le Picture-in-Picture interactif si votre version d’Opera GX le permet.',
+   '1. Saisissez opera://flags dans la barre d’adresse.',
+   '2. Recherchez New Automatic Video Conferencing Popout et New Automatic Video Popout, puis réglez les deux options sur Enabled.',
+   '3. Redémarrez Opera GX, ouvrez la documentation et cliquez sur Détacher dans le Shiny Hunt Tracker.',
+   'Ces options sont expérimentales. Si elles sont absentes ou si le mode ne fonctionne pas, le tracker reste utilisable dans une fenêtre séparée classique. Gardez la documentation ouverte.'
+  ]},
+  en:{title:'Detached window — Opera GX',lines:[
+   'To keep the tracker on top without the standard address bar, enable interactive Picture-in-Picture if your version of Opera GX supports it.',
+   '1. Enter opera://flags in the address bar.',
+   '2. Search for New Automatic Video Conferencing Popout and New Automatic Video Popout, then set both options to Enabled.',
+   '3. Restart Opera GX, open the documentation and click Detach in the Shiny Hunt Tracker.',
+   'These are experimental flags. If they are missing or the mode does not work, you can still use the tracker in a standard separate window. Keep the documentation open.'
+  ]},
+  it:{title:'Finestra separata — Opera GX',lines:[
+   'Per mantenere il contatore in primo piano senza la normale barra degli indirizzi, attiva il Picture-in-Picture interattivo se la tua versione di Opera GX lo supporta.',
+   '1. Digita opera://flags nella barra degli indirizzi.',
+   '2. Cerca New Automatic Video Conferencing Popout e New Automatic Video Popout, quindi imposta entrambe le opzioni su Enabled.',
+   '3. Riavvia Opera GX, apri la documentazione e fai clic su Sgancia nello Shiny Hunt Tracker.',
+   'Queste opzioni sono sperimentali. Se non sono disponibili o la modalità non funziona, puoi comunque usare il contatore in una normale finestra separata. Lascia aperta la documentazione.'
+  ]},
+  es:{title:'Ventana independiente — Opera GX',lines:[
+   'Para mantener el contador en primer plano sin la barra de direcciones habitual, activa el Picture-in-Picture interactivo si tu versión de Opera GX lo admite.',
+   '1. Escribe opera://flags en la barra de direcciones.',
+   '2. Busca New Automatic Video Conferencing Popout y New Automatic Video Popout y configura ambas opciones en Enabled.',
+   '3. Reinicia Opera GX, abre la documentación y pulsa Separar en el Shiny Hunt Tracker.',
+   'Estas opciones son experimentales. Si no están disponibles o el modo no funciona, puedes seguir usando el contador en una ventana independiente normal. Mantén abierta la documentación.'
+  ]}
+ };
+ const windowGuide=windowGuides[BB2_I18N.locale.split('-')[0]]||windowGuides.en;
  try{
   const a=JSON.parse(localStorage.getItem(KEY)||'null');
   if(a&&typeof a==='object'){
@@ -40,14 +87,18 @@ function init(){
    s.history.push({id:huntId(),kind:'paused',key,count:n,at:Date.now(),legacy:true});
   delete s.counts[key];migrated=true;
  }
- const style=el('link');style.rel='stylesheet';style.href=new URL('shiny-hunt.css?v=2.2',base).href;style.id='bb2-sh-styles';if(!document.getElementById(style.id))document.head.append(style);
- const launch=btn('✦ Shiny Hunt','bb2-sh-launch');launch.id='bb2-sh-launch';
+ const style=el('link');style.rel='stylesheet';style.href=new URL('shiny-hunt.css?v=2.3',base).href;style.id='bb2-sh-styles';if(!document.getElementById(style.id))document.head.append(style);
+ // The launcher already exists; the dialog is constructed only on first click.
 
  const modal=el('dialog','bb2-sh-dialog');modal.id='bb2-sh-dialog';modal.setAttribute('aria-labelledby','bb2-sh-title');
  const inner=el('div','bb2-sh-inner'), top=el('div','bb2-sh-top'), title=el('h2','', '✦ Shiny Hunt');title.id='bb2-sh-title';
  const close=btn('×','bb2-sh-close');close.setAttribute('aria-label',BB2_I18N.t("hunt.close"));const tools=el('div','bb2-sh-top-tools'), help=btn(BB2_I18N.t("hunt.how_to_set_up")), history=btn(BB2_I18N.t("hunt.history"));
  help.setAttribute('aria-expanded','false');history.setAttribute('aria-expanded','false');
- tools.append(help,history,close);top.append(title,tools);inner.append(top);
+ const detach=btn(words.detach||'Detach','bb2-sh-btn bb2-sh-detach');
+ const detachIcon=el('span','bb2-sh-detach-icon','↗');detachIcon.setAttribute('aria-hidden','true');
+ const detachText=el('span','',words.detach||'Detach');detach.replaceChildren(detachIcon,detachText);
+ const detachNotice=el('p','bb2-sh-window-notice');detachNotice.hidden=true;detachNotice.setAttribute('role','status');
+ tools.append(help,history,detach,close);top.append(title,tools);inner.append(top,detachNotice);
  const searchWrap=el('div','bb2-sh-search'), search=el('input','bb2-sh-input');search.type='search';search.placeholder=BB2_I18N.t("hunt.search_for_a_pokemon");search.autocomplete='off';search.setAttribute('aria-label',search.placeholder);
  search.setAttribute('aria-controls','bb2-sh-results');
  const results=el('div','bb2-sh-results');results.id='bb2-sh-results';results.hidden=true;
@@ -58,7 +109,9 @@ function init(){
  const counterLabel=el('span','bb2-sh-muted',BB2_I18N.t("hunt.encounters_ee9316")), count=el('output','bb2-sh-count');count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
  const actions=el('div','bb2-sh-actions'), minus=btn('−1'), plus=btn('+1','bb2-sh-btn bb2-sh-primary'), later=btn(BB2_I18N.t("hunt.later"));
  const got=btn(BB2_I18N.t("hunt.got_it"),'bb2-sh-btn bb2-sh-got');
- actions.append(minus,plus,later);display.append(art,monName,spriteNote,counterLabel,count,actions,got);inner.append(display);
+ const catchPrompt=el('div','bb2-sh-catch-prompt'), catchText=el('p'), catchActions=el('div','bb2-sh-actions'), catchCancel=btn(words.cancel||'Cancel'), catchConfirm=btn(words.confirm||'Confirm','bb2-sh-btn bb2-sh-got');
+ catchPrompt.hidden=true;catchPrompt.setAttribute('role','group');catchPrompt.setAttribute('aria-live','polite');catchActions.append(catchCancel,catchConfirm);catchPrompt.append(catchText,catchActions);
+ actions.append(minus,plus,later);display.append(art,monName,spriteNote,counterLabel,count,actions,got,catchPrompt);inner.append(display);
  const settings=el('div','bb2-sh-settings'), stepRow=el('div','bb2-sh-row',BB2_I18N.t("hunt.encounters_per_press")), step=el('input','bb2-sh-input bb2-sh-step');step.type='number';step.min='1';step.max='999';step.step='1';step.value=String(s.step);const stepBox=el('div','bb2-sh-stepbox'), arrows=el('div','bb2-sh-arrows'), up=btn('','bb2-sh-arrow bb2-sh-up'), down=btn('','bb2-sh-arrow bb2-sh-down');
  up.setAttribute('aria-label',BB2_I18N.t("hunt.increase"));down.setAttribute('aria-label',BB2_I18N.t("hunt.decrease"));
  step.setAttribute('aria-label',BB2_I18N.t("hunt.encounters_per_press"));arrows.append(up,down);stepBox.append(step,arrows);stepRow.append(stepBox);settings.append(stepRow);
@@ -101,10 +154,14 @@ function init(){
   }
  }
  function showPanel(which){
-  cancelCapture();panel=which;secondary.hidden=!which;searchWrap.hidden=display.hidden=settings.hidden=!!which;
+  cancelCatch();cancelCapture();panel=which;secondary.hidden=!which;searchWrap.hidden=display.hidden=settings.hidden=!!which;
   help.setAttribute('aria-expanded',String(which==='help'));history.setAttribute('aria-expanded',String(which==='history'));
   if(which==='help'){
    panelTitle.textContent=BB2_I18N.t("hunt.how_to_set_up");panelBody.replaceChildren();
+   if(detached){const section=el('div','bb2-sh-guide-section');section.append(el('strong','',detached.mode==='pip'?words.pip:words.popup),el('p','',words.tip+(detached.mode==='popup'?' '+words.classic:'')));panelBody.append(section);}
+   const operaGuide=el('div','bb2-sh-guide-section');operaGuide.append(el('strong','',windowGuide.title));
+   for(const line of windowGuide.lines)operaGuide.append(el('p','',line));
+   panelBody.append(operaGuide);
    for(const [heading,body] of helpText){const section=el('div','bb2-sh-guide-section');section.append(el('strong','',heading),el('p','',body));panelBody.append(section);}
   }else if(which==='history'){panelTitle.textContent=BB2_I18N.t("hunt.hunt_history");renderHistory();}
   if(which)back.focus();else close.focus();
@@ -140,7 +197,7 @@ function init(){
  let drag=null;
  const noDrag='button,input,textarea,select,label,a,summary,[contenteditable],[role="button"],[role="link"],.bb2-sh-results,.bb2-sh-resize';
  inner.addEventListener('pointerdown',e=>{
-  if(!modal.open||drag||e.button!==0||e.pointerType!=='mouse'||!(e.target instanceof Element)||e.target.closest(noDrag))return;
+  if(detached||!modal.open||drag||e.button!==0||e.pointerType!=='mouse'||!(e.target instanceof Element)||e.target.closest(noDrag))return;
   const r=modal.getBoundingClientRect(), ir=inner.getBoundingClientRect();
   if(e.clientX>=ir.left+inner.clientWidth||e.clientY>=ir.top+inner.clientHeight)return;
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false};
@@ -184,6 +241,7 @@ function init(){
  function renderCount(){count.textContent=fmt(current());plus.textContent='+'+s.step;minus.disabled=!s.target||current()===0;plus.disabled=!s.target;later.disabled=!s.target;got.disabled=!s.target;up.disabled=s.step>=999;down.disabled=s.step<=1;}
  function add(delta){if(!s.target)return;s.counts[s.target]=cap(Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,current()+delta)));save();renderCount();}
  function renderTarget(){
+  cancelCatch();
   const m=byKey.get(s.target);monName.textContent=m?.name||BB2_I18N.t("hunt.choose_a_pokemon");
   sprite.hidden=true;placeholder.hidden=false;spriteNote.hidden=true;
   if(m){
@@ -214,7 +272,7 @@ function init(){
   search.value=m.name;results.hidden=true;cancelCapture();save();renderTarget();search.blur();
  }
  function suggestions(){
-  const q=norm(search.value), matches=q?entries.filter(m=>q.split(/\s+/).every(w=>m.terms.includes(w))).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))).slice(0,15):[];
+  const q=norm(search.value), matches=q?entries.map(m=>({m,score:BB2Search.score(m.terms,q)})).filter(r=>Number.isFinite(r.score)).sort((a,b)=>a.score-b.score||Number(norm(b.m.name).startsWith(q))-Number(norm(a.m.name).startsWith(q))).slice(0,15).map(r=>r.m):[];
   results.replaceChildren();
   if(q&&!matches.length)results.append(el('span','bb2-sh-no-results',BB2_I18N.t("hunt.no_pokemon_found")));
   for(const m of matches){const b=btn(m.name+' · #'+m.num,'bb2-sh-result');b.addEventListener('click',()=>select(m));results.append(b);}
@@ -222,8 +280,8 @@ function init(){
  }
  search.addEventListener('input',suggestions);search.addEventListener('focus',()=>{if(search.value) suggestions();});
  search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const m=suggestions()[0];if(m)select(m);}else if(e.key==='ArrowDown'&&!results.hidden){e.preventDefault();results.querySelector('button')?.focus();}});
- results.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const next=e.key==='ArrowDown'?document.activeElement?.nextElementSibling:document.activeElement?.previousElementSibling; (next||search).focus();}});
- modal.addEventListener('click',e=>{if(!searchWrap.contains(e.target))results.hidden=true;});
+ results.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const next=e.key==='ArrowDown'?hostDoc().activeElement?.nextElementSibling:hostDoc().activeElement?.previousElementSibling; (next||search).focus();}});
+ inner.addEventListener('click',e=>{if(!searchWrap.contains(e.target))results.hidden=true;});
  minus.addEventListener('click',()=>add(-1));plus.addEventListener('click',()=>add(s.step));
  later.addEventListener('click',()=>{
   if(!s.target)return;
@@ -232,16 +290,28 @@ function init(){
  function changeStep(v){s.step=Number.isFinite(v)?Math.max(1,Math.min(999,Math.trunc(v))):1;step.value=String(s.step);save();renderCount();}
  step.addEventListener('change',()=>changeStep(Number(step.value)));
  up.addEventListener('click',()=>changeStep(s.step+1));down.addEventListener('click',()=>changeStep(s.step-1));
+ let catchKey=null;
+ function cancelCatch(){catchKey=null;catchPrompt.hidden=true;got.hidden=false;}
  got.addEventListener('click',()=>{
   const m=byKey.get(s.target);if(!m)return;
-  if(!confirm(BB2_I18N.t('hunt.confirm',{name:m.name})))return;
+  if(!detached){if(confirm(BB2_I18N.t('hunt.confirm',{name:m.name})))completeCatch(m);return;}
+  // Native confirm dialogs are not reliable in Document Picture-in-Picture.
+  cancelCapture();catchKey=m.key;catchText.textContent=BB2_I18N.t('hunt.confirm',{name:m.name});
+  catchPrompt.hidden=false;got.hidden=true;catchCancel.focus();
+ });
+ catchCancel.addEventListener('click',()=>{cancelCatch();got.focus();});
+ catchConfirm.addEventListener('click',()=>{const m=byKey.get(catchKey);cancelCatch();if(m&&m.key===s.target)completeCatch(m);});
+ function completeCatch(m){
   const id=huntId();
   const h={id,key:m.key,count:current(),at:Date.now()};
   const api=window.bb2Profile;
-  if(typeof api?.declareHuntShiny!=='function'){alert(BB2_I18N.t("hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the"));return;}
+  if(typeof api?.declareHuntShiny!=='function'){
+   if(detached){detachNotice.hidden=false;detachNotice.textContent=BB2_I18N.t("hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the");}
+   else alert(BB2_I18N.t("hunt.profile_module_is_outdated_refresh_the_page_before_confirming_the"));return;
+  }
   if(api.declareHuntShiny(m.key,id)!=='pending')return;
   s.history.push(h);delete s.counts[m.key];s.target=null;search.value='';results.hidden=true;cancelCapture();save();renderTarget();
- });
+ }
  function renderBinds(){
   keyBind.textContent=capture==='key'?BB2_I18N.t("hunt.press_a_key"):s.key?.label||BB2_I18N.t("hunt.bind");
   padBind.textContent=capture==='pad'?BB2_I18N.t("hunt.press_a_button"):s.pad?BB2_I18N.t("hunt.button")+s.pad.button:BB2_I18N.t("hunt.bind");
@@ -257,11 +327,13 @@ function init(){
  keyClear.addEventListener('click',()=>{s.key=null;cancelCapture();save();});
  padClear.addEventListener('click',()=>{s.pad=null;cancelCapture();save();});
  pause.addEventListener('click',()=>{s.paused=!s.paused;cancelCapture();save();});
- const eligible=()=>modal.open&&!panel&&!document.hidden&&document.hasFocus();
- const editable=e=>e.target instanceof Element&&!!e.target.closest('input,textarea,select,[contenteditable="true"]');
+ const eligible=()=>open()&&!panel&&!catchKey&&!hostDoc().hidden&&hostDoc().hasFocus();
+ const padEligible=()=>open()&&!panel&&!catchKey&&!hostDoc().hidden&&(!!detached||hostDoc().hasFocus());
+ const editable=e=>!!e.target?.closest?.('input,textarea,select,[contenteditable="true"]');
  const modifierCodes=/^(Shift|Control|Alt|Meta)(Left|Right)$/;
  function sameKey(e,b){return b&&e.code===b.code&&e.ctrlKey===b.ctrl&&e.altKey===b.alt&&e.shiftKey===b.shift&&e.metaKey===b.meta;}
  function keyDown(e){
+  if(detached&&catchKey&&e.key==='Escape'){e.preventDefault();cancelCatch();got.focus();return;}
   if(!eligible())return;
   if(capture==='key'){
    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cancelCapture();return;}
@@ -277,13 +349,14 @@ function init(){
   heldKeys.add(e.code);add(s.step);
  }
  window.addEventListener('keydown',keyDown,true);
- window.addEventListener('keyup',e=>heldKeys.delete(e.code),true);
+ const keyUp=e=>heldKeys.delete(e.code);
+ window.addEventListener('keyup',keyUp,true);
  function pads(){
-  try{return typeof navigator.getGamepads==='function'?Array.from(navigator.getGamepads()).filter(Boolean):[];}catch{return [];}
+  try{const nav=host().navigator;return typeof nav.getGamepads==='function'?Array.from(nav.getGamepads()).filter(Boolean):[];}catch{return [];}
  }
  function tick(){
-  if(!modal.open)return;
-  const connected=pads(), active=eligible();
+  if(!open())return;
+  const connected=pads(), active=padEligible();
   connection.textContent=connected.length?BB2_I18N.t("hunt.controller_detected"):BB2_I18N.t("hunt.press_a_controller_button_to_detect_it");
   const next=new Map(), edges=[];
   for(const pad of connected){
@@ -291,20 +364,88 @@ function init(){
    next.set(key,now);
    if(active&&ready&&before)now.forEach((v,i)=>{if(v&&!before[i])edges.push({id:pad.id,button:i});});
   }
-  if(active&&capture==='pad'&&edges.length){
+  if(active&&eligible()&&capture==='pad'&&edges.length){
    s.pad=edges[0];cancelCapture();save();
   }else if(active&&!capture&&!s.paused&&s.target&&s.pad&&edges.some(e=>e.id===s.pad.id&&e.button===s.pad.button))add(s.step);
-  prevPads=next;ready=active;frame=requestAnimationFrame(tick);
+  prevPads=next;ready=active;scheduleFrame();
  }
  function loseFocus(){ready=false;heldKeys.clear();}
+ function stopFrame(){if(frameHost&&frame)try{frameHost.cancelAnimationFrame(frame);}catch{}frame=0;frameHost=null;loseFocus();prevPads.clear();}
+ function scheduleFrame(){frameHost=host();frame=frameHost.requestAnimationFrame(tick);}
+ function startFrame(){stopFrame();scheduleFrame();}
+ function setWindowNotice(text){detachNotice.textContent=text;detachNotice.hidden=!text;}
+ function setDetachedControls(active){
+  detachIcon.textContent=active?'↙':'↗';detachText.textContent=active?(words.attach||'Attach'):(words.detach||'Detach');
+  detach.title=detachText.textContent;detach.setAttribute('aria-label',detachText.textContent);
+ }
+ function returnToPage(reopen=true,closeWindow=true){
+  const d=detached;if(!d)return;
+  detached=null;stopFrame();cancelCatch();cancelCapture();
+  try{
+   d.win.removeEventListener('keydown',keyDown,true);d.win.removeEventListener('keyup',keyUp,true);
+   d.win.removeEventListener('blur',loseFocus);d.doc.removeEventListener('visibilitychange',loseFocus);
+   d.win.removeEventListener('pagehide',d.onClose);
+  }catch{/* Child may already have navigated or closed. */}
+  modal.prepend(inner);setDetachedControls(false);setWindowNotice('');
+  if(closeWindow)try{d.win.close();}catch{}
+  if(reopen){if(!modal.open)modal.showModal();restoreSize();startFrame();detach.focus();}
+ }
+ function attachWindow(win,mode){
+  const doc=win.document;
+  doc.title='Shiny Hunt · Boundless Black 2';doc.documentElement.lang=BB2_I18N.locale;
+  const computed=getComputedStyle(document.body), rootStyle=getComputedStyle(document.documentElement);
+  doc.documentElement.style.colorScheme='dark';
+  for(const name of ['--ink','--bg','--card','--line','--soft','--muted','--accent'])doc.documentElement.style.setProperty(name,rootStyle.getPropertyValue(name));
+  doc.body.className='bb2-sh-window-body';doc.body.style.font=computed.font;doc.body.style.margin='0';doc.body.style.background=computed.backgroundColor;doc.body.style.color=computed.color;
+  const css=doc.createElement('style');
+  try{css.textContent=Array.from(document.getElementById('bb2-sh-styles').sheet.cssRules,r=>r.cssText).join('\n');doc.head.append(css);}catch{
+   const link=doc.createElement('link');link.rel='stylesheet';link.href=style.href;doc.head.append(link);
+  }
+  const shell=doc.createElement('div');shell.className='bb2-sh-dialog bb2-sh-detached';doc.body.append(shell);
+  const d={win,doc,mode,onClose:()=>{if(detached===d)returnToPage(true,false);}};
+  stopFrame();cancelCatch();cancelCapture();if(drag)endDrag({pointerId:drag.id});
+  detached=d;modal.close();shell.append(inner);setDetachedControls(true);
+  setWindowNotice((mode==='pip'?words.pip:words.popup)+' · '+words.tip+(mode==='popup'?' '+words.classic:''));
+  if(panel==='help')showPanel('help');
+  win.addEventListener('keydown',keyDown,true);win.addEventListener('keyup',keyUp,true);
+  win.addEventListener('blur',loseFocus);doc.addEventListener('visibilitychange',loseFocus);
+  win.addEventListener('pagehide',d.onClose,{once:true});
+  startFrame();detach.focus();
+ }
+ async function detachTracker(){
+  if(detached){returnToPage();return;}
+  if(opening||!modal.open)return;
+  opening=true;detach.disabled=true;
+  const width=Math.max(330,Math.min(520,Math.round(modal.getBoundingClientRect().width)||410));
+  const height=Math.max(400,Math.min(740,Math.round(modal.getBoundingClientRect().height)||640));
+  let win=null,mode='popup';
+  try{
+   if(!preferPopup&&typeof window.documentPictureInPicture?.requestWindow==='function'){
+    try{win=await window.documentPictureInPicture.requestWindow({width,height});mode='pip';}catch{preferPopup=true;}
+   }
+   if(!win&&modal.open)win=window.open('about:blank','_blank',`popup,width=${width},height=${height},resizable=yes,scrollbars=yes`);
+   if(!win){preferPopup=true;setWindowNotice(words.blocked);return;}
+   if(!modal.open){win.close();return;}
+   attachWindow(win,mode);
+  }catch(error){
+   if(detached)returnToPage(true);else if(win)try{win.close();}catch{}
+   preferPopup=true;setWindowNotice(words.blocked);console.warn('[BB2 Shiny Hunt] Detach failed',error);
+  }finally{opening=false;detach.disabled=false;}
+ }
+ detach.addEventListener('click',detachTracker);setDetachedControls(false);
+ // The tracker deliberately keeps the original Profile API and storage owner.
+ // Close the child on navigation/reload rather than leave a dead interface.
+ window.addEventListener('pagehide',()=>{if(detached)returnToPage(false);});
  window.addEventListener('blur',loseFocus);document.addEventListener('visibilitychange',loseFocus);
- launch.addEventListener('click',()=>{
+ function openTracker(){
+  if(detached){try{detached.win.focus();}catch{}return;}
   if(modal.open)return;search.value=byKey.get(s.target)?.name||'';results.hidden=true;renderTarget();renderBinds();
-  warning.hidden=storageOK;modal.showModal();showPanel(null);restoreSize();close.focus();ready=false;prevPads.clear();heldKeys.clear();frame=requestAnimationFrame(tick);
- });
- close.addEventListener('click',()=>modal.close());
+  warning.hidden=storageOK;modal.showModal();showPanel(null);restoreSize();close.focus();startFrame();
+ }
+ launch.addEventListener('click',openTracker);
+ close.addEventListener('click',()=>{if(detached)returnToPage(false);else modal.close();});
  modal.addEventListener('cancel',e=>{if(capture){e.preventDefault();cancelCapture();}});
- modal.addEventListener('close',()=>{if(drag)endDrag({pointerId:drag.id});cancelAnimationFrame(frame);frame=0;ready=false;prevPads.clear();heldKeys.clear();cancelCapture();launch.focus();});
+ modal.addEventListener('close',()=>{if(detached||modal.open)return;if(drag)endDrag({pointerId:drag.id});stopFrame();cancelCatch();cancelCapture();launch.focus();});
  renderTarget();renderBinds();if(migrated&&storageOK)save();
  function mountLaunch(){
   const heading=document.querySelector('#pf-root .pf-heading');
@@ -314,7 +455,7 @@ function init(){
  // The profile can be rebuilt after startup; retain the same event handlers and dialog.
  const mountObserver=new MutationObserver(mountLaunch);
  mountObserver.observe(root,{childList:true,subtree:true});
- return true;
+ return openTracker;
 }
 function boot(){
  if(document.getElementById('bb2-sh-dialog'))return;
@@ -324,7 +465,17 @@ function boot(){
  function attempt(){
   if(!root.querySelector('.pf-heading')||!document.getElementById('dexdata'))return;
   observer.disconnect();
-  try{init();}catch(error){console.error('[BB2 Shiny Hunt] Initialization failed',error);}
+  const launch=btn('✦ Shiny Hunt','bb2-sh-launch');launch.id='bb2-sh-launch';
+  const mountLaunch=()=>{const heading=root.querySelector('.pf-heading');if(heading&&launch.parentNode!==heading)heading.append(launch);};
+  const launcherObserver=new MutationObserver(mountLaunch);
+  launcherObserver.observe(root,{childList:true,subtree:true});mountLaunch();
+  function firstOpen(){
+   try{
+    const open=init(launch);if(typeof open!=='function')return;
+    launch.removeEventListener('click',firstOpen);launcherObserver.disconnect();open();
+   }catch(error){console.error('[BB2 Shiny Hunt] Initialization failed',error);}
+  }
+  launch.addEventListener('click',firstOpen);
  }
  observer.observe(root,{childList:true,subtree:true});
  attempt();

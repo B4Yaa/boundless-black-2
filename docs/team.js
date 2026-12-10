@@ -16,7 +16,7 @@ const mons=new Map(dex.mons.map(m=>[m.k,m]));
 const fmt=n=>Number(n).toLocaleString(BB2_I18N.locale);
 
 // Images : celles du Pokédex du site (normales), img/shiny/ pour les chromatiques.
-const dexImg=k=>document.querySelector(`#dex tr[data-k="${CSS.escape(k)}"] .dic img`)?.getAttribute('src')||'';
+const dexImg=k=>window.bb2Profile?.getNormalSprite?.(k)||document.querySelector(`#dex tr[data-k="${CSS.escape(k)}"] .dic img`)?.getAttribute('src')||'';
 const sprite=m=>m.shiny?'img/shiny/'+m.key+'.png':dexImg(m.key);
 const species=k=>mons.get(k)||mons.get(k.split('-')[0]+'-0');
 
@@ -51,7 +51,7 @@ const wrap=el('div','tm-wrap');panel.append(wrap);
 function team(){return window.bb2Profile?.getTeam?.()||null;}
 function render(){
  const list=team(),imported=window.bb2Profile?.trainerDataStatus?.()!=='none';
- if(list?.length)loadNames();
+ if(!panel.hidden&&list?.length)loadNames();
  slots.replaceChildren();
  for(let i=0;i<6;i++){
   const m=list?.[i],s=el('span','bb2-team-slot');
@@ -60,7 +60,7 @@ function render(){
   slots.append(s);
  }
  card.setAttribute('aria-label',t('open')+(list?.length?' : '+list.map(m=>m.nickname||species(m.key)?.n||'?').join(', '):''));
- page(list,imported);
+ if(!panel.hidden)page(list,imported);
  live(list);
 }
 
@@ -79,7 +79,7 @@ function page(list,imported){
  }
  const grid=el('div','tm-grid');
  for(const m of list)grid.append(monCard(m));
- wrap.append(grid,obsBar(list));
+ wrap.append(grid);const analysis=window.BB2Companion?.teamPanel(list);if(analysis)wrap.append(analysis);wrap.append(obsBar(list));
 }
 
 // Overlay OBS (overlay.html) : l'équipe et les badges voyagent dans le fragment du lien, jamais envoyé au serveur.
@@ -242,8 +242,8 @@ function head(){
  const on=!panel.hidden;card.removeAttribute('aria-selected');
  if(on){card.setAttribute('aria-current','page');doc?.removeAttribute('aria-current');}else card.removeAttribute('aria-current');
 }
-const show0=show;show=(...a)=>{show0(...a);head();};
-card.addEventListener('click',()=>scrollTo(0,0));
+const show0=show;show=(...a)=>{show0(...a);head();if(a[0]==='team')render();};
+// Tab navigation restores the previous vertical position.
 addEventListener('bb2-profile-progress',render);
 render();head();
 })();

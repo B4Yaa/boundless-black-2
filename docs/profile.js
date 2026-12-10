@@ -1,7 +1,7 @@
 /* Player profile — separate from the existing per-location checklist. */
 (()=>{
 'use strict';
-const data=JSON.parse(document.getElementById('dexdata').textContent).mons;
+const data=BB2Core.getDex().mons;
 const byKey=new Map(data.map(m=>[m.k,m]));
 const byName=new Map(data.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[n.normalize('NFC').toLowerCase(),m.k])));
 const sid=k=>Number(k.split('-')[0]);
@@ -14,7 +14,7 @@ const KEY='bb2-fr-profile-v1';
 const linkedCaptureForms=new Map([['1008-0','1008-2'],['1008-3','1008-1']]);
 const linkedCaptureForm=k=>linkedCaptureForms.get(k)||null;
 // Shiny assets have the same native dimensions as the existing dex sprites.
-const shinyAssetKeys=new Set(["1-0","10-0","100-0","100-1","1000-0","1001-0","1002-0","1003-0","1003-1","1004-0","1004-1","1005-0","1005-1","1006-0","1007-0","1008-0","1008-1","1008-2","1008-3","1008-4","1009-0","101-0","101-1","1010-0","1011-0","1011-1","1012-0","1013-0","1014-0","1015-0","1016-0","1017-0","1018-0","1019-0","102-0","1020-0","1021-0","1022-0","1023-0","1024-0","1025-0","1026-0","1027-0","1028-0","1029-0","103-0","103-1","1030-0","1030-1","1031-0","1032-0","1033-0","1034-0","1035-0","1036-0","1037-0","1038-0","1039-0","104-0","1040-0","1041-0","1042-0","1043-0","1044-0","1045-0","1046-0","1046-1","1047-0","1048-0","1048-1","1048-2","1049-0","105-0","105-1","1050-0","1051-0","1051-1","1051-2","1051-3","1052-0","1053-0","1054-0","1054-1","1054-2","1054-3","1055-0","1056-0","1057-0","1058-0","1059-0","106-0","1060-0","1061-0","1062-0","1063-0","1064-0","1065-0","1065-1","1066-0","1067-0","1068-0","1069-0","107-0","1070-0","1071-0","1072-0","1073-0","1074-0","1075-0","1076-0","1077-0","1078-0","1079-0","108-0","1080-0","1081-0","1082-0","1083-0","1084-0","1084-1","1084-2","1085-0","109-0","11-0","110-0","110-1","111-0","112-0","113-0","114-0","115-0","115-1","116-0","117-0","118-0","119-0","12-0","12-1","120-0","121-0","122-0","122-1","123-0","124-0","125-0","126-0","127-0","127-1","128-0","128-1","128-2","128-3","129-0","13-0","130-0","130-1","131-0","131-1","132-0","133-0","133-1","134-0","135-0","136-0","137-0","138-0","139-0","14-0","140-0","141-0","142-0","142-1","143-0","143-1","144-0","144-1","145-0","145-1","146-0","146-1","147-0","148-0","149-0","15-0","15-1","150-0","150-1","150-2","151-0","152-0","153-0","154-0","155-0","156-0","157-0","157-1","158-0","159-0","16-0","160-0","161-0","162-0","163-0","164-0","165-0","166-0","167-0","168-0","169-0","17-0","170-0","171-0","172-0","173-0","174-0","175-0","176-0","177-0","178-0","179-0","18-0","18-1","180-0","181-0","181-1","182-0","183-0","184-0","185-0","186-0","187-0","188-0","189-0","19-0","19-1","190-0","191-0","192-0","193-0","194-0","194-1","195-0","196-0","197-0","198-0","199-0","199-1","2-0","20-0","20-1","200-0","201-0","202-0","203-0","204-0","205-0","206-0","207-0","208-0","208-1","209-0","21-0","210-0","211-0","211-1","212-0","212-1","213-0","214-0","214-1","215-0","215-1","216-0","217-0","218-0","219-0","22-0","220-0","221-0","222-0","222-1","223-0","224-0","225-0","226-0","227-0","228-0","229-0","229-1","23-0","230-0","231-0","232-0","233-0","234-0","235-0","236-0","237-0","238-0","239-0","24-0","240-0","241-0","242-0","243-0","244-0","245-0","246-0","247-0","248-0","248-1","249-0","25-0","25-1","25-10","25-11","25-12","25-13","25-14","25-15","25-2","25-3","25-4","25-5","25-6","25-7","25-8","25-9","250-0","251-0","252-0","253-0","254-0","254-1","255-0","256-0","257-0","257-1","258-0","259-0","26-0","26-1","260-0","260-1","261-0","262-0","263-0","263-1","264-0","264-1","265-0","266-0","267-0","268-0","269-0","27-0","27-1","270-0","271-0","272-0","273-0","274-0","275-0","276-0","277-0","278-0","279-0","28-0","28-1","280-0","281-0","282-0","282-1","283-0","284-0","285-0","286-0","287-0","288-0","289-0","29-0","290-0","291-0","292-0","293-0","294-0","295-0","296-0","297-0","298-0","299-0","3-0","3-1","3-2","30-0","300-0","301-0","302-0","302-1","303-0","303-1","304-0","305-0","306-0","306-1","307-0","308-0","308-1","309-0","31-0","310-0","310-1","311-0","312-0","313-0","314-0","315-0","316-0","317-0","318-0","319-0","319-1","32-0","320-0","321-0","322-0","323-0","323-1","324-0","325-0","326-0","327-0","328-0","329-0","33-0","330-0","331-0","332-0","333-0","334-0","334-1","335-0","336-0","337-0","338-0","339-0","34-0","340-0","341-0","342-0","343-0","344-0","345-0","346-0","347-0","348-0","349-0","35-0","350-0","351-0","351-1","351-2","351-3","352-0","353-0","354-0","354-1","355-0","356-0","357-0","358-0","359-0","359-1","36-0","360-0","361-0","362-0","362-1","363-0","364-0","365-0","366-0","367-0","368-0","369-0","37-0","37-1","370-0","371-0","372-0","373-0","373-1","374-0","375-0","376-0","376-1","377-0","378-0","379-0","38-0","38-1","380-0","380-1","381-0","381-1","382-0","382-1","383-0","383-1","384-0","384-1","385-0","386-0","386-1","386-2","386-3","387-0","388-0","389-0","39-0","390-0","391-0","392-0","393-0","394-0","395-0","396-0","397-0","398-0","399-0","4-0","40-0","400-0","401-0","402-0","403-0","404-0","405-0","406-0","407-0","408-0","409-0","41-0","410-0","411-0","412-0","413-0","413-1","413-2","414-0","415-0","416-0","417-0","418-0","419-0","42-0","420-0","421-0","422-0","423-0","424-0","425-0","426-0","427-0","428-0","428-1","429-0","43-0","430-0","431-0","432-0","433-0","434-0","435-0","436-0","437-0","438-0","439-0","44-0","440-0","441-0","442-0","443-0","444-0","445-0","445-1","446-0","447-0","448-0","448-1","449-0","45-0","450-0","451-0","452-0","453-0","454-0","455-0","456-0","457-0","458-0","459-0","46-0","460-0","460-1","461-0","462-0","463-0","464-0","465-0","466-0","467-0","468-0","469-0","47-0","470-0","471-0","472-0","473-0","474-0","475-0","475-1","476-0","477-0","478-0","479-0","479-1","479-2","479-3","479-4","479-5","48-0","480-0","481-0","482-0","483-0","483-1","484-0","484-1","485-0","486-0","487-0","487-1","488-0","489-0","49-0","490-0","491-0","492-0","492-1","493-0","493-17","494-0","495-0","496-0","497-0","498-0","499-0","5-0","50-0","50-1","500-0","501-0","502-0","503-0","503-1","504-0","505-0","506-0","507-0","508-0","509-0","51-0","51-1","510-0","511-0","512-0","513-0","514-0","515-0","516-0","517-0","518-0","519-0","52-0","52-1","52-2","52-3","520-0","521-0","522-0","523-0","524-0","525-0","526-0","527-0","528-0","529-0","53-0","53-1","530-0","531-0","531-1","532-0","533-0","534-0","535-0","536-0","537-0","538-0","539-0","54-0","540-0","541-0","542-0","543-0","544-0","545-0","546-0","547-0","548-0","549-0","549-1","55-0","550-0","550-1","550-2","551-0","552-0","553-0","554-0","554-1","555-0","555-1","555-2","555-3","556-0","557-0","558-0","559-0","56-0","560-0","561-0","562-0","562-1","563-0","564-0","565-0","566-0","567-0","568-0","569-0","569-1","57-0","570-0","570-1","571-0","571-1","572-0","573-0","574-0","575-0","576-0","577-0","578-0","579-0","58-0","58-1","580-0","581-0","582-0","583-0","584-0","585-0","586-0","587-0","588-0","589-0","59-0","59-1","590-0","591-0","592-0","593-0","594-0","595-0","596-0","597-0","598-0","599-0","6-0","6-1","6-2","6-3","60-0","600-0","601-0","602-0","603-0","604-0","605-0","606-0","607-0","608-0","609-0","61-0","610-0","611-0","612-0","613-0","614-0","615-0","616-0","617-0","618-0","618-1","619-0","62-0","620-0","621-0","622-0","623-0","624-0","625-0","626-0","627-0","628-0","628-1","629-0","63-0","630-0","631-0","632-0","633-0","634-0","635-0","636-0","637-0","638-0","639-0","64-0","640-0","641-0","641-1","642-0","642-1","643-0","644-0","645-0","645-1","646-0","646-1","646-2","647-0","648-0","648-1","649-0","65-0","65-1","66-0","67-0","68-0","68-1","69-0","7-0","70-0","71-0","710-0","711-0","712-0","712-3","713-0","714-0","715-0","716-0","717-0","717-5","718-0","719-0","72-0","720-0","721-0","722-0","723-0","723-1","724-0","724-1","724-2","725-0","726-0","727-0","728-0","729-0","73-0","730-0","731-0","732-0","733-0","734-0","735-0","736-0","737-0","738-0","739-0","74-0","74-1","740-0","741-0","742-0","743-0","744-0","744-1","745-0","746-0","747-0","748-0","749-0","75-0","75-1","750-0","751-0","752-0","753-0","754-0","755-0","756-0","757-0","757-1","758-0","759-0","76-0","76-1","760-0","761-0","761-1","762-0","763-0","764-0","765-0","766-0","767-0","768-0","769-0","77-0","77-1","770-0","771-0","772-0","773-0","774-0","775-0","776-0","777-0","778-0","779-0","78-0","78-1","780-0","781-0","782-0","783-0","784-0","785-0","786-0","786-1","787-0","788-0","789-0","79-0","79-1","790-0","791-0","792-0","793-0","794-0","795-0","795-1","796-0","797-0","798-0","799-0","8-0","80-0","80-1","80-2","800-0","801-0","802-0","803-0","804-0","805-0","806-0","807-0","808-0","809-0","81-0","810-0","811-0","812-0","813-0","814-0","815-0","816-0","817-0","818-0","819-0","82-0","820-0","821-0","822-0","823-0","824-0","825-0","826-0","827-0","828-0","828-1","829-0","83-0","83-1","830-0","830-1","830-2","831-0","832-0","833-0","834-0","835-0","836-0","837-0","838-0","839-0","84-0","840-0","841-0","842-0","842-1","843-0","844-0","845-0","846-0","846-1","847-0","848-0","849-0","85-0","850-0","851-0","852-0","852-1","853-0","854-0","855-0","856-0","856-1","857-0","858-0","859-0","86-0","860-0","861-0","862-0","863-0","864-0","865-0","865-1","865-2","866-0","867-0","868-0","868-1","869-0","87-0","870-0","871-0","872-0","873-0","873-1","874-0","875-0","875-1","876-0","876-1","877-0","877-1","878-0","879-0","88-0","88-1","880-0","881-0","882-0","883-0","884-0","885-0","886-0","887-0","888-0","889-0","889-1","89-0","89-1","890-0","890-1","891-0","892-0","893-0","894-0","895-0","896-0","897-0","898-0","899-0","9-0","9-1","9-2","90-0","900-0","901-0","902-0","903-0","903-1","904-0","905-0","906-0","907-0","908-0","909-0","91-0","910-0","911-0","912-0","912-1","913-0","914-0","914-1","915-0","916-0","917-0","918-0","919-0","92-0","920-0","921-0","921-1","922-0","923-0","924-0","925-0","926-0","927-0","928-0","929-0","929-1","929-2","929-3","93-0","930-0","930-1","930-2","930-3","931-0","932-0","932-1","933-0","934-0","935-0","936-0","937-0","938-0","938-1","939-0","939-1","94-0","94-1","94-2","940-0","941-0","941-1","941-2","941-5","942-0","943-0","944-0","945-0","945-1","946-0","947-0","948-0","949-0","95-0","950-0","951-0","951-1","952-0","953-0","954-0","955-0","956-0","957-0","958-0","959-0","96-0","960-0","961-0","962-0","962-2","962-3","963-0","964-0","965-0","966-0","967-0","967-1","968-0","969-0","97-0","970-0","970-1","970-10","970-11","970-12","970-13","970-14","970-15","970-16","970-17","970-2","970-3","970-4","970-5","970-6","970-7","970-8","970-9","971-0","972-0","973-0","974-0","975-0","975-1","976-0","977-0","978-0","979-0","98-0","980-0","981-0","982-0","983-0","984-0","985-0","986-0","987-0","987-1","988-0","989-0","99-0","99-1","990-0","990-1","991-0","992-0","993-0","994-0","995-0","996-0","997-0","998-0","999-0"]);
+const shinyAssetKeys=new Set(["1-0","10-0","100-0","100-1","1000-0","1001-0","1002-0","1003-0","1003-1","1004-0","1004-1","1005-0","1005-1","1006-0","1007-0","1008-0","1008-1","1008-2","1008-3","1008-4","1009-0","101-0","101-1","1010-0","1011-0","1011-1","1012-0","1013-0","1014-0","1015-0","1016-0","1017-0","1018-0","1019-0","102-0","1020-0","1021-0","1022-0","1023-0","1024-0","1025-0","1026-0","1027-0","1028-0","1029-0","103-0","103-1","1030-0","1030-1","1031-0","1032-0","1033-0","1034-0","1035-0","1036-0","1037-0","1038-0","1039-0","104-0","1040-0","1041-0","1042-0","1043-0","1044-0","1045-0","1046-0","1046-1","1047-0","1048-0","1048-1","1048-2","1049-0","105-0","105-1","1050-0","1051-0","1051-1","1051-2","1051-3","1052-0","1053-0","1054-0","1054-1","1054-2","1054-3","1055-0","1056-0","1057-0","1058-0","1059-0","106-0","1060-0","1061-0","1062-0","1063-0","1064-0","1065-0","1065-1","1066-0","1067-0","1068-0","1069-0","107-0","1070-0","1071-0","1072-0","1073-0","1074-0","1075-0","1076-0","1077-0","1078-0","1079-0","108-0","1080-0","1081-0","1082-0","1083-0","1084-0","1084-1","1084-2","1085-0","109-0","11-0","110-0","110-1","111-0","112-0","113-0","114-0","115-0","115-1","116-0","117-0","118-0","119-0","12-0","12-1","120-0","121-0","122-0","122-1","123-0","124-0","125-0","126-0","127-0","127-1","128-0","128-1","128-2","128-3","129-0","13-0","130-0","130-1","131-0","131-1","132-0","133-0","133-1","134-0","135-0","136-0","137-0","138-0","139-0","14-0","140-0","141-0","142-0","142-1","143-0","143-1","144-0","144-1","145-0","145-1","146-0","146-1","147-0","148-0","149-0","15-0","15-1","150-0","150-1","150-2","151-0","152-0","153-0","154-0","155-0","156-0","157-0","157-1","158-0","159-0","16-0","160-0","161-0","162-0","163-0","164-0","165-0","166-0","167-0","168-0","169-0","17-0","170-0","171-0","172-0","173-0","174-0","175-0","176-0","177-0","178-0","179-0","18-0","18-1","180-0","181-0","181-1","182-0","183-0","184-0","185-0","186-0","187-0","188-0","189-0","19-0","19-1","190-0","191-0","192-0","193-0","194-0","194-1","195-0","196-0","197-0","198-0","199-0","199-1","2-0","20-0","20-1","200-0","201-0","202-0","203-0","204-0","205-0","206-0","207-0","208-0","208-1","209-0","21-0","210-0","211-0","211-1","212-0","212-1","213-0","214-0","214-1","215-0","215-1","216-0","217-0","218-0","219-0","22-0","220-0","221-0","222-0","222-1","223-0","224-0","225-0","226-0","227-0","228-0","229-0","229-1","23-0","230-0","231-0","232-0","233-0","234-0","235-0","236-0","237-0","238-0","239-0","24-0","240-0","241-0","242-0","243-0","244-0","245-0","246-0","247-0","248-0","248-1","249-0","25-0","25-1","25-10","25-11","25-12","25-13","25-14","25-15","25-2","25-3","25-4","25-5","25-6","25-7","25-8","25-9","250-0","251-0","252-0","253-0","254-0","254-1","255-0","256-0","257-0","257-1","258-0","259-0","26-0","26-1","260-0","260-1","261-0","262-0","263-0","263-1","264-0","264-1","265-0","266-0","267-0","268-0","269-0","27-0","27-1","270-0","271-0","272-0","273-0","274-0","275-0","276-0","277-0","278-0","279-0","28-0","28-1","280-0","281-0","282-0","282-1","283-0","284-0","285-0","286-0","287-0","288-0","289-0","29-0","290-0","291-0","292-0","293-0","294-0","295-0","296-0","297-0","298-0","299-0","3-0","3-1","3-2","30-0","300-0","301-0","302-0","302-1","303-0","303-1","304-0","305-0","306-0","306-1","307-0","308-0","308-1","309-0","31-0","310-0","310-1","311-0","312-0","313-0","314-0","315-0","316-0","317-0","318-0","319-0","319-1","32-0","320-0","321-0","322-0","323-0","323-1","324-0","325-0","326-0","327-0","328-0","329-0","33-0","330-0","331-0","332-0","333-0","334-0","334-1","335-0","336-0","337-0","338-0","339-0","34-0","340-0","341-0","342-0","343-0","344-0","345-0","346-0","347-0","348-0","349-0","35-0","350-0","351-0","351-1","351-2","351-3","352-0","353-0","354-0","354-1","355-0","356-0","357-0","358-0","359-0","359-1","36-0","360-0","361-0","362-0","362-1","363-0","364-0","365-0","366-0","367-0","368-0","369-0","37-0","37-1","370-0","371-0","372-0","373-0","373-1","374-0","375-0","376-0","376-1","377-0","378-0","379-0","38-0","38-1","380-0","380-1","381-0","381-1","382-0","382-1","383-0","383-1","384-0","384-1","385-0","386-0","386-1","386-2","386-3","387-0","388-0","389-0","39-0","390-0","391-0","392-0","393-0","394-0","395-0","396-0","397-0","398-0","399-0","4-0","40-0","400-0","401-0","402-0","403-0","404-0","405-0","406-0","407-0","408-0","409-0","41-0","410-0","411-0","412-0","413-0","413-1","413-2","414-0","415-0","416-0","417-0","418-0","419-0","42-0","420-0","421-0","422-0","423-0","424-0","425-0","426-0","427-0","428-0","428-1","429-0","43-0","430-0","431-0","432-0","433-0","434-0","435-0","436-0","437-0","438-0","439-0","44-0","440-0","441-0","442-0","443-0","444-0","445-0","445-1","446-0","447-0","448-0","448-1","449-0","45-0","450-0","451-0","452-0","453-0","454-0","455-0","456-0","457-0","458-0","459-0","46-0","460-0","460-1","461-0","462-0","463-0","464-0","465-0","466-0","467-0","468-0","469-0","47-0","470-0","471-0","472-0","473-0","474-0","475-0","475-1","476-0","477-0","478-0","479-0","479-1","479-2","479-3","479-4","479-5","48-0","480-0","481-0","482-0","483-0","483-1","484-0","484-1","485-0","486-0","487-0","487-1","488-0","489-0","49-0","490-0","491-0","492-0","492-1","493-0","493-17","494-0","495-0","496-0","497-0","498-0","499-0","5-0","50-0","50-1","500-0","501-0","502-0","503-0","503-1","504-0","505-0","506-0","507-0","508-0","509-0","51-0","51-1","510-0","511-0","512-0","513-0","514-0","515-0","516-0","517-0","518-0","519-0","52-0","52-1","52-2","52-3","520-0","521-0","522-0","523-0","524-0","525-0","526-0","527-0","528-0","529-0","53-0","53-1","530-0","531-0","531-1","532-0","533-0","534-0","535-0","536-0","537-0","538-0","539-0","54-0","540-0","541-0","542-0","543-0","544-0","545-0","546-0","547-0","548-0","549-0","549-1","55-0","550-0","550-1","550-2","551-0","552-0","553-0","554-0","554-1","555-0","555-1","555-2","555-3","556-0","557-0","558-0","559-0","56-0","560-0","561-0","562-0","562-1","563-0","564-0","565-0","566-0","567-0","568-0","569-0","569-1","57-0","570-0","570-1","571-0","571-1","572-0","573-0","574-0","575-0","576-0","577-0","578-0","579-0","58-0","58-1","580-0","581-0","582-0","583-0","584-0","585-0","586-0","587-0","588-0","589-0","59-0","59-1","590-0","591-0","592-0","593-0","594-0","595-0","596-0","597-0","598-0","599-0","6-0","6-1","6-2","6-3","60-0","600-0","601-0","602-0","603-0","604-0","605-0","606-0","607-0","608-0","609-0","61-0","610-0","611-0","612-0","613-0","614-0","615-0","616-0","617-0","618-0","618-1","619-0","62-0","620-0","621-0","622-0","623-0","624-0","625-0","626-0","627-0","628-0","628-1","629-0","63-0","630-0","631-0","632-0","633-0","634-0","635-0","636-0","637-0","638-0","639-0","64-0","640-0","641-0","641-1","642-0","642-1","643-0","644-0","645-0","645-1","646-0","646-1","646-2","647-0","648-0","648-1","649-0","65-0","65-1","66-0","67-0","68-0","68-1","69-0","7-0","70-0","71-0","710-0","711-0","712-0","712-3","713-0","714-0","715-0","716-0","717-0","717-5","718-0","719-0","72-0","720-0","721-0","722-0","723-0","723-1","724-0","724-1","724-2","725-0","726-0","727-0","728-0","729-0","73-0","730-0","731-0","732-0","733-0","734-0","735-0","736-0","737-0","738-0","739-0","74-0","74-1","740-0","741-0","742-0","743-0","744-0","744-1","745-0","746-0","747-0","748-0","749-0","75-0","75-1","750-0","751-0","752-0","753-0","754-0","755-0","756-0","757-0","757-1","758-0","759-0","76-0","76-1","760-0","761-0","761-1","762-0","763-0","764-0","765-0","766-0","767-0","768-0","769-0","77-0","77-1","770-0","771-0","772-0","773-0","774-0","775-0","776-0","777-0","778-0","779-0","78-0","78-1","780-0","781-0","782-0","783-0","784-0","785-0","786-0","786-1","787-0","788-0","789-0","79-0","79-1","790-0","791-0","792-0","793-0","794-0","795-0","795-1","796-0","797-0","798-0","799-0","8-0","80-0","80-1","80-2","800-0","801-0","802-0","803-0","804-0","805-0","806-0","807-0","808-0","809-0","81-0","810-0","811-0","812-0","813-0","814-0","815-0","816-0","817-0","818-0","819-0","82-0","820-0","821-0","822-0","823-0","824-0","825-0","826-0","827-0","828-0","828-1","829-0","83-0","83-1","830-0","830-1","830-2","831-0","832-0","833-0","834-0","835-0","836-0","837-0","838-0","839-0","84-0","840-0","841-0","842-0","842-1","843-0","844-0","845-0","846-0","846-1","847-0","848-0","849-0","85-0","850-0","851-0","852-0","852-1","853-0","854-0","855-0","856-0","856-1","857-0","858-0","859-0","86-0","860-0","861-0","862-0","863-0","864-0","865-0","865-1","865-2","866-0","867-0","868-0","868-1","869-0","87-0","870-0","871-0","872-0","873-0","873-1","874-0","875-0","875-1","876-0","876-1","877-0","877-1","878-0","879-0","88-0","88-1","880-0","881-0","882-0","883-0","884-0","885-0","886-0","887-0","888-0","889-0","889-1","89-0","89-1","890-0","890-1","891-0","892-0","893-0","894-0","895-0","896-0","897-0","898-0","899-0","9-0","9-1","9-2","90-0","900-0","901-0","902-0","903-0","903-1","904-0","905-0","906-0","907-0","908-0","909-0","91-0","910-0","911-0","912-0","912-1","913-0","914-0","914-1","915-0","916-0","917-0","918-0","919-0","92-0","920-0","921-0","921-1","922-0","923-0","924-0","925-0","926-0","927-0","928-0","929-0","929-1","929-2","929-3","93-0","930-0","930-1","930-2","930-3","931-0","932-0","932-1","933-0","934-0","935-0","936-0","937-0","938-0","938-1","939-0","939-1","94-0","94-1","94-2","940-0","941-0","941-1","941-2","941-5","942-0","943-0","944-0","945-0","945-1","946-0","947-0","948-0","949-0","95-0","950-0","951-0","951-1","952-0","953-0","954-0","955-0","956-0","957-0","958-0","959-0","96-0","960-0","961-0","962-0","962-1","962-2","962-3","963-0","964-0","965-0","966-0","967-0","967-1","968-0","969-0","97-0","970-0","970-1","970-10","970-11","970-12","970-13","970-14","970-15","970-16","970-17","970-2","970-3","970-4","970-5","970-6","970-7","970-8","970-9","971-0","972-0","973-0","974-0","975-0","975-1","976-0","977-0","978-0","979-0","98-0","980-0","981-0","982-0","983-0","984-0","985-0","986-0","987-0","987-1","988-0","989-0","99-0","99-1","990-0","990-1","991-0","992-0","993-0","994-0","995-0","996-0","997-0","998-0","999-0"]);
 const empty=()=>({version:2,imported:null,manual:{},legacySpecies:{},badgeProfiles:{},huntClaims:{}});
  // Hunt declarations never enter the save reader's confirmed shiny arrays.
  const huntIdentity=x=>x?.trainer&&x.trainerId!=null?JSON.stringify([x.trainer,x.trainerId]):null;
@@ -60,7 +60,7 @@ const forms=data.filter(m=>formKind(m)!=='base');
 const validKeys=xs=>Array.isArray(xs)?[...new Set(xs.filter(k=>byKey.has(k)))]:[];
 const validSpecies=xs=>Array.isArray(xs)?[...new Set(xs.filter(id=>known.has(id)))]:[];
 
-let state=empty(),storageOK=true;
+let state=empty(),storageOK=true,latestSave=null;
 function load(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'null');
  if(x&&(x.version===1||x.version===2)&&x.manual&&typeof x.manual==='object'){
@@ -191,12 +191,35 @@ function countSpecialCaught(objectives,caught){
 const root=document.getElementById('pf-root'),dex=document.getElementById('dex'),q=document.getElementById('dexq'),table=dex.querySelector('.dextable');
 const rows=[...table.querySelectorAll('tr[data-k]')];
 const checks=new Map();
-let filter='all',generation='all',formFilter='all',shinyFilter=false;
+const normalSprites=new Map(rows.map(r=>[r.dataset.k,r.querySelector('.dic img')?.getAttribute('src')||'']));
+let dexChecksMounted=false,dexChecksDirty=true;
+let filter='all',generation='all',formFilter='all',shinyFilter=false,legendOnly=false;
+let legendRows=new Set();
+const dexFilterKey='bb2-dex-filters-v1';
+function rememberDexFilters(){try{localStorage.setItem(dexFilterKey,JSON.stringify({filter,generation,formFilter,shinyFilter,legendOnly,query:q.value}));}catch{}}
+function restoreDexFilters(){try{const x=JSON.parse(localStorage.getItem(dexFilterKey)||'null');if(!x)return;if(buttons.has(x.filter))filter=x.filter;if([...genSelect.options].some(o=>o.value===x.generation))generation=x.generation;if([...formSelect.options].some(o=>o.value===x.formFilter))formFilter=x.formFilter;shinyFilter=x.shinyFilter===true;legendOnly=x.legendOnly===true&&filter==='owned';q.value=typeof x.query==='string'?x.query.slice(0,200):'';applyFilter();}catch{}}
+
+function specialDexKeys(){
+ const reps=new Map();for(const m of data){if(!confirmedKeys.has(m.k)&&!owned(m.k))continue;const id=sid(m.k),rank=(confirmedKeys.has(m.k)?4:0)+(!linkedCaptureForm(m.k)&&!['mega','gigamax'].includes(formKind(m))?2:0)+(m.k.endsWith('-0')?1:0);if(!reps.has(id)||reps.get(id).rank<rank)reps.set(id,{k:m.k,rank});}
+ const representative=id=>reps.get(id)?.k||id+'-0';
+ return new Set([...getSpecialCaught()].map(o=>{
+  if(typeof o==='number')return representative(o);
+  if(o==='1008-3'&&(owned('1008-1')||confirmedKeys.has('1008-1')))return '1008-1';
+  if(o==='1008-2'&&(owned('1008-0')||confirmedKeys.has('1008-0'))&&!owned(o)&&!confirmedKeys.has(o))return '1008-0';
+  return o;
+ }));
+}
+function refreshProfileRows(){legendRows=specialDexKeys();}
+function selectDexFilter(kind){filter=kind;legendOnly=false;applyFilter();}
+
 // Classify every form by the national number of its species, as in the Profile.
 function matches(r){
  const k=r.dataset.k,m=byKey.get(k);
  if(shinyFilter&&!shinyRows.has(k))return false;
- const captured=completed(k)||(shinyFilter&&shinyRows.has(k));
+ // The hidden legendary scope uses the same capture evidence as the Profile,
+ // including species-only evidence when the exact form is not known.
+ if(legendOnly&&!legendRows.has(k))return false;
+ const captured=completed(k)||(shinyFilter&&shinyRows.has(k))||(legendOnly&&legendRows.has(k));
  return (generation==='all'||(m&&String(gen(m.d))===generation))&& (formFilter==='all'||(m&&(formFilter==='alternatives'?formKind(m)!=='base':formKind(m)===formFilter)))&&
  (filter==='all'||(filter==='owned'&&captured)||(filter==='missing'&&!captured)||(filter==='seen'&&speciesSeen.has(sid(k))&&(!multi.has(sid(k))||completed(k)||confirmedKeys.has(k)||zoneKeys.has(k))));
 }
@@ -206,7 +229,7 @@ line.append(count,meter);
 const filters=el('div','pf-dex-filters');
 const buttons=new Map();
 for(const [k,l] of [['all',BB2_T("Tous")],['owned',BB2_T("Capturés")],['missing',BB2_T("Non capturés")],['seen',BB2_T("Espèces vues")]]){
- const b=button(l);b.addEventListener('click',()=>{filter=k;applyFilter();});buttons.set(k,b);filters.append(b);
+ const b=button(l);b.addEventListener('click',()=>selectDexFilter(k));buttons.set(k,b);filters.append(b);
 }
 const shinyButton=button('★ Shiny','pf-btn pf-shiny-filter');
 shinyButton.setAttribute('aria-pressed','false');
@@ -234,7 +257,10 @@ shinyEmpty.append(el('span','pf-shiny-empty-icon','✦'),shinyEmptyTitle,shinyEm
 const shinyResults=el('p','pf-shiny-results');shinyResults.hidden=true;shinyResults.setAttribute('role','status');
 bar.append(shinyResults,shinyEmpty);
 dex.querySelector('.dexbar').append(bar);
-const th=el('th','pf-dex-col',BB2_T("Obtenu"));table.tHead.rows[0].append(th);
+function mountDexChecks(){
+ if(dexChecksMounted)return;
+ dexChecksMounted=true;
+ const th=el('th','pf-dex-col',BB2_T("Obtenu"));table.tHead.rows[0].append(th);
 for(const r of rows){
  const k=r.dataset.k,m=byKey.get(k),td=el('td','pf-dex-col'),label=el('label','pf-dex-check'),input=el('input');input.type='checkbox';
  input.setAttribute('aria-label',BB2_T("Forme obtenue : ")+m.n);
@@ -259,10 +285,11 @@ for(const r of rows){
   state.manual[k]=input.checked;persist();refresh(true);
  });
 }
+}
 function updateShinyEmpty(){
  const visible=shinyFilter?rows.filter(r=>!r.hidden).length:0;
  shinyResults.hidden=!shinyFilter||!visible;
- const visibleSpecies=new Set(rows.filter(r=>!r.hidden&&shinyRows.has(r.dataset.k)).map(r=>sid(r.dataset.k))).size;
+ const visibleSpecies=shinyFilter?new Set(rows.filter(r=>!r.hidden&&shinyRows.has(r.dataset.k)).map(r=>sid(r.dataset.k))).size:0;
  shinyResults.textContent=fmt(visibleSpecies)+' / '+fmt(shinyIds.size)+BB2_T(" espèces shiny affichées");
  shinyEmpty.hidden=!shinyFilter||visible>0;
  if(shinyEmpty.hidden)return;
@@ -278,10 +305,15 @@ function updateShinyEmpty(){
  }
 }
 q.addEventListener('input',updateShinyEmpty);
+let dexFilterPending=false;
 function applyFilter(){
+ rememberDexFilters();
  for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
  shinyButton.setAttribute('aria-pressed',String(shinyFilter));
  genSelect.value=generation;formSelect.value=formFilter;
+ // Restored filters and save updates need not touch a hidden table.
+ if(dex.hidden){dexFilterPending=true;return;}
+ dexFilterPending=false;
  // Use the existing search handler, which also closes expanded details.
  q.dispatchEvent(new Event('input',{bubbles:true}));
 }
@@ -414,7 +446,8 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-window.bb2Profile={trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter){filter='all';generation='all';formFilter='all';shinyFilter=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
+window.bb2Profile={getLatestSave:()=>latestSave,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+ getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:107,forms:292,leagues:2
 });
@@ -478,21 +511,26 @@ function getRunSummary(){
  };
 }
 
+function openProfileDex(kind){
+ filter=kind==='seen'?'seen':'owned';legendOnly=kind==='legend';generation='all';formFilter='all';shinyFilter=false;q.value='';
+ document.querySelector('[data-tab="dex"]').click();applyFilter();dex.scrollTop=0;window.scrollTo(0,0);
+ buttons.get(filter)?.focus({preventScroll:true});
+}
 function openShiny(){
- filter='owned';generation='all';formFilter='all';shinyFilter=true;q.value='';
+ filter='owned';legendOnly=false;generation='all';formFilter='all';shinyFilter=true;q.value='';
  document.querySelector('[data-tab="dex"]').click();
  applyFilter();dex.scrollTop=0;window.scrollTo(0,0);
  shinyButton.focus({preventScroll:true});
 }
 function openGeneration(g){
- filter='all';generation=String(g);formFilter='all';shinyFilter=false;q.value='';
+ filter='all';legendOnly=false;generation=String(g);formFilter='all';shinyFilter=false;q.value='';
  document.querySelector('[data-tab="dex"]').click();
  applyFilter();
  dex.scrollTop=0;window.scrollTo(0,0);
  genSelect.focus({preventScroll:true});
 }
 function openForm(kind,capturedOnly=false){
- filter=capturedOnly?'owned':'all';generation='all';formFilter=kind;shinyFilter=false;q.value='';
+ filter=capturedOnly?'owned':'all';legendOnly=false;generation='all';formFilter=kind;shinyFilter=false;q.value='';
  document.querySelector('[data-tab="dex"]').click();
  applyFilter();dex.scrollTop=0;window.scrollTo(0,0);
  formSelect.focus({preventScroll:true});
@@ -535,7 +573,7 @@ const shadowInfo=el('p','pf-muted');shadowInfo.hidden=true;
 const error=el('p','pf-error');error.setAttribute('role','alert');error.hidden=true;
 const clear=button(BB2_T("Retirer les données importées"));clear.addEventListener('click',()=>{
  if(!confirm(BB2_T("Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.")))return;
- disconnectSync();state.imported=null;try{localStorage.removeItem('bb2_calc_save_v1');}catch{}persist();refresh(true);
+ disconnectSync();state.imported=null;latestSave=null;window.dispatchEvent(new Event('bb2-save-cleared'));try{localStorage.removeItem('bb2_calc_save_v1');}catch{}persist();refresh(true);
 });
 const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clear);
 upload.append(file,uploadActions,result,shadowInfo,error);
@@ -551,6 +589,11 @@ for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['see
   card.classList.add('pf-forms-stat');
   const view=button(BB2_T("Voir"),'pf-btn pf-forms-view');view.setAttribute('aria-label',BB2_T("Voir toutes les formes alternatives capturées dans le Pokédex"));
   view.addEventListener('click',()=>openForm('alternatives',true));card.append(view);
+ }
+ if(['caught','seen','legend'].includes(id)){
+  card.classList.add('pf-companion-stat');
+  const view=button(BB2_T("Voir"),'pf-btn pf-forms-view');view.setAttribute('aria-label',BB2_I18N.t('companion.'+({caught:'caught',seen:'seen',legend:'legendary'}[id])));
+  view.addEventListener('click',()=>openProfileDex(id));card.append(view);
  }
    if(id==='trainers'){
    card.classList.add('bb2-trainer-stat');
@@ -685,8 +728,32 @@ const reset=button(BB2_T("Effacer les ajustements manuels du Pokédex"));reset.a
  state.manual={};state.legacySpecies={};persist();refresh(true);
 });note.append(reset);const storage=el('p','pf-muted');note.append(storage);root.append(note);
 function updateRow(x,ownedSpecies,count=(ids,owned)=>ids.filter(id=>owned.has(id)).length){const n=count(x.ids,ownedSpecies);x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';}
+function refreshDexChecks(){
+ if(!dexChecksDirty)return;
+ dexChecksDirty=false;
+ for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
+  input.checked=completed(k);r.classList.toggle('pf-obtained',input.checked);
+  hint.textContent=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
+  hint.hidden=!hint.textContent;
+  mark.hidden=!shinyRows.has(k);
+  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
+  mark.setAttribute('aria-label',mark.title);
+  if(sprite&&normalSrc){
+   const useShiny=(exactShiny.has(k)||pendingShiny.has(k))&&shinyAssetKeys.has(k);
+   const target=useShiny?'img/shiny/'+k+'.png':normalSrc;
+   if(sprite.getAttribute('src')!==target){sprite.dataset.pfShiny=String(useShiny);sprite.setAttribute('src',target);}
+  }
+ }
+}
+function activateDexChecks(){
+ mountDexChecks();
+ refreshDexChecks();
+ if(dexFilterPending)applyFilter();
+}
+window.addEventListener('bb2:ready',()=>{if(!dex.hidden)activateDexChecks();});
+window.addEventListener('bb2:tab-active',e=>{if(e.detail.id==='dex')activateDexChecks();});
 function refresh(announce=false){
- build();
+ build();refreshProfileRows();
  const imported=state.imported;
  // Profile national statistics mirror the game when a save is loaded.
  // The combined checklist remains separate and retains exact-form confirmations.
@@ -759,19 +826,8 @@ function refresh(announce=false){
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
  count.textContent=fmt(speciesOwned.size)+' / '+fmt(bases.length)+BB2_T(" espèces capturées");meter.value=speciesOwned.size;
- for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
-  input.checked=completed(k);r.classList.toggle('pf-obtained',input.checked);
-  hint.textContent=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
-  hint.hidden=!hint.textContent;
-  mark.hidden=!shinyRows.has(k);
-  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
-  mark.setAttribute('aria-label',mark.title);
-  if(sprite&&normalSrc){
-   const useShiny=(exactShiny.has(k)||pendingShiny.has(k))&&shinyAssetKeys.has(k);
-   const target=useShiny?'img/shiny/'+k+'.png':normalSrc;
-   if(sprite.getAttribute('src')!==target){sprite.dataset.pfShiny=String(useShiny);sprite.setAttribute('src',target);}
-  }
- }
+ dexChecksDirty=true;
+ if(dexChecksMounted&&!dex.hidden)refreshDexChecks();
  // Only reapply search when an active capture filter could change the visible rows.
  if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter)applyFilter();else for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
  storage.hidden=storageOK;storage.textContent=storageOK?'':BB2_T("Stockage local indisponible : la progression ne durera que cette visite.");
@@ -780,8 +836,8 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261208-calc1';
-const readerURL=new URL('profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
+const readerVersion='20261209-storage1';
+const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
  if(window.BB2SaveReader?.version===readerVersion)return;
@@ -805,7 +861,8 @@ function differentTrainer(decoded){
 function confirmTrainer(decoded){
  return !differentTrainer(decoded)||confirm(BB2_T("Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?"));
 }
-function applySave(f,decoded){
+function applySave(f,decoded,bytes){
+  latestSave={file:f,bytes,decoded};
   // Retain exact confirmations from earlier imports of this trainer, not other profiles.
   const same=state.imported?.trainer&&decoded.trainer&&state.imported.trainer===decoded.trainer&&(state.imported.trainerId==null||decoded.trainerId==null||state.imported.trainerId===decoded.trainerId);
   if(same){const oldKey=badgeProfileKey(state.imported),newKey=badgeProfileKey(decoded);if(oldKey!==newKey&&state.badgeProfiles[oldKey]){state.badgeProfiles[newKey]={...state.badgeProfiles[oldKey],...state.badgeProfiles[newKey]};delete state.badgeProfiles[oldKey];}}
@@ -818,7 +875,7 @@ function applySave(f,decoded){
   // Both import modes share the tracker. Persist only this trainer's observed chain;
   // V8's ambiguous all-three reward flag is not migrated as a victory.
   const shadowTracker=window.BB2SaveReader.advanceShadowTracker(decoded,same?state.imported.shadowTracker:null);
-  state.imported={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};reconcileHuntShinies(f,decoded);persist();refresh(true);
+  state.imported={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};reconcileHuntShinies(f,decoded);persist();refresh(true);window.dispatchEvent(new CustomEvent('bb2-save-applied',{detail:{file:f,bytes,decoded}}));
   try{localStorage.setItem('bb2_calc_save_v1',JSON.stringify({trainer:decoded.trainer,partyMons:decoded.partyMons,boxMons:decoded.boxMons,unysBadges:decoded.unysBadges,johtoBadges:decoded.johtoBadges,timestamp:Date.now()}));}catch{}
 
 }
@@ -966,7 +1023,7 @@ async function pollSave(){
   const first=firstConsent;
   firstConsent=false;
   stage=BB2_T("Actualisation du profil");
-  applySave(f,decoded);
+  applySave(f,decoded,bytes);
   applied=snapshot;candidate=null;
   error.hidden=true;
   syncUI('active',activeMessage());
@@ -1053,15 +1110,18 @@ async function importManualSave(f){
  manualBusy=true;error.hidden=true;updateButtons();pick.textContent=BB2_T("Analyse…");
  try{
   await ensureSaveReader();
-  const decoded=decodeSave(f,await f.arrayBuffer());
+  const bytes=new Uint8Array(await f.arrayBuffer());
+  const decoded=decodeSave(f,bytes);
   if(!confirmTrainer(decoded))return false;
   // An explicit manual import ends the previous automatic connection.
   disconnectSync();
-  applySave(f,decoded);return true;
+  applySave(f,decoded,bytes);return true;
  }catch(e){error.textContent=BB2_T(e.message)||BB2_T("Impossible de lire la sauvegarde.");error.hidden=false;throw e;}
  finally{manualBusy=false;updateButtons();pick.textContent=state.imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");}
 }
 window.bb2Profile.importManualSave=importManualSave;
+if(!location.hash.startsWith('#dex/'))restoreDexFilters();
+q.addEventListener('input',rememberDexFilters);
 file.addEventListener('change',async()=>{
  const f=file.files[0];file.value='';
  try{await importManualSave(f);}catch{/* Error is displayed in the Profile. */}
@@ -1070,7 +1130,7 @@ window.addEventListener('storage',e=>{
  if(e.key===SYNC_SIGNAL){disconnectSync(false);}
 });
 window.addEventListener('bb2-zone-progress',()=>refresh(true));
-window.addEventListener('storage',e=>{if(e.key===KEY){state=load();refresh(true);}});
+window.addEventListener('storage',e=>{if(e.key===KEY){state=load();latestSave=null;refresh(true);}});
 refresh(true);
 restoreSync();
 })();

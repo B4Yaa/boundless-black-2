@@ -51,9 +51,26 @@ function bb2ProfileRoute(id,quiet){
  }else if(!quiet)history.replaceState(null,'','#'+id);
 }
 
-function show(id,quiet){tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
+const bb2TabPositions=new Map();
+let bb2ActiveTab=null,bb2ScrollToken=0;
+try{for(const [k,v] of Object.entries(JSON.parse(sessionStorage.getItem('bb2-tab-scroll-v1')||'{}')))if(Number.isFinite(v)&&v>=0)bb2TabPositions.set(k,v);}catch{}
+function bb2RememberTab(){if(bb2ActiveTab&&!document.getElementById('explore-zone')?.matches(':not([hidden])')){
+ bb2TabPositions.set(bb2ActiveTab,window.scrollY);try{sessionStorage.setItem('bb2-tab-scroll-v1',JSON.stringify(Object.fromEntries(bb2TabPositions)));}catch{}
+}}
+addEventListener('pagehide',bb2RememberTab);
+function show(id,quiet){
+ if(id==='dex')window.BB2_prepareDexRows?.();
+ const changed=bb2ActiveTab!==id;if(changed)bb2RememberTab();bb2ActiveTab=id;
+ const token=++bb2ScrollToken;
+ tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
  document.getElementById(b.dataset.tab).hidden=!on});
- document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));bb2ProfileRoute(id,quiet);window.BB2Lazy.ensure(id).catch(()=>{});}
+ document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));bb2ProfileRoute(id,quiet);const ready=window.BB2Lazy.ensure(id);
+ if(document.documentElement.dataset.bb2Ready==='true')window.dispatchEvent(new CustomEvent('bb2:tab-active',{detail:{id}}));
+ if(changed&&!quiet){const y=bb2TabPositions.get(id)||0;
+  if(window.BB2Lazy.isLoaded(id))window.scrollTo(0,y);
+  else ready.then(()=>{if(token===bb2ScrollToken&&bb2ActiveTab===id)window.scrollTo(0,y);}).catch(()=>{});
+ }
+ ready.catch(()=>{});}
 tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
 const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);

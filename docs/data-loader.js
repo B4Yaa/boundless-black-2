@@ -35,6 +35,20 @@
     }
     target.replaceChildren(box);
   }
+  // All source sprites already use native lazy loading. Async decoding avoids
+  // synchronously blocking paint when a large catalogue enters the viewport.
+  function spriteHTML(html) {
+    return html.replace(/<img\b[^>]*>/gi,tag=>/\bdecoding\s*=/i.test(tag)?tag:tag.replace(/<img\b/i,'<img decoding="async"'));
+  }
+  let trainerScript;
+  function ensureTrainerScript(){
+    if(window.BB2TrainerCatalogue)return Promise.resolve();
+    if(!trainerScript){
+      const original=document.getElementById("bb2-trainer-script").content.querySelector("script");
+      trainerScript=execute(original).catch(error=>{trainerScript=null;throw error;});
+    }
+    return trainerScript;
+  }
   function ensure(id) {
     if(!lazy.has(id)||loaded.has(id))return Promise.resolve();
     if(mountErrors.has(id))return Promise.reject(mountErrors.get(id));
@@ -47,12 +61,13 @@
         store.entry(manifest.sections[id],'text'),
         en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
         usesTrainerCatalogue ? store.entry(manifest.data.trainersVerified) : null,
-        usesTrainerCatalogue ? store.entry(manifest.data.trainerPresentation) : null
+        usesTrainerCatalogue ? store.entry(manifest.data.trainerPresentation) : null,
+        usesTrainerCatalogue ? ensureTrainerScript() : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
       if(patches)Object.assign(window.BB2_EN.patches,patches);
-      target.innerHTML=html;
+      target.innerHTML=spriteHTML(html);
       const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id],trainerMeta):null;
       window.BB2_translateScope(target);
       if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,BB2Core.getDex());
@@ -60,6 +75,7 @@
       if(id==='trainers')window.bb2Trainers?.mount?.(target);
       if(id==='venues')window.bb2Venues?.mount?.(target);
       loaded.add(id);
+      store.release(manifest.sections[id]);
       target.removeAttribute('aria-busy');
       target.dataset.bb2Loaded='true';
       // Restore saved horizontal scroll after content is present.
@@ -104,22 +120,37 @@
     status.textContent = BB2_I18N.t("loading.loading_documentation");
     manifest = await store.load('data/manifest.json', 'json', {fresh:true});
     if (manifest.schema !== 1 || manifest.revision !== revision) throw new Error('Incompatible data manifest');
-    await BB2_I18N.load(store,manifest.data.languages);
-    en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
-    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue, specialTutors] = await Promise.all([
+    // Start language-independent downloads immediately, rather than waiting
+    // for the registry and UI dictionaries to finish.
+    const common = Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
       store.entry(manifest.data.dexGame),
       store.entry(manifest.data.dexFr),
-      en ? store.entry(manifest.data.dexEn) : Promise.resolve(null),
-      BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : Promise.resolve(null),
       store.entry(manifest.data.exploreZones),
-      en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null),
       store.entry(manifest.data.wildGame),
       store.entry(manifest.data.itemsGame),
-      store.entry(manifest.data.specialTutors)
+      store.entry(manifest.data.specialTutors),
+      store.entry(manifest.data.wildHeldItems)
     ]);
+    const localized = BB2_I18N.load(store,manifest.data.languages,async()=>{
+      en=BB2_I18N.usesEnglishData;
+      return Promise.all([
+        en ? store.entry(manifest.data.dexEn) : null,
+        BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : null,
+        en ? store.entry(manifest.data.englishRuntime).then(async english=>{
+          english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
+          return english;
+        }) : null,
+        BB2_I18N.runtimeEntry ? store.entry(BB2_I18N.runtimeEntry) : null
+      ]);
+    });
+    const [[fragments,game,frLabels,zones,wildCatalogue,itemsCatalogue,specialTutors,wildHeldItems],
+      [enLabels,overlay,english,localRuntime]]=await Promise.all([common,localized]);
+    try{performance.mark("bb2-data-downloaded");}catch{}
     window.BB2_ITEMS_GAME=itemsCatalogue;
+    if(wildHeldItems?.schema!==1||wildHeldItems.source.rom!==game.source.rom.sha256||wildHeldItems.source.wildSha256!==manifest.data.wildGame.sha256)throw Error("Invalid wild held-item catalogue");
+    window.BB2_WILD_HELD=wildHeldItems;
     if(specialTutors?.schema!==1||specialTutors.rom!==game.source.rom.sha256)throw Error("Invalid special tutor catalogue");
     window.BB2_SPECIAL_TUTORS=specialTutors;
     window.BB2_ITEMS_MANIFEST=manifest.sections;
@@ -129,7 +160,8 @@
     for (const [id, html] of fragments) {
       const target = document.getElementById(id);
       if (!target || target.tagName !== 'MAIN') throw new Error('Missing section: '+id);
-      target.innerHTML = html;
+      target.innerHTML = spriteHTML(html);
+      store.release(manifest.sections[id]);
     }
     const wildPlan=BB2WildCatalogue.prepare(document.getElementById('wild'),wildCatalogue,manifest,game);
     BB2WildCatalogue.render(wildPlan);
@@ -139,9 +171,8 @@
     dexNode.textContent = JSON.stringify(dex);
     window.BB2_EXPLORE_ZONES = zones;
     if (english) {
-      english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
-      if(BB2_I18N.runtimeEntry){
-        const local=await store.entry(BB2_I18N.runtimeEntry);
+      if(localRuntime){
+        const local=localRuntime;
         if(!Array.isArray(local.zones)||local.zones.length!==english.zones.length||local.zones.some((z,i)=>z.id!==english.zones[i].id))throw Error('Invalid localized zone catalogue');
         english.zones=local.zones;
         english.evoItems=local.evoItems;
@@ -150,6 +181,7 @@
       english.dex=dex;
       window.BB2_EN = english;
     }
+    try{performance.mark("bb2-catalogues-hydrated");}catch{}
     const template = document.getElementById('bb2-boot-scripts');
     const startup = Array.from(template.content.querySelectorAll('script'));
     template.remove();
@@ -158,6 +190,13 @@
     window.dispatchEvent(new Event('bb2:ready'));
     document.documentElement.dataset.bb2Ready = 'true';
     status.remove();
+    try{
+      performance.mark('bb2-ready');
+      performance.measure('bb2-startup',{start:0,end:'bb2-ready'});
+      performance.measure('bb2-data',{start:0,end:'bb2-data-downloaded'});
+      performance.measure('bb2-hydration','bb2-data-downloaded','bb2-catalogues-hydrated');
+      performance.measure('bb2-initialization','bb2-catalogues-hydrated','bb2-ready');
+    }catch{}
     return true;
   }
   window.BB2_DATA_READY = boot().catch(error => {

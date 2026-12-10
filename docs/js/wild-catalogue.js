@@ -176,11 +176,17 @@
     return v >= 20 ? 'wl-o-hi' : v >= 10 ? 'wl-o-md' : v >= 4 ? 'wl-o-lo' : 'wl-o-vl';
   }
 
+  const enhancedMethods=new WeakMap();
   function enhanceMethodEl(methodEl, seasonFilter = 'all') {
     const ol = methodEl.querySelector('ol');
     if (!ol) return;
     const rows = [...ol.querySelectorAll(':scope > li')];
     const visRows = rows.filter((r) => !r.hidden);
+    // Odds and verified levels are immutable after hydration. Repaint only if
+    // the season or the actual visible row sequence changed (clones have new keys).
+    const previous=enhancedMethods.get(methodEl);
+    if(previous?.season===seasonFilter&&previous.rows.length===visRows.length&&previous.rows.every((row,i)=>row===visRows[i]))return;
+    enhancedMethods.set(methodEl,{season:seasonFilter,rows:visRows});
     const sNames = seasonNames();
 
     for (const r of rows) {
@@ -277,6 +283,7 @@
   try {
     const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (sv && typeof sv === 'object') {
+      if (typeof sv.q==='string') st.q=sv.q.slice(0,200);
       if (sv.reg) st.reg = sv.reg;
       if (sv.story) st.story = sv.story;
       if (sv.season) st.season = sv.season;
@@ -289,6 +296,7 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        q: st.q,
         reg: st.reg,
         story: st.story,
         season: st.season,
@@ -350,7 +358,7 @@
         continue;
       }
 
-      const zoneHit = !exact&&(!w || rr.zoneText.includes(w));
+      const zoneHit = !exact&&(!w || Number.isFinite(BB2Search.score(rr.zoneText+' '+BB2Search.node(rr.el.querySelector('h2')),w)));
       let anyMethodVis = false;
 
       const effectiveSeason=st.season;
@@ -370,15 +378,18 @@
             continue;
           }
           const rows = [...m.querySelectorAll('ol > li')];
-          const methodTitleHit = zoneHit || (m.querySelector('h3')?.textContent || '').toLowerCase().includes(w);
+          const methodTitleHit = zoneHit || !w || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
           let anyRowVis = false;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
-            const nameTxt = (li.querySelector('.name')?.textContent || '').toLowerCase();
-            const searchOk = exact ? li.querySelector('.name')?.dataset.obtainKey===exact : methodTitleHit || nameTxt.includes(w);
+            const node=exact||(!zoneHit&&w)?li.querySelector('.name'):null;
+            // No fuzzy work for an empty query or a matching zone: every row already matches.
+            const nameHit=!w||zoneHit||Number.isFinite(BB2Search.score(
+              (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ')+' '+(window.BB2WildHeld?.encounterAliases(li)||''),w));
+            const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             li.hidden = !(seasonOk && searchOk);
-            li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameTxt.includes(w)));
+            li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
             if (!li.hidden) anyRowVis = true;
           }
           // Handle ".same" reference methods (no ol > li)
@@ -417,15 +428,43 @@
     upd();
   }
 
+  let headingsReady=false;
+  function prepareHeadings(){
+    if(headingsReady)return;
+    const rawRoutes=[...document.querySelectorAll('#wild > section.route')];
+    if(!rawRoutes.length)return;
+    headingsReady=true;
+    const exploreData=(window.BB2_I18N?.usesEnglishData&&window.BB2_EN?.zones)||window.BB2_EXPLORE_ZONES||[];
+    rawRoutes.forEach((routeEl,idx)=>{
+      const ez=exploreData[idx];
+      // Translate unslotted identical FR/EN route headings (e.g. "Route 20") via domains.locations
+      const h2 = routeEl.querySelector('header h2');
+      if (h2 && window.BB2_I18N?.domain) {
+        const tn = [...h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
+        if (tn) {
+          const orig = norm(tn.nodeValue);
+          const tr = window.BB2_I18N.domain('locations', orig, orig);
+          if (tr && tr !== orig) tn.nodeValue = tr;
+        }
+      }
+      if (ez && ez.parts > 1 && h2 && !h2.querySelector('.wl-sector')) {
+        const badge = document.createElement('small');
+        badge.className = 'wl-sector';
+        badge.textContent = `${routeEl.dataset.wlPart || ez.part}/${routeEl.dataset.wlParts || ez.parts}`;
+        h2.appendChild(badge);
+      }
+
+    });
+  }
+
   function mount() {
     const root = document.getElementById('wild');
     if (!root || mounted) return;
     const rawRoutes = [...root.querySelectorAll(':scope > section.route')];
     if (!rawRoutes.length) return;
     mounted = true;
-
-    const en = !!window.BB2_I18N?.usesEnglishData;
-    const exploreData = (en && window.BB2_EN?.zones) ? window.BB2_EN.zones : (window.BB2_EXPLORE_ZONES || []);
+    prepareHeadings();
+    window.BB2WildHeld?.mountEncounters();
 
     const mod = document.createElement('div');
     mod.className = 'wl-mod';
@@ -501,25 +540,7 @@
     routeRecords = rawRoutes.map((routeEl, idx) => {
       const ph = (routeEl.dataset.phase || '').split(/\s+/).filter(Boolean);
       const region = ph.includes('johto') ? 'johto' : 'unova';
-      const ez = exploreData[idx];
-
-      // Translate unslotted identical FR/EN route headings (e.g. "Route 20") via domains.locations
       const h2 = routeEl.querySelector('header h2');
-      if (h2 && window.BB2_I18N?.domain) {
-        const tn = [...h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
-        if (tn) {
-          const orig = norm(tn.nodeValue);
-          const tr = window.BB2_I18N.domain('locations', orig, orig);
-          if (tr && tr !== orig) tn.nodeValue = tr;
-        }
-      }
-      if (ez && ez.parts > 1 && h2 && !h2.querySelector('.wl-sector')) {
-        const badge = document.createElement('small');
-        badge.className = 'wl-sector';
-        badge.textContent = `${routeEl.dataset.wlPart || ez.part}/${routeEl.dataset.wlParts || ez.parts}`;
-        h2.appendChild(badge);
-      }
-
       const methodsWrap = routeEl.querySelector(':scope > .methods');
       decorateSeasonLabels(routeEl);
       mergeSameMethods(methodsWrap);
@@ -555,6 +576,7 @@
       emptyMsg,
     };
 
+    uiRefs.q.value=st.q;
     setupTopbarOffset();
 
     uiRefs.ftog.addEventListener('click', () => {
@@ -601,8 +623,8 @@
     let qTimer;
     uiRefs.q.addEventListener('input', () => {
       clearTimeout(qTimer);
+      st.q=uiRefs.q.value;saveState();
       qTimer = setTimeout(() => {
-        st.q = uiRefs.q.value;
         if(legacySearch){legacySearch.value='';delete legacySearch.dataset.obtainKey;delete legacySearch.dataset.obtainRoute;delete legacySearch.dataset.obtainQuery;}
         applyFilters();
       }, 120);
@@ -618,7 +640,7 @@
         st.story = 'all';
         st.season = 'all';
         st.q = val;
-        uiRefs.q.value = val;
+        uiRefs.q.value = val;saveState();
         syncBars();
         applyFilters();
       });
@@ -631,7 +653,14 @@
   window.bb2Wild = Object.freeze({
     mount,
     enhanceExploreWild,
+    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}saveState();syncBars();applyFilters();return routeRecords[index]?.el;},
   });
 
-  window.addEventListener('bb2:ready', mount);
+  // The raw encounter DOM remains available to maps, progression and the location index.
+  // Build the visual module only when its tab is first shown.
+  window.addEventListener('bb2:ready', () => {
+    prepareHeadings();
+    if (!document.getElementById('wild').hidden) mount();
+    window.addEventListener('bb2:tab-active', e => { if(e.detail.id==='wild') mount(); });
+  });
 })();

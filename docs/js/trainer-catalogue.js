@@ -338,7 +338,7 @@
 
   const st = {
     reg: 'unova',
-    ch: 'g1',
+    ch: 'all',
     st: '0',
     md: 'normal',
     q: '',
@@ -358,8 +358,12 @@
   try {
     const sv = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (sv && typeof sv === 'object') {
+      if(typeof sv.q==='string')st.q=sv.q.slice(0,200);
+      if(typeof sv.bossOnly==='boolean')st.bossOnly=sv.bossOnly;
+      if(typeof sv.compact==='boolean')st.compact=sv.compact;
+      if(['all','done','missing','auto','manual'].includes(sv.status))st.status=sv.status;
       if (sv.reg) st.reg = sv.reg;
-      if (sv.ch) st.ch = sv.ch;
+      if (sv.ch && (sv.chapterFilterVersion === 1 || normCh(sv.ch) !== 'g1')) st.ch = sv.ch;
       if (sv.st != null) st.st = String(sv.st);
       if (sv.md) st.md = sv.md;
       if (typeof sv.filtersOpen === 'boolean') st.filtersOpen = sv.filtersOpen;
@@ -369,6 +373,11 @@
       if (typeof sv.showIv === 'boolean') st.showIv = sv.showIv;
       if (typeof sv.showEv === 'boolean') st.showEv = sv.showEv;
       if (typeof sv.showTot === 'boolean') st.showTot = sv.showTot;
+      if (sv.chapterFilterVersion !== 1) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...sv, ch: st.ch, chapterFilterVersion: 1
+        }));
+      }
     } else {
       const oldSt = localStorage.getItem('starter');
       if (oldSt === '0' || oldSt === '1' || oldSt === '2') st.st = oldSt;
@@ -380,8 +389,9 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        q:st.q,bossOnly:st.bossOnly,compact:st.compact,status:st.status,
         reg: st.reg,
-        ch: st.ch,
+        ch: st.ch, chapterFilterVersion: 1,
         st: st.st,
         md: st.md,
         filtersOpen: st.filtersOpen,
@@ -912,8 +922,77 @@
     return true;
   }
 
+  function updateTrainerFilterNotice() {
+    if (!uiRefs) return;
+    const lang = String(window.BB2_LANG || document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const copy = ({
+      fr: ['Filtres actifs', 'R\u00e9initialiser les filtres', 'Recherche'],
+      en: ['Active filters', 'Reset filters', 'Search'],
+      it: ['Filtri attivi', 'Reimposta filtri', 'Ricerca'],
+      es: ['Filtros activos', 'Restablecer filtros', 'B\u00fasqueda'],
+    })[lang] || ['Active filters', 'Reset filters', 'Search'];
+    const active = [];
+    if (normCh(st.ch) !== 'all') {
+      const chapter = findChapterObj(st.reg, st.ch);
+      active.push(T('trainers.chapter') + ': ' + (chapter?.label || st.ch));
+    }
+    if (st.bossOnly) active.push(T('trainers.bosses'));
+    if (st.status !== 'all') {
+      const key = ({done: 'defeated', missing: 'not_defeated', auto: 'automatic', manual: 'manually_checked'})[st.status];
+      active.push(T('trainers.battle_status') + ': ' + (key ? T('trainers.' + key) : st.status));
+    }
+    if (st.q.trim()) active.push(copy[2] + ': ' + st.q.trim());
+
+    let notice = uiRefs.filterNotice;
+    if (!notice) {
+      const toolbar = uiRefs.sticky.querySelector('.tr-toolbar');
+      if (!toolbar) return;
+      notice = document.createElement('div');
+      notice.id = 'tr-filter-notice';
+      Object.assign(notice.style, {
+        alignItems: 'center', justifyContent: 'flex-start', flexWrap: 'nowrap',
+        flex: '0 1 auto', minWidth: '0', maxWidth: '100%',
+        gap: '6px', padding: '3px 4px 3px 8px', margin: '0',
+        border: '1px solid rgba(218, 164, 70, .5)', borderRadius: '8px',
+        background: 'rgba(218, 164, 70, .08)', fontSize: '.85rem'
+      });
+      const label = document.createElement('span');
+      label.setAttribute('role', 'status');
+      label.style.overflowWrap = 'anywhere';
+      label.style.minWidth = '0';
+      label.style.flex = '0 1 auto';
+      label.style.maxWidth = 'min(42vw, 460px)';
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'tr-btn';
+      reset.id = 'tr-reset-filters';
+      reset.style.flexShrink = '0';
+      reset.style.padding = '4px 8px';
+      reset.style.fontSize = '.78rem';
+      reset.addEventListener('click', () => {
+        st.ch = 'all';
+        st.q = '';
+        st.bossOnly = false;
+        st.status = 'all';
+        uiRefs.q.value = '';
+        buildChapterBar();
+        saveState();
+        syncBars();
+        applyFilters();
+      });
+      notice.append(label, reset);
+      uiRefs.bossBtn.after(notice);
+      uiRefs.filterNotice = notice;
+    }
+    notice.firstElementChild.textContent = copy[0] + ': ' + active.join(' \u00b7 ');
+    notice.lastElementChild.textContent = copy[1];
+    notice.hidden = active.length === 0;
+    notice.style.display = active.length ? 'flex' : 'none';
+  }
+
   function applyFilters() {
     if (!uiRefs) return;
+    updateTrainerFilterNotice();
     const w = st.q.trim().toLowerCase();
     const wantCh = normCh(st.ch);
 
@@ -962,8 +1041,8 @@
         }
         if (ok && !cardStatusOk(c.el)) ok = false;
         if (ok && w) {
-          const hitZone = zr.zoneText.includes(w);
-          const hitCard = (c.el.textContent || '').toLowerCase().includes(w);
+          const hitZone = Number.isFinite(BB2Search.score(zr.zoneText+' '+BB2Search.node(zr.h2),w));
+          const hitCard = Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass')),w));
           if (!hitZone && !hitCard) ok = false;
         }
         c.el.hidden = !ok;
@@ -1228,6 +1307,7 @@
       emptyMsg,
     };
 
+    uiRefs.q.value=st.q;
     setupTopbarOffset();
     bindDisplayBarEvents(uiRefs.sticky, () => {
       syncBars();
@@ -1295,20 +1375,20 @@
     });
 
     uiRefs.bossBtn.addEventListener('click', () => {
-      st.bossOnly = !st.bossOnly;
+      st.bossOnly = !st.bossOnly;saveState();
       syncBars();
       applyFilters();
     });
 
     uiRefs.compactBtn.addEventListener('click', () => {
       st.compact = !st.compact;
-      if (!st.compact) st.status = 'all';
+      if (!st.compact) st.status = 'all';saveState();
       syncBars();
       applyFilters();
     });
 
     uiRefs.statusSelect.addEventListener('change', () => {
-      st.status = uiRefs.statusSelect.value;
+      st.status = uiRefs.statusSelect.value;saveState();
       syncBars();
       applyFilters();
     });
@@ -1316,8 +1396,8 @@
     let qTimer;
     uiRefs.q.addEventListener('input', () => {
       clearTimeout(qTimer);
+      st.q=uiRefs.q.value;saveState();
       qTimer = setTimeout(() => {
-        st.q = uiRefs.q.value;
         applyFilters();
       }, 120);
     });
@@ -1366,7 +1446,7 @@
     st.q = '';
     st.status = 'all';
     st.compact = true;
-    if (uiRefs.q) uiRefs.q.value = '';
+    if (uiRefs.q) uiRefs.q.value = '';saveState();
     buildChapterBar();
     syncBars();
     applyFilters();
@@ -1379,6 +1459,8 @@
     enhanceExploreCard,
     syncTrackerState,
     openCompactTracker,
+    getChapterHints:()=>placeRecords.map(r=>({name:r.zoneText,region:r.region,chapter:r.chapter,phases:r.phases})),
+    revealCard(card){if(!uiRefs||!card)return;st.reg='all';st.ch='all';st.bossOnly=false;st.q='';st.status='all';if(uiRefs.q)uiRefs.q.value='';saveState();buildChapterBar();syncBars();applyFilters();if(!card.classList.contains('is-expanded'))card.querySelector('.tr-fold-btn')?.click();},
     refreshExploreModeStats: refreshStatTablesInScope,
   });
 
@@ -1401,6 +1483,7 @@
   try {
     const sv = JSON.parse(localStorage.getItem(VN_STORAGE_KEY) || 'null');
     if (sv && typeof sv === 'object') {
+      if(typeof sv.q==='string')vst.q=sv.q.slice(0,200);
       if (Number.isInteger(sv.vi) && sv.vi >= 0) vst.vi = sv.vi;
       if (typeof sv.filtersOpen === 'boolean') vst.filtersOpen = sv.filtersOpen;
       if (sv.width) vst.width = sv.width;
@@ -1415,6 +1498,7 @@
   function saveVenueState() {
     try {
       localStorage.setItem(VN_STORAGE_KEY, JSON.stringify({
+        q:vst.q,
         vi: vst.vi,
         filtersOpen: vst.filtersOpen,
         width: vst.width,
@@ -1813,7 +1897,7 @@
     const tierLbl = sticky.querySelector('#vn-tierLbl');
     const tierBar = sticky.querySelector('#vn-tierBar');
     const foldBar = sticky.querySelector('#vn-foldbar');
-    const qInput = sticky.querySelector('#vn-q');
+    const qInput = sticky.querySelector('#vn-q');qInput.value=vst.q;
 
     function rebuildVenueTierBar() {
       const activeSec = sections[vst.vi];
@@ -1860,12 +1944,12 @@
     function filterPoolCards(det, w) {
       const info = poolMetaMap.get(det);
       if (!info || !info.built) return;
-      const headerHit = !w || (det.dataset.vnHeaderSearch || '').includes(w);
+      const headerHit = !w || Number.isFinite(BB2Search.score(det.dataset.vnHeaderSearch||'',w));
       info.grid.querySelectorAll(':scope > .poke').forEach((p) => {
         if (!w || headerHit) {
           p.hidden = false;
         } else {
-          p.hidden = !(p.dataset.vnSearch || '').includes(w);
+          p.hidden = !Number.isFinite(BB2Search.score(p.dataset.vnSearch||'',w));
         }
       });
     }
@@ -1914,7 +1998,7 @@
             return;
           }
           const hay = isPool ? (card.dataset.vnSearch || '') : (card.textContent || '').toLowerCase();
-          const hit = hay.includes(w);
+          const hit = Number.isFinite(BB2Search.score(hay+' '+BB2Search.node(card.querySelector('.tname')),w));
           if (!hit) {
             card.dataset.vnQhide = '1';
             card.hidden = true;
@@ -2072,8 +2156,8 @@
     let qTimer = null;
     qInput.addEventListener('input', () => {
       clearTimeout(qTimer);
+      vst.q=qInput.value;saveVenueState();
       qTimer = setTimeout(() => {
-        vst.q = qInput.value;
         applyVenueFilter();
       }, 100);
     });

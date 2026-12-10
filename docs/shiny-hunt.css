@@ -94,3 +94,18 @@
 .bb2-sh-history-row{flex-wrap:wrap}
 .bb2-sh-resume{margin-left:auto;flex:none;color:#f5d485;border-color:#8e7848;background:#3a3123;font-size:12px;padding:6px 9px}
 .bb2-sh-history-status[data-status=paused]{color:#e8c46b}
+
+/* V2.3: move the live tracker into a separate document, not a second instance. */
+.bb2-sh-detach{display:inline-flex;align-items:center;gap:4px;color:#f5d485;border-color:#8e7848;background:#3a3123}
+.bb2-sh-detach-icon{font-size:15px;line-height:1;font-weight:700}
+.bb2-sh-window-notice{margin:0;color:var(--muted,#a1aabc);font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.bb2-sh-window-body{margin:0;min-width:0;overflow:hidden;color-scheme:dark}
+.bb2-sh-window-body *{box-sizing:border-box}
+.bb2-sh-dialog.bb2-sh-detached{position:relative;inset:auto;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;border:0;border-radius:0;overflow:hidden}
+.bb2-sh-detached .bb2-sh-inner{height:100%;max-height:none;cursor:default;padding:12px;gap:9px}
+.bb2-sh-detached .bb2-sh-top-tools{flex-wrap:wrap}
+.bb2-sh-detached .bb2-sh-art{width:88px;height:88px}
+.bb2-sh-detached .bb2-sh-count{font-size:36px}
+.bb2-sh-catch-prompt{width:100%;padding:8px;border:1px solid var(--line,#495364);border-radius:8px;background:var(--card,#242833);font-size:12px;text-align:center}
+.bb2-sh-catch-prompt p{margin:0}
+.bb2-sh-catch-prompt .bb2-sh-got{margin:0;width:auto}

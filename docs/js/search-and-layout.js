@@ -6,9 +6,11 @@
  const text=(node,sel)=>$(node,sel)?.textContent||'';
  const words=value=>norm(value).split(/\s+/).filter(Boolean);
  // Fragments de mots acceptés ; un numéro de route doit correspondre en entier.
- const matches=(value,tokens)=>tokens.every(t=>/^\d+$/.test(t)?value.split(' ').includes(t):value.includes(t));
+ const matches=(value,tokens)=>Number.isFinite(BB2Search.score(value,tokens.join(' ')));
  const showMatch=(node,on)=>node.toggleAttribute('data-doc-search-hidden',!on);
  const panels={};
+ let remembered={};try{remembered=JSON.parse(localStorage.getItem('bb2-section-filters-v1')||'{}')||{};}catch{}
+ function remember(p){try{remembered[p.id]={query:p.input.value,category:p.itemCategory,type:p.legendType,region:p.legendRegion,gen:p.legendGen,boss:p.id==='trainers'?bossOnly():undefined};localStorage.setItem('bb2-section-filters-v1',JSON.stringify(remembered));}catch{}}
  for(const id of ['wild','trainers','key-items','legendaries']){
   const main=document.getElementById(id),bar=document.getElementById('search-'+id);
   panels[id]={id,main,bar,input:$(bar,'input'),meta:$(bar,'.doc-search-meta'),status:$(bar,'[role="status"]'),all:$(bar,'[data-search-all]'),season:$(bar,'[data-search-season]')};
@@ -16,12 +18,17 @@
  // Indexer les rencontres par route et par groupe (saison / événement), y compris
  // les méthodes renvoyant à une autre table (« Identique au Surf », etc.).
  panels.wild.routes=$$(panels.wild.main,'.route').map(node=>{
-  const name=norm(text(node,'header h2')),groups=[];
+  const name=norm(text(node,'header h2')+' '+BB2Search.node($(node,'header h2'))),groups=[];
   let group={head:null,methods:[]};groups.push(group);
   for(const child of $(node,'.methods').children){
    if(child.classList.contains('season')){group={head:child,methods:[]};groups.push(group);continue;}
    if(!child.classList.contains('method'))continue;
-   const rows=$$(child,'ol > li').map(el=>({el,name:norm(text(el,'.name'))}));
+   const rows=$$(child,'ol > li').map(el=>{
+    // Preserve the original row references before the visual module merges methods.
+    // Only expand multilingual aliases if a legacy text search actually needs them.
+    const node=$(el,'.name'),key=node?.dataset.obtainKey;let cached;
+    return {el,get name(){return cached??=norm((node?.textContent||'')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',key).join(' ')+' '+window.BB2WildHeld.encounterAliases(el));}};
+   });
    const label=norm($(child,'h3')?.dataset.bb2Fr||text(child,'h3')),same=norm($(child,'.same')?.dataset.bb2Fr||text(child,'.same'));
    let ref=null;
    if(same){const target=same.includes('hautes herbes')?'hautes herbes':same.includes('surf')?'surf':same.includes('peche')?'peche':'';
@@ -33,7 +40,7 @@
  });
  panels.trainers.places=[];
  panels['key-items'].sections=[];
- panels.legendaries.cards=$$(panels.legendaries.main,'.legend').map(el=>({el,name:norm(text(el,'.lname')+' '+($$(el,'.lfacts dd')[0]?.textContent||''))}));
+ panels.legendaries.cards=$$(panels.legendaries.main,'.legend').map(el=>({el,name:norm(text(el,'.lname')+' '+BB2Search.node($(el,'.lname'))+' '+($$(el,'.lfacts dd')[0]?.textContent||'')+' '+BB2Search.node($(el,'.lfacts dd')))}));
  function wild(p,tokens){
   let count=0,outside=0;const seasons=new Set();
   for(const r of p.routes){
@@ -101,11 +108,11 @@ function trainers(p,tokens){
   const exact=p.input.dataset.evoItemExact;
   const category=p.itemCategory||'Tous';
   for(const s of p.sections){let sectionCount=0;
-   const categoryHit=category==='Tous'||s.node.dataset.itemCategory===category;
+   const categoryHit=category==='Tous'||category==='wild-held'||s.node.dataset.itemCategory===category;
    for(const g of s.groups){let groupCount=0;
     for(const row of g.rows){
      const alias=norm(row.el.dataset.itemAliases||'');
-     const hit=categoryHit&&(exact?(row.name===exact||(window.BB2_LANG==='es'&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias),tokens));
+     const hit=categoryHit&&(category!=='wild-held'||row.el.hasAttribute('data-wh-source'))&&(exact?(row.name===exact||(window.BB2_LANG==='es'&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias+' '+BB2Search.label(text(row.el,'.kiwhere b'))),tokens));
      showMatch(row.el,hit);
      if(hit)groupCount++;
     }
@@ -131,6 +138,7 @@ function trainers(p,tokens){
  const apply={wild,trainers,'key-items':items,legendaries:legends};
  const seasonNames=[BB2_T("printemps"),BB2_T("été"),BB2_T("automne"),BB2_T("hiver")];
  function filter(p,resetScroll=false){
+  remember(p);
   if(window.BB2Lazy.isLazy(p.id)&&!window.BB2Lazy.isLoaded(p.id)&&!p.indexReady)return;
   if(p.id==='key-items'&&p.input.dataset.evoItemExact
       &&p.input.value!==p.input.dataset.evoItemQuery){
@@ -179,7 +187,7 @@ function trainers(p,tokens){
   regionButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.legendRegion===region)));
   genSelect.value=gen;
  }
- legendSet('all','all','all');
+ const savedLegend=remembered.legendaries||{};legendSet(typeButtons.some(b=>b.dataset.legendType===savedLegend.type)?savedLegend.type:'all',regionButtons.some(b=>b.dataset.legendRegion===savedLegend.region)?savedLegend.region:'all',[...genSelect.options].some(o=>o.value===savedLegend.gen)?savedLegend.gen:'all');
  typeButtons.forEach(b=>b.addEventListener('click',()=>{legendSet(b.dataset.legendType,lp.legendRegion,lp.legendGen);filter(lp,true);}));
  regionButtons.forEach(b=>b.addEventListener('click',()=>{legendSet(lp.legendType,b.dataset.legendRegion,lp.legendGen);filter(lp,true);}));
  genSelect.addEventListener('change',()=>{legendSet(lp.legendType,lp.legendRegion,genSelect.value);filter(lp,true);});
@@ -194,14 +202,14 @@ function trainers(p,tokens){
   for(const btn of itemFilters)btn.setAttribute('aria-pressed',String(btn.dataset.itemFilter===value));
  }
  window.BB2Lazy.onMount('trainers',()=>{
- panels.trainers.places=$$(panels.trainers.main,'.place').map(node=>({node,name:norm(text(node,'h2')),cards:$$(node,'.trainer').map(el=>({el,name:norm(text(el,'.tclass')+' '+text(el,'.tname'))}))}));
+ panels.trainers.places=$$(panels.trainers.main,'.place').map(node=>({node,name:norm(text(node,'h2')+' '+BB2Search.node($(node,'h2'))),cards:$$(node,'.trainer').map(el=>({el,name:norm(text(el,'.tclass')+' '+text(el,'.tname')+' '+BB2Search.node($(el,'.tclass'))+' '+BB2Search.node($(el,'.tname')))}))}));
   panels.trainers.indexReady=true;
   filter(panels.trainers);
  });
  window.BB2Lazy.onMount('key-items',()=>{
  panels['key-items'].sections=$$(panels['key-items'].main,'.keyitems').map(node=>({node,groups:$$(node,'.kigrid').map(grid=>({grid,head:grid.previousElementSibling?.classList.contains('kigroup')?grid.previousElementSibling:null,rows:Array.from(grid.children).map(el=>({el,name:norm(text(el,'.kiwhere b')),items:$$(el,'.kiset li').map(li=>({li,name:norm(li.textContent)}))}))}))}));
   itemFilters=$$(itemPanel.main,'[data-item-filter]');
-  itemCategory(itemPanel.itemCategory||'Tous');
+  itemCategory(itemFilters.some(b=>b.dataset.itemFilter===itemPanel.itemCategory)?itemPanel.itemCategory:'Tous');
   for(const btn of itemFilters)btn.addEventListener('click',()=>{
    itemCategory(btn.dataset.itemFilter);
    delete itemPanel.input.dataset.evoItemExact;
@@ -222,6 +230,9 @@ function trainers(p,tokens){
   scrollTo(0,0);
  };
  const bossButton=document.getElementById('boss-only');
+ bossButton.setAttribute('aria-pressed',String(remembered.trainers?.boss===true));
+ itemPanel.itemCategory=typeof remembered['key-items']?.category==='string'?remembered['key-items'].category:'Tous';
+ for(const p of Object.values(panels)){p.input.value=typeof remembered[p.id]?.query==='string'?remembered[p.id].query.slice(0,200):'';filter(p);}
  bossButton.addEventListener('click',()=>{
   bossButton.setAttribute('aria-pressed',String(!bossOnly()));
   filter(panels.trainers,true);
@@ -243,7 +254,7 @@ function openEvolutionItemHash(){
  }catch(e){return false;}
 }
 addEventListener('bb2:ready',openEvolutionItemHash);
-addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k]=location.hash.slice(1).split('/'),tab=document.querySelector(id?`[data-tab="${CSS.escape(id)}"]`:'.tabs [data-tab]');if(!tab)return;   // sans # : le premier onglet
+addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k]=location.hash.slice(1).split('/'),tab=document.querySelector(id?`[data-tab="${CSS.escape(id)}"]`:'.tabs [data-tab="wild"]');if(!tab)return;   // sans # : la page d’accueil du guide
  tab.click();   // l'onglet et son défilement horizontal mémorisé
  const r=id==='dex'&&k&&document.querySelector(`.dextable tr[data-k="${CSS.escape(k)}"]`);if(!r)return;
  if(r.getAttribute('aria-expanded')!=='true')r.click();else history.replaceState(null,'','#dex/'+k);
@@ -264,8 +275,7 @@ addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k
 {const nav=document.querySelector('.tabs'),sel=document.createElement('select');sel.className='tabselect';sel.setAttribute('aria-label',BB2_I18N.t('navigation.guide_section'));
  for(const g of nav.querySelectorAll('.tabgroup')){const og=document.createElement('optgroup');og.label=g.firstElementChild.textContent;
   for(const b of g.querySelectorAll('[data-tab]:not([data-tab="profile"])'))og.append(new Option(b.firstChild.textContent,b.dataset.tab));if(og.children.length)sel.append(og)}   // FR : le Profil est dans l'en-tête, pas dans le menu du guide
- nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click();scrollTo(0,0)});
- // Un onglet choisi à la main repart du haut ; les clics simulés (Précédent/Suivant, liens) gardent leur position.
- nav.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('[data-tab]'))scrollTo(0,0)});
+ nav.after(sel);sel.addEventListener('change',()=>{nav.querySelector(`[data-tab="${sel.value}"]`).click()});
+ // Vertical position is restored by navigation.js for each tab.
  const sync=()=>{const b=nav.querySelector('[aria-selected="true"]');if(b)sel.value=b.dataset.tab};
  const show0=show;show=(...a)=>{show0(...a);sync()};sync()}

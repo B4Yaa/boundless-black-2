@@ -1,0 +1,7 @@
+Memory Link default binary data: suloku, BW_tool, Editors/MemoryLink.cs, default_memories.
+https://github.com/suloku/BW_tool/blob/master/BW_tool/Editors/MemoryLink.cs
+The two 0x374 blocks were independently transcribed and compared; both are identical.
+Original 0xA20-byte template SHA-256: 7074f0eb89e1aa7567b26a4c414f5340a48c2feb471ef9da4e733b700d41100e.
+CRC-CCITT (0xFFFF initial): 0xEBCC, 0xEBCC, 0x9A3F. The upstream first two stored CRCs are stale (0x1531); the activator recalculates them exactly as in the tested PowerShell command.
+The template includes suloku's original trainer/flashback/Hall of Fame data and unlocks other Memory Link events; it is not an export of the current player's BW1 game.
+The tool never overwrites existing Memory Link data or the input file. DSV input produces a raw 1 MiB SAV copy for DeSmuME Import Backup Memory.

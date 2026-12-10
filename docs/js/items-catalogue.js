@@ -110,6 +110,23 @@
   const tabBadge=document.querySelector('.tabs [data-tab="key-items"] span');
   if(tabBadge)tabBadge.textContent=String(root.querySelectorAll('.item-card').length);
  }
+ function injectAmuletCoin(root){
+  const sec=root.querySelector('section.keyitems[data-item-category="Combat"]'),grid=sec?.querySelector('.kigrid');
+  if(!grid||grid.querySelector('[data-rom-item-id="223"]'))return;
+  const doc=root.ownerDocument;
+  const make=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const art=make('article','kirow item-card');art.dataset.romItemId='223';art.dataset.itemAliases='Pièce Rune Amulet Coin Monetamuleto Moneda Amuleto';
+  const head=make('div','item-card-head'),icon=make('span','kicon'),img=make('img');
+  img.src='img/items-rom/amulet-coin.png';img.alt='';img.width=32;img.height=32;img.loading='lazy';img.decoding='async';icon.append(img);
+  const where=make('div','kiwhere');where.append(make('b','',translate('items.amulet_coin_name')),make('span','',translate('items.amulet_coin_category')));head.append(icon,where);
+  const sources=make('div','item-sources');
+  for(const [label,description] of [[translate('items.amulet_coin_gift'),translate('items.amulet_coin_castelia')],[translate('items.amulet_coin_ground'),translate('items.amulet_coin_goldenrod')]]){
+   const src=make('div','item-source');src.append(make('span','item-source-label',label),make('span','item-source-text',description));sources.append(src);
+  }
+  art.append(head,sources);grid.append(art);
+  const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
+  for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Combat"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
+ }
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -119,6 +136,7 @@
    else rows[i].dataset.romItemStatus='unresolved';
   });
   injectCharmKeyItems(root);
+  injectAmuletCoin(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);
@@ -145,9 +163,12 @@
  const listing=el('div','tutor-list'),empty=el('p','tutor-note',T('empty'));empty.hidden=true;
  root.append(h,note,controls,listing,empty);
  const rendered=[];
+ const tutorMonSearch=new Map(D.mons.map(m=>[m.k,[m.n,m.frName,m.enName,...BB2Search.aliases('pokemon',m.k),m.d].filter(Boolean).join(' ')]));
+ let tutorMatches=new Map();
+ function monMatches(k,tokens){const query=tokens.join(' ');if(!query)return true;if(!tutorMatches.has(query))tutorMatches.set(query,new Map());const cache=tutorMatches.get(query);if(!cache.has(k))cache.set(k,Number.isFinite(BB2Search.score(tutorMonSearch.get(k),query)));return cache.get(k);}
  function appendPokemon(list,id,tokens){
   const keys=compat.get(id)||[];
-  const matching=keys.filter(k=>{const mon=byKey.get(k);return tokens.every(t=>norm([mon.n,mon.frName,mon.enName].filter(Boolean).join(' ')).includes(t));});
+  const matching=keys.filter(k=>monMatches(k,tokens));
   list.replaceChildren();
   for(const k of matching){
    const a=el('a','',byKey.get(k).n);a.href='#dex/'+k;
@@ -167,20 +188,23 @@
    head.append(name,type,cost);
    const detail=el('details'),summary=el('summary','',T('compatible',{count:compat.get(m.moveId).length})),list=el('div','tutor-pokemon');
    detail.append(summary,list);card.append(head,detail);group.append(card);
-   const row={card,detail,summary,list,id:m.moveId,search:norm([v[0],T(g.color),T('location.'+g.color),g.color==='special'?T('special.'+m.location):''].join(' ')),tokens:[]};
+   const row={card,detail,summary,list,id:m.moveId,search:norm([v[0],...BB2Search.aliases('moves',m.moveId),T(g.color),T('location.'+g.color),g.color==='special'?T('special.'+m.location):''].join(' ')),tokens:[]};
    detail.addEventListener('toggle',()=>{if(detail.open)appendPokemon(list,row.id,row.tokens);else list.replaceChildren();});
    cards.push(row);
   }
   rendered.push({group,color:g.color,cards});
  }
+ try{const x=JSON.parse(localStorage.getItem('bb2-tutor-filters-v1')||'{}');input.value=typeof x.q==='string'?x.q.slice(0,200):'';if([...filter.options].some(o=>o.value===x.filter))filter.value=x.filter;}catch{}
  function update(){
+  try{localStorage.setItem('bb2-tutor-filters-v1',JSON.stringify({q:input.value,filter:filter.value}));}catch{}
+  tutorMatches=new Map();
   const tokens=norm(input.value.trim()).split(/\s+/).filter(Boolean);let n=0;
   for(const g of rendered){
    let any=false;
    for(const r of g.cards){
-    const direct=tokens.every(t=>r.search.includes(t));
-    const remaining=tokens.filter(t=>!r.search.includes(t));
-    const hit=direct?compat.get(r.id).length:compat.get(r.id).filter(k=>remaining.every(t=>norm([byKey.get(k).n,byKey.get(k).frName,byKey.get(k).enName].filter(Boolean).join(' ')).includes(t))).length;
+    const remaining=tokens.filter(t=>!Number.isFinite(BB2Search.score(r.search,t)));
+    const direct=!remaining.length;
+    const hit=direct?compat.get(r.id).length:compat.get(r.id).filter(k=>monMatches(k,remaining)).length;
     r.tokens=direct?[]:remaining;
     const visible=(!filter.value||filter.value===g.color)&&(direct||hit>0);
     r.card.hidden=!visible;

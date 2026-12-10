@@ -18,7 +18,7 @@ const permutations=[];
  for(let i=0;i<rest.length;i++)perm([...prefix,rest[i]],rest.filter((_,j)=>j!==i));
 })([],[0,1,2,3]);
 // Same decoding as Low Priority's calc reader (fork f6e6eb9); `plain` and `battle` stay internal to this file.
-function pokemon(v,o,isParty){
+function pokemon(v,o,isParty,allowEgg=false){
  const pid=v.getUint32(o,true),checksum=v.getUint16(o+6,true);
  if(!pid&&!checksum)return null;
  if(v.getUint16(o+4,true)!==0)return null;
@@ -35,7 +35,8 @@ function pokemon(v,o,isParty){
  order.forEach((block,i)=>plain.set(raw.subarray(i*32,i*32+32),block*32));
  const d=new DataView(plain.buffer);
  const ivWord=d.getUint32(0x30,true);
- if(ivWord&0x40000000)return null; // unhatched egg
+ const egg=!!(ivWord&0x40000000);
+ if(egg&&!allowEgg)return null; // unhatched egg
  const id=d.getUint16(0,true);
  if(!id)return null;
  // Gen V shiny test uses the Pokémon's own original trainer ID and PID.
@@ -77,17 +78,18 @@ function partyMember({plain:p,battle:b,...mon},slot){
 }
 function readForms(a,v,b,known){
  const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();
- const partyMons=[],boxMons=[];
+ const partyMons=[],boxMons=[],boxEggs=[];
  let boxes=0,party=false,unrecognized=0;
  const add=(o,isParty,boxIdx,slotIdx)=>{
-  const mon=pokemon(v,o,isParty);
+  const mon=pokemon(v,o,isParty,!isParty);
   if(!mon)return;
+  if(!isParty&&(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000)){boxEggs.push({box:boxIdx,slot:slotIdx});return;}
   if(!known.has(mon.id)){unrecognized++;return;}
   if(mon.heldItem>0&&mon.heldItem<1536)heldItems.add(mon.heldItem);
   present.add(mon.key);
   if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.key);}
   if(isParty)partyMons.push(partyMember(mon,slotIdx));
-  else {const {plain,battle,...decoded}=mon;boxMons.push({...decoded,box:boxIdx,slot:slotIdx});}
+  else {const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}boxMons.push({...decoded,box:boxIdx,slot:slotIdx,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0});}
  };
  const u16=o=>v.getUint16(o,true);
  if(crc(a,b+0x18e00,0x534)===u16(b+0x19336)&&a[b+0x18e04]<=6){
@@ -104,7 +106,7 @@ function readForms(a,v,b,known){
  // Their location and per-block CRC were verified on the supplied 1.09 save.
  if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
   for(let i=0;i<16;i++)box(0xeaf00+i*0x1000,24+i);
- return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxesRead:boxes,partyRead:party,unrecognized};
+ return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxEggs,boxesRead:boxes,partyRead:party,unrecognized};
 }
 
 // BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
@@ -463,5 +465,5 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,partyMons:[],boxMons:[],boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,advanceShadowTracker,version:'20261208-calc1'};
+root.BB2SaveReader={read,advanceShadowTracker,version:'20261209-storage1'};
 })(typeof window==='undefined'?globalThis:window);

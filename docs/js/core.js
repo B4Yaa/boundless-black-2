@@ -32,7 +32,15 @@
       if(!record || typeof record.path!=='string') return Promise.reject(new Error('Invalid manifest entry'));
       return load(record.path,type,{version:record.sha256});
     }
-    return Object.freeze({load,entry});
+    // Release the raw text of a mounted HTML fragment. Its live DOM remains
+    // authoritative, and the HTTP cache can still serve the same version later.
+    function release(record,type='text') {
+      if(!record||typeof record.path!=='string')return false;
+      const url=new URL(record.path,base);
+      if(record.sha256)url.searchParams.set('v',record.sha256);
+      return cache.delete(type+'|'+url.href);
+    }
+    return Object.freeze({load,entry,release});
   }
   // The boot loader creates one catalogue; legacy consumers can still read #dexdata.
   function getDex() {

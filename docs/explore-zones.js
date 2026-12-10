@@ -31,13 +31,13 @@ if(migrated)try{localStorage.setItem(STORAGE,JSON.stringify(progress));}catch{pe
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const btn=(text,cls='ex-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
 const norm=x=>String(x||'').normalize('NFC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
-const dex=JSON.parse(document.getElementById('dexdata').textContent).mons;
+const dex=BB2Core.getDex().mons;
 const dexNames=new Map(dex.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[norm(n),m.k])));
 const keyForName=n=>dexNames.get(norm(n))||null;
 const phases={pre:BB2_T("Unys · Avant la Ligue"),post:BB2_T("Unys · Après la Ligue"),johto:'Johto'};
 const categoryNames={wild:BB2_T("Pokémon sauvages"),trainers:BB2_T("Dresseurs"),items:BB2_T("Objets"),tms:BB2_T("CT/CS"),legends:BB2_T("Légendaires")};
 const main=el('main','ex-main');main.id='explore-zone';main.hidden=true;wild.after(main);
-let active=null, saved=null, onlyMissing=false, controls=new Map(), units=[], panels={}, summary=null, pageScroll=0;
+let active=null, saved=null, onlyMissing=false, onlyWildMissing=false, controls=new Map(), units=[], panels={}, summary=null, pageScroll=0;
 function save(){
  try{localStorage.setItem(STORAGE,JSON.stringify(progress));persistent=true;}catch(e){persistent=false;}
  window.dispatchEvent(new Event('bb2-zone-progress'));
@@ -72,16 +72,20 @@ function wildKey(d,row){
  // A form explicitly named by the guide is distinct, even where the dex key points to the base species.
  return 'wild:'+(canonicalZoneId.get(d.id)||d.id)+':'+norm(n?.dataset.bb2Fr||n?.textContent);
 }
-function wildKeys(i){return [...new Set([...routes[i].querySelectorAll('.method ol > li')].map(r=>wildKey(data[i],r)))];}
-const keySets=data.map((d,i)=>[...new Set([...wildKeys(i),...['trainers','items','tms','legends'].flatMap(c=>d[c].filter(x=>!x.optional).map(x=>x.key))])]);
+const zoneDex=new Map();
+const keySets=data.map((d,i)=>{
+ const keys=new Set();
+ for(const row of routes[i].querySelectorAll('.method ol > li')){
+  const key=wildKey(d,row),n=row.querySelector('.name'),k=keyForName(n?.dataset.bb2Fr||n?.textContent)||n?.dataset.obtainKey;
+  keys.add(key);if(k)zoneDex.set(key,k);
+ }
+ for(const c of ['trainers','items','tms','legends'])for(const x of d[c])if(!x.optional)keys.add(x.key);
+ return [...keys];
+});
 for(let i=0;i<keySets.length;i++)if(canonicalIndex(i)!==i)keySets[i]=keySets[canonicalIndex(i)];
 const uniqueZoneIndices=keySets.map((_,i)=>i).filter(i=>canonicalIndex(i)===i);
 // Stable source indices and map links are preserved; duplicate progress is counted only once.
-const zoneDex=new Map();
-routes.forEach((route,i)=>route.querySelectorAll('.method ol > li').forEach(row=>{
- const n=row.querySelector('.name'),k=keyForName(n?.dataset.bb2Fr||n?.textContent)||n?.dataset.obtainKey;
- if(k)zoneDex.set(wildKey(data[i],row),k);
-}));
+// Wild keys and their dex mappings were collected in one pass above.
 for(const d of data)for(const r of d.legends){const k=keyForName(legends[r.ref]?.querySelector('.lname')?.dataset.bb2Fr||legends[r.ref]?.querySelector('.lname')?.textContent);if(k)zoneDex.set(r.key,k);}
 const extraTrainerRefs=Object.freeze({"26":"trainer:boss:unys:tcheren","37":"trainer:boss:unys:strykna","74":"trainer:boss:unys:artie","129":"trainer:boss:unys:inezia","150":"trainer:boss:unys:bardane","201":"trainer:boss:unys:carolina","295":"trainer:boss:unys:watson","320":"trainer:boss:unys:amana","637":"trainer:boss:johto:hector","681":"trainer:boss:johto:blanche","709":"trainer:boss:johto:fredo","21":"trainer:boss:school:trovato","22":"trainer:boss:school:tierno","23":"trainer:boss:school:sannah","18":"trainer:doc:amaillide:eleve-julius:1","19":"trainer:doc:amaillide:eleve-sari:1","20":"trainer:doc:amaillide:dresseur-pokemon-goyah:1","24":"trainer:doc:arene-de-pavonnay:gamin-osric:1","25":"trainer:doc:arene-de-pavonnay:fillette-mariko:1","34":"trainer:doc:arene-d-ondes-sur-mer:major-bob:1","35":"trainer:doc:arene-d-ondes-sur-mer:loubard-brutus:1","36":"trainer:doc:arene-d-ondes-sur-mer:guitariste-lou:1","38":"trainer:doc:pokewood:19-20-dresseur-aurore:1","39":"trainer:doc:volucite:employe-christian:1","40":"trainer:doc:volucite:employe-didier:1","41":"trainer:doc:volucite:employee-aurora:1","42":"trainer:doc:volucite:employe-ridge:1","43":"trainer:doc:volucite:eleve-bret:1","44":"trainer:doc:volucite:game-freak-morimoto:1","45":"trainer:doc:volucite:game-freak-nishino:1","46":"trainer:doc:volucite:loubard-ricky:1","47":"trainer:doc:volucite:danseur-jean-paul:1","48":"trainer:doc:volucite:guitariste-brigitte:1","49":"trainer:doc:volucite:pokefan-pippa:1","50":"trainer:doc:volucite:team-galaxie-sbire:1","70":"trainer:doc:arene-de-volucite:clown-jagoba:1","71":"trainer:doc:arene-de-volucite:clown-jack:1","72":"trainer:doc:arene-de-volucite:clown-garry:1","73":"trainer:doc:arene-de-volucite:clown-jenaro:1","99":"trainer:doc:meanville:team-plasma-sbire:1","100":"trainer:doc:meanville:team-plasma-sbire:2","103":"trainer:doc:meanville:chef-metro-chammal:1","104":"trainer:doc:meanville:chef-metro-chamsin:1","105":"trainer:doc:meanville:mademoiselle-carine:1","106":"trainer:doc:meanville:richard-roland:1","107":"trainer:doc:meanville:champion-voltere:1","126":"trainer:doc:arene-de-meanville:canon-tesla:1","127":"trainer:doc:arene-de-meanville:canon-fremy:1","128":"trainer:doc:arene-de-meanville:canon-ampera:1","130":"trainer:doc:arene-de-meanville:champion-valeriane:1","131":"trainer:doc:port-yoneuve:dresseur-pokemon-auric:1","132":"trainer:doc:port-yoneuve:fan-de-moto-raphael:1","133":"trainer:doc:port-yoneuve:dresseur-pokemon-rival:1","143":"trainer:doc:arene-de-port-yoneuve:ouvrier-orti:1","144":"trainer:doc:arene-de-port-yoneuve:ouvrier-tom:1","145":"trainer:doc:arene-de-port-yoneuve:ouvrier-gabino:1","146":"trainer:doc:arene-de-port-yoneuve:ouvrier-neal:1","147":"trainer:doc:arene-de-port-yoneuve:ouvrier-tibalt:1","148":"trainer:doc:arene-de-port-yoneuve:ouvrier-nobuo:1","149":"trainer:doc:arene-de-port-yoneuve:ouvrier-conner:1","153":"trainer:doc:fregate-plasma-port-yoneuve:team-plasma-sbire:1","154":"trainer:doc:fregate-plasma-port-yoneuve:team-plasma-sbire:2","155":"trainer:doc:fregate-plasma-port-yoneuve:team-plasma-sbire:3","196":"trainer:doc:arene-de-parsemille:pilote-servando:1","197":"trainer:doc:arene-de-parsemille:pilote-connor:1","198":"trainer:doc:arene-de-parsemille:pilote-tariq:1","199":"trainer:doc:arene-de-parsemille:pilote-sigmund:1","200":"trainer:doc:arene-de-parsemille:pilote-george:1","202":"trainer:doc:arene-de-parsemille:champion-cornelia:1","258":"trainer:doc:entrelasque:team-plasma-lilien:1","259":"trainer:doc:entrelasque:team-plasma-sbire:1","280":"trainer:doc:centre-commercial-r9:serveur-ulrik:1","281":"trainer:doc:centre-commercial-r9:serveuse-madeleine:1","282":"trainer:doc:centre-commercial-r9:maitre-de-la-ligue-dianthea:1","290":"trainer:doc:arene-de-janusia:venerable-marko:1","291":"trainer:doc:arene-de-janusia:venerable-brett:1","292":"trainer:doc:arene-de-janusia:venerable-malo:1","293":"trainer:doc:arene-de-janusia:venerable-jamel:1","294":"trainer:doc:arene-de-janusia:venerable-danika:1","296":"trainer:doc:janusia:team-plasma-ombre:1","297":"trainer:doc:janusia:team-plasma-lilien:1","298":"trainer:doc:janusia:team-plasma-sbire:1","299":"trainer:doc:janusia:team-plasma-sbire:2","300":"trainer:doc:janusia:maitre-de-la-ligue-tarak:1","314":"trainer:doc:arene-de-papeloa:topdresseur-jorian:1","315":"trainer:doc:arene-de-papeloa:topdresseur-chantal:1","316":"trainer:doc:arene-de-papeloa:topdresseur-enzo:1","317":"trainer:doc:arene-de-papeloa:topdresseur-esperance:1","318":"trainer:doc:arene-de-papeloa:topdresseur-ezio:1","319":"trainer:doc:arene-de-papeloa:topdresseur-jemma:1","321":"trainer:doc:arene-de-papeloa:champion-donna:1","322":"trainer:doc:fregate-plasma-route-21:team-plasma-sbire:1","323":"trainer:doc:fregate-plasma-route-21:team-plasma-lilien:1","324":"trainer:doc:fregate-plasma-route-21:team-plasma-sbire:2","326":"trainer:doc:fregate-plasma-route-21:team-plasma-sbire:3","327":"trainer:doc:fregate-plasma-route-21:team-plasma-sbire:4","328":"trainer:doc:fregate-plasma-route-21:team-plasma-sbire:5","329":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-nikolai:1","330":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-ombre:1","331":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:1","332":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:2","333":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-lilien:1","334":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:3","335":"trainer:doc:fregate-plasma-grotte-cyclopeenne:team-plasma-sbire:4","336":"trainer:doc:fregate-plasma-grotte-cyclopeenne:medecin-kiritz:1","381":"trainer:doc:ligue-pokemon:conseil-4-anis:1","382":"trainer:doc:ligue-pokemon:conseil-4-kunz:1","383":"trainer:doc:ligue-pokemon:conseil-4-pieris:1","384":"trainer:doc:ligue-pokemon:conseil-4-percila:1","385":"trainer:doc:ligue-pokemon:maitre-de-la-ligue-iris:1","386":"trainer:doc:revanche-de-la-ligue-pokemon:conseil-4-anis:1","387":"trainer:doc:revanche-de-la-ligue-pokemon:conseil-4-kunz:1","388":"trainer:doc:revanche-de-la-ligue-pokemon:conseil-4-pieris:1","389":"trainer:doc:revanche-de-la-ligue-pokemon:conseil-4-percila:1","390":"trainer:doc:revanche-de-la-ligue-pokemon:maitre-de-la-ligue-iris:1","391":"trainer:doc:palais-de-n:dresseur-pokemon-n:1","485":"trainer:doc:renouet:employe-de-la-fondation-ther-employe:1","486":"trainer:doc:renouet:employe-de-la-fondation-ther-employe:2","528":"trainer:doc:phare-d-oliville:gentleman-louis:1","529":"trainer:doc:phare-d-oliville:marin-logan:1","530":"trainer:doc:phare-d-oliville:marin-noe:1","531":"trainer:doc:phare-d-oliville:ornithologue-tony:1","532":"trainer:doc:phare-d-oliville:ornithologue-tom:1","533":"trainer:doc:phare-d-oliville:fillette-aurore:1","534":"trainer:doc:phare-d-oliville:gentleman-tancred:1","535":"trainer:doc:phare-d-oliville:marin-alberto:1","536":"trainer:doc:phare-d-oliville:marin-jonas:1","633":"trainer:doc:ecorcia:scout-jean-loic:1","634":"trainer:doc:ecorcia:scout-foulque:1","635":"trainer:doc:ecorcia:scout-arnaud:1","636":"trainer:doc:ecorcia:jumelles-lia-liz:1","665":"trainer:doc:doublonville:fillette-barbara:1","666":"trainer:doc:doublonville:fillette-jennifer:1","667":"trainer:doc:doublonville:canon-victoria:1","668":"trainer:doc:doublonville:canon-carla:1","669":"trainer:doc:doublonville:pokemaniac-donald:1","670":"trainer:doc:doublonville:intello-teru:1","671":"trainer:doc:doublonville:pokemaniac-issac:1","672":"trainer:doc:doublonville:intello-eric:1","673":"trainer:doc:doublonville:team-flare-sbire:1","674":"trainer:doc:doublonville:admin-de-la-team-flare-brasenie:1","675":"trainer:doc:doublonville:team-flare-sbire:2","676":"trainer:doc:doublonville:scientifique-garett:1","677":"trainer:doc:doublonville:scientifique-trenton:1","678":"trainer:doc:doublonville:scientifique-orson:1","679":"trainer:doc:doublonville:scientifique-duncan:1","680":"trainer:doc:doublonville:boss-de-la-team-flare-lysandre:1","698":"trainer:doc:acajou:skieuse-luna:1","699":"trainer:doc:acajou:snowboardeur-elliot:1","700":"trainer:doc:acajou:snowboardeur-esteban:1","701":"trainer:doc:acajou:snowboardeur-kylian:1","702":"trainer:doc:acajou:skieuse-calipso:1","703":"trainer:doc:acajou:team-flare-sbire:1","704":"trainer:doc:acajou:team-flare-sbire:2","705":"trainer:doc:acajou:team-flare-xanthin:1","707":"trainer:doc:acajou:admin-de-la-team-flare-ancolie:1","708":"trainer:doc:acajou:team-flare-sbire:3","752":"trainer:doc:plateau-indigo:conseil-4-clement:1","753":"trainer:doc:plateau-indigo:conseil-4-koga:1","754":"trainer:doc:plateau-indigo:conseil-4-aldo:1","755":"trainer:doc:plateau-indigo:conseil-4-marion:1","756":"trainer:doc:plateau-indigo:maitre-de-la-ligue-peter:1","758":"trainer:doc:ruines-sinjoh:dresseur-pokemon-cynthia:1","759":"trainer:doc:monde-distorsion:boss-de-la-team-galaxie-helio:1","760":"trainer:doc:ailleurs:dresseur-boss-marilou:1","761":"trainer:doc:ailleurs:dresseur-boss-mac:1","762":"trainer:doc:ailleurs:dresseur-boss-saria:1","763":"trainer:doc:ailleurs:dresseur-boss-dimitar:1","764":"trainer:doc:ailleurs:dresseur-boss-nadia:1","765":"trainer:doc:ailleurs:dresseur-boss-miloje:1","766":"trainer:doc:ailleurs:dresseur-boss-marianne:1","767":"trainer:doc:ailleurs:dresseur-boss-yamato:1","768":"trainer:doc:ailleurs:dresseur-boss-lyra:1","769":"trainer:doc:ailleurs:dresseur-boss-harry:1","770":"trainer:doc:ultra-abysses:mere-chimere-elsa-mina:1"});
 const trackedTrainerKeys=new Set([...data.flatMap(d=>d.trainers.filter(t=>!t.optional).map(t=>t.key)),...Object.values(extraTrainerRefs)]);
@@ -212,8 +216,10 @@ function trainerPanel(d){
   const card=el('div','ex-objective ex-trainer');
   if(r.shared)card.append(sharedNote(r));
   const clone=cleanClone(trainers[r.ref]);
+  clone.querySelectorAll('.ml-hint').forEach(n=>n.remove());
   card.append(clone);
   if(window.bb2Trainers?.enhanceExploreCard)window.bb2Trainers.enhanceExploreCard(card);
+  window.BB2MemoryLink?.addTrainerHint(card,r.key);
   card.append(bindCheck(r.key,BB2_T("Dresseur battu"),card,'trainers'));grid.append(card);
  }
  addPanel('trainers',wrap);
@@ -321,12 +327,12 @@ function refresh(){
     if(fb){fb.setAttribute('aria-expanded','false');fb.textContent='▸';}
    }
   }
-  u.unit.hidden=onlyMissing&&isNowDone;
+  u.unit.hidden=(onlyMissing||(onlyWildMissing&&u.cat==='wild'))&&isNowDone;
  }
  // Hide empty encounter methods while filtering, but preserve alternate-method explanations otherwise.
  for(const m of main.querySelectorAll('.ex-wild-grid .method')){
   const rows=[...m.querySelectorAll('ol > li')];
-  m.hidden=m.dataset.wlMerged==='1'||(onlyMissing&&rows.length>0&&rows.every(r=>r.hidden));
+  m.hidden=m.dataset.wlMerged==='1'||((onlyMissing||onlyWildMissing)&&rows.length>0&&rows.every(r=>r.hidden));
  }
  for(const cat of Object.keys(panels)){
   const keys=[...new Set(units.filter(u=>u.cat===cat).map(u=>u.key))],n=keys.filter(done).length;
@@ -343,6 +349,7 @@ function refresh(){
  summary.number.textContent=n+' / '+keys.length+BB2_T(" objectifs terminés")+(keys.length&&n===keys.length?BB2_T(" · Zone complétée !"):'');
  refreshLaunchers();
 }
+function rememberExploreFilters(){try{localStorage.setItem('bb2-explore-filters-v1',JSON.stringify({all:onlyMissing,wild:onlyWildMissing}));}catch{}}
 let openingZone=false;
 async function open(i,button){
  if(active!==null||openingZone)return false;
@@ -355,7 +362,7 @@ async function open(i,button){
   if(wild.hidden||active!==null)return false;
  }
 
- active=i;onlyMissing=false;controls=new Map();units=[];panels={};
+ active=i;try{const f=JSON.parse(localStorage.getItem('bb2-explore-filters-v1')||'{}');onlyMissing=f.all===true;onlyWildMissing=f.wild===true;}catch{onlyMissing=false;onlyWildMissing=false;}controls=new Map();units=[];panels={};
  const d=data[i];saved={x:wild.scrollLeft,y:window.scrollY,focus:button,bars:[...document.querySelectorAll('[data-for]')].map(a=>[a,a.hidden])};
  // Keep source elements untouched (including search and story filters).
  wild.hidden=true;for(const [a] of saved.bars)a.hidden=true;
@@ -368,15 +375,18 @@ async function open(i,button){
  const bar=el('progress','ex-progress');bar.max=100;
  const number=el('p','ex-muted'),stats=el('div','ex-stats');
  dashboard.append(line,bar,number,stats);main.append(dashboard);
- const actions=el('div','ex-actions'),label=el('label','ex-toggle'),missing=el('input');missing.type='checkbox';
+ const actions=el('div','ex-actions'),label=el('label','ex-toggle'),missing=el('input');missing.type='checkbox';missing.checked=onlyMissing;
  label.append(missing,el('span','',BB2_T("Masquer les objectifs terminés")));
- missing.addEventListener('change',()=>{onlyMissing=missing.checked;refresh();});
+ missing.addEventListener('change',()=>{onlyMissing=missing.checked;rememberExploreFilters();refresh();});
  const reset=btn(BB2_T("Réinitialiser la zone"),'ex-btn ex-reset');
  reset.addEventListener('click',()=>{
   if(!confirm(BB2_T("Réinitialiser les coches manuelles de cette fiche ? Les captures confirmées dans le Pokédex resteront cochées. Les objectifs partagés avec d’autres secteurs seront également réinitialisés.")))return;
   for(const k of keySets[i])setManualDone(k,false);save();refresh();
  });
- actions.append(label,reset);main.append(actions,headerNote(d));
+ const wildLabel=el('label','ex-toggle'),wildMissing=el('input');wildMissing.type='checkbox';wildMissing.checked=onlyWildMissing;
+ wildLabel.append(wildMissing,el('span','',BB2_I18N.t('companion.missing_wild')));
+ wildMissing.addEventListener('change',()=>{onlyWildMissing=wildMissing.checked;rememberExploreFilters();refresh();});
+ actions.append(label,wildLabel,reset);main.append(actions,headerNote(d));
  wildPanel(i,d);trainerPanel(d);itemPanel(d);tmPanel(d);legendPanel(d);
  for(const cat of Object.keys(panels)){
   const a=el('div','ex-stat');a.dataset.stat=cat;a.append(el('span','ex-muted',categoryNames[cat]),el('strong'));stats.append(a);
@@ -395,6 +405,7 @@ function close(restore){
   wild.scrollLeft=old.x;window.scrollTo(0,old.y);
   requestAnimationFrame(()=>{wild.scrollLeft=old.x;window.scrollTo(0,old.y);wild.style.scrollSnapType=snap;old.focus.focus({preventScroll:true});window.dispatchEvent(new Event('resize'));});
  }
+ if(!restore){wild.scrollLeft=old.x;window.scrollTo(0,old.y);}
  window.dispatchEvent(new Event('bb2-zone-close'));
 }
 document.addEventListener('click',e=>{
