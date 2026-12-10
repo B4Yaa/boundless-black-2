@@ -6,7 +6,7 @@
  const ab=a=>D.abilities[a]||['?',''];
  /* search: name or type from the row, abilities from the data */
  let searchReady=false;
- function prepareSearch(){if(searchReady)return;searchReady=true;
+ function prepareSearch(){if(searchReady)return;window.BB2_prepareDexRows?.();searchReady=true;
  tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).flatMap(a=>[ab(a)[0],...BB2Search.aliases('abilities',a)]).join(' ')+' '+m.d+' '+BB2Search.aliases('pokemon',m.k).join(' ')+' '+window.BB2WildHeld.aliases(m.k)});}
  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();if(w)prepareSearch();
   tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!Number.isFinite(BB2Search.score(r.dataset.q,w)))||!(window.bb2Profile?.matches(r)??true))});

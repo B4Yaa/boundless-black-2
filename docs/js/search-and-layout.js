@@ -23,7 +23,12 @@
   for(const child of $(node,'.methods').children){
    if(child.classList.contains('season')){group={head:child,methods:[]};groups.push(group);continue;}
    if(!child.classList.contains('method'))continue;
-   const rows=$$(child,'ol > li').map(el=>({el,name:norm(text(el,'.name')+' '+BB2Search.node($(el,'.name'))+' '+BB2Search.aliases('pokemon',$(el,'.name')?.dataset.obtainKey).join(' ')+' '+window.BB2WildHeld.encounterAliases(el))}));
+   const rows=$$(child,'ol > li').map(el=>{
+    // Preserve the original row references before the visual module merges methods.
+    // Only expand multilingual aliases if a legacy text search actually needs them.
+    const node=$(el,'.name'),key=node?.dataset.obtainKey;let cached;
+    return {el,get name(){return cached??=norm((node?.textContent||'')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',key).join(' ')+' '+window.BB2WildHeld.encounterAliases(el));}};
+   });
    const label=norm($(child,'h3')?.dataset.bb2Fr||text(child,'h3')),same=norm($(child,'.same')?.dataset.bb2Fr||text(child,'.same'));
    let ref=null;
    if(same){const target=same.includes('hautes herbes')?'hautes herbes':same.includes('surf')?'surf':same.includes('peche')?'peche':'';

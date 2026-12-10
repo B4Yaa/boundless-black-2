@@ -59,6 +59,7 @@ function bb2RememberTab(){if(bb2ActiveTab&&!document.getElementById('explore-zon
 }}
 addEventListener('pagehide',bb2RememberTab);
 function show(id,quiet){
+ if(id==='dex')window.BB2_prepareDexRows?.();
  const changed=bb2ActiveTab!==id;if(changed)bb2RememberTab();bb2ActiveTab=id;
  const token=++bb2ScrollToken;
  tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);

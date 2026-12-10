@@ -13,7 +13,10 @@ function init(){
  if(!root||!dex||!root.querySelector('.pf-heading')||document.getElementById('bb2-sh-dialog'))return false;
  const mons=BB2Core.getDex().mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
  if(!Array.isArray(mons)||!mons.length)throw new Error('Pokédex catalogue unavailable');
- const entries=mons.map(m=>({key:m.k,name:m.n,num:m.d,terms:norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,...BB2Search.aliases('pokemon',m.k),m.d,'#'+m.d].filter(Boolean).join(' '))}));
+ const entries=mons.map(m=>{
+  let terms;
+  return {key:m.k,name:m.n,num:m.d,get terms(){return terms??=norm([m.n,m.frName,other.get(m.k)?.n,other.get(m.k)?.frName,...BB2Search.aliases('pokemon',m.k),m.d,'#'+m.d].filter(Boolean).join(' '));}};
+ });
  const byKey=new Map(entries.map(m=>[m.key,m]));
  const s={target:null,counts:{},step:1,key:null,pad:null,paused:false,history:[],size:null,position:null};
  let storageOK=true, capture=null, frame=0, frameHost=null, prevPads=new Map(), ready=false, heldKeys=new Set();

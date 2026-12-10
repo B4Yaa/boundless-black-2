@@ -60,6 +60,7 @@
       if(id==='trainers')window.bb2Trainers?.mount?.(target);
       if(id==='venues')window.bb2Venues?.mount?.(target);
       loaded.add(id);
+      store.release(manifest.sections[id]);
       target.removeAttribute('aria-busy');
       target.dataset.bb2Loaded='true';
       // Restore saved horizontal scroll after content is present.
@@ -131,6 +132,7 @@
     });
     const [[fragments,game,frLabels,zones,wildCatalogue,itemsCatalogue,specialTutors,wildHeldItems],
       [enLabels,overlay,english,localRuntime]]=await Promise.all([common,localized]);
+    try{performance.mark("bb2-data-downloaded");}catch{}
     window.BB2_ITEMS_GAME=itemsCatalogue;
     if(wildHeldItems?.schema!==1||wildHeldItems.source.rom!==game.source.rom.sha256||wildHeldItems.source.wildSha256!==manifest.data.wildGame.sha256)throw Error("Invalid wild held-item catalogue");
     window.BB2_WILD_HELD=wildHeldItems;
@@ -144,6 +146,7 @@
       const target = document.getElementById(id);
       if (!target || target.tagName !== 'MAIN') throw new Error('Missing section: '+id);
       target.innerHTML = html;
+      store.release(manifest.sections[id]);
     }
     const wildPlan=BB2WildCatalogue.prepare(document.getElementById('wild'),wildCatalogue,manifest,game);
     BB2WildCatalogue.render(wildPlan);
@@ -163,6 +166,7 @@
       english.dex=dex;
       window.BB2_EN = english;
     }
+    try{performance.mark("bb2-catalogues-hydrated");}catch{}
     const template = document.getElementById('bb2-boot-scripts');
     const startup = Array.from(template.content.querySelectorAll('script'));
     template.remove();
@@ -171,7 +175,13 @@
     window.dispatchEvent(new Event('bb2:ready'));
     document.documentElement.dataset.bb2Ready = 'true';
     status.remove();
-    try{performance.mark('bb2-ready');performance.measure('bb2-startup',{start:0,end:'bb2-ready'});}catch{}
+    try{
+      performance.mark('bb2-ready');
+      performance.measure('bb2-startup',{start:0,end:'bb2-ready'});
+      performance.measure('bb2-data',{start:0,end:'bb2-data-downloaded'});
+      performance.measure('bb2-hydration','bb2-data-downloaded','bb2-catalogues-hydrated');
+      performance.measure('bb2-initialization','bb2-catalogues-hydrated','bb2-ready');
+    }catch{}
     return true;
   }
   window.BB2_DATA_READY = boot().catch(error => {

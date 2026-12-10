@@ -87,11 +87,13 @@
   const entry=current.sections?.[id];
   return entry?overlayPatches(base,await store.entry(entry)):base;
  }
- function translateScope(scope){
+ function translateScope(scope,skipDexRows=false){
   if(current.base!=='en')return;
   const data=window.BB2_EN;
   if(!data)throw Error('Missing base language catalogue');
+  const deferredTable=skipDexRows?document.querySelector('.dextable tbody'):null;
   for(const node of scope.querySelectorAll('[data-bb2-i18n]')){
+   if(deferredTable?.contains(node))continue;
    const fields=data.patches[Number(node.dataset.bb2I18n)];
    if(!fields)continue;
    for(const [field,value] of Object.entries(fields)){
@@ -105,12 +107,21 @@
    }
   }
  }
+ let dexRowsReady=false;
+ function prepareDexRows(){
+  if(dexRowsReady)return;
+  const table=document.querySelector('.dextable tbody');
+  if(!table||!window.BB2DexCatalogue)return;
+  translateScope(table);
+  window.BB2DexCatalogue.syncRows(document,BB2Core.getDex());
+  dexRowsReady=true;
+ }
  function applyLanguage(){
-  translateScope(document);
+  translateScope(document,true);
   document.documentElement.lang=current.id;
   const dex=document.getElementById('dexdata');
   if(current.base==='en'&&dex&&window.BB2_EN?.dex&&window.BB2_DEX!==window.BB2_EN.dex)dex.textContent=JSON.stringify(window.BB2_EN.dex);
-  if(dex&&window.BB2DexCatalogue)window.BB2DexCatalogue.syncRows(document,BB2Core.getDex());
+  // The table is translated and synchronized immediately before its first use.
   const select=document.getElementById('bb2-language');
   if(select){
    select.replaceChildren(...registry.languages.filter(l=>l.enabled).map(l=>{
@@ -129,4 +140,5 @@
  window.BB2_T=legacy;
  window.BB2_translateScope=translateScope;
  window.BB2_applyLanguage=applyLanguage;
+ window.BB2_prepareDexRows=prepareDexRows;
 })();
