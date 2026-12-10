@@ -5,7 +5,7 @@
  const chip=t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`;
  const ab=a=>D.abilities[a]||['?',''];
  /* search: name or type from the row, abilities from the data */
- tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).flatMap(a=>[ab(a)[0],...BB2Search.aliases('abilities',a)]).join(' ')+' '+m.d+' '+BB2Search.aliases('pokemon',m.k).join(' ')});
+ tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).flatMap(a=>[ab(a)[0],...BB2Search.aliases('abilities',a)]).join(' ')+' '+m.d+' '+BB2Search.aliases('pokemon',m.k).join(' ')+' '+window.BB2WildHeld.aliases(m.k)});
  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();
   tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!Number.isFinite(BB2Search.score(r.dataset.q,w)))||!(window.bb2Profile?.matches(r)??true))});
  function moves(list,head,cell){
@@ -23,6 +23,7 @@
   h+=`<section class="dabil"><h4>${BB2_T("Talents")}</h4>`+m.a.map(a=>`<p><b>${e(ab(a)[0])}</b><span>${e(ab(a)[1])}</span></p>`).join('')+
    (m.h?`<p><b>${e(ab(m.h)[0])} <small class="dtag">${BB2_T("Caché")}</small></b><span>${e(ab(m.h)[1])}</span></p>`:'')+'</section>';
   h+=window.bb2Obtention?.render(m)||'';
+  h+=window.BB2WildHeld.renderDex(m.k);
   const f=family(m.k);
   h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}</span></li>`).join('')+'</ul>':BB2_T('<p class="dsame">N’évolue pas.</p>'))+'</section>';
   if(m.same){h+=`<section class="wide"><h4>${BB2_T("Capacités")}</h4><p class="dsame">${BB2_T("Identique à ")}${link(m.same,m.k)}.</p></section>`;return h}
@@ -40,7 +41,7 @@
   d.innerHTML=`<td colspan="12"><div class="dbox">${details(by[k])}</div></td>`;r.after(d);
   history.replaceState(null,'','#dex/'+k);if(scroll){const top=document.querySelector('.topbar');   /* the row just under the sticky bar */
   scrollTo(0,r.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8)}}
- tbody.addEventListener('click',ev=>{if(ev.target.closest('.pf-dex-check'))return;const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return openRow(a.dataset.dex,true)}
+ tbody.addEventListener('click',ev=>{if(ev.target.closest('.pf-dex-check,[data-wh-item]'))return;const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return openRow(a.dataset.dex,true)}
   const r=ev.target.closest('tr[data-k]');if(r)openRow(r.dataset.k,false)});
  /* sorting by a column; No. again restores the Dex order */
  let key='d',dir=1;

@@ -637,7 +637,22 @@
     "companion.tools": "Strumenti di progresso",
     "companion.legend": "Incontro leggendario / speciale",
     "companion.special_acquisition": "Incontri speciali documentati (verifica i requisiti)",
-    "companion.badge_filter": "Considera le medaglie (capitoli noti)"
+    "companion.badge_filter": "Considera le medaglie (capitoli noti)",
+    "wild_held.title": "Strumenti tenuti dai Pokémon selvatici",
+    "wild_held.common": "Comune",
+    "wild_held.rare": "Raro",
+    "wild_held.very_rare": "Molto raro · erba scura",
+    "wild_held.common_rare": "Comune + raro (stesso strumento)",
+    "wild_held.note": "Strumenti letti dalla ROM. Le probabilità esatte di BB2 non sono verificate. In Nero 2 / Bianco 2, il terzo slot è esclusivo dell’erba scura.",
+    "wild_held.reference": "Riferimento N2/B2: 50% / 5% / 1% (Insettocchi: 60% / 20% / 5%). Lo stesso strumento nei primi due slot è normalmente garantito.",
+    "wild_held.source": "Pokémon selvatici",
+    "wild_held.locations": "Luoghi di incontro",
+    "wild_held.unlisted": "Nessuna fonte selvatica documentata per questo strumento su questa forma.",
+    "wild_held.new_items": "Altri strumenti selvatici",
+    "wild_held.filter": "Strumenti selvatici",
+    "wild_held.badge": "Strumenti tenuti",
+    "wild_held.catalogue_note": "Gli strumenti selvatici sono aggiunti alle fonti esistenti; qui sono elencati solo i Pokémon con incontri compatibili documentati.",
+    "wild_held.view_item": "Vedi le fonti di questo strumento"
   },
   "map": {
     "Carte": "Mappa",

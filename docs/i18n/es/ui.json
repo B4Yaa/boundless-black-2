@@ -637,7 +637,22 @@
     "companion.tools": "Herramientas de progreso",
     "companion.legend": "Encuentro legendario / especial",
     "companion.special_acquisition": "Encuentros especiales documentados (comprueba los requisitos)",
-    "companion.badge_filter": "Tener en cuenta las medallas (capítulos conocidos)"
+    "companion.badge_filter": "Tener en cuenta las medallas (capítulos conocidos)",
+    "wild_held.title": "Objetos equipados en estado salvaje",
+    "wild_held.common": "Común",
+    "wild_held.rare": "Raro",
+    "wild_held.very_rare": "Muy raro · hierba oscura",
+    "wild_held.common_rare": "Común + raro (mismo objeto)",
+    "wild_held.note": "Objetos leídos de la ROM. Las probabilidades exactas de BB2 no están verificadas. En Negro 2 / Blanco 2, la tercera ranura es exclusiva de la hierba oscura.",
+    "wild_held.reference": "Referencia N2/B2: 50 % / 5 % / 1 % (Ojo Compuesto: 60 % / 20 % / 5 %). El mismo objeto en las dos primeras ranuras suele estar garantizado.",
+    "wild_held.source": "Pokémon salvajes",
+    "wild_held.locations": "Lugares de encuentro",
+    "wild_held.unlisted": "No hay una fuente salvaje documentada para este objeto en esta forma.",
+    "wild_held.new_items": "Otros objetos salvajes",
+    "wild_held.filter": "Objetos salvajes",
+    "wild_held.badge": "Objetos equipados",
+    "wild_held.catalogue_note": "Los objetos salvajes se añaden a las fuentes existentes; aquí solo se muestran Pokémon con encuentros compatibles documentados.",
+    "wild_held.view_item": "Ver las fuentes de este objeto"
   },
   "map": {
     "Carte": "Mapa",

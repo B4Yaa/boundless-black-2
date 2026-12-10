@@ -23,7 +23,7 @@
   for(const child of $(node,'.methods').children){
    if(child.classList.contains('season')){group={head:child,methods:[]};groups.push(group);continue;}
    if(!child.classList.contains('method'))continue;
-   const rows=$$(child,'ol > li').map(el=>({el,name:norm(text(el,'.name')+' '+BB2Search.node($(el,'.name'))+' '+BB2Search.aliases('pokemon',$(el,'.name')?.dataset.obtainKey).join(' '))}));
+   const rows=$$(child,'ol > li').map(el=>({el,name:norm(text(el,'.name')+' '+BB2Search.node($(el,'.name'))+' '+BB2Search.aliases('pokemon',$(el,'.name')?.dataset.obtainKey).join(' ')+' '+window.BB2WildHeld.encounterAliases(el))}));
    const label=norm($(child,'h3')?.dataset.bb2Fr||text(child,'h3')),same=norm($(child,'.same')?.dataset.bb2Fr||text(child,'.same'));
    let ref=null;
    if(same){const target=same.includes('hautes herbes')?'hautes herbes':same.includes('surf')?'surf':same.includes('peche')?'peche':'';
@@ -103,11 +103,11 @@ function trainers(p,tokens){
   const exact=p.input.dataset.evoItemExact;
   const category=p.itemCategory||'Tous';
   for(const s of p.sections){let sectionCount=0;
-   const categoryHit=category==='Tous'||s.node.dataset.itemCategory===category;
+   const categoryHit=category==='Tous'||category==='wild-held'||s.node.dataset.itemCategory===category;
    for(const g of s.groups){let groupCount=0;
     for(const row of g.rows){
      const alias=norm(row.el.dataset.itemAliases||'');
-     const hit=categoryHit&&(exact?(row.name===exact||(window.BB2_LANG==='es'&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias+' '+BB2Search.label(text(row.el,'.kiwhere b'))),tokens));
+     const hit=categoryHit&&(category!=='wild-held'||row.el.hasAttribute('data-wh-source'))&&(exact?(row.name===exact||(window.BB2_LANG==='es'&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias+' '+BB2Search.label(text(row.el,'.kiwhere b'))),tokens));
      showMatch(row.el,hit);
      if(hit)groupCount++;
     }

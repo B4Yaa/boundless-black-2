@@ -18,6 +18,7 @@
 <meta content="Boundless Black 2" property="og:image:alt">
 <link rel="stylesheet" href="css/main.css?v=29cfabaef5f139fb"><link id="fr-layout-fix" rel="stylesheet" href="css/responsive-fr.css?v=0105dfbf8ab3381d">
 
+<link rel="stylesheet" href="css/wild-held-items.css?v=fdabf5929c906a4a">
 <link id="bb2-item-catalog-style" rel="stylesheet" href="css/item-catalog.css?v=db603cec23de2f34">
 <link rel="stylesheet" href="explore-zones.css?v=39495e884e73bd47">
 <link rel="stylesheet" href="carte.css?v=66038e8cd477f9b6">
@@ -38,13 +39,14 @@
 <link rel="preload" as="script" href="js/companion-search.js?v=d85a9ed6c3fac887">
 <link rel="preload" as="script" href="js/language-init.js?v=20fe613554c996e7">
 <link rel="preload" as="script" href="js/items-catalogue.js?v=5684086b9fac8a86">
+<link rel="preload" as="script" href="js/wild-held-items.js?v=c545f8057251bc08">
 <link rel="preload" as="script" href="js/tms.js?v=ce6379ecedab20a7">
-<link rel="preload" as="script" href="js/pokedex.js?v=ca4e9bfe01e8cb93">
+<link rel="preload" as="script" href="js/pokedex.js?v=26b30b4c7a909bd8">
 <link rel="preload" as="script" href="js/natures.js?v=0c2cc977c4a17e43">
 <link rel="preload" as="script" href="js/shiny-rates.js?v=055e76fb4e7584a0">
 <link rel="preload" as="script" href="js/navigation.js?v=2b98bf44569eb811">
 <link rel="preload" as="script" href="js/stats.js?v=7f1dfd5a02dc9267">
-<link rel="preload" as="script" href="js/search-and-layout.js?v=98e3f2b4d3e6e564">
+<link rel="preload" as="script" href="js/search-and-layout.js?v=dd6a07f518f7cd06">
 <link rel="preload" as="script" href="js/pokemon-locations.js?v=7c931bf022468666">
 <link rel="preload" as="script" href="js/evolution-items.js?v=e2c296722bd1b8d8">
 <link rel="preload" as="script" href="item-auto.js?v=2bad4d46d5aac3b3">
@@ -57,7 +59,7 @@
 <link rel="preload" as="script" href="team.js?v=365c5628056f02a0">
 <link rel="preload" as="script" href="shiny-hunt.js?v=cc05ced65cfdf724">
 <link rel="preload" as="script" href="js/calc-navigation.js?v=2bfdd879dbeffcd0">
-<link rel="preload" as="script" href="js/companion.js?v=d48b2c3881b7ed43">
+<link rel="preload" as="script" href="js/companion.js?v=1cdf8bad4114de6f">
 <link rel="preload" as="script" href="js/companion-plus-labels.js?v=3405d5e509b77e79">
 <link rel="preload" as="script" href="js/companion-storage.js?v=35aea7bf54e70386">
 <link rel="preload" as="script" href="js/companion-plus.js?v=9a48f6fb7753030a">
@@ -94,11 +96,11 @@
 <template id="bb2-boot-scripts">
 <script src="js/companion-aliases.js?v=e7c2ed39a6836281"></script>
 <script src="js/companion-search.js?v=d85a9ed6c3fac887"></script>
-<script src="js/language-init.js?v=20fe613554c996e7"></script><script src="js/items-catalogue.js?v=5684086b9fac8a86"></script><script src="js/tms.js?v=ce6379ecedab20a7"></script><script src="js/pokedex.js?v=ca4e9bfe01e8cb93"></script><script src="js/natures.js?v=0c2cc977c4a17e43"></script>
+<script src="js/language-init.js?v=20fe613554c996e7"></script><script src="js/items-catalogue.js?v=5684086b9fac8a86"></script><script src="js/wild-held-items.js?v=c545f8057251bc08"></script><script src="js/tms.js?v=ce6379ecedab20a7"></script><script src="js/pokedex.js?v=26b30b4c7a909bd8"></script><script src="js/natures.js?v=0c2cc977c4a17e43"></script>
 <script src="js/shiny-rates.js?v=055e76fb4e7584a0"></script>
 <script src="js/navigation.js?v=2b98bf44569eb811"></script>
 <script src="js/stats.js?v=7f1dfd5a02dc9267"></script>
-<script src="js/search-and-layout.js?v=98e3f2b4d3e6e564"></script>
+<script src="js/search-and-layout.js?v=dd6a07f518f7cd06"></script>
 <script id="bb2-obtention" src="js/pokemon-locations.js?v=7c931bf022468666"></script>
 
 <script id="bb2-evo-items" src="js/evolution-items.js?v=e2c296722bd1b8d8"></script>
@@ -113,7 +115,7 @@
 
 <script src="shiny-hunt.js?v=cc05ced65cfdf724"></script>
 <script src="js/calc-navigation.js?v=2bfdd879dbeffcd0"></script>
-<script src="js/companion.js?v=d48b2c3881b7ed43"></script>
+<script src="js/companion.js?v=1cdf8bad4114de6f"></script>
 <script src="js/companion-plus-labels.js?v=3405d5e509b77e79"></script>
 <script src="js/companion-storage.js?v=35aea7bf54e70386"></script>
 <script src="js/companion-plus.js?v=9a48f6fb7753030a"></script>
@@ -122,6 +124,6 @@
 <script src="bb2-i18n.js?v=e92d880418d2a548"></script>
 <script src="js/dex-catalogue.js?v=066e85e6d0f591f1"></script>
 <script src="js/trainer-catalogue.js?v=256532f28ac6a6fe"></script>
-<script src="js/wild-catalogue.js?v=094604887575daec"></script>
-<script src="data-loader.js?v=d4bf9beb078dcb75"></script>
+<script src="js/wild-catalogue.js?v=5dba02e97d3fd77c"></script>
+<script src="data-loader.js?v=e6d65502c15ff5dc"></script>
 </body></html>

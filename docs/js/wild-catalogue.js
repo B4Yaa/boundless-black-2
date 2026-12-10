@@ -377,7 +377,7 @@
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
-            const node=li.querySelector('.name');const nameTxt = (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ');
+            const node=li.querySelector('.name');const nameTxt = (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ')+' '+(window.BB2WildHeld?.encounterAliases(li)||'');
             const nameHit=Number.isFinite(BB2Search.score(nameTxt,w));
             const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             li.hidden = !(seasonOk && searchOk);
