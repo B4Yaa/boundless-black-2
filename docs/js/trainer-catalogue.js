@@ -338,7 +338,7 @@
 
   const st = {
     reg: 'unova',
-    ch: 'g1',
+    ch: 'all',
     st: '0',
     md: 'normal',
     q: '',
@@ -363,7 +363,7 @@
       if(typeof sv.compact==='boolean')st.compact=sv.compact;
       if(['all','done','missing','auto','manual'].includes(sv.status))st.status=sv.status;
       if (sv.reg) st.reg = sv.reg;
-      if (sv.ch) st.ch = sv.ch;
+      if (sv.ch && (sv.chapterFilterVersion === 1 || normCh(sv.ch) !== 'g1')) st.ch = sv.ch;
       if (sv.st != null) st.st = String(sv.st);
       if (sv.md) st.md = sv.md;
       if (typeof sv.filtersOpen === 'boolean') st.filtersOpen = sv.filtersOpen;
@@ -373,6 +373,11 @@
       if (typeof sv.showIv === 'boolean') st.showIv = sv.showIv;
       if (typeof sv.showEv === 'boolean') st.showEv = sv.showEv;
       if (typeof sv.showTot === 'boolean') st.showTot = sv.showTot;
+      if (sv.chapterFilterVersion !== 1) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...sv, ch: st.ch, chapterFilterVersion: 1
+        }));
+      }
     } else {
       const oldSt = localStorage.getItem('starter');
       if (oldSt === '0' || oldSt === '1' || oldSt === '2') st.st = oldSt;
@@ -386,7 +391,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         q:st.q,bossOnly:st.bossOnly,compact:st.compact,status:st.status,
         reg: st.reg,
-        ch: st.ch,
+        ch: st.ch, chapterFilterVersion: 1,
         st: st.st,
         md: st.md,
         filtersOpen: st.filtersOpen,
@@ -917,8 +922,73 @@
     return true;
   }
 
+  function updateTrainerFilterNotice() {
+    if (!uiRefs) return;
+    const lang = String(window.BB2_LANG || document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const copy = ({
+      fr: ['Filtres actifs', 'R\u00e9initialiser les filtres', 'Recherche'],
+      en: ['Active filters', 'Reset filters', 'Search'],
+      it: ['Filtri attivi', 'Reimposta filtri', 'Ricerca'],
+      es: ['Filtros activos', 'Restablecer filtros', 'B\u00fasqueda'],
+    })[lang] || ['Active filters', 'Reset filters', 'Search'];
+    const active = [];
+    if (normCh(st.ch) !== 'all') {
+      const chapter = findChapterObj(st.reg, st.ch);
+      active.push(T('trainers.chapter') + ': ' + (chapter?.label || st.ch));
+    }
+    if (st.bossOnly) active.push(T('trainers.bosses'));
+    if (st.status !== 'all') {
+      const key = ({done: 'defeated', missing: 'not_defeated', auto: 'automatic', manual: 'manually_checked'})[st.status];
+      active.push(T('trainers.battle_status') + ': ' + (key ? T('trainers.' + key) : st.status));
+    }
+    if (st.q.trim()) active.push(copy[2] + ': ' + st.q.trim());
+
+    let notice = uiRefs.filterNotice;
+    if (!notice) {
+      const toolbar = uiRefs.sticky.querySelector('.tr-toolbar');
+      if (!toolbar) return;
+      notice = document.createElement('div');
+      notice.id = 'tr-filter-notice';
+      Object.assign(notice.style, {
+        alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
+        gap: '6px 12px', padding: '7px 10px', margin: '4px 0',
+        border: '1px solid rgba(218, 164, 70, .5)', borderRadius: '8px',
+        background: 'rgba(218, 164, 70, .08)', fontSize: '.85rem'
+      });
+      const label = document.createElement('span');
+      label.setAttribute('role', 'status');
+      label.style.overflowWrap = 'anywhere';
+      label.style.minWidth = '0';
+      label.style.flex = '1 1 200px';
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'tr-btn';
+      reset.id = 'tr-reset-filters';
+      reset.style.flexShrink = '0';
+      reset.addEventListener('click', () => {
+        st.ch = 'all';
+        st.q = '';
+        st.bossOnly = false;
+        st.status = 'all';
+        uiRefs.q.value = '';
+        buildChapterBar();
+        saveState();
+        syncBars();
+        applyFilters();
+      });
+      notice.append(label, reset);
+      toolbar.after(notice);
+      uiRefs.filterNotice = notice;
+    }
+    notice.firstElementChild.textContent = copy[0] + ': ' + active.join(' \u00b7 ');
+    notice.lastElementChild.textContent = copy[1];
+    notice.hidden = active.length === 0;
+    notice.style.display = active.length ? 'flex' : 'none';
+  }
+
   function applyFilters() {
     if (!uiRefs) return;
+    updateTrainerFilterNotice();
     const w = st.q.trim().toLowerCase();
     const wantCh = normCh(st.ch);
 
