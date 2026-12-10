@@ -9,6 +9,7 @@
 'use strict';
 const revision='20261205-items1';
 const rules=Object.freeze({
+
  "item:lettre-chen:guide:035eca854e22": {
   "i": [
    1002

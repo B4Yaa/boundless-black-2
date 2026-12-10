@@ -216,8 +216,10 @@ function trainerPanel(d){
   const card=el('div','ex-objective ex-trainer');
   if(r.shared)card.append(sharedNote(r));
   const clone=cleanClone(trainers[r.ref]);
+  clone.querySelectorAll('.ml-hint').forEach(n=>n.remove());
   card.append(clone);
   if(window.bb2Trainers?.enhanceExploreCard)window.bb2Trainers.enhanceExploreCard(card);
+  window.BB2MemoryLink?.addTrainerHint(card,r.key);
   card.append(bindCheck(r.key,BB2_T("Dresseur battu"),card,'trainers'));grid.append(card);
  }
  addPanel('trainers',wrap);
