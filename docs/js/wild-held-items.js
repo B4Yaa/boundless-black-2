@@ -6,8 +6,13 @@
  const esc=BB2Core.escapeHTML,t=k=>BB2_I18N.t('wild_held.'+k),lang=BB2_LANG;
  const name=id=>C.items[id]?.names[lang]||C.items[id]?.names.en||String(id);
  const names=id=>Object.values(C.items[id]?.names||{}).join(' ');
- const slots=(k,dark=true)=>{const a=C.byKey[k]||[],out=new Map();for(let i=0;i<(dark?3:2);i++){const id=a[i];if(!id)continue;if(!out.has(id))out.set(id,[]);out.get(id).push(i);}return [...out];};
- // Reference rates from B2/W2; the localized note explains that BB2's rates are not verified.
+ const slots=(k,dark=true)=>{
+  const a=C.byKey[k]||[];
+  // The ROM returns immediately when the first two slots match, even if both are empty.
+  if(a.length>=2&&a[0]===a[1])return a[0]?[[a[0],[0,1]]]:[];
+  const out=new Map();for(let i=0;i<(dark?3:2);i++){const id=a[i];if(!id)continue;if(!out.has(id))out.set(id,[]);out.get(id).push(i);}return [...out];
+ };
+ // Rates checked against the held-item probability table and assignment routine in BB2 FR v1.0.9 (ARM9 overlay 36).
  const percent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:0});
  const rateLabel=(key,rate)=>`${t(key)} · ${percent.format(rate/100)}`;
  const slotLabel=a=>a.includes(0)&&a.includes(1)?rateLabel('common_rare',100):a.map(i=>rateLabel(['common','rare','very_rare'][i],[50,5,1][i])).join(' · ');

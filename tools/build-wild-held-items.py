@@ -37,6 +37,8 @@ def build(export):
         by_pair[m['speciesId'],m['form']]=k
         if any(slots): held[k]=slots; personal[k]=pid
     ids=sorted({i for slots in held.values() for i in slots if i})
+    # Keep raw personal slots above for provenance. Apply the engine's early return
+    # to the reverse index: matching first slots suppress the third, even if both are zero.
     # Normal encounter methods only. Hidden Grotto encounters are not assumed to carry items.
     farm=defaultdict(lambda:defaultdict(set))
     for z in wild['routes']:
@@ -49,7 +51,10 @@ def build(export):
                         s=species[sid]; require(s['formStatsIdx']==0 and 0<=form<s['formCount'] and row['key']==by_pair[sid,0],f'Unmapped wild form {sid}-{form}')
                         k=row['key']
                     require(k==row['key'],f'Encounter key mismatch {k}')
-                    for idx,i in enumerate(held.get(k,[])):
+                    slots=held.get(k,[])
+                    if slots and slots[0]==slots[1]:
+                        slots=slots[:2]
+                    for idx,i in enumerate(slots):
                         if i and (idx<2 or method['kind']=='darkGrass'):
                             farm[i][k].add(z['index'])
     # Existing localized names and existing sprites only. No guessed sprite paths.

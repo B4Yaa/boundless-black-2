@@ -31,17 +31,18 @@ for(const lang of ['fr','en','it','es']){
  for(const [k,id,n,key] of cases){
   const dex=normalize(api.renderDex(k));
   assert(dex.includes(expected(key,n)),`${lang} dex ${k}: ${expected(key,n)}`);
-  assert(dex.includes(esc(t('wild_held.note'))),`${lang} missing reference caveat`);
+  assert(dex.includes(esc(t('wild_held.note'))),`${lang} missing ROM verification note`);
   const source=normalize(cards.find(c=>c.id===id).html);
   const sourceRow=source.match(new RegExp(`<li><div class="wh-mon"><a href="#dex/${k}">.*?</li>`))?.[0];
   assert(sourceRow?.includes(expected(key,n)),`${lang} item ${id} source ${k}`);
  }
  // Verify the same labels in encounter dialogs (including Explore Zone's delegated click).
  function encounter(k,method){
+  dialog=undefined;
   const row={dataset:{romMethod:method},querySelector:()=>({dataset:{romPokedexKey:k}})};
   const button={hasAttribute:()=>false,closest:()=>row};
   events.click({target:{closest:()=>button},preventDefault(){}});
-  return normalize(dialog.innerHTML);
+  return normalize(dialog?.innerHTML||'');
  }
  assert(encounter('569-0','darkGrass').includes(expected('very_rare',1)));
  assert(!encounter('569-0','grass').includes(expected('very_rare',1)));
@@ -49,5 +50,8 @@ for(const lang of ['fr','en','it','es']){
  assert(encounter('531-0','grass').includes(expected('common',50)));
  assert(encounter('143-0','grass').includes(expected('common_rare',100)));
  assert(!encounter('143-0','grass').includes(expected('rare',5)));
+ for(const k of ['426-0','631-0']){assert.equal(api.renderDex(k),'');assert.equal(encounter(k,'darkGrass'),'');assert.equal(encounter(k,'grass'),'');assert.equal(api.aliases(k),'');}
+ // Test the generic rule even if a future ROM gives a guaranteed item a third slot.
+ C.byKey['__test__']=[234,234,541];assert.equal(api.slots('__test__',true).length,1);assert.equal(api.slots('__test__',true)[0][0],234);delete C.byKey['__test__'];
  console.log(`OK ${lang}: 1%, 5%, 50%, 100% in Pokédex, item sources and encounter dialogs.`);
 }
