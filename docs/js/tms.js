@@ -12,10 +12,10 @@ const tokens=norm(q.value).split(/\s+/).filter(Boolean);
 let n=0;
 for(const row of rows){
 const heading=row.querySelector('.tm-name').textContent;
-const base=norm(heading+' '+BB2Search.node(row.querySelector('.tm-name b'))+' '+row.dataset.kind+' '+(row.dataset.kind==='CT'?'TM':'HM')+' '+Number(row.dataset.code.slice(2)));
+const base=tokens.length?norm(heading+' '+BB2Search.node(row.querySelector('.tm-name b'))+' '+row.dataset.kind+' '+(row.dataset.kind==='CT'?'TM':'HM')+' '+Number(row.dataset.code.slice(2))):'';
 let matched=false;
 for(const source of row.querySelectorAll('.tm-source')){
-const ok=(!method.value||source.dataset.method===method.value)&&Number.isFinite(BB2Search.score(base+' '+norm(source.textContent),tokens.join(' ')));
+const ok=(!method.value||source.dataset.method===method.value)&&(!tokens.length||Number.isFinite(BB2Search.score(base+' '+norm(source.textContent),tokens.join(' '))));
 source.hidden=!ok;
 matched=matched||ok;
 }

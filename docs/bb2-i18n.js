@@ -38,8 +38,7 @@
  async function load(store,entry){
   selectLanguage(await store.entry(entry));
   const base=registry.languages.find(l=>l.id===current.base);
-  basePack=await store.entry(base.ui);
-  pack=current.id===base.id?basePack:await store.entry(current.ui);
+  [basePack,pack]=await Promise.all([store.entry(base.ui),store.entry(current.ui)]);
   if(!basePack.messages||!pack.messages)throw Error('Invalid UI dictionary: '+current.id);
  }
  function t(key,params={}){

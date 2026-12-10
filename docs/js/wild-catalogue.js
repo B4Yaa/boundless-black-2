@@ -372,13 +372,15 @@
             continue;
           }
           const rows = [...m.querySelectorAll('ol > li')];
-          const methodTitleHit = zoneHit || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
+          const methodTitleHit = zoneHit || !w || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
           let anyRowVis = false;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
-            const node=li.querySelector('.name');const nameTxt = (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ')+' '+(window.BB2WildHeld?.encounterAliases(li)||'');
-            const nameHit=Number.isFinite(BB2Search.score(nameTxt,w));
+            const node=exact||(!zoneHit&&w)?li.querySelector('.name'):null;
+            // No fuzzy work for an empty query or a matching zone: every row already matches.
+            const nameHit=!w||zoneHit||Number.isFinite(BB2Search.score(
+              (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ')+' '+(window.BB2WildHeld?.encounterAliases(li)||''),w));
             const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             li.hidden = !(seasonOk && searchOk);
             li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
@@ -420,15 +422,43 @@
     upd();
   }
 
+  let headingsReady=false;
+  function prepareHeadings(){
+    if(headingsReady)return;
+    const rawRoutes=[...document.querySelectorAll('#wild > section.route')];
+    if(!rawRoutes.length)return;
+    headingsReady=true;
+    const exploreData=(window.BB2_I18N?.usesEnglishData&&window.BB2_EN?.zones)||window.BB2_EXPLORE_ZONES||[];
+    rawRoutes.forEach((routeEl,idx)=>{
+      const ez=exploreData[idx];
+      // Translate unslotted identical FR/EN route headings (e.g. "Route 20") via domains.locations
+      const h2 = routeEl.querySelector('header h2');
+      if (h2 && window.BB2_I18N?.domain) {
+        const tn = [...h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
+        if (tn) {
+          const orig = norm(tn.nodeValue);
+          const tr = window.BB2_I18N.domain('locations', orig, orig);
+          if (tr && tr !== orig) tn.nodeValue = tr;
+        }
+      }
+      if (ez && ez.parts > 1 && h2 && !h2.querySelector('.wl-sector')) {
+        const badge = document.createElement('small');
+        badge.className = 'wl-sector';
+        badge.textContent = `${routeEl.dataset.wlPart || ez.part}/${routeEl.dataset.wlParts || ez.parts}`;
+        h2.appendChild(badge);
+      }
+
+    });
+  }
+
   function mount() {
     const root = document.getElementById('wild');
     if (!root || mounted) return;
     const rawRoutes = [...root.querySelectorAll(':scope > section.route')];
     if (!rawRoutes.length) return;
     mounted = true;
-
-    const en = !!window.BB2_I18N?.usesEnglishData;
-    const exploreData = (en && window.BB2_EN?.zones) ? window.BB2_EN.zones : (window.BB2_EXPLORE_ZONES || []);
+    prepareHeadings();
+    window.BB2WildHeld?.mountEncounters();
 
     const mod = document.createElement('div');
     mod.className = 'wl-mod';
@@ -504,25 +534,7 @@
     routeRecords = rawRoutes.map((routeEl, idx) => {
       const ph = (routeEl.dataset.phase || '').split(/\s+/).filter(Boolean);
       const region = ph.includes('johto') ? 'johto' : 'unova';
-      const ez = exploreData[idx];
-
-      // Translate unslotted identical FR/EN route headings (e.g. "Route 20") via domains.locations
       const h2 = routeEl.querySelector('header h2');
-      if (h2 && window.BB2_I18N?.domain) {
-        const tn = [...h2.childNodes].find((n) => n.nodeType === 3 && norm(n.nodeValue));
-        if (tn) {
-          const orig = norm(tn.nodeValue);
-          const tr = window.BB2_I18N.domain('locations', orig, orig);
-          if (tr && tr !== orig) tn.nodeValue = tr;
-        }
-      }
-      if (ez && ez.parts > 1 && h2 && !h2.querySelector('.wl-sector')) {
-        const badge = document.createElement('small');
-        badge.className = 'wl-sector';
-        badge.textContent = `${routeEl.dataset.wlPart || ez.part}/${routeEl.dataset.wlParts || ez.parts}`;
-        h2.appendChild(badge);
-      }
-
       const methodsWrap = routeEl.querySelector(':scope > .methods');
       decorateSeasonLabels(routeEl);
       mergeSameMethods(methodsWrap);
@@ -638,5 +650,11 @@
     revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}saveState();syncBars();applyFilters();return routeRecords[index]?.el;},
   });
 
-  window.addEventListener('bb2:ready', mount);
+  // The raw encounter DOM remains available to maps, progression and the location index.
+  // Build the visual module only when its tab is first shown.
+  window.addEventListener('bb2:ready', () => {
+    prepareHeadings();
+    if (!document.getElementById('wild').hidden) mount();
+    window.addEventListener('bb2:tab-active', e => { if(e.detail.id==='wild') mount(); });
+  });
 })();

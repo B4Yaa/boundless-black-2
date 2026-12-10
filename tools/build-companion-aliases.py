@@ -28,5 +28,22 @@ for section,sel in [('wild','.route h2,.name'),('trainers','.tname,.tclass,.plac
 for vals in out['slots'].values():
  for v in vals:
   if len(v)<100:out['labels'][v]=uniq(out['labels'].get(v,[])+vals)
-(p/'js/companion-aliases.js').write_text('/* Search-only aliases from the four shipped translation catalogues. */\nwindow.BB2SearchAliases='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
+# Intern identical alias arrays; the public category/key API is unchanged.
+groups=[]; indices={}; packed={}
+for category, mapping in out.items():
+ packed[category]={}
+ for key, values in mapping.items():
+  group=tuple(values)
+  if group not in indices:
+   indices[group]=len(groups);groups.append(values)
+  packed[category][key]=indices[group]
+payload=json.dumps([groups,packed],ensure_ascii=False,separators=(',',':'))
+(p/'js/companion-aliases.js').write_text(
+ '/* Generated search aliases: shared arrays, lazily expanded categories. */\n'
+ '(function(){const [groups,packed]='+payload+';const result={};'
+ 'for(const [category,mapping] of Object.entries(packed)){'
+ 'Object.defineProperty(result,category,{enumerable:true,configurable:true,get(){'
+ 'const value=Object.fromEntries(Object.entries(mapping).map(([k,i])=>[k,groups[i]]));'
+ 'Object.defineProperty(result,category,{enumerable:true,value});return value;}});}'
+ 'window.BB2SearchAliases=result;})();\n')
 print({k:len(v) for k,v in out.items()})

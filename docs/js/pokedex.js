@@ -5,8 +5,10 @@
  const chip=t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`;
  const ab=a=>D.abilities[a]||['?',''];
  /* search: name or type from the row, abilities from the data */
- tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).flatMap(a=>[ab(a)[0],...BB2Search.aliases('abilities',a)]).join(' ')+' '+m.d+' '+BB2Search.aliases('pokemon',m.k).join(' ')+' '+window.BB2WildHeld.aliases(m.k)});
- q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();
+ let searchReady=false;
+ function prepareSearch(){if(searchReady)return;searchReady=true;
+ tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).flatMap(a=>[ab(a)[0],...BB2Search.aliases('abilities',a)]).join(' ')+' '+m.d+' '+BB2Search.aliases('pokemon',m.k).join(' ')+' '+window.BB2WildHeld.aliases(m.k)});}
+ q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();if(w)prepareSearch();
   tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!Number.isFinite(BB2Search.score(r.dataset.q,w)))||!(window.bb2Profile?.matches(r)??true))});
  function moves(list,head,cell){
   return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>${BB2_T("Capacité")}</th><th>Type</th><th>Cat.</th><th class="n">${BB2_T("Puis.")}</th><th class="n">${BB2_T("Préc.")}</th><th class="n">PP</th></tr>`+

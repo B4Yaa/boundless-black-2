@@ -26,10 +26,11 @@ console.log(`OK: ${types.length**2} calculator type matchups, team coverage, sea
 
 // Exercise the real tab-switch function with independent scroll positions.
 const nav=read('js/navigation.js'),start=nav.indexOf('const bb2TabPositions='),end=nav.indexOf('tabs.forEach(b=>b.addEventListener',start);
-const elements={wild:{},dex:{},profile:{}};const tabContext={sessionStorage:{getItem:()=>null,setItem:()=>{}},addEventListener:()=>{},document:{getElementById:id=>elements[id],querySelectorAll:()=>[]},tabs:Object.keys(elements).map(id=>({dataset:{tab:id},setAttribute:()=>{}})),bb2ProfileRoute:()=>{}};
-tabContext.window={scrollY:0,scrollTo:(x,y)=>{tabContext.window.scrollY=y;},BB2Lazy:{ensure:()=>Promise.resolve(),isLoaded:()=>true}};
+const elements={wild:{},dex:{},profile:{}};const tabContext={sessionStorage:{getItem:()=>null,setItem:()=>{}},addEventListener:()=>{},document:{documentElement:{dataset:{bb2Ready:'true'}},getElementById:id=>elements[id],querySelectorAll:()=>[]},tabs:Object.keys(elements).map(id=>({dataset:{tab:id},setAttribute:()=>{}})),bb2ProfileRoute:()=>{}};
+const activations=[];tabContext.CustomEvent=class{constructor(type,options){this.type=type;this.detail=options.detail;}};
+tabContext.window={dispatchEvent:e=>activations.push(e.detail.id),scrollY:0,scrollTo:(x,y)=>{tabContext.window.scrollY=y;},BB2Lazy:{ensure:()=>Promise.resolve(),isLoaded:()=>true}};
 vm.createContext(tabContext);vm.runInContext(nav.slice(start,end)+'\nglobalThis.go=show;',tabContext);
-tabContext.go('wild');tabContext.window.scrollY=950;tabContext.go('dex');assert.equal(tabContext.window.scrollY,0);tabContext.window.scrollY=420;tabContext.go('wild');assert.equal(tabContext.window.scrollY,950);tabContext.go('dex');assert.equal(tabContext.window.scrollY,420);console.log('OK: independent vertical scroll positions for guide tabs.');
+tabContext.go('wild');tabContext.window.scrollY=950;tabContext.go('dex');assert.equal(tabContext.window.scrollY,0);tabContext.window.scrollY=420;tabContext.go('wild');assert.equal(tabContext.window.scrollY,950);tabContext.go('dex');assert.equal(tabContext.window.scrollY,420);assert.deepEqual(activations,['wild','dex','wild','dex']);console.log('OK: independent vertical scroll positions and synchronous tab activation.');
 
 // Search suggestions are ranked and retain exact alternate-form identities.
 const candidates=[{k:'384-1',n:'Méga-Rayquaza',d:384},{k:'384-0',n:'Rayquaza',d:384},{k:'1-0',n:'Bulbizarre',enName:'Bulbasaur',d:1}];

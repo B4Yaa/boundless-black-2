@@ -1,7 +1,7 @@
 /* Player profile — separate from the existing per-location checklist. */
 (()=>{
 'use strict';
-const data=JSON.parse(document.getElementById('dexdata').textContent).mons;
+const data=BB2Core.getDex().mons;
 const byKey=new Map(data.map(m=>[m.k,m]));
 const byName=new Map(data.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[n.normalize('NFC').toLowerCase(),m.k])));
 const sid=k=>Number(k.split('-')[0]);
@@ -191,6 +191,8 @@ function countSpecialCaught(objectives,caught){
 const root=document.getElementById('pf-root'),dex=document.getElementById('dex'),q=document.getElementById('dexq'),table=dex.querySelector('.dextable');
 const rows=[...table.querySelectorAll('tr[data-k]')];
 const checks=new Map();
+const normalSprites=new Map(rows.map(r=>[r.dataset.k,r.querySelector('.dic img')?.getAttribute('src')||'']));
+let dexChecksMounted=false,dexChecksDirty=true;
 let filter='all',generation='all',formFilter='all',shinyFilter=false,legendOnly=false;
 let legendRows=new Set();
 const dexFilterKey='bb2-dex-filters-v1';
@@ -255,7 +257,10 @@ shinyEmpty.append(el('span','pf-shiny-empty-icon','✦'),shinyEmptyTitle,shinyEm
 const shinyResults=el('p','pf-shiny-results');shinyResults.hidden=true;shinyResults.setAttribute('role','status');
 bar.append(shinyResults,shinyEmpty);
 dex.querySelector('.dexbar').append(bar);
-const th=el('th','pf-dex-col',BB2_T("Obtenu"));table.tHead.rows[0].append(th);
+function mountDexChecks(){
+ if(dexChecksMounted)return;
+ dexChecksMounted=true;
+ const th=el('th','pf-dex-col',BB2_T("Obtenu"));table.tHead.rows[0].append(th);
 for(const r of rows){
  const k=r.dataset.k,m=byKey.get(k),td=el('td','pf-dex-col'),label=el('label','pf-dex-check'),input=el('input');input.type='checkbox';
  input.setAttribute('aria-label',BB2_T("Forme obtenue : ")+m.n);
@@ -280,10 +285,11 @@ for(const r of rows){
   state.manual[k]=input.checked;persist();refresh(true);
  });
 }
+}
 function updateShinyEmpty(){
  const visible=shinyFilter?rows.filter(r=>!r.hidden).length:0;
  shinyResults.hidden=!shinyFilter||!visible;
- const visibleSpecies=new Set(rows.filter(r=>!r.hidden&&shinyRows.has(r.dataset.k)).map(r=>sid(r.dataset.k))).size;
+ const visibleSpecies=shinyFilter?new Set(rows.filter(r=>!r.hidden&&shinyRows.has(r.dataset.k)).map(r=>sid(r.dataset.k))).size:0;
  shinyResults.textContent=fmt(visibleSpecies)+' / '+fmt(shinyIds.size)+BB2_T(" espèces shiny affichées");
  shinyEmpty.hidden=!shinyFilter||visible>0;
  if(shinyEmpty.hidden)return;
@@ -436,7 +442,7 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-window.bb2Profile={getLatestSave:()=>latestSave,getNormalSprite:k=>checks.get(k)?.normalSrc||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+window.bb2Profile={getLatestSave:()=>latestSave,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261206-jehan1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:107,forms:292,leagues:2
@@ -718,6 +724,29 @@ const reset=button(BB2_T("Effacer les ajustements manuels du Pokédex"));reset.a
  state.manual={};state.legacySpecies={};persist();refresh(true);
 });note.append(reset);const storage=el('p','pf-muted');note.append(storage);root.append(note);
 function updateRow(x,ownedSpecies,count=(ids,owned)=>ids.filter(id=>owned.has(id)).length){const n=count(x.ids,ownedSpecies);x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';}
+function refreshDexChecks(){
+ if(!dexChecksDirty)return;
+ dexChecksDirty=false;
+ for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
+  input.checked=completed(k);r.classList.toggle('pf-obtained',input.checked);
+  hint.textContent=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
+  hint.hidden=!hint.textContent;
+  mark.hidden=!shinyRows.has(k);
+  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
+  mark.setAttribute('aria-label',mark.title);
+  if(sprite&&normalSrc){
+   const useShiny=(exactShiny.has(k)||pendingShiny.has(k))&&shinyAssetKeys.has(k);
+   const target=useShiny?'img/shiny/'+k+'.png':normalSrc;
+   if(sprite.getAttribute('src')!==target){sprite.dataset.pfShiny=String(useShiny);sprite.setAttribute('src',target);}
+  }
+ }
+}
+function activateDexChecks(){
+ mountDexChecks();
+ refreshDexChecks();
+}
+window.addEventListener('bb2:ready',()=>{if(!dex.hidden)activateDexChecks();});
+window.addEventListener('bb2:tab-active',e=>{if(e.detail.id==='dex')activateDexChecks();});
 function refresh(announce=false){
  build();refreshProfileRows();
  const imported=state.imported;
@@ -792,19 +821,8 @@ function refresh(announce=false){
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
  count.textContent=fmt(speciesOwned.size)+' / '+fmt(bases.length)+BB2_T(" espèces capturées");meter.value=speciesOwned.size;
- for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
-  input.checked=completed(k);r.classList.toggle('pf-obtained',input.checked);
-  hint.textContent=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
-  hint.hidden=!hint.textContent;
-  mark.hidden=!shinyRows.has(k);
-  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
-  mark.setAttribute('aria-label',mark.title);
-  if(sprite&&normalSrc){
-   const useShiny=(exactShiny.has(k)||pendingShiny.has(k))&&shinyAssetKeys.has(k);
-   const target=useShiny?'img/shiny/'+k+'.png':normalSrc;
-   if(sprite.getAttribute('src')!==target){sprite.dataset.pfShiny=String(useShiny);sprite.setAttribute('src',target);}
-  }
- }
+ dexChecksDirty=true;
+ if(dexChecksMounted&&!dex.hidden)refreshDexChecks();
  // Only reapply search when an active capture filter could change the visible rows.
  if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter)applyFilter();else for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
  storage.hidden=storageOK;storage.textContent=storageOK?'':BB2_T("Stockage local indisponible : la progression ne durera que cette visite.");
@@ -814,7 +832,7 @@ function refresh(announce=false){
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
 const readerVersion='20261209-storage1';
-const readerURL=new URL('profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
+const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
  if(window.BB2SaveReader?.version===readerVersion)return;

@@ -64,6 +64,7 @@ function show(id,quiet){
  tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
  document.getElementById(b.dataset.tab).hidden=!on});
  document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));bb2ProfileRoute(id,quiet);const ready=window.BB2Lazy.ensure(id);
+ if(document.documentElement.dataset.bb2Ready==='true')window.dispatchEvent(new CustomEvent('bb2:tab-active',{detail:{id}}));
  if(changed&&!quiet){const y=bb2TabPositions.get(id)||0;
   if(window.BB2Lazy.isLoaded(id))window.scrollTo(0,y);
   else ready.then(()=>{if(token===bb2ScrollToken&&bb2ActiveTab===id)window.scrollTo(0,y);}).catch(()=>{});

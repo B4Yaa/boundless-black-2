@@ -31,7 +31,7 @@ if(migrated)try{localStorage.setItem(STORAGE,JSON.stringify(progress));}catch{pe
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const btn=(text,cls='ex-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
 const norm=x=>String(x||'').normalize('NFC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
-const dex=JSON.parse(document.getElementById('dexdata').textContent).mons;
+const dex=BB2Core.getDex().mons;
 const dexNames=new Map(dex.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[norm(n),m.k])));
 const keyForName=n=>dexNames.get(norm(n))||null;
 const phases={pre:BB2_T("Unys · Avant la Ligue"),post:BB2_T("Unys · Après la Ligue"),johto:'Johto'};

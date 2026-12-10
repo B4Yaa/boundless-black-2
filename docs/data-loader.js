@@ -104,22 +104,33 @@
     status.textContent = BB2_I18N.t("loading.loading_documentation");
     manifest = await store.load('data/manifest.json', 'json', {fresh:true});
     if (manifest.schema !== 1 || manifest.revision !== revision) throw new Error('Incompatible data manifest');
-    await BB2_I18N.load(store,manifest.data.languages);
-    en=BB2_I18N.usesEnglishData;
     const sections = Object.entries(manifest.sections).filter(([id])=>!lazy.has(id));
-    const [fragments, game, frLabels, enLabels, overlay, zones, english, wildCatalogue, itemsCatalogue, specialTutors, wildHeldItems] = await Promise.all([
+    // Start language-independent downloads immediately, rather than waiting
+    // for the registry and UI dictionaries to finish.
+    const common = Promise.all([
       Promise.all(sections.map(async ([id, entry]) => [id, await store.entry(entry, 'text')])),
       store.entry(manifest.data.dexGame),
       store.entry(manifest.data.dexFr),
-      en ? store.entry(manifest.data.dexEn) : Promise.resolve(null),
-      BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : Promise.resolve(null),
       store.entry(manifest.data.exploreZones),
-      en ? store.entry(manifest.data.englishRuntime) : Promise.resolve(null),
       store.entry(manifest.data.wildGame),
       store.entry(manifest.data.itemsGame),
       store.entry(manifest.data.specialTutors),
       store.entry(manifest.data.wildHeldItems)
     ]);
+    const localized = BB2_I18N.load(store,manifest.data.languages).then(async()=>{
+      en=BB2_I18N.usesEnglishData;
+      return Promise.all([
+        en ? store.entry(manifest.data.dexEn) : null,
+        BB2_I18N.catalogueEntry ? store.entry(BB2_I18N.catalogueEntry) : null,
+        en ? store.entry(manifest.data.englishRuntime).then(async english=>{
+          english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
+          return english;
+        }) : null,
+        BB2_I18N.runtimeEntry ? store.entry(BB2_I18N.runtimeEntry) : null
+      ]);
+    });
+    const [[fragments,game,frLabels,zones,wildCatalogue,itemsCatalogue,specialTutors,wildHeldItems],
+      [enLabels,overlay,english,localRuntime]]=await Promise.all([common,localized]);
     window.BB2_ITEMS_GAME=itemsCatalogue;
     if(wildHeldItems?.schema!==1||wildHeldItems.source.rom!==game.source.rom.sha256||wildHeldItems.source.wildSha256!==manifest.data.wildGame.sha256)throw Error("Invalid wild held-item catalogue");
     window.BB2_WILD_HELD=wildHeldItems;
@@ -142,9 +153,8 @@
     dexNode.textContent = JSON.stringify(dex);
     window.BB2_EXPLORE_ZONES = zones;
     if (english) {
-      english.patches=await BB2_I18N.sectionPatches(store,'core',english.patches);
-      if(BB2_I18N.runtimeEntry){
-        const local=await store.entry(BB2_I18N.runtimeEntry);
+      if(localRuntime){
+        const local=localRuntime;
         if(!Array.isArray(local.zones)||local.zones.length!==english.zones.length||local.zones.some((z,i)=>z.id!==english.zones[i].id))throw Error('Invalid localized zone catalogue');
         english.zones=local.zones;
         english.evoItems=local.evoItems;
@@ -161,6 +171,7 @@
     window.dispatchEvent(new Event('bb2:ready'));
     document.documentElement.dataset.bb2Ready = 'true';
     status.remove();
+    try{performance.mark('bb2-ready');performance.measure('bb2-startup',{start:0,end:'bb2-ready'});}catch{}
     return true;
   }
   window.BB2_DATA_READY = boot().catch(error => {
