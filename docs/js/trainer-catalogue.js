@@ -950,8 +950,9 @@
       notice = document.createElement('div');
       notice.id = 'tr-filter-notice';
       Object.assign(notice.style, {
-        alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
-        gap: '6px 12px', padding: '7px 10px', margin: '4px 0',
+        alignItems: 'center', justifyContent: 'flex-start', flexWrap: 'nowrap',
+        flex: '0 1 auto', minWidth: '0', maxWidth: '100%',
+        gap: '6px', padding: '3px 4px 3px 8px', margin: '0',
         border: '1px solid rgba(218, 164, 70, .5)', borderRadius: '8px',
         background: 'rgba(218, 164, 70, .08)', fontSize: '.85rem'
       });
@@ -959,12 +960,15 @@
       label.setAttribute('role', 'status');
       label.style.overflowWrap = 'anywhere';
       label.style.minWidth = '0';
-      label.style.flex = '1 1 200px';
+      label.style.flex = '0 1 auto';
+      label.style.maxWidth = 'min(42vw, 460px)';
       const reset = document.createElement('button');
       reset.type = 'button';
       reset.className = 'tr-btn';
       reset.id = 'tr-reset-filters';
       reset.style.flexShrink = '0';
+      reset.style.padding = '4px 8px';
+      reset.style.fontSize = '.78rem';
       reset.addEventListener('click', () => {
         st.ch = 'all';
         st.q = '';
@@ -977,7 +981,7 @@
         applyFilters();
       });
       notice.append(label, reset);
-      toolbar.after(notice);
+      uiRefs.bossBtn.after(notice);
       uiRefs.filterNotice = notice;
     }
     notice.firstElementChild.textContent = copy[0] + ': ' + active.join(' \u00b7 ');

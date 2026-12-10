@@ -110,6 +110,23 @@
   const tabBadge=document.querySelector('.tabs [data-tab="key-items"] span');
   if(tabBadge)tabBadge.textContent=String(root.querySelectorAll('.item-card').length);
  }
+ function injectAmuletCoin(root){
+  const sec=root.querySelector('section.keyitems[data-item-category="Combat"]'),grid=sec?.querySelector('.kigrid');
+  if(!grid||grid.querySelector('[data-rom-item-id="223"]'))return;
+  const doc=root.ownerDocument;
+  const make=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const art=make('article','kirow item-card');art.dataset.romItemId='223';art.dataset.itemAliases='Pièce Rune Amulet Coin Monetamuleto Moneda Amuleto';
+  const head=make('div','item-card-head'),icon=make('span','kicon'),img=make('img');
+  img.src='img/items-rom/amulet-coin.png';img.alt='';img.width=32;img.height=32;img.loading='lazy';img.decoding='async';icon.append(img);
+  const where=make('div','kiwhere');where.append(make('b','',translate('items.amulet_coin_name')),make('span','',translate('items.amulet_coin_category')));head.append(icon,where);
+  const sources=make('div','item-sources');
+  for(const [label,description] of [[translate('items.amulet_coin_gift'),translate('items.amulet_coin_castelia')],[translate('items.amulet_coin_ground'),translate('items.amulet_coin_goldenrod')]]){
+   const src=make('div','item-source');src.append(make('span','item-source-label',label),make('span','item-source-text',description));sources.append(src);
+  }
+  art.append(head,sources);grid.append(art);
+  const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
+  for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Combat"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
+ }
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -119,6 +136,7 @@
    else rows[i].dataset.romItemStatus='unresolved';
   });
   injectCharmKeyItems(root);
+  injectAmuletCoin(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);

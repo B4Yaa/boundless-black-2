@@ -658,9 +658,15 @@
     "wild_held.nav_note": "El DexNav selecciona la primera ranura de objeto no vacía. La bonificación depende del nivel de búsqueda; si falla, se aplican las probabilidades normales. Los lugares DexNav indican encuentros terrestres o acuáticos documentados; el escáner debe poder usarse allí.",
     "wild_held.nav_rates": "Ver las probabilidades del DexNav",
     "wild_held.normal_sources": "Encuentros normales",
-    "shiny_rates.dexnav_bonus_note": "Bonificaciones de objeto y movimiento Huevo verificadas en el código de BB2 EN v1.0.9. Los umbrales usan el nivel de búsqueda efectivo del motor (contador incrementado para el encuentro actual): el último tramo empieza en 101. Si falla la bonificación de objeto, se aplican las probabilidades normales. Las demás columnas se conservan de la tabla de referencia.",
+    "shiny_rates.dexnav_bonus_note": "Bonificaciones de objeto y movimiento Huevo verificadas en el código de BB2 EN v1.0.9. Los umbrales usan el nivel de búsqueda efectivo del motor (contador incrementado para el encuentro actual): el último tramo empieza en 101. Si falla la bonificación de objeto, se aplican las probabilidades normales.",
     "wild_held.nav_sources": "DexNav",
-    "wild_held.nav_unlisted": "No hay lugares DexNav documentados para esta forma."
+    "wild_held.nav_unlisted": "No hay lugares DexNav documentados para esta forma.",
+    "items.amulet_coin_name": "Moneda Amuleto",
+    "items.amulet_coin_category": "Objetos equipados",
+    "items.amulet_coin_gift": "Regalo",
+    "items.amulet_coin_castelia": "Ciudad Porcelana: te la entrega un anciano en la planta baja del edificio de la izquierda, en la calle que lleva a la Ruta 4.",
+    "items.amulet_coin_ground": "Objeto en el suelo",
+    "items.amulet_coin_goldenrod": "Ciudad Trigal: en el sótano del Centro Comercial, en la parte noreste del almacén, accesible desde el Subterráneo por la sala del director de la Torre Radio."
   },
   "map": {
     "Carte": "Mapa",

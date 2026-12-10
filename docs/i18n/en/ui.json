@@ -658,9 +658,15 @@
     "wild_held.nav_note": "DexNav selects the first non-empty item slot. The bonus depends on search level; if it fails, standard rates apply. DexNav locations are documented land or water encounters; the scanner must be usable there.",
     "wild_held.nav_rates": "View DexNav rates",
     "wild_held.normal_sources": "Standard encounters",
-    "shiny_rates.dexnav_bonus_note": "Held item and egg move bonuses verified in BB2 EN v1.0.9 code. These bonus thresholds use the engine’s effective search level (counter incremented for the current encounter): the final tier starts at 101. If the held item bonus fails, standard rates apply. Other columns are retained from the reference table.",
+    "shiny_rates.dexnav_bonus_note": "Held item and egg move bonuses verified in BB2 EN v1.0.9 code. These bonus thresholds use the engine’s effective search level (counter incremented for the current encounter): the final tier starts at 101. If the held item bonus fails, standard rates apply.",
     "wild_held.nav_sources": "DexNav",
-    "wild_held.nav_unlisted": "No documented DexNav location for this form."
+    "wild_held.nav_unlisted": "No documented DexNav location for this form.",
+    "items.amulet_coin_name": "Amulet Coin",
+    "items.amulet_coin_category": "Held items",
+    "items.amulet_coin_gift": "Gift",
+    "items.amulet_coin_castelia": "Castelia City: from an old man on the ground floor of the building on the left, on the street leading to Route 4.",
+    "items.amulet_coin_ground": "Ground item",
+    "items.amulet_coin_goldenrod": "Goldenrod City: in the basement of the Department Store, in the northeastern part of the warehouse, accessible from the Underground via the room where the Radio Tower Director is held."
   },
   "map": {
     "Carte": "Map",

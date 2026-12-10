@@ -658,9 +658,15 @@
     "wild_held.nav_note": "Il DexNav seleziona il primo slot strumento non vuoto. Il bonus dipende dal livello di ricerca; se fallisce, si applicano le probabilità normali. I luoghi DexNav indicano incontri terrestri o acquatici documentati; lo scanner deve essere utilizzabile sul posto.",
     "wild_held.nav_rates": "Vedi le probabilità DexNav",
     "wild_held.normal_sources": "Incontri normali",
-    "shiny_rates.dexnav_bonus_note": "Bonus strumento e mossa Uovo verificati nel codice di BB2 EN v1.0.9. Le soglie dei bonus usano il livello di ricerca effettivo del motore (contatore incrementato per l’incontro corrente): l’ultima fascia inizia a 101. Se il bonus strumento fallisce, si applicano le probabilità normali. Le altre colonne restano quelle della tabella di riferimento.",
+    "shiny_rates.dexnav_bonus_note": "Bonus strumento e mossa Uovo verificati nel codice di BB2 EN v1.0.9. Le soglie dei bonus usano il livello di ricerca effettivo del motore (contatore incrementato per l’incontro corrente): l’ultima fascia inizia a 101. Se il bonus strumento fallisce, si applicano le probabilità normali.",
     "wild_held.nav_sources": "DexNav",
-    "wild_held.nav_unlisted": "Nessun luogo DexNav documentato per questa forma."
+    "wild_held.nav_unlisted": "Nessun luogo DexNav documentato per questa forma.",
+    "items.amulet_coin_name": "Monetamuleto",
+    "items.amulet_coin_category": "Strumenti tenuti",
+    "items.amulet_coin_gift": "Regalo",
+    "items.amulet_coin_castelia": "Austropoli: ricevuto da un anziano al piano terra dell’edificio a sinistra, nella strada che porta al Percorso 4.",
+    "items.amulet_coin_ground": "Strumento a terra",
+    "items.amulet_coin_goldenrod": "Fiordoropoli: nel seminterrato del Centro Commerciale, nella parte nord-est del magazzino, accessibile dal Sotterraneo passando per la stanza del direttore della Torre Radio."
   },
   "map": {
     "Carte": "Mappa",
