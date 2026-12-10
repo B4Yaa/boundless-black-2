@@ -8,7 +8,7 @@ const cap=n=>Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Number.isSafeInteger(n)
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
 const btn=(text,cls='bb2-sh-btn')=>{const b=el('button',cls,text);b.type='button';return b;};
-function init(){
+function init(launch){
  const root=document.getElementById('pf-root'), dex=document.getElementById('dexdata');
  if(!root||!dex||!root.querySelector('.pf-heading')||document.getElementById('bb2-sh-dialog'))return false;
  const mons=BB2Core.getDex().mons, other=new Map((window.BB2_EN?.dex?.mons||[]).map(m=>[m.k,m]));
@@ -88,7 +88,7 @@ function init(){
   delete s.counts[key];migrated=true;
  }
  const style=el('link');style.rel='stylesheet';style.href=new URL('shiny-hunt.css?v=2.3',base).href;style.id='bb2-sh-styles';if(!document.getElementById(style.id))document.head.append(style);
- const launch=btn('✦ Shiny Hunt','bb2-sh-launch');launch.id='bb2-sh-launch';
+ // The launcher already exists; the dialog is constructed only on first click.
 
  const modal=el('dialog','bb2-sh-dialog');modal.id='bb2-sh-dialog';modal.setAttribute('aria-labelledby','bb2-sh-title');
  const inner=el('div','bb2-sh-inner'), top=el('div','bb2-sh-top'), title=el('h2','', '✦ Shiny Hunt');title.id='bb2-sh-title';
@@ -437,11 +437,12 @@ function init(){
  // Close the child on navigation/reload rather than leave a dead interface.
  window.addEventListener('pagehide',()=>{if(detached)returnToPage(false);});
  window.addEventListener('blur',loseFocus);document.addEventListener('visibilitychange',loseFocus);
- launch.addEventListener('click',()=>{
+ function openTracker(){
   if(detached){try{detached.win.focus();}catch{}return;}
   if(modal.open)return;search.value=byKey.get(s.target)?.name||'';results.hidden=true;renderTarget();renderBinds();
   warning.hidden=storageOK;modal.showModal();showPanel(null);restoreSize();close.focus();startFrame();
- });
+ }
+ launch.addEventListener('click',openTracker);
  close.addEventListener('click',()=>{if(detached)returnToPage(false);else modal.close();});
  modal.addEventListener('cancel',e=>{if(capture){e.preventDefault();cancelCapture();}});
  modal.addEventListener('close',()=>{if(detached||modal.open)return;if(drag)endDrag({pointerId:drag.id});stopFrame();cancelCatch();cancelCapture();launch.focus();});
@@ -454,7 +455,7 @@ function init(){
  // The profile can be rebuilt after startup; retain the same event handlers and dialog.
  const mountObserver=new MutationObserver(mountLaunch);
  mountObserver.observe(root,{childList:true,subtree:true});
- return true;
+ return openTracker;
 }
 function boot(){
  if(document.getElementById('bb2-sh-dialog'))return;
@@ -464,7 +465,17 @@ function boot(){
  function attempt(){
   if(!root.querySelector('.pf-heading')||!document.getElementById('dexdata'))return;
   observer.disconnect();
-  try{init();}catch(error){console.error('[BB2 Shiny Hunt] Initialization failed',error);}
+  const launch=btn('✦ Shiny Hunt','bb2-sh-launch');launch.id='bb2-sh-launch';
+  const mountLaunch=()=>{const heading=root.querySelector('.pf-heading');if(heading&&launch.parentNode!==heading)heading.append(launch);};
+  const launcherObserver=new MutationObserver(mountLaunch);
+  launcherObserver.observe(root,{childList:true,subtree:true});mountLaunch();
+  function firstOpen(){
+   try{
+    const open=init(launch);if(typeof open!=='function')return;
+    launch.removeEventListener('click',firstOpen);launcherObserver.disconnect();open();
+   }catch(error){console.error('[BB2 Shiny Hunt] Initialization failed',error);}
+  }
+  launch.addEventListener('click',firstOpen);
  }
  observer.observe(root,{childList:true,subtree:true});
  attempt();

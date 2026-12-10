@@ -176,11 +176,17 @@
     return v >= 20 ? 'wl-o-hi' : v >= 10 ? 'wl-o-md' : v >= 4 ? 'wl-o-lo' : 'wl-o-vl';
   }
 
+  const enhancedMethods=new WeakMap();
   function enhanceMethodEl(methodEl, seasonFilter = 'all') {
     const ol = methodEl.querySelector('ol');
     if (!ol) return;
     const rows = [...ol.querySelectorAll(':scope > li')];
     const visRows = rows.filter((r) => !r.hidden);
+    // Odds and verified levels are immutable after hydration. Repaint only if
+    // the season or the actual visible row sequence changed (clones have new keys).
+    const previous=enhancedMethods.get(methodEl);
+    if(previous?.season===seasonFilter&&previous.rows.length===visRows.length&&previous.rows.every((row,i)=>row===visRows[i]))return;
+    enhancedMethods.set(methodEl,{season:seasonFilter,rows:visRows});
     const sNames = seasonNames();
 
     for (const r of rows) {

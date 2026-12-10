@@ -305,11 +305,15 @@ function updateShinyEmpty(){
  }
 }
 q.addEventListener('input',updateShinyEmpty);
+let dexFilterPending=false;
 function applyFilter(){
  rememberDexFilters();
  for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
  shinyButton.setAttribute('aria-pressed',String(shinyFilter));
  genSelect.value=generation;formSelect.value=formFilter;
+ // Restored filters and save updates need not touch a hidden table.
+ if(dex.hidden){dexFilterPending=true;return;}
+ dexFilterPending=false;
  // Use the existing search handler, which also closes expanded details.
  q.dispatchEvent(new Event('input',{bubbles:true}));
 }
@@ -744,6 +748,7 @@ function refreshDexChecks(){
 function activateDexChecks(){
  mountDexChecks();
  refreshDexChecks();
+ if(dexFilterPending)applyFilter();
 }
 window.addEventListener('bb2:ready',()=>{if(!dex.hidden)activateDexChecks();});
 window.addEventListener('bb2:tab-active',e=>{if(e.detail.id==='dex')activateDexChecks();});

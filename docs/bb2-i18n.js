@@ -35,11 +35,15 @@
   window.BB2_LANG=current.id;
   return current;
  }
- async function load(store,entry){
+ async function load(store,entry,onSelected){
   selectLanguage(await store.entry(entry));
+  // Start language-specific catalogue requests while the UI packs download.
+  const selected=onSelected?.();
   const base=registry.languages.find(l=>l.id===current.base);
-  [basePack,pack]=await Promise.all([store.entry(base.ui),store.entry(current.ui)]);
+  const [packs,result]=await Promise.all([Promise.all([store.entry(base.ui),store.entry(current.ui)]),selected]);
+  [basePack,pack]=packs;
   if(!basePack.messages||!pack.messages)throw Error('Invalid UI dictionary: '+current.id);
+  return result;
  }
  function t(key,params={}){
   const fallback=lookup(basePack.messages,key,startup[key]?.[current.base==='en'?1:0]??key);
