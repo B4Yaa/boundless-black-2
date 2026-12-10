@@ -7,6 +7,7 @@ import argparse, hashlib, json, re, struct
 from pathlib import Path
 from html import unescape
 from collections import defaultdict
+from wild_held_dexnav import build_nav_farm
 ROOT=Path(__file__).resolve().parents[1]
 DOC=ROOT/'docs'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -74,9 +75,9 @@ def build(export):
         require(it and es,f'Missing translation {i}')
         icon=f'img/items-rom/item-{i:04d}.png'; icon=icon if (DOC/icon).is_file() else icons.get(i)
         items[str(i)]={'names':{'fr':fr_names.get(i,FR_FULL.get(i,names['fr']['items'][i])),'en':en,'it':it,'es':es},'icon':icon}
-    result={'schema':1,'source':{'rom':rom,'extractorVersion':manifest['extractorVersion'],'pokedexSha256':digest(source),'mappingSha256':text_digest(ROOT/'tools/rom-data/pokedex-mapping.json'),'wildSha256':text_digest(DOC/'data/wild-game.json')},'byKey':held,'personalIds':personal,'items':items,'farm':{str(i):{k:sorted(v) for k,v in sorted(farm[i].items())} for i in sorted(farm)}}
+    result={'schema':1,'source':{'rom':rom,'extractorVersion':manifest['extractorVersion'],'pokedexSha256':digest(source),'mappingSha256':text_digest(ROOT/'tools/rom-data/pokedex-mapping.json'),'wildSha256':text_digest(DOC/'data/wild-game.json')},'byKey':held,'personalIds':personal,'items':items,'farm':{str(i):{k:sorted(v) for k,v in sorted(farm[i].items())} for i in sorted(farm)},'navFarm':build_nav_farm(held,wild)}
     out=DOC/'data/wild-held-items.json'; write(out,result)
     mp=DOC/'data/manifest.json'; dm=read(mp); dm['data']['wildHeldItems']={'path':'data/wild-held-items.json','sha256':digest(out),'bytes':out.stat().st_size}; mp.write_text(json.dumps(dm,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
-    print(f'OK: {len(mapping)} mapped forms, {len(held)} with held items, {len(items)} item IDs, {len(farm)} with documented wild sources.')
+    print(f"OK: {len(mapping)} mapped forms, {len(held)} with held items, {len(items)} item IDs, {len(farm)} classic item IDs, {len(result['navFarm'])} DexNav item IDs, {len(set(result['farm']) | set(result['navFarm']))} total source item IDs.")
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('export',type=Path);build(p.parse_args().export)

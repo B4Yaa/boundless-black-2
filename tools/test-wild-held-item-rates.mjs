@@ -14,7 +14,7 @@ for(const lang of ['fr','en','it','es']){
  const expected=(key,n)=>normalize(`${t('wild_held.'+key)} · ${new Intl.NumberFormat(lang,{style:'percent'}).format(n/100)}`);
  const esc=s=>String(s).replace(/[&<>\"]/g,c=>'&#'+c.charCodeAt(0)+';');
  const card=id=>({dataset:{romItemId:String(id)},querySelector:()=>({insertAdjacentHTML:(where,html)=>{cards.push({id,html});}})});
- const existing=cases.map(([,id])=>card(id));
+ const existing=[...cases.map(([,id])=>card(id)),card(273),card(541)];
  const grid={append(){}};
  const filters={append(){},querySelector:()=>({textContent:''})};
  const controls={append(){}};
@@ -50,8 +50,12 @@ for(const lang of ['fr','en','it','es']){
  assert(encounter('531-0','grass').includes(expected('common',50)));
  assert(encounter('143-0','grass').includes(expected('common_rare',100)));
  assert(!encounter('143-0','grass').includes(expected('rare',5)));
- for(const k of ['426-0','631-0']){assert.equal(api.renderDex(k),'');assert.equal(encounter(k,'darkGrass'),'');assert.equal(encounter(k,'grass'),'');assert.equal(api.aliases(k),'');}
+ for(const [k,id] of [['426-0',541],['631-0',273]]){
+  const label=esc(t('wild_held.nav_only'));
+  assert(api.renderDex(k).includes(label));assert(encounter(k,'darkGrass').includes(label));assert(encounter(k,'grass').includes(label));assert.equal(encounter(k,'fish'),'');
+  assert(api.aliases(k).includes(C.items[id].names[lang]));assert(cards.find(c=>c.id===id).html.includes(label));assert(cards.find(c=>c.id===id).html.includes(esc(t('wild_held.nav_sources'))+':'));
+ }
  // Test the generic rule even if a future ROM gives a guaranteed item a third slot.
- C.byKey['__test__']=[234,234,541];assert.equal(api.slots('__test__',true).length,1);assert.equal(api.slots('__test__',true)[0][0],234);delete C.byKey['__test__'];
- console.log(`OK ${lang}: 1%, 5%, 50%, 100% in Pokédex, item sources and encounter dialogs.`);
+ C.byKey['__test__']=[234,234,541];assert.equal(api.slots('__test__',true).length,1);assert.equal(api.slots('__test__',true)[0][0],234);assert.equal(api.navItem('__test__'),234);assert.equal(api.displaySlots('__test__',true).length,1);delete C.byKey['__test__'];
+ console.log(`OK ${lang}: classic rates and DexNav-only items in Pokédex, item sources and encounter dialogs.`);
 }

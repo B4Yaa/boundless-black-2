@@ -66,7 +66,7 @@
     },
     "languages": {
       "path": "i18n/languages.json",
-      "sha256": "ee318e065957bba1d4fe69e2d76c6adc844d1858aecd46a52582bd606a7d1a77",
+      "sha256": "4a165fbaf0ede030a50eb6ac5757ec8a1b44107c06848eb378d70b8d3afb9758",
       "bytes": 3968
     },
     "dexGame": {
@@ -115,8 +115,8 @@
     },
     "wildHeldItems": {
       "path": "data/wild-held-items.json",
-      "sha256": "53be9c5b7b7b38d856aa9e19e2f8b5eeec81c765c18f06532f2adccb213740f6",
-      "bytes": 31476
+      "sha256": "987992fbc7f1d8eff94a1d9b2590d1c9aa1907963e9d68a58d74391e812c44a8",
+      "bytes": 37238
     }
   },
   "lazySections": [

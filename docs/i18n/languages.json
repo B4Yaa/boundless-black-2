@@ -11,8 +11,8 @@
       "base": "fr",
       "ui": {
         "path": "i18n/fr/ui.json",
-        "sha256": "ce77b8645dfe10d9ec9f4c2b4f29311bc191eb373c0da065cf36c38a2987aed5",
-        "bytes": 36946
+        "sha256": "72a722c3fa687945804aff26bd66436e5f101a7030b07d523c23b8027f50043e",
+        "bytes": 38061
       }
     },
     {
@@ -24,8 +24,8 @@
       "base": "en",
       "ui": {
         "path": "i18n/en/ui.json",
-        "sha256": "e0f5edca1350837f9f3f1205082905904e6a371cd62141782de1549a3d9c43c1",
-        "bytes": 34147
+        "sha256": "205d6b10c2f941194a94c995ee64d44afb303cfebe19b6e53da9bb956b3f4723",
+        "bytes": 35129
       }
     },
     {
@@ -37,8 +37,8 @@
       "base": "en",
       "ui": {
         "path": "i18n/it/ui.json",
-        "sha256": "c6177f1a14019c9541cf1920cf0003226b9564221298a53e68fe8c53d11a1a2c",
-        "bytes": 138807
+        "sha256": "ebf69b302bc0cd650a328690f784ee1d8870d68d9267d02fad65333bf8e155c9",
+        "bytes": 139889
       },
       "catalogue": {
         "path": "i18n/it/dex.json",
@@ -80,8 +80,8 @@
       "base": "en",
       "ui": {
         "path": "i18n/es/ui.json",
-        "sha256": "96dabdaeddd2de0dd2e8d70176bfeb6ad8b9ed43d4ad602e9d0879daebd22171",
-        "bytes": 104311
+        "sha256": "790a3a4e56ab344d85aa50e69d3ae96f4639ca2601747d4bcc19dddc4bc802d3",
+        "bytes": 105457
       },
       "catalogue": {
         "path": "i18n/es/dex.json",
