@@ -801,6 +801,10 @@
             : `${Math.round((liveMon.hp / liveMon.maxHp) * 100)}%`;
           parts.push(`<span class="c-lr-chip"><b>${esc(T('trainers.stat_hp'))}</b> ${esc(hpTxt)}</span>`);
         }
+        if (!state.live.autoStats && liveMon.status) {
+          const stName = statusLabels[liveMon.status] || liveMon.status.toUpperCase();
+          parts.push(`<span class="c-lr-chip boosted"><b>${esc(T('calc.status'))}</b> ${esc(stName)}</span>`);
+        }
         if (!state.live.autoStats && Array.isArray(liveMon.stages)) {
           const stLbls = [T('trainers.stat_atk'), T('trainers.stat_def'), T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe')];
           const nonZero = [];
@@ -1032,9 +1036,11 @@
         const keys = ['atk', 'def', 'spa', 'spd', 'spe'];
         if (p1Live && Array.isArray(p1Live.stages)) {
           keys.forEach((k, idx) => { state.p1.boosts[k] = p1Live.stages[idx] || 0; });
+          if (typeof p1Live.status === 'string') state.p1.status = p1Live.status;
         }
         if (p2Live && Array.isArray(p2Live.stages)) {
           keys.forEach((k, idx) => { state.p2.boosts[k] = p2Live.stages[idx] || 0; });
+          if (typeof p2Live.status === 'string') state.p2.status = p2Live.status;
         }
       }
       if (state.live.autoField && d.field) {
@@ -1178,7 +1184,7 @@
         ivs,
         evs,
         moves: mvs,
-        status: '',
+        status: m.status || '',
         boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
         curHpPct: hpPct,
         curHpFlat: hpFlat,
