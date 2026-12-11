@@ -57,6 +57,20 @@ const formKind=m=>{
  return 'other';
 };
 const forms=data.filter(m=>formKind(m)!=='base');
+// BB2 v1.0.9: ROM item IDs -> exact temporary battle forms.
+// A shared stone completes all forms it enables; Rayquaza has no mapped stone.
+const battleFormGemIds=new Map(Object.entries({"94-1":639,"282-1":640,"181-1":641,"3-1":642,"6-1":643,"9-1":644,"150-1":645,"150-2":646,"257-1":647,"308-1":648,"229-1":649,"306-1":650,"354-1":651,"248-1":652,"212-1":653,"127-1":654,"142-1":655,"448-1":656,"460-1":657,"115-1":658,"130-1":659,"359-1":660,"6-2":661,"65-1":662,"214-1":663,"303-1":664,"310-1":665,"445-1":666,"380-1":667,"381-1":668,"260-1":669,"254-1":670,"302-1":671,"334-1":672,"475-1":673,"531-1":674,"376-1":675,"319-1":676,"80-2":677,"208-1":678,"18-1":679,"362-1":680,"967-1":681,"323-1":682,"428-1":683,"373-1":684,"15-1":685,"36-1":686,"71-1":687,"121-1":688,"149-1":689,"154-1":690,"160-1":691,"227-1":692,"478-1":693,"485-1":694,"491-1":695,"500-1":696,"530-1":697,"545-1":698,"560-1":699,"604-1":700,"609-1":701,"811-1":702,"814-1":703,"712-1":704,"802-1":705,"717-6":706,"816-1":707,"948-1":708,"738-1":709,"922-1":710,"1008-5":711,"946-1":712,"1032-1":713,"864-1":714,"26-2":715,"26-3":716,"358-1":717,"359-2":718,"398-1":719,"445-2":720,"448-2":721,"623-1":722,"868-2":723,"868-3":723,"908-1":724,"742-1":725,"1013-1":726,"921-1":727,"1005-1":728,"941-3":729,"941-4":729,"941-5":729,"852-1":730,"25-15":850,"68-1":851,"143-1":852,"133-1":853,"6-3":854,"12-1":855,"3-2":856,"9-2":857,"52-3":858,"94-2":859,"99-1":860,"131-1":861,"569-1":862,"1046-1":863,"987-1":864,"912-1":865,"990-1":866,"757-1":867,"889-1":868,"744-1":869,"786-1":870,"795-1":871,"842-1":872,"932-1":873,"846-1":874,"856-1":875,"828-1":876,"830-2":877,"962-2":878,"962-3":878,"914-1":879}));
+let battleFormGemEvidence=new Set(),battleFormInventoryComplete=false;
+function readBattleFormGems(imported){
+ const ids=new Set([
+  ...(imported?.itemBagRead===true&&Array.isArray(imported.itemBagIds)?imported.itemBagIds:[]),
+  ...(Array.isArray(imported?.heldItemIds)?imported.heldItemIds:[])
+ ]);
+ return {keys:new Set([...battleFormGemIds].filter(([,id])=>ids.has(id)).map(([key])=>key)),
+  complete:imported?.itemBagRead===true&&Array.isArray(imported.itemBagIds)&&Array.isArray(imported.heldItemIds)&&imported.partyRead===true&&imported.boxesRead===40&&imported.unrecognized===0};
+}
+function gemFormLocked(k){return battleFormGemIds.has(k)&&(battleFormInventoryComplete||battleFormGemEvidence.has(k));}
+function gemFormCompleted(k){return battleFormGemEvidence.has(k)||(!battleFormInventoryComplete&&state.manual[k]===true);}
 const validKeys=xs=>Array.isArray(xs)?[...new Set(xs.filter(k=>byKey.has(k)))]:[];
 const validSpecies=xs=>Array.isArray(xs)?[...new Set(xs.filter(id=>known.has(id)))]:[];
 
@@ -88,8 +102,10 @@ function build(){
  presentKeys=new Set(validKeys(state.imported?.present));
  confirmedKeys=new Set(validKeys([...(state.imported?.confirmed||[]),...presentKeys]));
  exactOwned=new Set();
+ ({keys:battleFormGemEvidence,complete:battleFormInventoryComplete}=readBattleFormGems(state.imported));
  for(const m of data){
   const k=m.k,id=sid(k);
+  if(battleFormGemIds.has(k))continue; // Gem ownership is not capture evidence.
   const confirmed=zoneKeys.has(k)||confirmedKeys.has(k)||(k.endsWith('-0')&&!multi.has(id)&&importCaught.has(id));
   if((linkedCaptureForm(k)?undefined:state.manual[k])??confirmed)exactOwned.add(k);
  }
@@ -118,7 +134,7 @@ function build(){
   for(const k of pendingShiny){shinyRows.add(k);shinyIds.add(sid(k));}
 }
 function owned(k){return exactOwned.has(k);}
-function completed(k){return owned(k)||owned(linkedCaptureForm(k));}
+function completed(k){return battleFormGemIds.has(k)?gemFormCompleted(k):owned(k)||owned(linkedCaptureForm(k));}
 function linkedCaptureNote(k){
  const linked=linkedCaptureForm(k);
  return linked?BB2_I18N.t('profile.linked_form_completion',{name:byKey.get(linked).n}):'';
@@ -249,7 +265,7 @@ for(const [v,l] of [['all',BB2_T("Toutes")],['alternatives',BB2_T("Toutes les fo
 formSelect.addEventListener('change',()=>{formFilter=formSelect.value;applyFilter();});
 const formControl=el('div','pf-gen-control');formControl.append(formLabel,formSelect);filters.append(formControl);
 const formCount=el('p','pf-muted');
-bar.append(line,filters,formCount);formCount.title=BB2_I18N.t("profile.form_checklist_help");
+bar.append(line,filters,formCount);formCount.title=BB2_I18N.t("profile.form_checklist_help")+" "+BB2_I18N.t("profile.battle_form_gems");
 const shinyEmpty=el('div','pf-shiny-empty');shinyEmpty.hidden=true;
 shinyEmpty.setAttribute('role','status');shinyEmpty.setAttribute('aria-live','polite');
 const shinyEmptyTitle=el('strong'),shinyEmptyText=el('p','pf-muted');
@@ -281,7 +297,7 @@ for(const r of rows){
  });
  checks.set(k,{input,hint,r,mark,sprite,normalSrc});
  input.addEventListener('change',()=>{
-  if(linkedCaptureForm(k))return;
+  if(linkedCaptureForm(k)||gemFormLocked(k))return;
   state.manual[k]=input.checked;persist();refresh(true);
  });
 }
@@ -727,7 +743,8 @@ const formRows=Object.entries(formLabels).filter(([k])=>k!=='base').map(([k,l])=
  link.append(...row.r.childNodes);link.addEventListener('click',()=>openForm(k));formPanel.append(link);
  return {...row,r:link,keys};
 });
-formPanel.title=BB2_T("Seules les formes confirmées sont comptées.");
+formPanel.title=BB2_I18N.t("profile.battle_form_gems");
+formPanel.append(el('p','pf-muted',BB2_I18N.t("profile.battle_form_gems")));
 root.append(formPanel);
 const special=el('section','pf-panel pf-special');special.append(el('h2','',BB2_T("Pokémon spéciaux")));
 const specialRows=Object.entries({legendaire:BB2_T("Légendaires"),fabuleux:BB2_T("Fabuleux"),paradoxe:BB2_T("Paradoxes"),ultra:BB2_T("Ultra-Chimères")}).map(([k,l])=>{
@@ -745,6 +762,11 @@ function refreshDexChecks(){
  for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
   input.checked=completed(k);r.classList.toggle('pf-obtained',input.checked);
   hint.textContent=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
+  if(battleFormGemIds.has(k)){
+   input.disabled=gemFormLocked(k);
+   hint.textContent=battleFormGemEvidence.has(k)?BB2_I18N.t('profile.battle_form_gem_detected'):battleFormInventoryComplete?BB2_I18N.t('profile.battle_form_gem_missing'):'';
+   input.title=state.imported&&!gemFormLocked(k)?BB2_I18N.t('profile.battle_form_gem_partial'):BB2_I18N.t('profile.battle_form_gems');
+  }
   hint.hidden=!hint.textContent;
   mark.hidden=!shinyRows.has(k);
   mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");

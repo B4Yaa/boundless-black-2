@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const src=read('docs/profile.js');
+const start=src.indexOf('const battleFormGemIds=');
+const end=src.indexOf('const validKeys=',start);
+assert(start>=0&&end>start);
+const c={};vm.createContext(c);
+vm.runInContext(src.slice(start,end)+`\nlet state={manual:{}};globalThis.test={map:battleFormGemIds,read:readBattleFormGems,apply:(imported,manual={})=>{state={manual};({keys:battleFormGemEvidence,complete:battleFormInventoryComplete}=readBattleFormGems(imported));},done:gemFormCompleted,locked:gemFormLocked};`,c);
+const t=c.test, fr=JSON.parse(read('docs/i18n/fr/dex.json')).pokemon;
+const keys=Object.keys(fr).filter(k=>fr[k].startsWith('Méga-')||fr[k].includes('Gigamax'));
+assert.equal(keys.length,127);assert.equal(t.map.size,126);assert(!t.map.has('384-1'));assert(keys.every(k=>k==='384-1'||t.map.has(k)));
+assert.equal(new Set(t.map.values()).size,122);
+const full={itemBagRead:true,itemBagIds:[],heldItemIds:[],partyRead:true,boxesRead:40,unrecognized:0};
+const all=()=>[...t.map.keys()].filter(t.done).sort();
+const expect=(...keys)=>assert.deepEqual(all(),keys.sort());
+t.apply({...full,itemBagIds:[643,643,723,729,878],heldItemIds:[854,661,643]});expect('6-1','6-2','6-3','868-2','868-3','941-3','941-4','941-5','962-2','962-3');
+assert(t.locked('6-1'));assert(t.locked('3-1'));assert(!t.locked('384-1'));
+t.apply({...full,heldItemIds:[642]},{'6-1':true});expect('3-1');
+t.apply({...full,itemBagRead:false,itemBagIds:[643],heldItemIds:[854],boxesRead:39},{'6-2':true});expect('6-2','6-3');assert(!t.locked('6-2'));assert(t.locked('6-3'));
+t.apply(null,{'6-1':true});expect('6-1');assert(!t.locked('6-1'));
+t.apply({...full,itemBagIds:[...new Set(t.map.values()),880,886]});assert.equal(all().length,126);
+t.apply(full);expect();
+for(const [k,id] of t.map){t.apply({...full,itemBagIds:[id]});assert(t.done(k));assert.equal(all().length,[...t.map.values()].filter(v=>v===id).length);}
+assert(src.includes('if(battleFormGemIds.has(k))continue; // Gem ownership is not capture evidence.'));
+assert(src.includes('function completed(k){return battleFormGemIds.has(k)?gemFormCompleted(k):'));
+console.log('OK: 126 mapped forms, 122 unique stones, X/Y/Z, shared stones, held items, partial reads, manual fallback, removal, no capture inference.');
