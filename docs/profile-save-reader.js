@@ -465,5 +465,15 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,partyMons:[],boxMons:[],boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,advanceShadowTracker,version:'20261211-celestial1'};
+// Decode an actual encrypted PK5 record supplied by the read-only Live Sync bridge.
+function readLiveMon(raw,party,box,slot){
+ if(typeof raw!=='string'||raw.length!==(party?440:272)||!/^[0-9a-f]+$/i.test(raw))throw Error('Invalid live PK5');
+ const a=Uint8Array.from(raw.match(/../g),h=>parseInt(h,16));const mon=pokemon(new DataView(a.buffer),0,party,true);
+ if(!mon)throw Error('Invalid live PK5 checksum');
+ if(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000)return {box,slot,egg:true,id:mon.id};
+ if(party)return partyMember(mon,slot);
+ const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
+ return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
+}
+root.BB2SaveReader={read,readLiveMon,advanceShadowTracker,version:'20261211-live6a1'};
 })(typeof window==='undefined'?globalThis:window);

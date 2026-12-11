@@ -74,7 +74,7 @@ function gemFormCompleted(k){return battleFormGemEvidence.has(k)||(!battleFormIn
 const validKeys=xs=>Array.isArray(xs)?[...new Set(xs.filter(k=>byKey.has(k)))]:[];
 const validSpecies=xs=>Array.isArray(xs)?[...new Set(xs.filter(id=>known.has(id)))]:[];
 
-let state=empty(),storageOK=true,latestSave=null;
+let state=empty(),storageOK=true,latestSave=null,liveSession=null;
 function load(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'null');
  if(x&&(x.version===1||x.version===2)&&x.manual&&typeof x.manual==='object'){
@@ -473,7 +473,7 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-window.bb2Profile={getLatestSave:()=>latestSave,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261211-celestial1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+window.bb2Profile={getLatestSave:()=>liveSession?null:latestSave,getLiveState:()=>liveSession?{active:true,snapshot:liveSession.snapshot}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261211-celestial1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:107,forms:292,leagues:2
@@ -562,7 +562,7 @@ function openForm(kind,capturedOnly=false){
  applyFilter();dex.scrollTop=0;window.scrollTo(0,0);
  formSelect.focus({preventScroll:true});
 }
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(liveSession?{...state,imported:liveSession.disk}:state));storageOK=true;}catch{storageOK=false;}}
 const icons={
  user:'<circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
  upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',
@@ -813,6 +813,7 @@ function refresh(announce=false){
  result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_I18N.locale,{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
  result.title=imported?(dateKnown?BB2_T("Date et heure de dernière modification du fichier de sauvegarde."):BB2_T("Actualisez la sauvegarde pour récupérer sa date de modification.")):'';
 
+ if(liveSession&&imported){result.textContent='Live Sync · '+(liveSession.snapshot?.emulator||'')+' · '+new Date(imported.fileModifiedAt).toLocaleTimeString(BB2_I18N.locale);result.title='Live Sync';}
  const shadowCount=imported?.storyEvents?.shadowItemCollected===true?3:(imported?.shadowTracker?.candidates??0);
  shadowInfo.hidden=!imported||shadowCount===3;
  shadowInfo.textContent=BB2_I18N.t('profile.shadowTriad',{count:shadowCount});
@@ -854,7 +855,7 @@ function refresh(announce=false){
  formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
  formBar.value=formTotal;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
  formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261211-celestial1'||imported.itemReadRevision!=='20261205-items1')){
+ if(imported&&!liveSession&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261211-celestial1'||imported.itemReadRevision!=='20261205-items1')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
@@ -869,7 +870,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261211-celestial1';
+const readerVersion='20261211-live6a1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
@@ -937,19 +938,19 @@ function syncUI(mode,message){
  syncChoose.hidden=!syncSupported;
  syncResume.hidden=!linked||mode!=='paused';
  syncStop.hidden=!linked;
- syncChoose.disabled=choosing||manualBusy;
- syncResume.disabled=choosing||manualBusy;
- syncStop.disabled=manualBusy;
+ syncChoose.disabled=!!liveSession||choosing||manualBusy;
+ syncResume.disabled=!!liveSession||choosing||manualBusy;
+ syncStop.disabled=!!liveSession||manualBusy;
 }
 function activeMessage(){
  return 'Active · '+handle.name+(syncRemembered?'':BB2_T(" · cette visite uniquement"));
 }
 function updateButtons(){
- syncChoose.disabled=choosing||manualBusy;
- syncResume.disabled=choosing||manualBusy;
- syncStop.disabled=manualBusy;
- pick.disabled=manualBusy||choosing;
- clear.disabled=manualBusy||choosing;
+ syncChoose.disabled=!!liveSession||choosing||manualBusy;
+ syncResume.disabled=!!liveSession||choosing||manualBusy;
+ syncStop.disabled=!!liveSession||manualBusy;
+ pick.disabled=!!liveSession||manualBusy||choosing;
+ clear.disabled=!!liveSession||manualBusy||choosing;
 }
 function syncDB(){
  return new Promise((resolve,reject)=>{
@@ -1087,7 +1088,7 @@ function connectHandle(h,explicit){
  scheduleSync(0);
 }
 syncChoose.addEventListener('click',async()=>{
- if(!syncSupported||choosing||manualBusy)return;
+ if(liveSession||!syncSupported||choosing||manualBusy)return;
  choosing=true;error.hidden=true;updateButtons();
  try{
   const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:BB2_T("Sauvegardes Pokémon"),accept:{'application/octet-stream':['.sav','.dsv']}}],excludeAcceptAllOption:true});
@@ -1106,7 +1107,7 @@ syncChoose.addEventListener('click',async()=>{
  }finally{choosing=false;updateButtons();if(handle&&syncMode!=='paused')scheduleSync(0);}
 });
 syncResume.addEventListener('click',async()=>{
- if(!handle||choosing||manualBusy)return;
+ if(liveSession||!handle||choosing||manualBusy)return;
  const h=handle,revision=syncRevision;
  choosing=true;updateButtons();
  try{
@@ -1139,7 +1140,7 @@ window.addEventListener('focus',()=>{
  if(handle&&syncMode!=='paused'&&!pendingRead)scheduleSync(0);
 });
 async function importManualSave(f){
- if(!f||manualBusy||choosing)return false;
+ if(liveSession||!f||manualBusy||choosing)return false;
  manualBusy=true;error.hidden=true;updateButtons();pick.textContent=BB2_T("Analyse…");
  try{
   await ensureSaveReader();
@@ -1153,6 +1154,20 @@ async function importManualSave(f){
  finally{manualBusy=false;updateButtons();pick.textContent=state.imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");}
 }
 window.bb2Profile.importManualSave=importManualSave;
+// Live data is an ephemeral overlay, never a file import or a backup source.
+window.bb2Profile.beginLive=async()=>{
+ if(liveSession||manualBusy||choosing)return false;
+ await ensureSaveReader();
+ if(liveSession||manualBusy||choosing)return false;
+ disconnectSync();liveSession={disk:state.imported,snapshot:null};state.imported=null;updateButtons();refresh(true);return true;
+};
+window.bb2Profile.applyLive=(snapshot)=>{
+ if(!liveSession)return false;
+ const decoded=window.BB2LiveAdapter.profile(snapshot,known,window.BB2SaveReader);
+ liveSession.snapshot=snapshot;state.imported=decoded;refresh(true);return true;
+};
+window.bb2Profile.waitLive=()=>{if(liveSession&&(liveSession.snapshot||state.imported)){liveSession.snapshot=null;state.imported=null;refresh(true);}};
+window.bb2Profile.endLive=()=>{if(!liveSession)return;state.imported=liveSession.disk;liveSession=null;updateButtons();refresh(true);};
 if(!location.hash.startsWith('#dex/'))restoreDexFilters();
 q.addEventListener('input',rememberDexFilters);
 file.addEventListener('change',async()=>{
@@ -1163,7 +1178,7 @@ window.addEventListener('storage',e=>{
  if(e.key===SYNC_SIGNAL){disconnectSync(false);}
 });
 window.addEventListener('bb2-zone-progress',()=>refresh(true));
-window.addEventListener('storage',e=>{if(e.key===KEY){state=load();latestSave=null;refresh(true);}});
+window.addEventListener('storage',e=>{if(e.key===KEY){const disk=load();if(liveSession){liveSession.disk=disk.imported;state={...disk,imported:state.imported};}else state=disk;latestSave=null;refresh(true);}});
 refresh(true);
 restoreSync();
 })();
