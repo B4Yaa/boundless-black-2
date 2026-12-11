@@ -1,0 +1,15 @@
+# ROM v1.0.10 migration audit
+
+## Evidence
+- English v1.0.10 SHA-256: `0461a6c1d68633d9dbe8fc842134d6373cb6221999abfd9881f084dfb1c0d9fc`.
+- English v1.0.9 SHA-256: `842e8504399baa7b73114fe6d5653d5235f4564ff76d8c04ce0439b61767cc6b`.
+- Extractor V6.2.0 comparison report (input order v1.0.10 → v1.0.9). The v1.0.10 story extraction matches its reported hash and all 11 event-export manifest entries pass SHA-256 verification.
+- Decoded species, moves, abilities, TMs, tutors, wild encounters, Hidden Grottos, trainer/facility teams, extension records and selected catalogue text fields: no changes. Extension locator offset moved; it is not a save offset. Source provenance in the existing catalogues remains v1.0.9.
+- Seven NitroFS files and 41 native/anonymous sections changed. Map geometry: 40 entries; zone headers and map entities unchanged. Only two field script members changed: 304 (Dreamyard, zone 152) and 856 (Aspertia City, zone 428). Story text bank 173 adds `Shards` and an Items-pocket-full message. The new Wii branch contains item IDs 72–75, and the shared quantity routine uses 999. The existing message requires a Pokémon before using the menu. This is a repeatable cheat, not a zone objective.
+- Dreamyard script: the partially decoded flag and variable comparisons match the earlier FR v1.0.9 story extraction; no guide trigger changes justified by that evidence. Native changes and unparsed opcodes are not proof of semantic equivalence.
+- Breeding correction and examples are from Magic's v1.0.10 release notes. The native implementation was not independently emulated. Other release notes: follower/Strength collision, Johto wall grass, overworld ability behavior, Challenge AI (Baton Pass flag), Cheren type/ability dialogue, Juniper evolution tips, follower sprites, Latios scene. These do not warrant inventing catalogue changes. The calculator AI is a limited preview, not a full native AI emulator.
+
+## Validation
+- Existing production save reader and guide successfully read one user-supplied v1.0.10 late-game save: 796 seen, 557 caught, 16 badges, 6 party Pokémon, 40 readable boxes with 565 Pokémon, 0 unrecognized, readable inventory, both leagues complete. Read-only test confirmed unchanged input bytes. Existing automation returned 78 gem forms, 476 trainer objectives and 464 item objectives; these are software outputs, not independently verified in-game totals.
+- Four-language isolated DOM and real i18n tests for new shard card, four source rows, count updates, no duplicates, and breeding examples. Architecture, data, i18n, existing gem, Memory Link, save-reader, Celestial Tower and trainer-event tests passed. Static asset generator refreshed existing stale fingerprints.
+- Full browser navigation in the execution environment was blocked by administrator policy. Visual checks, actual Wii reward, breeding, early/midgame guide triggers, and Auto-Sync in a user's browser remain to be tested. No ROM, native code, or user save is distributed with this patch.

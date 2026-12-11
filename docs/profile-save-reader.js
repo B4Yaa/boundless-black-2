@@ -254,7 +254,7 @@ function readTrainerWins(a,v,slot){
  // EVNT: 128-byte extended flag bitmap, then 128 little-endian event words.
  // RGNV: regional event words precede the trainer-win bitmap.
  // Only read variables explicitly referenced by our rule catalog.
- for(const id of [16535, 16541, 16550, 16556, 16569, 16570, 16571, 16572, 16573, 16574, 16575, 16576, 16624, 16637, 16660, 16694, 16780, 20529, 20543, 20552, 20555, 20572, 20745, 20747, 20749, 20832, 20847, 20855, 20856, 20861, 20866, 20873, 20877]){
+ for(const id of [16535, 16541, 16550, 16556, 16569, 16570, 16571, 16572, 16573, 16574, 16575, 16576, 16622, 16624, 16637, 16660, 16694, 16780, 20529, 20543, 20552, 20555, 20572, 20745, 20747, 20749, 20832, 20847, 20855, 20856, 20861, 20866, 20873, 20877]){
   if(id>=0x4000&&id<0x41af&&active!==undefined)
    trainerEventVars[id]=u16(active+0x1ff00+2*(id-0x4000));
   else if(id>=0x5000&&id<0x5080&&ev>=0)
@@ -327,7 +327,7 @@ function readTrainerWins(a,v,slot){
  const tm=ev>=0?ev+0x188:-1;
  if(match(tm,'TMHM',0x40))for(let id=1024;id<=1047;id++)
   if(eventBit(tm+8,id-1024))extraTmIds.push(id);
- return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261206-jehan1',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
+ return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261211-celestial1',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
 }
 
 // Experimental Shadow Triad tracking, verified on five BB2 FR 1.09 saves.
@@ -465,5 +465,15 @@ function read(input,known){
  else Object.assign(result,{present:[],shinyForms:null,shinySpecies:null,partyMons:[],boxMons:[],boxesRead:0,partyRead:false,unrecognized:0});
  return result;
 }
-root.BB2SaveReader={read,advanceShadowTracker,version:'20261209-storage1'};
+// Decode an actual encrypted PK5 record supplied by the read-only Live Sync bridge.
+function readLiveMon(raw,party,box,slot){
+ if(typeof raw!=='string'||raw.length!==(party?440:272)||!/^[0-9a-f]+$/i.test(raw))throw Error('Invalid live PK5');
+ const a=Uint8Array.from(raw.match(/../g),h=>parseInt(h,16));const mon=pokemon(new DataView(a.buffer),0,party,true);
+ if(!mon)throw Error('Invalid live PK5 checksum');
+ if(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000)return {box,slot,egg:true,id:mon.id};
+ if(party)return partyMember(mon,slot);
+ const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
+ return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
+}
+root.BB2SaveReader={read,readLiveMon,advanceShadowTracker,version:'20261211-live6a1'};
 })(typeof window==='undefined'?globalThis:window);

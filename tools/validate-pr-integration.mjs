@@ -56,7 +56,7 @@ assert.deepEqual(ui.sections.trainers.statGrids['576:0'][0].ivs,[31,31,31,31,31,
 assert.deepEqual(ui.sections.trainers.statGrids['576:0'][0].evs,[252,0,0,252,4,0]);
 assert.deepEqual(ui.sections.trainers.statGrids['757:0'][0].evs,[4,252,0,0,0,252]);
 console.log('OK: 4703 audited stat mappings, A.Z. and Red IV/EV regression tests');
-const reader=read('docs/profile-save-reader.js'),profile=read('docs/profile.js');assert(reader.includes("trainerReadRevision:'20261206-jehan1'"));assert(reader.includes('for(const id of [0x3476,210,'));assert(profile.includes("const readerVersion='20261208-calc1'"));assert(read('docs/explore-zones.js').includes("if(k.startsWith('wild:')||k.startsWith('legend:'))"));
+const reader=read('docs/profile-save-reader.js'),profile=read('docs/profile.js');assert(reader.includes("trainerReadRevision:'20261211-celestial1'"));assert(reader.includes('for(const id of [0x3476,210,'));assert(profile.includes("const readerVersion='20261211-celestial1'"));assert(read('docs/explore-zones.js').includes("if(k.startsWith('wild:')||k.startsWith('legend:'))"));
 console.log('OK: 4703 audited movesets, 205 corrections, 23 additive weather annotations, Jehan and legendary tracking');
 for(const name of ['validate-data.mjs','validate-i18n.mjs','update-assets-v6.mjs','test-save-integration.mjs','test-calc-integration.mjs'])execFileSync(process.execPath,[path.join(root,'tools',name)],{stdio:'inherit'});
 // Full local checkout has additional immutable audit inputs omitted from the export.

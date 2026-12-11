@@ -112,7 +112,7 @@ assert.deepEqual(geo[7],[247,261,506,412]);assert.equal(geo[9][0][0],1066);
 assert.equal(en.moves[261],'Will-O-Wisp');assert.equal(fr.moves[261],'Feu Follet');
 const reader=read('docs/profile-save-reader.js'),profile=read('docs/profile.js');
 assert(reader.includes('for(const id of [0x3476,210,'));
-assert(reader.includes("trainerReadRevision:'20261206-jehan1'"));
+assert(reader.includes("trainerReadRevision:'20261211-celestial1'"));
 const f=profile.slice(profile.indexOf('function isTrainerDefeated(key){'),profile.indexOf('window.bb2Profile='));
 const ctx={state:{imported:{trainerEventFlags:{},trainerWinsJohto:[],trainerWinsUnys:[]}},workerQuestFlags:new Map(),storyBadgeFallback:new Map(),gymBadgeFallback:new Map(),bossRules:new Map(),trainerMap:new Map([['trainer:tour-chetiflor:ancien-jehan:1',{id:1081,region:'johto'}]])};
 vm.createContext(ctx);vm.runInContext(f,ctx);

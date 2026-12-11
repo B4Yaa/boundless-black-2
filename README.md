@@ -2,7 +2,7 @@
 
 [**Ouvrir la documentation / Open the guide**](https://b4yaa.github.io/boundless-black-2/docs/) · [Crédits / Credits](https://b4yaa.github.io/boundless-black-2/credits/)
 
-Guide communautaire bilingue (FR/EN) de Boundless Black 2, maintenu par B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Le rework utilise les données vérifiées de la ROM anglaise v1.0.9 et conserve les informations historiques du guide lorsqu’une correspondance reste incertaine.
+Guide communautaire de Boundless Black 2 (FR/EN/IT/ES), maintenu par B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Documentation mise à jour pour la ROM v1.0.10. Les catalogues de jeu proviennent de la ROM anglaise v1.0.9 ; leur contenu extrait a été comparé à la v1.0.10 et reste inchangé pour les données couvertes. Les informations historiques sont conservées lorsqu’une correspondance reste incertaine.
 
 ## Features
 
@@ -11,7 +11,8 @@ Guide communautaire bilingue (FR/EN) de Boundless Black 2, maintenu par B4Ya et 
 - 69 Move Tutor moves: 60 ROM-backed shard moves with costs and 9 special moves with locations and compatibility from Low Priority’s guide.
 - Explore Area, interactive map, player profile and read-only `.sav` / `.dsv` import.
 - Automatic trainer/item detection for supported objectives, local progression, shiny hunt counter and history.
-- FR/EN/IT interface with shared progression; Italian uses English fallback for untranslated strings. Spanish remains a review workspace.
+- FR/EN/IT/ES interface with shared progression.
+- Experimental Adventure Guide and automatic Mega/Gigantamax form tracking from owned stones.
 - Damage calculator with Gen 5 AI support and read-only party/PC import.
 
 Save data is read locally in the browser; it is not uploaded or modified. Auto-Sync requires a compatible browser supporting the File System Access API and user permission. Manual import remains available.

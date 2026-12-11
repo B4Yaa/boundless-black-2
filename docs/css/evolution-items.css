@@ -2,3 +2,8 @@
 .devo a.evo-item,.obtain-card a.evo-item{color:var(--accent);font-weight:650;text-decoration:none}
 .devo a.evo-item:hover,.obtain-card a.evo-item:hover{text-decoration:underline}
 .devo a.evo-item:focus-visible,.obtain-card a.evo-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Exact seasonal evolution windows; keep the item links and original labels intact. */
+.devo .devo-hours{display:flex;flex-wrap:wrap;gap:.12rem .65rem;margin:.12rem 0 .35rem;font-size:.82em;line-height:1.5;color:inherit;opacity:.88;font-variant-numeric:tabular-nums}
+.devo .devo-hours span{white-space:nowrap;color:inherit;font-size:inherit}
+.devo-hours-legend{font-size:.76em;line-height:1.5;margin:.4rem 0 0;opacity:.8}

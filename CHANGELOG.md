@@ -1,5 +1,13 @@
 # Documentation rework
 
+## ROM v1.0.10 compatibility
+
+- Documented the new Wii cheat for 999 shards of each colour in Items and Move Tutors.
+- Updated breeding guidance for newer-generation Pokémon, including Kingambit → Pawniard and Sneasler → Hisuian Sneasel.
+- Compared the extracted species, moves, abilities, trainers, encounters, machines and facilities against v1.0.9; no decoded catalogue changes were found.
+- Tested the existing read-only save reader and Adventure Guide with a v1.0.10 save. No save format or progression-key changes were needed for that sample.
+- Native behaviour changes are described in the ROM release notes; the upcoming moveset update is not included.
+
 ## Rework — release candidate (V6)
 
 ### Player-facing improvements

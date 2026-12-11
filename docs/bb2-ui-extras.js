@@ -137,7 +137,7 @@ function compactTrainers(){
  }
  let compact=false, pending=false;
  function nativeVisible(e){return !e.card.hidden&&!e.card.hasAttribute('data-doc-search-hidden');}
- function refresh(){
+ function refresh(syncCatalogue=true){
   const mode=select.value;
   for(const e of entries){
    const status=e.key?api.getTrainerState(e.key):null;
@@ -159,15 +159,16 @@ function compactTrainers(){
   }
   const s=api.getTrainerStats();count.textContent=s.complete+' / '+s.total+BB2_I18N.t("extras.trainers_defeated");
   stale.hidden=window.bb2Profile?.trainerDataStatus?.()!=='stale';
-  window.bb2Trainers?.syncTrackerState?.();
+  if(syncCatalogue)window.bb2Trainers?.syncTrackerState?.();
  }
- function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh();});}}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh(false);});}}
  function setCompact(value){
   compact=!!value;root.classList.toggle('bb2-compact',compact);toggle.textContent=compact?BB2_I18N.t("extras.show_teams"):BB2_I18N.t("extras.hide_teams");
   toggle.setAttribute('aria-pressed',String(compact));controls.hidden=!compact;root.scrollLeft=0;refresh();window.dispatchEvent(new Event('resize'));
  }
  toggle.addEventListener('click',()=>setCompact(!compact));select.addEventListener('change',refresh);
- new MutationObserver(schedule).observe(root,{subtree:true,attributes:true,attributeFilter:['hidden','data-doc-search-hidden']});
+ // Ignore same-value writes and never feed observer-driven visibility updates back into the catalogue.
+ new MutationObserver(records=>{if(records.some(r=>r.oldValue!==r.target.getAttribute(r.attributeName)))schedule();}).observe(root,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['hidden','data-doc-search-hidden']});
  window.bb2CompactTrainers={open:()=>{
   document.querySelector('[data-tab="trainers"]')?.click();
   if(window.bb2Trainers?.openCompactTracker){window.bb2Trainers.openCompactTracker();return;}
