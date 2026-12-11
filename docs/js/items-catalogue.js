@@ -127,6 +127,26 @@
   const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
   for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Combat"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
  }
+ // ROM v1.0.10: the Wii's Shards option is repeatable, not an Explore Area objective.
+ function injectShardCheat(root){
+  const sec=root.querySelector('section.keyitems[data-item-category="Codes de triche"]'),grid=sec?.querySelector('.kigrid');
+  if(!grid||grid.querySelector('[data-bb2-shard-cheat]'))return;
+  const doc=root.ownerDocument;
+  const make=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const label=translate('items.shard_cheat_label'),description=translate('items.shard_cheat_description');
+  const source=()=>{const src=make('div','item-source');src.dataset.bb2ShardCheatSource='1';src.append(make('span','item-source-label',label),make('span','item-source-text',description));return src;};
+  const art=make('article','kirow item-card');art.dataset.bb2ShardCheat='1';art.dataset.itemAliases='Tessons Shards Cocci Partes Wii 999';
+  const head=make('div','item-card-head'),icon=make('span','kicon'),img=make('img');
+  img.src='img/items-rom/item-0072.png';img.alt='';img.width=32;img.height=32;img.loading='lazy';img.decoding='async';icon.append(img);
+  const where=make('div','kiwhere');where.append(make('b','',translate('items.shard_cheat_name')),make('span','',label));head.append(icon,where);
+  const sources=make('div','item-sources');sources.append(source());art.append(head,sources);grid.append(art);
+  for(const id of [72,73,74,75]){
+   const target=root.querySelector(`.item-card[data-rom-item-id="${id}"] .item-sources`);
+   if(target&&!target.querySelector('[data-bb2-shard-cheat-source]'))target.append(source());
+  }
+  const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
+  for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Codes de triche"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
+ }
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -137,6 +157,7 @@
   });
   injectCharmKeyItems(root);
   injectAmuletCoin(root);
+  injectShardCheat(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);
@@ -161,7 +182,8 @@
  const count=el('span','tutor-count');count.setAttribute('role','status');
  controls.append(input,filter,count);
  const listing=el('div','tutor-list'),empty=el('p','tutor-note',T('empty'));empty.hidden=true;
- root.append(h,note,controls,listing,empty);
+ const shardNote=el('p','tutor-note',T('shard_cheat_note'));
+ root.append(h,note,shardNote,controls,listing,empty);
  const rendered=[];
  const tutorMonSearch=new Map(D.mons.map(m=>[m.k,[m.n,m.frName,m.enName,...BB2Search.aliases('pokemon',m.k),m.d].filter(Boolean).join(' ')]));
  let tutorMatches=new Map();

@@ -1,5 +1,11 @@
 {
   "messages": {
+    "items.shard_cheat_name": "Cocci ×999",
+    "items.shard_cheat_label": "Trucco · v1.0.10",
+    "items.shard_cheat_description": "Interagisci con la Wii nella tua camera ad Alisopoli dopo aver ottenuto il primo Pokémon, poi scegli Shards (Cocci). Fino a 999 cocci di ogni colore (rosso, blu, giallo, verde), in base allo spazio nella Borsa.",
+    "tutors.shard_cheat_note": "Dalla v1.0.10, la Wii nella tua camera ad Alisopoli offre un trucco per ottenere 999 cocci di ogni colore.",
+    "obtention.breeding_v110": "Dalla v1.0.10, facendo accoppiare {parent} con un Pokémon compatibile si ottiene {offspring}.",
+    "obtention.breeding_newer_v110": "Dalla v1.0.10, le Uova dei Pokémon delle generazioni più recenti si schiudono nel loro primo stadio evolutivo.",
     "shiny_rates.title": "Probabilità shiny",
     "shiny_rates.intro": "Probabilità di incontrare un Pokémon cromatico in base al livello di ricerca e alla catena DexNav, con o senza Cromamuleto.",
     "shiny_rates.table": "Tabella delle probabilità",

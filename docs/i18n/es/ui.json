@@ -1,5 +1,11 @@
 {
   "messages": {
+    "items.shard_cheat_name": "Partes ×999",
+    "items.shard_cheat_label": "Truco · v1.0.10",
+    "items.shard_cheat_description": "Interactúa con la Wii de tu habitación en Ciudad Engobe tras conseguir tu primer Pokémon y elige Shards (Partes). Hasta 999 partes de cada color (roja, azul, amarilla y verde), según el espacio disponible en la Bolsa.",
+    "tutors.shard_cheat_note": "Desde la v1.0.10, la Wii de tu habitación en Ciudad Engobe ofrece un truco para conseguir 999 partes de cada color.",
+    "obtention.breeding_v110": "Desde la v1.0.10, al criar a {parent} con un Pokémon compatible se obtiene {offspring}.",
+    "obtention.breeding_newer_v110": "Desde la v1.0.10, los Huevos de Pokémon de generaciones recientes eclosionan en su primera etapa evolutiva.",
     "shiny_rates.title": "Probabilidades de Pokémon variocolor",
     "shiny_rates.intro": "Probabilidades de encontrar Pokémon variocolor según el nivel de búsqueda y la cadena del DexNav, con o sin Amuleto Iris.",
     "shiny_rates.table": "Tabla de probabilidades de Pokémon variocolor",

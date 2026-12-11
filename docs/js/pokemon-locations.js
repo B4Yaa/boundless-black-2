@@ -252,8 +252,16 @@
            '.</p>';
        }
 
+       if(parents.some(k=>by.get(k)?.d>649)&&!['624-0','215-1'].includes(m.k))h+='<p class="ob-note">'+esc(BB2_I18N.t('obtention.breeding_newer_v110'))+'</p>';
        h+='</div>';
      }
+   }
+
+   // v1.0.10 breeding fix: documented examples, independent of wild availability.
+   if(m.k==='624-0'||m.k==='954-0'||m.k==='215-1'||m.k==='853-0'){
+     has=true;
+     const [parent,offspring]=m.k==='624-0'||m.k==='954-0'?['954-0','624-0']:['853-0','215-1'];
+     h+='<p class="ob-note">'+esc(BB2_I18N.t('obtention.breeding_v110',{parent:by.get(parent).n,offspring:by.get(offspring).n}))+'</p>';
    }
 
    // Renvoi vers une autre forme

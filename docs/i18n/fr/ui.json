@@ -1,5 +1,11 @@
 {
   "messages": {
+    "items.shard_cheat_name": "Tessons ×999",
+    "items.shard_cheat_label": "Code de triche · v1.0.10",
+    "items.shard_cheat_description": "Dans votre chambre à Pavonnay, interagissez avec la Wii après avoir obtenu votre premier Pokémon, puis choisissez Tessons (Shards en anglais). Jusqu’à 999 tessons de chaque couleur (rouge, bleu, jaune, vert), selon la place dans le Sac.",
+    "tutors.shard_cheat_note": "Depuis la v1.0.10, la Wii de votre chambre à Pavonnay propose un code de triche pour obtenir 999 tessons de chaque couleur.",
+    "obtention.breeding_v110": "Depuis la v1.0.10, la reproduction de {parent} donne {offspring} (avec un partenaire compatible).",
+    "obtention.breeding_newer_v110": "Depuis la v1.0.10, les Pokémon des générations récentes donnent leur premier stade évolutif par reproduction.",
     "shiny_rates.title": "Taux de shiny",
     "shiny_rates.intro": "Probabilités de rencontrer un Pokémon shiny selon le niveau de recherche et la chaîne DexNav, avec ou sans Charme Chroma.",
     "shiny_rates.table": "Tableau des probabilités",
