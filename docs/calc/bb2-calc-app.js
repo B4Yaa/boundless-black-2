@@ -657,10 +657,20 @@
 
     function renderMonEditor(side, monState, calcPoke) {
       const rec = adapter.monByKey.get(monState.key) || adapter.speciesList[0];
-      const typesHtml = rec.typesIdx.map((ti) =>
+      const effTypesIdx = adapter.getEffectiveTypes ? adapter.getEffectiveTypes(monState).typesIdx : rec.typesIdx;
+      const typesHtml = effTypesIdx.map((ti) =>
         `<span class="c-type" style="--t:${adapter.colours[ti] || '#666'}">${esc(adapter.typesLocal[ti] || adapter.TYPES_EN[ti])}</span>`
       ).join('');
 
+      // Morpeko Full Belly <-> Hangry Mode toggle button
+      let morpekoHtml = '';
+      if (monState.key === '890-0' || monState.key === '890-1') {
+        const isHangry = monState.key === '890-1';
+        const targetKey = isHangry ? '890-0' : '890-1';
+        const targetRec = adapter.monByKey.get(targetKey);
+        const lbl = isHangry ? 'Hangry (Dark)' : 'Full Belly (Electric)';
+        morpekoHtml = `<button type="button" class="c-mega-btn${isHangry ? ' active' : ''}" data-morpeko="${side}:${targetKey}" title="${esc(targetRec?.locName || lbl)}">⚡ ${esc(lbl)}</button>`;
+      }
       // Mega / Primal / Ultra Evolution toggle buttons
       const megaInfo = adapter.getMegaInfo(monState.key);
       let megaHtml = '';
@@ -747,7 +757,7 @@
               <input class="c-input c-sp-input" value="${esc(rec.locName)}" data-ed="${side}" data-species="1" placeholder="${esc(T('calc.search_pokemon'))}" autocomplete="off">
               <div class="c-sp-menu" hidden></div>
             </div>
-            <div class="c-types-row">${typesHtml}${megaHtml}</div>
+            <div class="c-types-row">${typesHtml}${megaHtml}${morpekoHtml}</div>
           </div>
         </div>
         <div class="c-form-row">
@@ -1684,6 +1694,18 @@
         return;
       }
 
+      const morpBtn = t.closest('[data-morpeko]');
+      if (morpBtn) {
+        const [side, targetKey] = morpBtn.dataset.morpeko.split(':');
+        const mon = side === 'p1' ? state.p1 : state.p2;
+        if (adapter.monByKey.has(targetKey)) {
+          mon.key = targetKey;
+          syncActiveMonToTeam(side);
+          renderAll();
+        }
+        return;
+      }
+
       const megaBtn = t.closest('[data-mega]');
       if (megaBtn) {
         const [side, targetKey] = megaBtn.dataset.mega.split(':');
@@ -2012,6 +2034,7 @@
       }
       if (el.dataset.item) {
         mon.item = adapter.resolveItemEnName(el.value);
+        if (adapter.syncFormForItem) adapter.syncFormForItem(mon);
         syncActiveMonToTeam(side);
         renderAll();
         return;

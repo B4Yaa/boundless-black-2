@@ -1216,8 +1216,104 @@
       return abilityEn;
     }
 
+    const OGERPON_MASK_TO_FORM = {
+      'Wellspring Mask': { key: '1051-1', type: 'Water', ability: 'Water Absorb' },
+      'Hearthflame Mask': { key: '1051-2', type: 'Fire', ability: 'Mold Breaker' },
+      'Cornerstone Mask': { key: '1051-3', type: 'Rock', ability: 'Sturdy' },
+    };
+    const OGERPON_BASE_FORM = { key: '1051-0', type: 'Grass', ability: 'Defiant' };
+    const ARCEUS_PLATE_TO_TYPE = {
+      'Flame Plate': 'Fire',
+      'Splash Plate': 'Water',
+      'Zap Plate': 'Electric',
+      'Meadow Plate': 'Grass',
+      'Icicle Plate': 'Ice',
+      'Fist Plate': 'Fighting',
+      'Toxic Plate': 'Poison',
+      'Earth Plate': 'Ground',
+      'Sky Plate': 'Flying',
+      'Mind Plate': 'Psychic',
+      'Insect Plate': 'Bug',
+      'Stone Plate': 'Rock',
+      'Spooky Plate': 'Ghost',
+      'Draco Plate': 'Dragon',
+      'Dread Plate': 'Dark',
+      'Iron Plate': 'Steel',
+      'Pixie Plate': 'Fairy',
+    };
+
+    const SILVALLY_MEMORY_TO_FORM = {
+      'Fighting Memory': { key: '970-1', type: 'Fighting' },
+      'Flying Memory': { key: '970-2', type: 'Flying' },
+      'Poison Memory': { key: '970-3', type: 'Poison' },
+      'Ground Memory': { key: '970-4', type: 'Ground' },
+      'Rock Memory': { key: '970-5', type: 'Rock' },
+      'Bug Memory': { key: '970-6', type: 'Bug' },
+      'Ghost Memory': { key: '970-7', type: 'Ghost' },
+      'Steel Memory': { key: '970-8', type: 'Steel' },
+      'Fire Memory': { key: '970-9', type: 'Fire' },
+      'Water Memory': { key: '970-10', type: 'Water' },
+      'Grass Memory': { key: '970-11', type: 'Grass' },
+      'Electric Memory': { key: '970-12', type: 'Electric' },
+      'Psychic Memory': { key: '970-13', type: 'Psychic' },
+      'Ice Memory': { key: '970-14', type: 'Ice' },
+      'Dragon Memory': { key: '970-15', type: 'Dragon' },
+      'Dark Memory': { key: '970-16', type: 'Dark' },
+      'Fairy Memory': { key: '970-17', type: 'Fairy' },
+    };
+    const GENESECT_DRIVE_TO_TYPE = {
+      'Douse Drive': 'Water',
+      'Shock Drive': 'Electric',
+      'Burn Drive': 'Fire',
+      'Chill Drive': 'Ice',
+    };
+
+    function syncFormForItem(monState) {
+      if (!monState || !monState.key) return false;
+      const k = String(monState.key);
+      if (k.startsWith('1051-')) {
+        const target = OGERPON_MASK_TO_FORM[monState.item] || OGERPON_BASE_FORM;
+        if (monState.key !== target.key) {
+          monState.key = target.key;
+          monState.ability = target.ability;
+          return true;
+        }
+        return false;
+      }
+      if (k.startsWith('970-')) {
+        const targetKey = SILVALLY_MEMORY_TO_FORM[monState.item]?.key || '970-0';
+        if (monState.key !== targetKey && monByKey.has(targetKey)) {
+          monState.key = targetKey;
+          return true;
+        }
+        return false;
+      }
+      if (k.startsWith('493-')) {
+        const targetKey = monState.item === 'Pixie Plate' && monByKey.has('493-17') ? '493-17' : '493-0';
+        if (monState.key !== targetKey) {
+          monState.key = targetKey;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function getEffectiveTypes(monState) {
+      const monRec = monByKey.get(monState?.key) || speciesList[0];
+      const k = String(monState?.key || '');
+      if (k.startsWith('493-')) {
+        const plateType = ARCEUS_PLATE_TO_TYPE[monState?.item];
+        if (plateType) {
+          const idx = TYPES_EN.indexOf(plateType);
+          return { typesEn: [plateType], typesIdx: idx >= 0 ? [idx] : monRec.typesIdx };
+        }
+      }
+      return { typesEn: monRec.typesEn, typesIdx: monRec.typesIdx };
+    }
+
     function buildCalcPokemon(state) {
       const monRec = monByKey.get(state.key) || speciesList[0];
+      const effTypes = getEffectiveTypes(state);
       const ivs = state.ivs || [31, 31, 31, 31, 31, 31];
       const evs = state.evs || [0, 0, 0, 0, 0, 0];
       const boosts = state.boosts || {};
@@ -1237,7 +1333,7 @@
           spe: Number(boosts.spe) || 0,
         },
         overrides: {
-          types: monRec.typesEn,
+          types: effTypes.typesEn,
           baseStats: {
             hp: monRec.bs[0], atk: monRec.bs[1], def: monRec.bs[2],
             spa: monRec.bs[3], spd: monRec.bs[4], spe: monRec.bs[5],
@@ -1245,6 +1341,7 @@
         },
       };
       const poke = new engine.Pokemon(gen, monRec.calcName, opts);
+      poke._bb2Key = String(state.key || '');
       if (Number.isFinite(state.curHpFlat) && state.curHpFlat > 0) {
         poke.originalCurHP = Math.max(1, Math.min(poke.maxHP(), Math.round(state.curHpFlat)));
       } else if (Number.isFinite(state.curHpPct) && state.curHpPct < 100 && state.curHpPct > 0) {
@@ -1303,8 +1400,64 @@
       });
     }
 
+    function resolveDynamicMove(attPoke, calcMove, field) {
+      if (!calcMove || !attPoke) return calcMove;
+      const mvName = calcMove.name || '';
+      let overrideType = null;
+      if (mvName === 'Ivy Cudgel') {
+        const maskInfo = OGERPON_MASK_TO_FORM[attPoke.item];
+        if (maskInfo) {
+          overrideType = maskInfo.type;
+        } else if (attPoke.types && attPoke.types.includes('Fire')) {
+          overrideType = 'Fire';
+        } else if (attPoke.types && attPoke.types.includes('Water')) {
+          overrideType = 'Water';
+        } else if (attPoke.types && attPoke.types.includes('Rock')) {
+          overrideType = 'Rock';
+        } else {
+          overrideType = 'Grass';
+        }
+      } else if (mvName === 'Judgment') {
+        if (!field?.isMagicRoom && attPoke.item && ARCEUS_PLATE_TO_TYPE[attPoke.item]) {
+          overrideType = ARCEUS_PLATE_TO_TYPE[attPoke.item];
+        } else if (attPoke.types && attPoke.types[0] === 'Fairy') {
+          overrideType = 'Fairy';
+        }
+      } else if (mvName === 'Revelation Dance') {
+        overrideType = (attPoke.types && attPoke.types[0]) || 'Normal';
+      } else if (mvName === 'Multi-Attack') {
+        if (!field?.isMagicRoom && attPoke.item && SILVALLY_MEMORY_TO_FORM[attPoke.item]) {
+          overrideType = SILVALLY_MEMORY_TO_FORM[attPoke.item].type;
+        } else if (attPoke._bb2Key && attPoke._bb2Key.startsWith('970-')) {
+          overrideType = (attPoke.types && attPoke.types[0]) || 'Normal';
+        }
+      } else if (mvName === 'Techno Blast') {
+        if (!field?.isMagicRoom && attPoke.item && GENESECT_DRIVE_TO_TYPE[attPoke.item]) {
+          overrideType = GENESECT_DRIVE_TO_TYPE[attPoke.item];
+        } else {
+          overrideType = 'Normal';
+        }
+      } else if (mvName === 'Aura Wheel') {
+        overrideType = (attPoke._bb2Key === '890-1' || String(attPoke.name || '').toLowerCase().includes('hangry'))
+          ? 'Dark'
+          : 'Electric';
+      } else if (mvName === 'Raging Bull') {
+        if (attPoke.types && attPoke.types.includes('Fire')) overrideType = 'Fire';
+        else if (attPoke.types && attPoke.types.includes('Water')) overrideType = 'Water';
+        else if (attPoke.types && attPoke.types.includes('Fighting')) overrideType = 'Fighting';
+        else overrideType = 'Normal';
+      }
+      if (overrideType && calcMove.type !== overrideType) {
+        const cloned = calcMove.clone ? calcMove.clone() : new engine.Move(gen, mvName, { isCrit: !!calcMove.isCrit });
+        cloned.type = overrideType;
+        return cloned;
+      }
+      return calcMove;
+    }
+
     function calculate(attPoke, defPoke, calcMove, field) {
-      return engine.calculate(gen, attPoke, defPoke, calcMove, field);
+      const effMove = resolveDynamicMove(attPoke, calcMove, field);
+      return engine.calculate(gen, attPoke, defPoke, effMove, field);
     }
 
     function effectiveSpeed(calcPoke, field, isEnemy) {
@@ -1692,6 +1845,8 @@
       buildCalcPokemon,
       buildCalcMove,
       buildCalcField,
+      syncFormForItem,
+      getEffectiveTypes,
       calculate,
       effectiveSpeed,
       resolveMoveEnName,
