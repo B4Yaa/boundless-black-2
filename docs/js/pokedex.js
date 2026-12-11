@@ -18,6 +18,38 @@
   const seen=new Set([k]),todo=[k];
   while(todo.length){const x=todo.pop();D.edges.forEach(([a,b])=>{const y=a===x?b:b===x?a:null;if(y&&!seen.has(y)){seen.add(y);todo.push(y)}})}
   return D.edges.filter(([a])=>seen.has(a))}
+ /* ROM v1.0.10: ARM9 season/hour table at 0x0208ff98. Evolution methods
+    2/19/32/36 use non-night; 3/20/33/37/41 use night; 43 uses evening.
+    Own Tempo Rockruff checks method 43 before method 32. Keys are stable ROM species/form IDs. */
+ const evoTimeKinds=Object.freeze({"19-1>20-1":"night","133-0>196-0":"day","133-0>197-0":"night","207-0>472-0":"night","215-0>461-0":"night","215-1>853-0":"day","217-0>1011-0":"night","264-1>727-0":"night","406-0>315-0":"day","433-0>358-0":"night","440-0>113-0":"day","447-0>448-0":"day","894-0>895-0":"day","963-0>964-0":"night","777-0>778-0":"day","723-0>724-0":"day","723-0>724-1":"night","723-1>724-2":"evening","723-1>724-0":"dayNoDusk","723-1>724-1":"night","838-0>839-0":"day","1053-0>1001-0":"day","1053-0>1002-0":"night","796-0>797-0":"night","926-0>927-0":"night"});
+ const evoSeasons=[
+  {icon:'🌸',months:'01 / 05 / 09',start:5,dusk:17,night:20},
+  {icon:'☀️',months:'02 / 06 / 10',start:4,dusk:19,night:21},
+  {icon:'🍂',months:'03 / 07 / 11',start:6,dusk:17,night:20},
+  {icon:'❄️',months:'04 / 08 / 12',start:7,dusk:17,night:19}
+ ];
+ const evoTimeLabels={
+  fr:{title:'Horaires en jeu',seasons:['Printemps','Été','Automne','Hiver'],except:' (hors soirée)',legend:'Saisons en jeu (mois) :'},
+  en:{title:'In-game hours',seasons:['Spring','Summer','Autumn','Winter'],except:' (excluding evening)',legend:'In-game seasons (months):'},
+  it:{title:'Orari di gioco',seasons:['Primavera','Estate','Autunno','Inverno'],except:' (esclusa la sera)',legend:'Stagioni di gioco (mesi):'},
+  es:{title:'Horarios del juego',seasons:['Primavera','Verano','Otoño','Invierno'],except:' (excepto el atardecer)',legend:'Estaciones del juego (meses):'}
+ };
+ const evoTimeLang=()=>evoTimeLabels[(window.BB2_I18N?.locale||document.documentElement.lang||'en').split('-')[0]]||evoTimeLabels.en;
+ const evoTimeFormat=(hour,minute)=>String(hour).padStart(2,'0')+':'+minute;
+ function evoHours(kind,season){
+  const [start,end]=kind==='night'?[season.night,season.start]:kind==='evening'?[season.dusk,season.night]:kind==='dayNoDusk'?[season.start,season.dusk]:[season.start,season.night];
+  return evoTimeFormat(start,'00')+'–'+evoTimeFormat((end+23)%24,'59');
+ }
+ function evoTimeLine(a,b){
+  const kind=evoTimeKinds[a+'>'+b];if(!kind)return '';
+  const labels=evoTimeLang();
+  return `<small class="devo-hours" aria-label="${e(labels.title)}">`+evoSeasons.map((season,i)=>`<span title="${e(labels.seasons[i]+' ('+season.months+')')}">${season.icon} ${e(labels.seasons[i])} ${e(evoHours(kind,season))}</span>`).join('')+'</small>';
+ }
+ function evoTimeLegend(f){
+  if(!f.some(([a,b])=>evoTimeKinds[a+'>'+b]))return '';
+  const labels=evoTimeLang();
+  return `<p class="devo-hours-legend">${e(labels.legend)} `+evoSeasons.map((season,i)=>`${season.icon} ${e(labels.seasons[i])} ${season.months}`).join(' · ')+'</p>';
+ }
  const link=(k,cur)=>`<a href="#dex/${k}" data-dex="${k}"${k===cur?' aria-current="true"':''}>${e(by[k]?by[k].n:k)}</a>`;
  function details(m){
   const S=[BB2_T("PV"),BB2_T("Att."),BB2_T("Déf."),BB2_T("Att. Spé."),BB2_T("Déf. Spé."),BB2_T("Vit.")],max=Math.max(180,...m.s);
@@ -27,7 +59,7 @@
   h+=window.bb2Obtention?.render(m)||'';
   h+=window.BB2WildHeld.renderDex(m.k);
   const f=family(m.k);
-  h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}</span></li>`).join('')+'</ul>':BB2_T('<p class="dsame">N’évolue pas.</p>'))+'</section>';
+  h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}${evoTimeKinds[a+'>'+b]==='dayNoDusk'?e(evoTimeLang().except):''}</span>${evoTimeLine(a,b)}</li>`).join('')+'</ul>'+evoTimeLegend(f):BB2_T('<p class="dsame">N’évolue pas.</p>'))+'</section>';
   if(m.same){h+=`<section class="wide"><h4>${BB2_T("Capacités")}</h4><p class="dsame">${BB2_T("Identique à ")}${link(m.same,m.k)}.</p></section>`;return h}
   let left="",right="";
   if(m.lv&&m.lv.length)left+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;
