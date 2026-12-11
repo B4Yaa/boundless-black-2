@@ -511,12 +511,29 @@ const catalogue=read('main-route-phase21.json');
 const gates=read('gates21.json');
 const sideActivities=read('side-activities21.json');
 const localization=read('localization21.json');
+const sideById=new Map(sideActivities.map(a=>[a.id,a]));
 
 const by=new Map(catalogue.map(x=>[x.id,x])),newSides=sideActivities.filter(a=>a.id==='subway-bosses-nimbasa'||a.id==='gift-manaphy-egg'||a.id==='capture-lunala-solgaleo'||a.id.startsWith('ultra-'));
 function guidance(r){return guidance20(r);}
 const option=(id,extra={})=>{const r=by.get(id);return {id,objective:r.objective,zone:r.zone,location:r.navigation.location,guidance:guidance(r),role:r.guideRole,...extra};};
 function gateStatus(id,s){return gates.filter(g=>g.targets.includes(id)).map(g=>({id:g.id,state:evaluate(g.rule,s),note:g.note}));}
 function sideState(a,s){const v=s.variables?.[a.completionRule.id];const state=a.domain18&&!a.domain18.includes(v)?null:evaluate(a.completionRule,s);const prerequisite=a.availability18?evaluate(a.availability18.rule,s):null;let next=null;if(a.id==='capture-lunala-solgaleo'){const evo=s.variables?.[20554];if(evo===2)next='Solgaleo';else if(evo===1)next='Lunala';}return {id:a.id,state,availability:state===true?'completed':a.availability18?(prerequisite===true?'prerequisite-met':prerequisite===false?'locked':'unknown'):'suggested',next,progress:null,outcome:a.type==='encounter'?(state===true?'captured':state===false&&v===1?'not-captured':null):null,...(a.availability18?{prerequisite}:{}),...(a.hvarCandidate?{experimental:true}:{})};}
+// Side-quest timeline: stage rules describe the action at the current save value, not its completion.
+// A later stage proves earlier stages complete; unknown sub-stages must never be guessed.
+function stageValue(rule,id){if(rule?.kind==='variable'&&rule.id===id&&(rule.op??'eq')==='eq')return rule.value;for(const child of rule?.all??[]){const v=stageValue(child,id);if(Number.isInteger(v))return v;}return null;}
+function sideSteps(a,s=null,st=null){
+ if(a.parts17){return a.parts17.map((p,i)=>{const part=st?.parts?.[i];return {text:p.title,location:null,status:st?.state===true||part?.state===true?'done':part?.state===false?(part.eligible===true?'reward':part.eligible===false?'pending':'unknown'):'unknown'};});}
+ const id=a.completionRule?.id;
+ const stages=a.stages18?.map((p,i)=>({...p,major:stageValue(p.rule,id),order:i})).sort((x,y)=>(x.major??Infinity)-(y.major??Infinity)||x.order-y.order)
+   ??a.stages?.filter(p=>!a.completionRule?.values?.includes(p.value)).map(p=>({...p,major:p.value,rule:{kind:'variable',id,value:p.value}}));
+ if(!stages?.length)return null;
+ const v=s?.variables?.[id],valid=Number.isInteger(v)&&(a.domain18?a.domain18.includes(v):a.stages?.some(p=>p.value===v));
+ const active=valid&&s?stages.filter(p=>p.major===v&&evaluate(p.rule,s)===true):[];
+ const current=active.length===1?stages.indexOf(active[0]):-1;
+ return stages.map((p,i)=>{let status='unknown';if(st?.state===true)status='done';else if(valid&&st?.state!==null&&st?.state!==undefined&&Number.isInteger(p.major)){
+  if(p.major<v)status='done';else if(p.major>v)status='upcoming';else if(current>=0)status=i<current?'done':i>current?'upcoming':st.availability==='locked'?'locked':st.availability==='unknown'&&v===0?'unknown':'current';else if(st.availability==='locked')status='locked';
+ }return {text:p.text,location:p.zone!=null?zones[p.zone]?.name??null:null,status};});
+}
 function inspectState(s,m,c={}){const base=inspect20(s,m,c);let options=[...base.options],status=base.status,notes=[...base.notes],blocked=[...(base.blockedGates??[])];const w=s.variables??{},f=s.flags??{};
  const whitney=by.get('whitney-battle'),stage=w[20836];const won=f[16228]===true?true:[1,2,3].includes(stage)?true:stage===0&&f[16228]===false?false:null;
  const rows=[...base.rows,{id:whitney.id,state:won,role:whitney.guideRole,group:whitney.displayGroup,evidence:'direct-writer'}];const groups=[...base.groups,{id:whitney.displayGroup,chapter:whitney.group,role:whitney.guideRole,ids:[whitney.id],state:won}];
@@ -540,12 +557,12 @@ function inspectState(s,m,c={}){const base=inspect20(s,m,c);let options=[...base
   if(oldGymState!==true){options=[option(oldGym.id)];status=oldGymState===false?'context-candidate':'conditional-candidate';}
   else options=options.map(o=>o.id==='badge-4'||o.id==='valerie'?{...o,guidance:guidance(by.get(o.id))}:o);
  }
- return {...base,options,status,notes,rows,groups,blockedGates:blocked,side:[...base.side,...newSides.map(a=>sideState(a,s))]};
+ return {...base,options,status,notes,rows,groups,blockedGates:blocked,side:[...base.side,...newSides.map(a=>sideState(a,s))].map(st=>{const a=sideById.get(st.id);const steps=a?sideSteps(a,s,st):null;return steps?{...st,steps}:st;})};
 }
 // Same validated HVAR structure as Phase 18, extended only to the five newly identified Ultra variables.
 function readHighVars(bytes,s){const b=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes),slot=s.extensionSlot?.offset,rv=s.blocks?.RGNV;if(!Number.isInteger(slot)||!Number.isInteger(rv))return {status:'missing',variables:{}};if(slot<0||slot+16>b.length)return {status:'missing-or-invalid',variables:{}};const h=rv+0x248,end=slot+0x80+b.readUInt32LE(slot+12);if(h<0||h+0x88!==end||end>b.length||b.toString('ascii',h,h+4)!=='HVAR'||b.readUInt16LE(h+4)!==1||b.readUInt16LE(h+6)!==0x80)return {status:'missing-or-invalid',variables:{}};return {status:'candidate-layout',variables:Object.fromEntries([20609,20610,20611,20612,20613,20614,20615,20616].map(id=>[id,b.readUInt16LE(h+8+2*(id-0x5080))]))};}
 function inspectBytes(bytes){const s=readStorySave(bytes),high=readHighVars(bytes,s);return {...inspectState({...s,variables:{...s.variables,...high.variables}},readMilestones(bytes),readContext(bytes,zones.length)),highVars:high.status};}
 function connectProfile(host,onUpdate,onError=()=>{}){let active=true,last=null;const clear=()=>{last=null;if(active)onUpdate(null,null);};const apply=e=>{if(!active)return;try{const d=e?.detail;if(!d?.bytes)throw Error('Sauvegarde absente');if(d.bytes===last)return;const r=inspectBytes(d.bytes);last=d.bytes;onUpdate(r,{name:d.file?.name??null,modified:d.file?.lastModified??null,identity:d.decoded?.shadowIdentity??null});}catch(err){clear();onError(err);}};const progress=()=>{const latest=host.bb2Profile?.getLatestSave?.();if(!latest)clear();else apply({detail:latest});};host.addEventListener('bb2-save-applied',apply);host.addEventListener('bb2-save-cleared',clear);host.addEventListener('bb2-profile-progress',progress);progress();return ()=>{active=false;host.removeEventListener('bb2-save-applied',apply);host.removeEventListener('bb2-save-cleared',clear);host.removeEventListener('bb2-profile-progress',progress);};}
 
-return {catalogue,gates,sideActivities,localization,guidance,gateStatus,inspectState,readHighVars,inspectBytes,connectProfile,zones,triggerStatus};})();
+return {catalogue,gates,sideActivities,sideSteps,localization,guidance,gateStatus,inspectState,readHighVars,inspectBytes,connectProfile,zones,triggerStatus};})();
 window.BB2StoryGuide={...mod_j21,locale22:data["localization22.json"]};})();
