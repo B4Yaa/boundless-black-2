@@ -27,7 +27,22 @@ const favoriteTeam=[{key:'445-0',shiny:true,slot:0},{key:'1-0',shiny:false},{key
 const favoriteBoxes=[{key:'445-0',shiny:true,box:4,slot:2},{key:'384-0',shiny:true,box:4,slot:3},{key:'384-1',shiny:true,box:4,slot:4},{key:'201-15',shiny:true,box:4,slot:5},{key:'6-0',shiny:true,egg:true},{key:'25-0',shiny:false},{key:'99999-0',shiny:true}];
 const favorites=B.favoriteCandidates(favoriteTeam,favoriteBoxes,by);assert.deepEqual(plain(favorites.map(m=>m.key)),['445-0','201-14','384-0','384-1','201-15']);assert.equal(favorites[0].source,'team');assert.equal(favorites[2].source,'boxes');assert.deepEqual(plain(B.favoriteSelection(['384-1','445-0','384-1','25-0','201-14'],favorites)),['384-1','445-0','201-14']);assert.deepEqual(plain(B.favoriteSelection(null,favorites)),[]);assert.deepEqual(plain(B.favoriteSelection(['445-0'],B.favoriteCandidates([],favoriteBoxes,by))),['445-0']);assert.deepEqual(plain(B.favoriteSelection(['445-0'],[])),[]);assert.equal(B.favoriteSelection(D.mons.slice(0,20).map(m=>m.k),D.mons.slice(0,20).map(m=>({key:m.k}))).length,12);assert.equal(favoriteTeam[0].source,undefined);
 console.log('OK: favorite shiny candidates, exact forms, deduplication, selection order, 12 limit and moved Pokémon.');
-const records=Array.from({length:5},(_,i)=>({id:String(i),identity:'a',digest:String(i),name:'x.sav',created:i}));assert.deepEqual(plain(B.plan(records,{id:'new',identity:'a',digest:'new',name:'x.sav',created:6})),{add:true,remove:['0']});assert.equal(B.plan(records,{id:'new',identity:'a',digest:'2',name:'x.sav',created:6}).add,false);assert.equal(B.plan(records,{id:'new',identity:'b',digest:'2',name:'x.sav',created:6}).add,true);assert.equal(B.plan(records,{id:'new',identity:'a',digest:'2',name:'x.dsv',created:6}).add,true);const all=Array.from({length:20},(_,i)=>({id:String(i),identity:'p'+i,digest:String(i),name:'x.sav',created:i}));assert.deepEqual(plain(B.plan(all,{id:'new',identity:'b',digest:'new',name:'x.sav',created:21})).remove,['0']);
+// A single global limit: one trainer can retain all 20 distinct snapshots.
+assert.equal(B.MAX_ALL,20);
+const records=Array.from({length:5},(_,i)=>({id:String(i),identity:'a',digest:String(i),name:'x.sav',created:i}));
+const next={id:'new',identity:'a',digest:'new',name:'x.sav',created:21};
+assert.deepEqual(plain(B.plan(records,next)),{add:true,remove:[]});
+assert.equal(B.plan(records,{...next,digest:'2'}).add,false);
+assert.equal(B.plan(records,{...next,identity:'b',digest:'2'}).add,true);
+assert.equal(B.plan(records,{...next,digest:'2',name:'x.dsv'}).add,true);
+const all=Array.from({length:20},(_,i)=>({id:String(i),identity:'a',digest:String(i),name:'x.sav',created:i}));
+assert.deepEqual(plain(B.plan(all.slice(0,19),next)),{add:true,remove:[]});
+assert.deepEqual(plain(B.plan(all,next)),{add:true,remove:['0']});
+assert.deepEqual(plain(B.plan(all,{...next,digest:'19'})),{add:false,remove:[]});
+assert.deepEqual(plain(B.plan(all.map((r,i)=>({...r,identity:'p'+i})),next)),{add:true,remove:['0']});
+assert.deepEqual(plain(B.plan(all,{...next,created:-1})),{add:false,remove:[]});
+assert.deepEqual(plain(B.plan(all,{...next,created:19})),{add:true,remove:['0']});
+
 // Optional real save: no file writes; validate all 40 boxes and original bytes unchanged.
 for(const f of process.argv.slice(2)){const bytes=fs.readFileSync(f),original=Buffer.from(bytes),known=new Set(D.mons.map(m=>+m.k.split('-')[0]));c.bytes=Array.from(bytes);c.known=Array.from(known);const r=vm.runInContext('BB2SaveReader.read(Uint8Array.from(bytes),new Set(known))',c);assert.equal(r.boxesRead,40);assert(r.partyRead);assert(Array.isArray(r.boxEggs));assert.deepEqual(bytes,original);assert.equal(new Set([...r.boxMons,...r.boxEggs].map(m=>m.box+":"+m.slot)).size,r.boxMons.length+r.boxEggs.length);for(const m of r.boxMons.filter(m=>B.unownForm(m.key)!==null)){assert.equal(B.boxEntry(m,by).d,201);console.log(`OK real Unown: ${B.boxName(m,by)}, box ${m.box+1}, slot ${m.slot+1}, raw key ${m.key}.`);}console.log(`OK real save: ${r.boxesRead} boxes, ${r.boxMons.length} Pokémon, ${r.boxEggs.length} eggs, unchanged input.`);}
 console.log('OK: four-language aliases, typo ranking, numeric matching, localized labels, non-mutating national-dex sorting preview, backup deduplication and retention.');
@@ -36,3 +51,12 @@ console.log('OK: four-language aliases, typo ranking, numeric matching, localize
 const {webcrypto}=await import('node:crypto');const stored=new Map();
 const fakeDB={createObjectStore(){},transaction(){const tx={objectStore(){return {getAll(){const req={};queueMicrotask(()=>{req.result=[...stored.values()];req.onsuccess?.();queueMicrotask(()=>tx.oncomplete?.());});return req;},put(r){stored.set(r.id,r);},delete(id){stored.delete(id);queueMicrotask(()=>tx.oncomplete?.());}};}};return tx;}};
 const idb={open(){const req={result:fakeDB};queueMicrotask(()=>req.onsuccess?.());return req;}};const bc={indexedDB:idb,crypto:webcrypto,Blob,Uint8Array,Date};vm.createContext(bc);vm.runInContext(read('js/companion-storage.js'),bc);const bytes=new Uint8Array(1048576);bytes[12]=77;const snapshot={file:{name:'example.sav',lastModified:1},bytes,decoded:{shadowIdentity:'test',trainer:'Test',trainerId:1,boxesRead:40,partyRead:true,unrecognized:0}};assert.equal(await bc.BB2Storage.add(snapshot),true);assert.equal(await bc.BB2Storage.add(snapshot),false);const saved=await bc.BB2Storage.list();assert.equal(saved.length,1);assert.deepEqual(new Uint8Array(await saved[0].blob.arrayBuffer()),bytes);await assert.rejects(bc.BB2Storage.add({...snapshot,decoded:{...snapshot.decoded,boxesRead:39}}));await bc.BB2Storage.remove(saved[0].id);assert.equal((await bc.BB2Storage.list()).length,0);console.log('OK: backup transaction flow with IndexedDB test double, exact byte copy, deduplication, rejection of partial saves and deletion.');
+
+// Exercise the global cap through the actual add/list implementation with a single trainer.
+let clock=1000;bc.Date={now:()=>clock++};
+for(let i=0;i<20;i++){const copy=bytes.slice();copy[13]=i;assert.equal(await bc.BB2Storage.add({...snapshot,bytes:copy}),true);}
+let retained=await bc.BB2Storage.list();assert.equal(retained.length,20);assert(retained.every(r=>r.identity==='test'));const oldest=retained.at(-1).id;
+const extra=bytes.slice();extra[13]=20;assert.equal(await bc.BB2Storage.add({...snapshot,bytes:extra}),true);
+retained=await bc.BB2Storage.list();assert.equal(retained.length,20);assert(!retained.some(r=>r.id===oldest));assert.deepEqual(new Uint8Array(await retained[0].blob.arrayBuffer()),extra);
+assert.equal(await bc.BB2Storage.add({...snapshot,bytes:extra}),false);assert.equal((await bc.BB2Storage.list()).length,20);
+console.log('OK: 20 snapshots for one trainer, global oldest eviction on 21st, no duplicate eviction.');

@@ -1,7 +1,7 @@
 /* Local backup store. No write access to emulator files; downloads are byte-for-byte copies. */
 (function(root){'use strict';
-const MAX_PER=5,MAX_ALL=20;
-function plan(records,record){const same=records.find(r=>r.identity===record.identity&&r.digest===record.digest&&r.name.toLowerCase().split('.').pop()===record.name.toLowerCase().split('.').pop());if(same)return {add:false,remove:[]};const sorted=[record,...records].sort((a,b)=>b.created-a.created),counts=new Map(),keep=[];for(const r of sorted){const n=counts.get(r.identity)||0;if(n<MAX_PER&&keep.length<MAX_ALL){keep.push(r.id);counts.set(r.identity,n+1);}}return {add:keep.includes(record.id),remove:records.filter(r=>!keep.includes(r.id)).map(r=>r.id)};}
+const MAX_ALL=20;
+function plan(records,record){const same=records.find(r=>r.identity===record.identity&&r.digest===record.digest&&r.name.toLowerCase().split('.').pop()===record.name.toLowerCase().split('.').pop());if(same)return {add:false,remove:[]};const keep=[record,...records].sort((a,b)=>b.created-a.created).slice(0,MAX_ALL).map(r=>r.id);return {add:keep.includes(record.id),remove:records.filter(r=>!keep.includes(r.id)).map(r=>r.id)};}
 // Storage-only forms from tools/rom-data/species.json that have no individual dex entry.
 // Keep raw keys for sorting, favorites and save evidence; never add dex objectives.
 const storageOnlyForms=Object.freeze({"201":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],"412":[1,2],"421":[1],"422":[1],"423":[1],"493":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],"585":[1,2,3],"586":[1,2,3],"647":[1],"649":[1,2,3,4],"885":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"716":[1,2,3,4],"717":[1,2,3,4],"718":[1,2,3,4],"928":[1,2,3,4,5,6,7]});
@@ -28,7 +28,7 @@ function moveTab(order,source,target,after=false){if(source===target||!order.inc
 const MAX_FAVORITES=12;
 function favoriteCandidates(team,boxes,by){const seen=new Set(),out=[];for(const [source,mons] of [['team',team],['boxes',boxes]])for(const m of Array.isArray(mons)?mons:[]){if(!m||m.shiny!==true||m.egg||!boxEntry(m,by)||seen.has(m.key))continue;seen.add(m.key);out.push({...m,source});}return out;}
 function favoriteSelection(saved,candidates){const allowed=new Set(candidates.map(m=>m.key));return [...new Set(Array.isArray(saved)?saved:[])].filter(k=>allowed.has(k)).slice(0,MAX_FAVORITES);}
-const api={normalizeTabOrder,moveTab,plan,sortPreview,unownForm,boxEntry,boxName,boxSpritePaths,boxSpriteIsFallback,favoriteCandidates,favoriteSelection,MAX_FAVORITES,MAX_PER,MAX_ALL};if(typeof indexedDB==='undefined'){root.BB2Storage=api;return;}
+const api={normalizeTabOrder,moveTab,plan,sortPreview,unownForm,boxEntry,boxName,boxSpritePaths,boxSpriteIsFallback,favoriteCandidates,favoriteSelection,MAX_FAVORITES,MAX_ALL};if(typeof indexedDB==='undefined'){root.BB2Storage=api;return;}
 let opening;
 function db(){if(!opening)opening=new Promise((resolve,reject)=>{const r=indexedDB.open('bb2-local-backups-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('saves',{keyPath:'id'});r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();opening=null;};resolve(r.result);};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('IndexedDB blocked'));}).catch(e=>{opening=null;throw e;});return opening;}
 async function list(){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('saves'),r=tx.objectStore('saves').getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>reject(r.error);});}
