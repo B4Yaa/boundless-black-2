@@ -150,6 +150,20 @@
    808,809,891,892,999,1000
  ]);
 
+ // Incense breeding: native overlay 36, table 0x021D217C.
+ // Same nine rules in B2, BB2 v1.0.9 FR/EN and v1.0.10 EN.
+ const incenseBreeding=new Map([
+   ['298-0',{item:254,fallback:'183-0',parents:['183-0','184-0']}],
+   ['360-0',{item:255,fallback:'202-0',parents:['202-0']}],
+   ['439-0',{item:314,fallback:'122-0',parents:['122-0']}],
+   ['438-0',{item:315,fallback:'185-0',parents:['185-0']}],
+   ['446-0',{item:316,fallback:'143-0',parents:['143-0']}],
+   ['458-0',{item:317,fallback:'226-0',parents:['226-0']}],
+   ['406-0',{item:318,fallback:'315-0',parents:['315-0','407-0']}],
+   ['440-0',{item:319,fallback:'113-0',parents:['113-0','242-0']}],
+   ['433-0',{item:320,fallback:'358-0',parents:['358-0']}],
+ ]);
+
  function render(m){
    const linked=window.bb2Profile?.linkedCaptureForm?.(m.k);
    if(linked&&by.has(linked)){
@@ -232,6 +246,21 @@
        h+='<div class="obtain-card">'+dexLink(a)+
          ' → '+esc(m.n)+'<p>'+(window.bb2EvoItems?.render(how)??esc(how))+'</p></div>';
      }
+   }
+
+   // Reproduction avec encens : également affichée si une rencontre directe existe.
+   const incense=incenseBreeding.get(m.k);
+   if(incense){
+     const t=(key,params)=>esc(BB2_I18N.t('obtention.incense_'+key,params));
+     const parents=incense.parents.filter(k=>by.has(k));
+     h+='<div class="ob-group">'+t('heading')+'</div>';
+     h+='<div class="obtain-card">';
+     if(!has)h+=t('no_direct');
+     h+='<p>'+t('parents')+' '+parents.map(dexLink).join(' / ')+'</p>';
+     h+='<p>'+t('required')+' <strong>'+t('item_'+incense.item)+'</strong></p>';
+     h+='<p>'+t('without',{name:by.get(incense.fallback)?.n||incense.fallback})+'</p>';
+     h+='<p>'+t('shop')+'</p></div>';
+     has=true;
    }
 
    // Reproduction : méthode indirecte
