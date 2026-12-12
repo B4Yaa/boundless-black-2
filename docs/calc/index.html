@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boundless Black 2 — Damage Calculator &amp; Gen 5 AI</title>
   <link rel="icon" type="image/png" href="../img/ae391b597d2758a3.png">
-  <link rel="stylesheet" href="calc-app.css?v=81047a6bf276eb70">
+  <link rel="stylesheet" href="calc-app.css?v=6500b23cfadb6945">
 <meta name="description" content="Calculate Pokémon Boundless Black 2 battle damage with ROM-based trainer teams, IVs, EVs, difficulty settings and Gen 5 AI. Import your save or build a team.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boundless Black 2">
@@ -27,6 +27,10 @@
         <span id="c-direct-sav-txt">.sav / .dsv</span>
         <input type="file" id="c-direct-sav" accept=".sav,.dsv" hidden>
       </label>
+      <button type="button" class="c-btn c-live-btn" id="c-live-sync" aria-pressed="false">
+        <span class="c-live-dot" id="c-live-dot"></span>
+        <span id="c-live-sync-txt">Live Sync</span>
+      </button>
       <button type="button" class="c-btn c-vtog" id="c-viz-toggle" aria-expanded="false">⚙ Visualization</button>
       <select id="c-lang" class="c-select" aria-label="Language">
         <option value="fr">FR</option>
@@ -70,7 +74,7 @@
   <script src="bb2-calc-engine.js?v=32c17676682f5ba6"></script>
   <script src="bb2-calc-adapter.js?v=c19f734ae88ea22e"></script>
   <script src="bb2-gen5-ai.js?v=bfc5f079b3fbf380"></script>
-  <script src="bb2-calc-app.js?v=581841cdc942df9b"></script>
+  <script src="bb2-calc-app.js?v=a242c941246f4938"></script>
   <script src="../js/stats.js?v=7f1dfd5a02dc9267" defer></script>
 </body>
 </html>

@@ -1272,3 +1272,159 @@ body.c-bd-side .c-wrap { max-width: 100%; }
   .c-bd-rail-lbl { writing-mode: horizontal-tb; transform: none; }
   .c-bd-body { grid-template-columns: 1fr; }
 }
+
+/* Live Sync button, Center Buffs & Settings, Left PP pill & Compact Recap */
+.c-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.c-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6e7787;
+  flex-shrink: 0;
+}
+.c-live-btn[data-live-status="live"] .c-live-dot { background: #3fb950; box-shadow: 0 0 6px #3fb950; }
+.c-live-btn[data-live-status="demo"] .c-live-dot { background: #5aa9ff; box-shadow: 0 0 6px #5aa9ff; }
+.c-live-btn[data-live-status="connecting"] .c-live-dot { background: #f5b04c; }
+.c-live-btn[data-live-status="offline"] .c-live-dot { background: #ff7b72; }
+.c-live-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(90, 169, 255, .14); }
+
+.c-center-acc {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .02);
+  overflow: hidden;
+}
+.c-live-acc { border-color: rgba(90, 169, 255, .35); }
+.c-acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, .03);
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.c-acc-head:hover { background: rgba(90, 169, 255, .08); }
+.c-acc-body {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.c-acc-empty { font-size: 11px; color: var(--muted); text-align: center; padding: 4px 0; }
+.c-buff-list { display: flex; flex-direction: column; gap: 5px; }
+.c-buff-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 20px;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(167, 139, 250, .12);
+  border: 1px solid rgba(167, 139, 250, .3);
+  font-size: 12px;
+}
+.c-buff-row.kind-p1 {
+  background: rgba(63, 185, 80, .13);
+  border-color: rgba(63, 185, 80, .38);
+}
+.c-buff-row.kind-p1 .c-buff-name { color: #9be9a8; }
+.c-buff-row.kind-p2 {
+  background: rgba(245, 196, 76, .13);
+  border-color: rgba(245, 196, 76, .4);
+}
+.c-buff-row.kind-p2 .c-buff-name { color: #fde68a; }
+.c-buff-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #dcd2ff; font-weight: 600; }
+.c-buff-t { height: 22px; font-size: 11px; padding: 0 4px; text-align: center; }
+.c-buff-inf { text-align: center; font-size: 12px; color: var(--muted); }
+.c-buff-rm {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+.c-buff-rm:hover { color: #ff7b72; }
+
+.c-live-st-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+.c-live-st-txt { font-weight: 600; color: var(--muted); }
+.c-live-st-txt.status-live { color: #3fb950; }
+.c-live-st-txt.status-demo { color: #5aa9ff; }
+.c-live-st-txt.status-offline { color: #ff7b72; }
+.c-live-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Small remaining-PP pill on the LEFT inside each move slot */
+.c-mv-slot.has-pp { position: relative; }
+.c-mv-slot.has-pp > .c-input { padding-left: 30px; }
+.c-mv-pp {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 20px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(90, 169, 255, .16);
+  border: 1px solid rgba(90, 169, 255, .35);
+  color: #8cc4ff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+  font-variant-numeric: tabular-nums;
+}
+.c-mv-pp.low { background: rgba(245, 176, 76, .18); border-color: rgba(245, 176, 76, .45); color: #f5b04c; }
+.c-mv-pp.zero { background: rgba(255, 123, 114, .2); border-color: rgba(255, 123, 114, .5); color: #ff7b72; }
+
+/* Compact Live Recap strip below the 4 moves */
+.c-live-recap {
+  margin-top: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(90, 169, 255, .28);
+  background: rgba(90, 169, 255, .07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.c-lr-tag {
+  font-weight: 800;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent);
+}
+.c-lr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+}
+.c-lr-chip b { color: var(--muted); font-weight: 600; }
+.c-lr-chip.boosted { color: #f5b04c; }

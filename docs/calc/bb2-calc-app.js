@@ -153,6 +153,10 @@
     document.getElementById('c-go-profile').textContent = T('calc.import_profile');
     document.getElementById('c-back-wiki').textContent = '← ' + T('calc.back_wiki');
     document.getElementById('c-direct-sav-txt').textContent = T('calc.load_sav');
+    const liveSyncBtn = document.getElementById('c-live-sync');
+    const liveSyncDot = document.getElementById('c-live-dot');
+    const liveSyncTxt = document.getElementById('c-live-sync-txt');
+    if (liveSyncTxt) liveSyncTxt.textContent = T('calc.live_sync');
     vizBtn.textContent = '⚙ ' + T('calc.visualization');
 
     // Deep-link URL params (?src=trainers|venues&art=<idx>&var=<idx>&diff=easy|normal|challenge)
@@ -250,6 +254,25 @@
         p2Reflect: false, p2LightScreen: false, p2AuroraVeil: false, p2Tailwind: false, p2SR: false, p2Spikes: 0, p2HelpingHand: false,
         p2FriendGuard: false, p2Battery: false, p2PowerSpot: false, p2FlowerGift: false,
         activeRomEffects: [],
+        turns: {
+          weather: 5, terrain: 5, isTrickRoom: 5, isGravity: 5, isMagicRoom: 5,
+          p1Reflect: 5, p1LightScreen: 5, p1AuroraVeil: 5, p1Tailwind: 4,
+          p2Reflect: 5, p2LightScreen: 5, p2AuroraVeil: 5, p2Tailwind: 4,
+        },
+      },
+
+      live: {
+        enabled: false,
+        status: 'off', // 'off' | 'connecting' | 'live' | 'demo' | 'offline'
+        token: '',
+        timer: null,
+        buffsOpen: false,
+        settingsOpen: true,
+        autoHp: false,
+        autoField: false,
+        autoStats: false,
+        data: null,
+        party: null,
       },
     };
     state.p1 = cloneMon(state.myTeam[0]);
@@ -724,22 +747,77 @@
       }).join('');
 
       const isLockedMoves = side === 'p2' && state.oppMode === 'trainer';
+      const romSpeciesId = Number(String(monState.key || '').split('-')[0]) || rec.dex;
+      let liveMon = null;
+      if (state.live.enabled && state.live.data) {
+        const partyArr = side === 'p1' ? state.live.data.playerParty : state.live.data.opponentParty;
+        if (Array.isArray(partyArr) && partyArr.length) {
+          liveMon = partyArr.find((m) => m.species === romSpeciesId || m.species === rec.dex) || null;
+        }
+        if (!liveMon) {
+          const fallback = side === 'p1' ? state.live.data.player : state.live.data.opponent;
+          if (fallback && (fallback.species === romSpeciesId || fallback.species === rec.dex)) liveMon = fallback;
+        }
+      }
       const moveInputs = [0, 1, 2, 3].map((i) => {
-        const locMv = monState.moves[i] ? adapter.localizeMoveName(monState.moves[i]) : '';
+        const rawMv = monState.moves[i] || '';
+        const locMv = rawMv ? adapter.localizeMoveName(rawMv) : '';
+        let ppBadge = '';
+        if (locMv && liveMon && Array.isArray(liveMon.moves)) {
+          const enMv = adapter.resolveMoveEnName(rawMv);
+          const matched = liveMon.moves.find((lm) => {
+            const mr = adapter.moveById.get(lm.id);
+            return mr && mr.enName.toLowerCase() === enMv.toLowerCase();
+          }) || liveMon.moves[i];
+          if (matched && Number.isFinite(matched.pp)) {
+            const ppVal = matched.pp;
+            const ppCls = ppVal <= 0 ? ' zero' : ppVal <= 4 ? ' low' : '';
+            ppBadge = `<span class="c-mv-pp${ppCls}" title="PP">${ppVal}</span>`;
+          }
+        }
         if (isLockedMoves) {
           return (
-            `<div class="c-mv-slot">` +
+            `<div class="c-mv-slot${ppBadge ? ' has-pp' : ''}">` +
+              ppBadge +
               `<input class="c-input c-mv-locked" readonly disabled value="${esc(locMv)}" placeholder="${esc(T('calc.move_n', { n: i + 1 }))}" title="${esc(T('calc.locked_moves'))}">` +
             `</div>`
           );
         }
         return (
-          `<div class="c-mv-slot c-mv-combo" data-mv-wrap="${side}:${i}">` +
+          `<div class="c-mv-slot c-mv-combo${ppBadge ? ' has-pp' : ''}" data-mv-wrap="${side}:${i}">` +
+            ppBadge +
             `<input class="c-input c-mv-input" value="${esc(locMv)}" placeholder="${esc(T('calc.move_n', { n: i + 1 }))}" data-ed="${side}" data-mv-combo="${i}" autocomplete="off">` +
             `<div class="c-mv-menu" hidden></div>` +
           `</div>`
         );
       }).join('');
+
+      let liveRecapHtml = '';
+      if (liveMon) {
+        const parts = [];
+        if (!state.live.autoHp && Number.isFinite(liveMon.hp) && Number.isFinite(liveMon.maxHp) && liveMon.maxHp > 0) {
+          const hpTxt = view.hpDisplay === 'flat'
+            ? `${liveMon.hp}/${liveMon.maxHp}`
+            : `${Math.round((liveMon.hp / liveMon.maxHp) * 100)}%`;
+          parts.push(`<span class="c-lr-chip"><b>${esc(T('trainers.stat_hp'))}</b> ${esc(hpTxt)}</span>`);
+        }
+        if (!state.live.autoStats && liveMon.status) {
+          const stName = statusLabels[liveMon.status] || liveMon.status.toUpperCase();
+          parts.push(`<span class="c-lr-chip boosted"><b>${esc(T('calc.status'))}</b> ${esc(stName)}</span>`);
+        }
+        if (!state.live.autoStats && Array.isArray(liveMon.stages)) {
+          const stLbls = [T('trainers.stat_atk'), T('trainers.stat_def'), T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe')];
+          const nonZero = [];
+          for (let si = 0; si < 5; si++) {
+            const v = liveMon.stages[si] || 0;
+            if (v !== 0) nonZero.push(`${stLbls[si]} ${v > 0 ? '+' + v : v}`);
+          }
+          parts.push(`<span class="c-lr-chip${nonZero.length ? ' boosted' : ''}"><b>${esc(T('calc.live_stats'))}</b> ${esc(nonZero.length ? nonZero.join(' · ') : '±0')}</span>`);
+        }
+        if (parts.length) {
+          liveRecapHtml = `<div class="c-live-recap"><span class="c-lr-tag">${esc(T('calc.live_recap'))}</span>${parts.join('')}</div>`;
+        }
+      }
 
       const reqMegaItem = adapter.getRequiredMegaItem(monState.key);
       const isWrongMegaItem = !!(reqMegaItem && String(monState.item || '').toLowerCase() !== reqMegaItem.enName.toLowerCase());
@@ -796,6 +874,7 @@
           <tbody>${statRows}</tbody>
         </table>
         <div class="c-moves-grid">${moveInputs}</div>
+        ${liveRecapHtml}
       `;
     }
 
@@ -844,6 +923,448 @@
           <span class="c-dmg-nums">${avgDisplay}</span>
           <span class="c-dmg-crit-note">— ${esc(explain)}</span>
         </div>`;
+    }
+
+    function updateLiveSyncBtnUi() {
+      if (!liveSyncBtn) return;
+      liveSyncBtn.setAttribute('aria-pressed', String(state.live.enabled));
+      liveSyncBtn.dataset.liveStatus = state.live.status;
+    }
+
+    function buildDemoLiveData() {
+      const p1Calc = adapter.buildCalcPokemon(state.p1);
+      const p2Calc = adapter.buildCalcPokemon(state.p2);
+      const p1Max = p1Calc.maxHP() || 294;
+      const p2Max = p2Calc.maxHP() || 180;
+      const p1Demo = {
+        species: romIdOfKey(state.p1.key),
+        hp: Math.max(1, Math.round(p1Max * 0.86)),
+        maxHp: p1Max,
+        stages: [0, 0, 2, 0, 0, 0, 0],
+        moves: [{ pp: 8, maxPp: 8 }, { pp: 31, maxPp: 32 }, { pp: 24, maxPp: 24 }, { pp: 8, maxPp: 8 }],
+      };
+      const p2Demo = {
+        species: romIdOfKey(state.p2.key),
+        hp: Math.max(1, Math.round(p2Max * 0.72)),
+        maxHp: p2Max,
+        stages: [0, 0, 0, 0, -1, 0, 0],
+        moves: [{ pp: 15, maxPp: 15 }, { pp: 24, maxPp: 25 }, { pp: 34, maxPp: 35 }, { pp: 10, maxPp: 10 }],
+      };
+      return {
+        active: true,
+        field: { weatherName: 'Snow', weatherTurns: 4, terrainName: '', terrainTurns: 0, trickRoom: 3, gravity: 0, magicRoom: 0 },
+        playerSide: { reflect: 0, lightScreen: 0, auroraVeil: 5, tailwind: 3, stealthRock: false, spikes: 0, toxicSpikes: 0 },
+        opponentSide: { reflect: 0, lightScreen: 0, auroraVeil: 0, tailwind: 0, stealthRock: true, spikes: 1, toxicSpikes: 1 },
+        player: p1Demo,
+        opponent: p2Demo,
+        playerParty: [p1Demo],
+        opponentParty: [p2Demo],
+      };
+    }
+
+    function romIdOfKey(key) {
+      return Number(String(key || '').split('-')[0]) || 0;
+    }
+
+    function findLiveMonForState(side, monState) {
+      const d = state.live.data;
+      if (!d) return null;
+      const romId = romIdOfKey(monState?.key);
+      const rec = adapter.monByKey.get(monState?.key);
+      const dex = rec?.dex;
+      const arr = side === 'p1' ? d.playerParty : d.opponentParty;
+      if ((romId || dex) && Array.isArray(arr)) {
+        const hit = arr.find((m) => m.species === romId || (dex && m.species === dex));
+        if (hit) return hit;
+      }
+      const fb = side === 'p1' ? d.player : d.opponent;
+      return (!romId || (fb && (fb.species === romId || fb.species === dex))) ? fb : null;
+    }
+
+    function applyLiveSyncData() {
+      const d = state.live.data;
+      if (!state.live.enabled || !d) return;
+      const p1Live = findLiveMonForState('p1', state.p1);
+      const p2Live = findLiveMonForState('p2', state.p2);
+
+      // Always auto-mark KO on opponent team & Battle Breakdown when live HP reaches 0
+      if (Array.isArray(state.oppTeam) && Array.isArray(d.opponentParty)) {
+        state.oppTeam.forEach((tm, idx) => {
+          const rid = romIdOfKey(tm.key);
+          const rec = adapter.monByKey.get(tm.key);
+          const lm = d.opponentParty.find((m) => m.species === rid || (rec && m.species === rec.dex));
+          if (lm && lm.maxHp > 0 && lm.hp <= 0 && !state.oppFainted.has(idx)) {
+            state.oppFainted.add(idx);
+            syncBreakdownKo(idx, true);
+          }
+        });
+      }
+      if (state.live.autoHp) {
+        // Sync ALL 6 slots of your team and opponent's team when available in live party arrays
+        const syncTeamHp = (teamArr, liveParty, faintSet) => {
+          if (!Array.isArray(teamArr) || !Array.isArray(liveParty)) return;
+          teamArr.forEach((tm, idx) => {
+            const rid = romIdOfKey(tm.key);
+            const rec = adapter.monByKey.get(tm.key);
+            const lm = liveParty.find((m) => m.species === rid || (rec && m.species === rec.dex));
+            if (lm && lm.maxHp > 0) {
+              if (lm.hp <= 0) {
+                tm.curHpFlat = 1;
+                tm.curHpPct = 1;
+                if (faintSet) faintSet.add(idx);
+              } else {
+                tm.curHpFlat = lm.hp;
+                tm.curHpPct = Math.max(1, Math.min(100, Math.round((lm.hp / lm.maxHp) * 100)));
+                if (faintSet) faintSet.delete(idx);
+              }
+            }
+          });
+        };
+        syncTeamHp(state.myTeam, d.playerParty, null);
+        syncTeamHp(state.oppTeam, d.opponentParty, state.oppFainted);
+
+        if (p1Live && p1Live.maxHp > 0) {
+          state.p1.curHpFlat = Math.max(1, p1Live.hp);
+          state.p1.curHpPct = Math.max(1, Math.min(100, Math.round((p1Live.hp / p1Live.maxHp) * 100)));
+        }
+        if (p2Live && p2Live.maxHp > 0) {
+          state.p2.curHpFlat = Math.max(1, p2Live.hp);
+          state.p2.curHpPct = Math.max(1, Math.min(100, Math.round((p2Live.hp / p2Live.maxHp) * 100)));
+        }
+      }
+      if (state.live.autoStats) {
+        const keys = ['atk', 'def', 'spa', 'spd', 'spe'];
+        if (p1Live && Array.isArray(p1Live.stages)) {
+          keys.forEach((k, idx) => { state.p1.boosts[k] = p1Live.stages[idx] || 0; });
+          if (typeof p1Live.status === 'string') state.p1.status = p1Live.status;
+        }
+        if (p2Live && Array.isArray(p2Live.stages)) {
+          keys.forEach((k, idx) => { state.p2.boosts[k] = p2Live.stages[idx] || 0; });
+          if (typeof p2Live.status === 'string') state.p2.status = p2Live.status;
+        }
+      }
+      if (state.live.autoField && d.field) {
+        state.field.weather = d.field.weatherName || '';
+        state.field.terrain = d.field.terrainName || '';
+        state.field.isTrickRoom = !!(d.field.trickRoom > 0);
+        state.field.isGravity = !!(d.field.gravity > 0);
+        state.field.isMagicRoom = !!(d.field.magicRoom > 0);
+        if (d.field.weatherTurns) state.field.turns.weather = d.field.weatherTurns;
+        if (d.field.terrainTurns) state.field.turns.terrain = d.field.terrainTurns;
+        if (d.field.trickRoom) state.field.turns.isTrickRoom = d.field.trickRoom;
+        if (d.field.gravity) state.field.turns.isGravity = d.field.gravity;
+        if (d.field.magicRoom) state.field.turns.isMagicRoom = d.field.magicRoom;
+        const ps = d.playerSide || {};
+        const os = d.opponentSide || {};
+        state.field.p1Reflect = !!(ps.reflect > 0);
+        state.field.p1LightScreen = !!(ps.lightScreen > 0);
+        state.field.p1AuroraVeil = !!(ps.auroraVeil > 0);
+        state.field.p1Tailwind = !!(ps.tailwind > 0);
+        state.field.p1SR = !!ps.stealthRock;
+        state.field.p1Spikes = ps.spikes || 0;
+        if (ps.reflect) state.field.turns.p1Reflect = ps.reflect;
+        if (ps.lightScreen) state.field.turns.p1LightScreen = ps.lightScreen;
+        if (ps.auroraVeil) state.field.turns.p1AuroraVeil = ps.auroraVeil;
+        if (ps.tailwind) state.field.turns.p1Tailwind = ps.tailwind;
+        state.field.p2Reflect = !!(os.reflect > 0);
+        state.field.p2LightScreen = !!(os.lightScreen > 0);
+        state.field.p2AuroraVeil = !!(os.auroraVeil > 0);
+        state.field.p2Tailwind = !!(os.tailwind > 0);
+        state.field.p2SR = !!os.stealthRock;
+        state.field.p2Spikes = os.spikes || 0;
+        if (os.reflect) state.field.turns.p2Reflect = os.reflect;
+        if (os.lightScreen) state.field.turns.p2LightScreen = os.lightScreen;
+        if (os.auroraVeil) state.field.turns.p2AuroraVeil = os.auroraVeil;
+        if (os.tailwind) state.field.turns.p2Tailwind = os.tailwind;
+      }
+    }
+
+    function recordLiveBattleDelta(prev, next) {
+      if (!prev || !next || !next.active) return;
+      const findUsedMove = (oldM, newM) => {
+        if (!oldM || !newM || oldM.species !== newM.species) return '';
+        const om = oldM.moves || [];
+        const nm = newM.moves || [];
+        for (let i = 0; i < Math.min(om.length, nm.length); i++) {
+          if (nm[i].id && om[i].id === nm[i].id && nm[i].pp < om[i].pp) {
+            const mvRec = adapter.moveById.get(nm[i].id);
+            return mvRec ? mvRec.locName : ('#' + nm[i].id);
+          }
+        }
+        return '';
+      };
+
+      const myUsed = findUsedMove(prev.player, next.player);
+      const oppUsed = findUsedMove(prev.opponent, next.opponent);
+      const oppHpChanged = prev.opponent && next.opponent && prev.opponent.species === next.opponent.species && prev.opponent.hp !== next.opponent.hp;
+      const oppSwitched = prev.opponent && next.opponent && prev.opponent.species !== next.opponent.species;
+
+      if (oppSwitched && prev.opponent.hp === 0) {
+        const prevGrp = state.breakdown.groups.find((g) => !g.ko && g.oppSpecies === prev.opponent.species);
+        if (prevGrp) { prevGrp.ko = true; prevGrp.collapsed = true; }
+      }
+
+      if (!myUsed && !oppUsed && !oppHpChanged) return;
+
+      const bd = state.breakdown;
+      const oppSp = next.opponent?.species || 0;
+      const oppRec = adapter.monByKey.get(oppSp + '-0') || adapter.speciesList.find((s) => s.dex === oppSp) || adapter.monByKey.get(state.p2.key);
+      let grp = bd.groups.find((g) => !g.ko && (g.oppSpecies === oppSp || (!g.oppSpecies && g.oppKey === state.p2.key)));
+      if (!grp) {
+        grp = {
+          id: bd.nextGroupId++,
+          oppSlot: state.oppMode === 'trainer' ? state.oppActiveIdx : null,
+          oppSpecies: oppSp,
+          oppKey: oppRec ? oppRec.k : state.p2.key,
+          oppName: oppRec ? oppRec.locName : ('#' + oppSp),
+          oppLevel: next.opponent?.level || state.p2.level,
+          oppSprite: oppRec?.sprite || '',
+          ko: false,
+          collapsed: false,
+          turns: [],
+        };
+        bd.groups.push(grp);
+      }
+
+      const p1Sp = next.player?.species || 0;
+      const p1Rec = adapter.monByKey.get(p1Sp + '-0') || adapter.speciesList.find((s) => s.dex === p1Sp) || adapter.monByKey.get(state.p1.key);
+      const hpStr = next.opponent && next.opponent.maxHp > 0
+        ? (view.hpDisplay === 'flat'
+            ? String(next.opponent.hp)
+            : `${Math.round((next.opponent.hp / next.opponent.maxHp) * 100)}%`)
+        : '';
+
+      const lastTurn = grp.turns[grp.turns.length - 1];
+      const now = Date.now();
+      // Merge rapid events within the same turn window (3s) if one side's move arrives slightly after the other
+      if (lastTurn && lastTurn._liveTs && (now - lastTurn._liveTs) < 3500 &&
+          ((myUsed && !lastTurn.myMove) || (oppUsed && !lastTurn.oppMove) || (!myUsed && !oppUsed && oppHpChanged))) {
+        if (myUsed && !lastTurn.myMove) lastTurn.myMove = myUsed;
+        if (oppUsed && !lastTurn.oppMove) lastTurn.oppMove = oppUsed;
+        if (hpStr) lastTurn.oppHp = hpStr;
+        lastTurn._liveTs = now;
+      } else {
+        addBreakdownTurn(grp.id);
+        const created = grp.turns[grp.turns.length - 1];
+        if (created) {
+          created.myMon = p1Rec ? p1Rec.locName : created.myMon;
+          created.myMove = myUsed || '';
+          created.oppMove = oppUsed || '';
+          created.oppHp = hpStr || created.oppHp;
+          created._liveTs = now;
+        }
+      }
+
+      if (next.opponent && next.opponent.hp === 0) {
+        grp.ko = true;
+        grp.collapsed = true;
+      }
+    }
+
+    function convertLiveMonToCalc(m, idx) {
+      const kExact = `${m.id}-${m.form || 0}`;
+      const rec = adapter.monByKey.get(kExact) || adapter.monByKey.get(`${m.id}-0`) || adapter.speciesList.find((s) => s.dex === m.id) || adapter.speciesList[0];
+      const nat = adapter.NATURES[m.nature] || 'Hardy';
+      const abil = adapter.abilById.get(m.ability)?.enName || (rec.abilities?.[0] ? (adapter.abilById.get(rec.abilities[0])?.enName || '') : '');
+      const item = (m.heldItem && window.BB2CalcAdapter?.HELD_ITEMS?.[String(m.heldItem)]) || '';
+      const mvs = [0, 1, 2, 3].map((mi) => {
+        const id = m.moves && m.moves[mi];
+        return id ? (adapter.moveById.get(id)?.enName || '') : '';
+      });
+      const ivs = Array.isArray(m.ivs) && m.ivs.length === 6 ? m.ivs.slice() : [31, 31, 31, 31, 31, 31];
+      const evs = Array.isArray(m.evs) && m.evs.length === 6 ? m.evs.slice() : [0, 0, 0, 0, 0, 0];
+      const hpPct = (m.maxHp > 0 && Number.isFinite(m.hp)) ? Math.max(1, Math.min(100, Math.round((m.hp / m.maxHp) * 100))) : 100;
+      const hpFlat = (m.maxHp > 0 && Number.isFinite(m.hp) && m.hp > 0) ? m.hp : null;
+      return {
+        key: rec.k,
+        level: Math.max(1, Math.min(100, Number(m.level) || 50)),
+        nature: nat,
+        ability: abil,
+        item,
+        ivs,
+        evs,
+        moves: mvs,
+        status: m.status || '',
+        boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+        curHpPct: hpPct,
+        curHpFlat: hpFlat,
+        _uid: 'live:' + idx,
+      };
+    }
+
+    function syncTeamFromLive() {
+      const lp = (Array.isArray(state.live.party) && state.live.party.length)
+        ? state.live.party
+        : (Array.isArray(state.live.data?.playerParty) && state.live.data.playerParty.length
+            ? state.live.data.playerParty.map((bm, i) => ({
+                id: bm.species,
+                form: 0,
+                level: bm.level,
+                hp: bm.hp,
+                maxHp: bm.maxHp,
+                ability: bm.ability,
+                moves: (bm.moves || []).map((mv) => mv.id),
+                slot: i + 1,
+              }))
+            : null);
+      if (!lp || !lp.length) return false;
+      const team = lp.slice(0, 6).map((m, i) => convertLiveMonToCalc(m, i));
+      state.myTeam = team;
+      if (!saveData) saveData = { trainer: 'Live Sync', party: team.map(cloneMon), boxes: [] };
+      else saveData.party = team.map(cloneMon);
+      state.p1Mode = 'save';
+      let actIdx = 0;
+      if (state.live.data?.player?.species) {
+        const pSp = state.live.data.player.species;
+        const hit = team.findIndex((tm) => romIdOfKey(tm.key) === pSp || adapter.monByKey.get(tm.key)?.dex === pSp);
+        if (hit >= 0) actIdx = hit;
+      }
+      state.myActiveIdx = actIdx;
+      state.p1 = cloneMon(team[actIdx]);
+      applyLiveSyncData();
+      return true;
+    }
+
+    async function pollLiveSyncOnce() {
+      if (!state.live.enabled) return;
+      if (state.live.status === 'demo') return;
+      try {
+        const headers = state.live.token ? { Authorization: 'Bearer ' + state.live.token } : {};
+        let j = null;
+        const urls = state.live.activeUrl
+          ? [state.live.activeUrl]
+          : ['http://127.0.0.1:8765/api/v1/live', 'http://127.0.0.1:8766/api/v1/live'];
+        for (const url of urls) {
+          try {
+            const r = await fetch(url, { headers, cache: 'no-store', signal: AbortSignal.timeout(1800) });
+            if (r.ok) {
+              const cand = await r.json();
+              if (cand && cand.battle && cand.battle.active) { j = cand; state.live.activeUrl = url; break; }
+              if (!j) { j = cand; state.live.activeUrl = url; }
+            }
+          } catch {}
+        }
+        if (!j) { state.live.activeUrl = ''; throw new Error('Offline'); }
+        if (Array.isArray(j.party) && j.party.length) {
+          state.live.party = j.party;
+        }
+        if (j && j.battle && j.battle.active) {
+          const prevData = state.live.data;
+          state.live.status = 'live';
+          state.live.data = j.battle;
+          recordLiveBattleDelta(prevData, j.battle);
+          applyLiveSyncData();
+        } else if (state.live.party && state.live.party.length) {
+          state.live.status = 'live';
+          state.live.data = null;
+        } else {
+          state.live.status = 'connecting';
+          state.live.data = null;
+        }
+      } catch {
+        state.live.status = 'offline';
+      }
+      updateLiveSyncBtnUi();
+      renderAll();
+    }
+
+    function setLiveSyncEnabled(on) {
+      state.live.enabled = !!on;
+      if (state.live.timer) { clearInterval(state.live.timer); state.live.timer = null; }
+      if (!state.live.enabled) {
+        state.live.status = 'off';
+        state.live.data = null;
+      } else {
+        state.live.status = 'connecting';
+        state.live.buffsOpen = true;
+        state.live.settingsOpen = true;
+        pollLiveSyncOnce();
+        state.live.timer = setInterval(pollLiveSyncOnce, 1500);
+      }
+      updateLiveSyncBtnUi();
+      renderAll();
+    }
+
+    if (liveSyncBtn) {
+      liveSyncBtn.addEventListener('click', () => setLiveSyncEnabled(!state.live.enabled));
+    }
+
+    function getActiveBuffEntries() {
+      const f = state.field;
+      const ft = f.turns || {};
+      const entries = [];
+      if (f.weather) entries.push({ id: 'weather', kind: 'global', label: adapter.localizeWeather(f.weather), turns: ft.weather ?? 5, hasTurns: true });
+      if (f.terrain) entries.push({ id: 'terrain', kind: 'global', label: adapter.localizeTerrain(f.terrain), turns: ft.terrain ?? 5, hasTurns: true });
+      if (f.isTrickRoom) entries.push({ id: 'isTrickRoom', kind: 'global', label: T('field.trick_room'), turns: ft.isTrickRoom ?? 5, hasTurns: true });
+      if (f.isGravity) entries.push({ id: 'isGravity', kind: 'global', label: T('field.gravity'), turns: ft.isGravity ?? 5, hasTurns: true });
+      if (f.isMagicRoom) entries.push({ id: 'isMagicRoom', kind: 'global', label: T('field.magic_room'), turns: ft.isMagicRoom ?? 5, hasTurns: true });
+      const addSide = (pfx, tag) => {
+        if (f[pfx + 'Reflect']) entries.push({ id: pfx + 'Reflect', kind: pfx, label: `${tag} · ${T('field.reflect')}`, turns: ft[pfx + 'Reflect'] ?? 5, hasTurns: true });
+        if (f[pfx + 'LightScreen']) entries.push({ id: pfx + 'LightScreen', kind: pfx, label: `${tag} · ${T('field.light_screen')}`, turns: ft[pfx + 'LightScreen'] ?? 5, hasTurns: true });
+        if (f[pfx + 'AuroraVeil']) entries.push({ id: pfx + 'AuroraVeil', kind: pfx, label: `${tag} · ${T('field.aurora_veil')}`, turns: ft[pfx + 'AuroraVeil'] ?? 5, hasTurns: true });
+        if (f[pfx + 'Tailwind']) entries.push({ id: pfx + 'Tailwind', kind: pfx, label: `${tag} · ${T('field.tailwind')}`, turns: ft[pfx + 'Tailwind'] ?? 4, hasTurns: true });
+        if (f[pfx + 'SR']) entries.push({ id: pfx + 'SR', kind: pfx, label: `${tag} · ${T('field.stealth_rock')}`, turns: null, hasTurns: false });
+        if (f[pfx + 'Spikes'] > 0) entries.push({ id: pfx + 'Spikes', kind: pfx, label: `${tag} · ${T('field.spikes')} ×${f[pfx + 'Spikes']}`, turns: null, hasTurns: false });
+      };
+      addSide('p1', T('calc.your_side'));
+      addSide('p2', T('calc.foe_side'));
+      return entries;
+    }
+
+    function renderCenterExtrasHtml() {
+      const buffs = getActiveBuffEntries();
+      const buffsBody = state.live.buffsOpen
+        ? `<div class="c-acc-body">
+            ${buffs.length
+              ? `<div class="c-buff-list">${buffs.map((b) => `
+                  <div class="c-buff-row kind-${b.kind}">
+                    <span class="c-buff-name">${esc(b.label)}</span>
+                    ${b.hasTurns ? `<input class="c-input c-buff-t" type="number" min="1" max="9" value="${b.turns}" data-buff-turn="${b.id}" title="${esc(T('calc.bd_turns'))}">` : `<span class="c-buff-inf">∞</span>`}
+                    <button type="button" class="c-buff-rm" data-buff-rm="${b.id}" aria-label="Remove">×</button>
+                  </div>`).join('')}</div>`
+              : `<div class="c-acc-empty">${esc(T('calc.no_active_buffs'))}</div>`}
+          </div>`
+        : '';
+
+      const buffsAcc = `
+        <div class="c-center-acc">
+          <button type="button" class="c-acc-head" data-live-acc="buffsOpen" aria-expanded="${state.live.buffsOpen}">
+            <span>${state.live.buffsOpen ? '▾' : '▸'} ${esc(T('calc.active_buffs'))}</span>
+            <span class="c-bd-count">${buffs.length}</span>
+          </button>
+          ${buffsBody}
+        </div>`;
+
+      let liveSettingsAcc = '';
+      if (state.live.enabled) {
+        const stLbl = state.live.status === 'live' ? T('calc.live_st_live')
+          : state.live.status === 'demo' ? T('calc.live_st_demo')
+          : state.live.status === 'offline' ? T('calc.live_st_offline')
+          : T('calc.live_st_connecting');
+        const settingsBody = state.live.settingsOpen
+          ? `<div class="c-acc-body">
+              <div class="c-live-st-row">
+                <span class="c-live-st-txt status-${state.live.status}">${esc(stLbl)}</span>
+                <button type="button" class="c-chip" id="c-live-demo" aria-pressed="${state.live.status === 'demo'}">${esc(T('calc.live_demo'))}</button>
+              </div>
+              <div class="c-live-toggles">
+                <button type="button" class="c-btn" id="c-live-sync-team"${(state.live.party?.length || state.live.data?.playerParty?.length) ? '' : ' disabled'}>${esc(T('calc.live_sync_team'))}</button>
+                <button type="button" class="c-chip" data-live-opt="autoHp" aria-pressed="${state.live.autoHp}">${esc(T('calc.live_auto_hp'))}</button>
+                <button type="button" class="c-chip" data-live-opt="autoField" aria-pressed="${state.live.autoField}">${esc(T('calc.live_auto_field'))}</button>
+                <button type="button" class="c-chip" data-live-opt="autoStats" aria-pressed="${state.live.autoStats}">${esc(T('calc.live_auto_stats'))}</button>
+              </div>
+            </div>`
+          : '';
+        liveSettingsAcc = `
+          <div class="c-center-acc c-live-acc">
+            <button type="button" class="c-acc-head" data-live-acc="settingsOpen" aria-expanded="${state.live.settingsOpen}">
+              <span>${state.live.settingsOpen ? '▾' : '▸'} ${esc(T('calc.live_settings'))}</span>
+            </button>
+            ${settingsBody}
+          </div>`;
+      }
+
+      return buffsAcc + liveSettingsAcc;
     }
 
     const BD_FIELD_EFFECTS = [
@@ -1458,6 +1979,7 @@
                 </div>
               </div>
             </div>
+            ${renderCenterExtrasHtml()}
           </div>
 
           <!-- RIGHT: OPPONENT (TRAINER + GEN 5 AI OR CUSTOM) -->
@@ -1944,6 +2466,61 @@
         const [k, n] = fsp.dataset.fSpikes.split(':');
         state.field[k] = Number(n);
         renderAll();
+        return;
+      }
+
+      const lAcc = t.closest('[data-live-acc]');
+      if (lAcc) {
+        const k = lAcc.dataset.liveAcc;
+        state.live[k] = !state.live[k];
+        renderAll();
+        return;
+      }
+      const lOpt = t.closest('[data-live-opt]');
+      if (lOpt) {
+        const k = lOpt.dataset.liveOpt;
+        state.live[k] = !state.live[k];
+        applyLiveSyncData();
+        renderAll();
+        return;
+      }
+      if (t.closest('#c-live-sync-team')) {
+        if (syncTeamFromLive()) renderAll();
+        return;
+      }
+      if (t.closest('#c-live-demo')) {
+        if (state.live.status === 'demo') {
+          state.live.status = 'connecting';
+          state.live.data = null;
+          // Clear demo-applied field conditions when leaving Preview
+          state.field.weather = '';
+          state.field.terrain = '';
+          state.field.isTrickRoom = false;
+          state.field.p1AuroraVeil = false;
+          state.field.p1Tailwind = false;
+          state.field.p2SR = false;
+          state.field.p2Spikes = 0;
+          updateLiveSyncBtnUi();
+          renderAll();
+          pollLiveSyncOnce();
+        } else {
+          state.live.status = 'demo';
+          state.live.data = buildDemoLiveData();
+          applyLiveSyncData();
+          updateLiveSyncBtnUi();
+          renderAll();
+        }
+        return;
+      }
+      const bRm = t.closest('[data-buff-rm]');
+      if (bRm) {
+        const id = bRm.dataset.buffRm;
+        if (id === 'weather') state.field.weather = '';
+        else if (id === 'terrain') state.field.terrain = '';
+        else if (id.endsWith('Spikes')) state.field[id] = 0;
+        else state.field[id] = false;
+        renderAll();
+        return;
       }
     });
 
@@ -1952,6 +2529,10 @@
 
       if (el.id === 'c-bd-fx-sel') { state.breakdown.fxPick = el.value; return; }
       if (el.id === 'c-bd-fx-turns') { state.breakdown.fxTurns = el.value; return; }
+      if (el.dataset.buffTurn) {
+        state.field.turns[el.dataset.buffTurn] = Math.max(1, Math.min(9, Number(el.value) || 1));
+        return;
+      }
       if (el.dataset.bdT && el.dataset.bdF) {
         const found = findBreakdownTurn(Number(el.dataset.bdT));
         if (found) found.turn[el.dataset.bdF] = el.value;
