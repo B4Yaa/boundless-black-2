@@ -1,6 +1,9 @@
 {
   "messages": {
     "profile.save_formats_srm": "Formati supportati: .sav, .dsv e .srm · Sola lettura",
+    "profile.live_pending_save": "In attesa di salvataggio",
+    "profile.live_pending_explanation": "Ultimi dati Live Sync conservati temporaneamente. Un nuovo salvataggio in gioco consente ad Auto Sync di riprendere.",
+    "profile.live_other_trainer": "Allenatore diverso da Live Sync · ricollega il salvataggio corretto",
     "profile.choose_save_srm": "Scegli un file .sav, .dsv o .srm di Boundless Black 2.",
     "profile.save_format_srm": "Formato non riconosciuto: scegli un salvataggio BB2 (.sav o .srm da 1 MiB, oppure .dsv di DeSmuME).",
     "items.shard_cheat_name": "Cocci ×999",

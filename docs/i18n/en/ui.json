@@ -1,6 +1,9 @@
 {
   "messages": {
     "profile.save_formats_srm": "Supported formats: .sav, .dsv and .srm · Read only",
+    "profile.live_pending_save": "Awaiting save",
+    "profile.live_pending_explanation": "Last Live Sync data temporarily retained. A new in-game save lets Auto Sync take over.",
+    "profile.live_other_trainer": "Different trainer from Live Sync · reconnect the matching save",
     "profile.choose_save_srm": "Choose a Boundless Black 2 .sav, .dsv or .srm file.",
     "profile.save_format_srm": "Unrecognized format: choose a BB2 save (1 MiB .sav or .srm, or DeSmuME .dsv).",
     "items.shard_cheat_name": "Shards ×999",

@@ -356,6 +356,24 @@ const workerQuestFlags=new Map([
  ['trainer:z-i-d-ondes-sur-mer:ouvrier-javier:1',0x0134],
  ['trainer:z-i-d-ondes-sur-mer:ouvrier-norbert:1',0x0135]
 ]);
+// Only repeatable Pokémon Breeders reset their battle flag on map reload.
+const breederKeys=new Set([...trainerMap.keys()].filter(k=>/:eleve(?:ur|use)-pokemon-/.test(k)));
+const breederPrefix='bb2-repeatable-trainer-wins-v1:';
+const breederCache=new Map();
+function breederIdentity(decoded){return typeof decoded?.shadowIdentity==='string'&&decoded.shadowIdentity?decoded.shadowIdentity:null;}
+function breederWins(decoded){
+ const id=breederIdentity(decoded);if(!id)return new Set();
+ const wins=breederCache.get(id)||new Set();
+ try{const saved=JSON.parse(localStorage.getItem(breederPrefix+id)||'[]');if(Array.isArray(saved))for(const k of saved)if(breederKeys.has(k))wins.add(k);}catch{}
+ breederCache.set(id,wins);return wins;
+}
+function rememberBreederWins(decoded){
+ const id=breederIdentity(decoded);if(!id)return;
+ const wins=breederWins(decoded);let changed=false;
+ for(const k of breederKeys){const e=trainerMap.get(k),ids=e.region==='johto'?decoded.trainerWinsJohto:decoded.trainerWinsUnys;
+  if(Array.isArray(ids)&&ids.includes(e.id)&&!wins.has(k)){wins.add(k);changed=true;}}
+ if(changed)try{localStorage.setItem(breederPrefix+id,JSON.stringify([...wins]));}catch{}
+}
 function isTrainerDefeated(key){
  // Celestial Tower (scripts 676/678/680/682): the quest advances only after each scripted win.
  // Stage 1 is acceptance; stages 2..5 prove successive wins; 6/7 retain all four.
@@ -406,7 +424,7 @@ function isTrainerDefeated(key){
   ?state.imported?.trainerWinsJohto
   :state.imported?.trainerWinsUnys;
 
- return Array.isArray(ids)&&ids.includes(entry.id);
+ return (Array.isArray(ids)&&ids.includes(entry.id))||(/:eleve(?:ur|use)-pokemon-/.test(key)&&breederWins(state.imported).has(key));
 }
 
 
@@ -477,7 +495,7 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-window.bb2Profile={getLatestSave:()=>liveSession?null:latestSave,getLiveState:()=>liveSession?{active:true,snapshot:liveSession.snapshot}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261211-celestial1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+window.bb2Profile={getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261211-celestial1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:758,items:591,badges:16,zones:161,legend:107,forms:292,leagues:2
@@ -604,7 +622,7 @@ const shadowInfo=el('p','pf-muted');shadowInfo.hidden=true;
 const error=el('p','pf-error');error.setAttribute('role','alert');error.hidden=true;
 const clear=button(BB2_T("Retirer les données importées"));clear.addEventListener('click',()=>{
  if(!confirm(BB2_T("Retirer les données de la dernière sauvegarde importée ? Les cases manuelles et la progression des zones seront conservées.")))return;
- disconnectSync();state.imported=null;latestSave=null;window.dispatchEvent(new Event('bb2-save-cleared'));try{localStorage.removeItem('bb2_calc_save_v1');}catch{}persist();refresh(true);
+ disconnectSync();liveSession=null;state.imported=null;latestSave=null;window.dispatchEvent(new Event('bb2-save-cleared'));try{localStorage.removeItem('bb2_calc_save_v1');}catch{}persist();refresh(true);
 });
 const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clear);
 upload.append(file,uploadActions,result,shadowInfo,error);
@@ -817,7 +835,7 @@ function refresh(announce=false){
  result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_I18N.locale,{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
  result.title=imported?(dateKnown?BB2_T("Date et heure de dernière modification du fichier de sauvegarde."):BB2_T("Actualisez la sauvegarde pour récupérer sa date de modification.")):'';
 
- if(liveSession&&imported){result.textContent='Live Sync · '+(liveSession.snapshot?.emulator||'')+' · '+new Date(imported.fileModifiedAt).toLocaleTimeString(BB2_I18N.locale);result.title='Live Sync';}
+ if(liveSession?.snapshot&&imported){const pending=!liveSession.active||liveSession.waiting;result.textContent='Live Sync · '+(pending?BB2_I18N.t('profile.live_pending_save'):liveSession.snapshot.emulator||'')+' · '+new Date(imported.fileModifiedAt).toLocaleTimeString(BB2_I18N.locale);result.title=BB2_I18N.t('profile.live_pending_explanation');}
  const shadowCount=imported?.storyEvents?.shadowItemCollected===true?3:(imported?.shadowTracker?.candidates??0);
  shadowInfo.hidden=!imported||shadowCount===3;
  shadowInfo.textContent=BB2_I18N.t('profile.shadowTriad',{count:shadowCount});
@@ -859,7 +877,7 @@ function refresh(announce=false){
  formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
  formBar.value=formTotal;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
  formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&!liveSession&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261211-celestial1'||imported.itemReadRevision!=='20261205-items1')){
+ if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261211-celestial1'||imported.itemReadRevision!=='20261205-items1')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
@@ -897,30 +915,43 @@ function decodeSave(f,bytes){
   throw e;
  }
 }
-function differentTrainer(decoded){
- const previous=state.imported;
- return !!(previous?.trainer&&decoded.trainer&&(previous.trainer!==decoded.trainer||(previous.trainerId!=null&&decoded.trainerId!=null&&previous.trainerId!==decoded.trainerId)));
+function sameTrainerIdentity(a,b){
+ if(!a?.trainer||!b?.trainer)return false;
+ if(a.shadowIdentity&&b.shadowIdentity)return a.shadowIdentity===b.shadowIdentity;
+ return a.trainer===b.trainer&&(a.trainerId==null||b.trainerId==null||a.trainerId===b.trainerId);
 }
+function differentTrainer(decoded){return !!(state.imported?.trainer&&decoded.trainer&&!sameTrainerIdentity(state.imported,decoded));}
 function confirmTrainer(decoded){
  return !differentTrainer(decoded)||confirm(BB2_T("Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?"));
 }
-function applySave(f,decoded,bytes){
-  latestSave={file:f,bytes,decoded};
-  // Retain exact confirmations from earlier imports of this trainer, not other profiles.
-  const same=state.imported?.trainer&&decoded.trainer&&state.imported.trainer===decoded.trainer&&(state.imported.trainerId==null||decoded.trainerId==null||state.imported.trainerId===decoded.trainerId);
-  if(same){const oldKey=badgeProfileKey(state.imported),newKey=badgeProfileKey(decoded);if(oldKey!==newKey&&state.badgeProfiles[oldKey]){state.badgeProfiles[newKey]={...state.badgeProfiles[oldKey],...state.badgeProfiles[newKey]};delete state.badgeProfiles[oldKey];}}
-  const previous=same?validKeys(state.imported.confirmed):[];
+// A real file read must be from the same trainer and at least as recent as the
+// last observed live state. Old files, even if newly linked, cannot clear it.
+function diskConfirmsLive(session,saved){
+ return !!(session?.snapshot&&saved&&sameTrainerIdentity(session.decoded,saved.decoded)&&
+  Number.isFinite(saved.file?.lastModified)&&saved.file.lastModified>=session.observedAt&&saved.readAt>=session.observedAt);
+}
+function applySave(f,decoded,bytes,explicit=false){
+  latestSave={file:f,bytes,decoded,readAt:Date.now()};
+  const old=liveSession?liveSession.disk:state.imported;
+  // Retain exact confirmations from earlier disk imports of this trainer, not unsaved live data.
+  const same=sameTrainerIdentity(old,decoded);
+  if(same){const oldKey=badgeProfileKey(old),newKey=badgeProfileKey(decoded);if(oldKey!==newKey&&state.badgeProfiles[oldKey]){state.badgeProfiles[newKey]={...state.badgeProfiles[oldKey],...state.badgeProfiles[newKey]};delete state.badgeProfiles[oldKey];}}
+  const previous=same?validKeys(old.confirmed):[];
   const present=validKeys(decoded.present);
-  const oldShiny=same?validSpecies(state.imported.shinyConfirmed??state.imported.shinySpecies):[];
+  const oldShiny=same?validSpecies(old.shinyConfirmed??old.shinySpecies):[];
   const shinyConfirmed=validSpecies([...oldShiny,...validSpecies(decoded.shinySpecies)]);
-  const oldShinyForms=same?validKeys(state.imported.shinyFormsConfirmed??state.imported.shinyForms):[];
+  const oldShinyForms=same?validKeys(old.shinyFormsConfirmed??old.shinyForms):[];
   const shinyFormsConfirmed=validKeys([...oldShinyForms,...validKeys(decoded.shinyForms)]);
-  // Both import modes share the tracker. Persist only this trainer's observed chain;
-  // V8's ambiguous all-three reward flag is not migrated as a victory.
-  const shadowTracker=window.BB2SaveReader.advanceShadowTracker(decoded,same?state.imported.shadowTracker:null);
-  state.imported={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};reconcileHuntShinies(f,decoded);persist();refresh(true);window.dispatchEvent(new CustomEvent('bb2-save-applied',{detail:{file:f,bytes,decoded}}));
+  const shadowTracker=window.BB2SaveReader.advanceShadowTracker(decoded,same?old.shadowTracker:null);
+  const disk={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};
+  rememberBreederWins(decoded);
+  if(liveSession){
+   liveSession.disk=disk;
+   if(!liveSession.active&&(explicit||diskConfirmsLive(liveSession,latestSave)))liveSession=null;
+  }
+  state.imported=liveSession?.snapshot?liveSession.decoded:disk;
+  reconcileHuntShinies(f,decoded);persist();refresh(true);window.dispatchEvent(new CustomEvent('bb2-save-applied',{detail:{file:f,bytes,decoded}}));
   try{localStorage.setItem('bb2_calc_save_v1',JSON.stringify({trainer:decoded.trainer,partyMons:decoded.partyMons,boxMons:decoded.boxMons,unysBadges:decoded.unysBadges,johtoBadges:decoded.johtoBadges,timestamp:Date.now()}));}catch{}
-
 }
 // Read-only file handle, stored separately from profile data.
 const syncSupported=window.isSecureContext&&typeof window.showOpenFilePicker==='function';
@@ -947,19 +978,19 @@ function syncUI(mode,message){
  syncChoose.hidden=!syncSupported;
  syncResume.hidden=!linked||mode!=='paused';
  syncStop.hidden=!linked;
- syncChoose.disabled=!!liveSession||choosing||manualBusy;
- syncResume.disabled=!!liveSession||choosing||manualBusy;
- syncStop.disabled=!!liveSession||manualBusy;
+ syncChoose.disabled=choosing||manualBusy;
+ syncResume.disabled=choosing||manualBusy;
+ syncStop.disabled=manualBusy;
 }
 function activeMessage(){
  return 'Active · '+handle.name+(syncRemembered?'':BB2_T(" · cette visite uniquement"));
 }
 function updateButtons(){
- syncChoose.disabled=!!liveSession||choosing||manualBusy;
- syncResume.disabled=!!liveSession||choosing||manualBusy;
- syncStop.disabled=!!liveSession||manualBusy;
- pick.disabled=!!liveSession||manualBusy||choosing;
- clear.disabled=!!liveSession||manualBusy||choosing;
+ syncChoose.disabled=choosing||manualBusy;
+ syncResume.disabled=choosing||manualBusy;
+ syncStop.disabled=manualBusy;
+ pick.disabled=!!liveSession?.active||manualBusy||choosing;
+ clear.disabled=!!liveSession?.active||manualBusy||choosing;
 }
 function syncDB(){
  return new Promise((resolve,reject)=>{
@@ -1054,7 +1085,9 @@ async function pollSave(){
    throw Error(BB2_T("Équipe ou boîtes incomplètes (")+decoded.boxesRead+'/40)');
   // Regional flags are optional in some valid saves. Keep their unknown status
   // instead of rejecting an otherwise valid snapshot or inventing badge values.
-  if(differentTrainer(decoded)){
+  const switching=differentTrainer(decoded);
+  if(switching){
+   if(liveSession?.active&&liveSession.snapshot){pauseSync(BB2_I18N.t("profile.live_other_trainer"));return;}
    // Never silently switch profiles in the background. Only an explicit link
    // selection/reconnection may permit a trainer switch, with confirmation.
    if(!firstConsent||document.hidden){
@@ -1066,7 +1099,7 @@ async function pollSave(){
   const first=firstConsent;
   firstConsent=false;
   stage=BB2_T("Actualisation du profil");
-  applySave(f,decoded,bytes);
+  applySave(f,decoded,bytes,switching&&first);
   applied=snapshot;candidate=null;
   error.hidden=true;
   syncUI('active',activeMessage());
@@ -1097,7 +1130,7 @@ function connectHandle(h,explicit){
  scheduleSync(0);
 }
 syncChoose.addEventListener('click',async()=>{
- if(liveSession||!syncSupported||choosing||manualBusy)return;
+ if(!syncSupported||choosing||manualBusy)return;
  choosing=true;error.hidden=true;updateButtons();
  try{
   const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:BB2_T("Sauvegardes Pokémon"),accept:{'application/octet-stream':SAVE_EXTENSIONS}}],excludeAcceptAllOption:true});
@@ -1116,7 +1149,7 @@ syncChoose.addEventListener('click',async()=>{
  }finally{choosing=false;updateButtons();if(handle&&syncMode!=='paused')scheduleSync(0);}
 });
 syncResume.addEventListener('click',async()=>{
- if(liveSession||!handle||choosing||manualBusy)return;
+ if(!handle||choosing||manualBusy)return;
  const h=handle,revision=syncRevision;
  choosing=true;updateButtons();
  try{
@@ -1149,7 +1182,7 @@ window.addEventListener('focus',()=>{
  if(handle&&syncMode!=='paused'&&!pendingRead)scheduleSync(0);
 });
 async function importManualSave(f){
- if(liveSession||!f||manualBusy||choosing)return false;
+ if(liveSession?.active||!f||manualBusy||choosing)return false;
  manualBusy=true;error.hidden=true;updateButtons();pick.textContent=BB2_T("Analyse…");
  try{
   await ensureSaveReader();
@@ -1158,25 +1191,41 @@ async function importManualSave(f){
   if(!confirmTrainer(decoded))return false;
   // An explicit manual import ends the previous automatic connection.
   disconnectSync();
-  applySave(f,decoded,bytes);return true;
+  applySave(f,decoded,bytes,true);return true;
  }catch(e){error.textContent=BB2_T(e.message)||BB2_T("Impossible de lire la sauvegarde.");error.hidden=false;throw e;}
  finally{manualBusy=false;updateButtons();pick.textContent=state.imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");}
 }
 window.bb2Profile.importManualSave=importManualSave;
-// Live data is an ephemeral overlay, never a file import or a backup source.
+// Live data stays an ephemeral overlay. The real file handle and disk imports
+// continue independently; only real file bytes may feed backups or the save cache.
 window.bb2Profile.beginLive=async()=>{
- if(liveSession||manualBusy||choosing)return false;
+ if(liveSession?.active||manualBusy||choosing)return false;
  await ensureSaveReader();
- if(liveSession||manualBusy||choosing)return false;
- disconnectSync();liveSession={disk:state.imported,snapshot:null};state.imported=null;updateButtons();refresh(true);return true;
+ if(liveSession?.active||manualBusy||choosing)return false;
+ if(liveSession){liveSession.active=true;liveSession.waiting=true;liveSession.pairIdentity=null;}
+ else liveSession={active:true,waiting:true,disk:state.imported,snapshot:null,decoded:null,observedAt:0};
+ updateButtons();refresh(true);return true;
 };
 window.bb2Profile.applyLive=(snapshot)=>{
- if(!liveSession)return false;
+ if(!liveSession?.active)return false;
  const decoded=window.BB2LiveAdapter.profile(snapshot,known,window.BB2SaveReader);
- liveSession.snapshot=snapshot;state.imported=decoded;refresh(true);return true;
+ // Do not mix two different games within one pairing. A new explicit pairing
+ // may start with a different trainer, but the linked file is then paused.
+ if(liveSession.pairIdentity&&!sameTrainerIdentity(liveSession.pairIdentity,decoded))return false;
+ liveSession.pairIdentity=decoded;
+ if(handle&&applied&&liveSession.disk&&!sameTrainerIdentity(liveSession.disk,decoded))pauseSync(BB2_I18N.t('profile.live_other_trainer'));
+ rememberBreederWins(decoded);
+ liveSession.snapshot=snapshot;liveSession.decoded=decoded;liveSession.observedAt=Date.now();liveSession.waiting=false;
+ state.imported=decoded;refresh(true);return true;
 };
-window.bb2Profile.waitLive=()=>{if(liveSession&&(liveSession.snapshot||state.imported)){liveSession.snapshot=null;state.imported=null;refresh(true);}};
-window.bb2Profile.endLive=()=>{if(!liveSession)return;state.imported=liveSession.disk;liveSession=null;updateButtons();refresh(true);};
+window.bb2Profile.waitLive=()=>{if(liveSession?.active&&!liveSession.waiting){liveSession.waiting=true;refresh(true);}};
+window.bb2Profile.endLive=()=>{
+ if(!liveSession?.active)return;
+ liveSession.active=false;liveSession.waiting=false;
+ if(!liveSession.snapshot||diskConfirmsLive(liveSession,latestSave)){state.imported=liveSession.disk;liveSession=null;}
+ updateButtons();refresh(true);
+ if(handle&&syncMode!=='paused'&&!pendingRead)scheduleSync(0);
+};
 if(!location.hash.startsWith('#dex/'))restoreDexFilters();
 q.addEventListener('input',rememberDexFilters);
 file.addEventListener('change',async()=>{
@@ -1187,7 +1236,8 @@ window.addEventListener('storage',e=>{
  if(e.key===SYNC_SIGNAL){disconnectSync(false);}
 });
 window.addEventListener('bb2-zone-progress',()=>refresh(true));
-window.addEventListener('storage',e=>{if(e.key===KEY){const disk=load();if(liveSession){liveSession.disk=disk.imported;state={...disk,imported:state.imported};}else state=disk;latestSave=null;refresh(true);}});
+window.addEventListener('storage',e=>{if(e.key===KEY){const disk=load();const old=liveSession?liveSession.disk:state.imported;if(liveSession){liveSession.disk=disk.imported;state={...disk,imported:liveSession.snapshot?liveSession.decoded:disk.imported};}else state=disk;if(!sameTrainerIdentity(old,disk.imported)||old?.fileModifiedAt!==disk.imported?.fileModifiedAt)latestSave=null;rememberBreederWins(disk.imported);refresh(true);}else if(e.key?.startsWith(breederPrefix))refresh(true);});
+rememberBreederWins(state.imported);
 refresh(true);
 restoreSync();
 })();

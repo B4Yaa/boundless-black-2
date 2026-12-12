@@ -1,6 +1,9 @@
 {
   "messages": {
     "profile.save_formats_srm": "Formatos compatibles: .sav, .dsv y .srm · Solo lectura",
+    "profile.live_pending_save": "Esperando guardado",
+    "profile.live_pending_explanation": "Últimos datos de Live Sync conservados temporalmente. Un nuevo guardado en el juego permite que Auto Sync retome el control.",
+    "profile.live_other_trainer": "Entrenador distinto de Live Sync · vuelve a conectar la partida correcta",
     "profile.choose_save_srm": "Elige un archivo .sav, .dsv o .srm de Boundless Black 2.",
     "profile.save_format_srm": "Formato no reconocido: elige una partida de BB2 (.sav o .srm de 1 MiB, o .dsv de DeSmuME).",
     "items.shard_cheat_name": "Partes ×999",
