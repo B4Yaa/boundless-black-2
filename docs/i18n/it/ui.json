@@ -1,5 +1,8 @@
 {
   "messages": {
+    "profile.save_formats_srm": "Formati supportati: .sav, .dsv e .srm · Sola lettura",
+    "profile.choose_save_srm": "Scegli un file .sav, .dsv o .srm di Boundless Black 2.",
+    "profile.save_format_srm": "Formato non riconosciuto: scegli un salvataggio BB2 (.sav o .srm da 1 MiB, oppure .dsv di DeSmuME).",
     "items.shard_cheat_name": "Cocci ×999",
     "items.shard_cheat_label": "Trucco · v1.0.10",
     "items.shard_cheat_description": "Interagisci con la Wii nella tua camera ad Alisopoli dopo aver ottenuto il primo Pokémon, poi scegli Shards (Cocci). Fino a 999 cocci di ogni colore (rosso, blu, giallo, verde), in base allo spazio nella Borsa.",

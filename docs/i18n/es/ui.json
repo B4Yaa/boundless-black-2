@@ -1,5 +1,8 @@
 {
   "messages": {
+    "profile.save_formats_srm": "Formatos compatibles: .sav, .dsv y .srm · Solo lectura",
+    "profile.choose_save_srm": "Elige un archivo .sav, .dsv o .srm de Boundless Black 2.",
+    "profile.save_format_srm": "Formato no reconocido: elige una partida de BB2 (.sav o .srm de 1 MiB, o .dsv de DeSmuME).",
     "items.shard_cheat_name": "Partes ×999",
     "items.shard_cheat_label": "Truco · v1.0.10",
     "items.shard_cheat_description": "Interactúa con la Wii de tu habitación en Ciudad Engobe tras conseguir tu primer Pokémon y elige Shards (Partes). Hasta 999 partes de cada color (roja, azul, amarilla y verde), según el espacio disponible en la Bolsa.",

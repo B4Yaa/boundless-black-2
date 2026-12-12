@@ -1,5 +1,8 @@
 {
   "messages": {
+    "profile.save_formats_srm": "Formats acceptés : .sav, .dsv et .srm · Lecture seule",
+    "profile.choose_save_srm": "Choisissez un fichier .sav, .dsv ou .srm de Boundless Black 2.",
+    "profile.save_format_srm": "Format non reconnu : utilisez une sauvegarde BB2 (.sav ou .srm de 1 Mio, ou .dsv DeSmuME).",
     "items.shard_cheat_name": "Tessons ×999",
     "items.shard_cheat_label": "Code de triche · v1.0.10",
     "items.shard_cheat_description": "Dans votre chambre à Pavonnay, interagissez avec la Wii après avoir obtenu votre premier Pokémon, puis choisissez Tessons (Shards en anglais). Jusqu’à 999 tessons de chaque couleur (rouge, bleu, jaune, vert), selon la place dans le Sac.",

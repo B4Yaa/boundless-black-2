@@ -9,6 +9,10 @@ const bases=data.filter(m=>m.k.endsWith('-0'));
 const known=new Set(bases.map(m=>sid(m.k)));
 const multi=new Set(data.filter(m=>!m.k.endsWith('-0')).map(m=>sid(m.k)));
 const KEY='bb2-fr-profile-v1';
+// RetroArch SRAM uses the raw BB2 save layout; no conversion or memory access.
+const SAVE_EXTENSIONS=['.sav','.dsv','.srm'];
+const isSaveName=f=>SAVE_EXTENSIONS.some(ext=>f.name.toLowerCase().endsWith(ext));
+const isSaveSize=f=>/\.srm$/i.test(f.name)?f.size===1048576:[1048576,1048698].includes(f.size);
 // Aura Break variants are treated as unavailable capture objectives in BB2.
 // Credit their matching Power Construct form for checklist completion only.
 const linkedCaptureForms=new Map([['1008-0','1008-2'],['1008-3','1008-1']]);
@@ -579,7 +583,7 @@ function icon(k){const wrap=el('span','pf-icon');wrap.innerHTML='<svg aria-hidde
 const heading=el('div','pf-heading'),avatar=el('div','pf-avatar');avatar.append(icon('user'));
 const intro=el('div'),title=el('h1','',BB2_T("Mon profil"));intro.append(title);heading.append(avatar,intro);root.append(heading);
 const upload=el('section','pf-upload');
-const uploadIntro=el('div','pf-upload-intro');uploadIntro.append(icon('upload'),el('h2','',BB2_T("Importer ma sauvegarde")),el('p','pf-muted',BB2_T("Formats acceptés : .sav et .dsv · Lecture seule")));uploadIntro.title=BB2_T("Le fichier est lu localement, sans être modifié ni envoyé à un serveur.");upload.append(uploadIntro);
+const uploadIntro=el('div','pf-upload-intro');uploadIntro.append(icon('upload'),el('h2','',BB2_T("Importer ma sauvegarde")),el('p','pf-muted',BB2_I18N.t("profile.save_formats_srm")));uploadIntro.title=BB2_T("Le fichier est lu localement, sans être modifié ni envoyé à un serveur.");upload.append(uploadIntro);
 const trainerCard=el('section','pf-trainer-card');trainerCard.hidden=true;trainerCard.setAttribute('aria-label',BB2_T("Carte de dresseur"));
 const tcHeader=el('div','pf-tc-header');tcHeader.append(el('span','pf-tc-label',BB2_T("CARTE DE DRESSEUR")),el('span','pf-tc-edition','BOUNDLESS BLACK 2'));
 const tcBody=el('div','pf-tc-body'),tcDetails=el('div','pf-tc-details');
@@ -593,7 +597,7 @@ const tcPortrait=el('div','pf-tc-portrait'),tcSprite=el('img');tcSprite.alt='';t
 tcBody.append(tcDetails,tcPortrait);
 const tcBottom=el('div','pf-tc-bottom'),tcBadgeCount=el('strong'),tcSeen=el('span');tcBottom.append(tcBadgeCount,tcSeen);
 trainerCard.append(tcHeader,tcBody,tcBottom);upload.append(trainerCard);
-const file=el('input');file.type='file';file.accept='.sav,.dsv';file.id='pf-save-file';file.className='pf-file';
+const file=el('input');file.type='file';file.accept=SAVE_EXTENSIONS.join(',');file.id='pf-save-file';file.className='pf-file';
 const pick=button(BB2_T("Choisir une sauvegarde"),'pf-btn pf-primary');pick.addEventListener('click',()=>file.click());
 const result=el('p','pf-import-info');result.setAttribute('role','status');
 const shadowInfo=el('p','pf-muted');shadowInfo.hidden=true;
@@ -885,8 +889,13 @@ async function ensureSaveReader(){
  await readerLoading;
 }
 function decodeSave(f,bytes){
- if(!/\.(sav|dsv)$/i.test(f.name)||f.size>1048698)throw Error(BB2_T("Choisissez un fichier .sav ou .dsv de Boundless Black 2."));
- return window.BB2SaveReader.read(bytes,known);
+ if(!isSaveName(f))throw Error(BB2_I18N.t("profile.choose_save_srm"));
+ if(!isSaveSize(f))throw Error(BB2_I18N.t("profile.save_format_srm"));
+ try{return window.BB2SaveReader.read(bytes,known);}
+ catch(e){
+  if(e.message==='Format non reconnu : utilisez une sauvegarde BB2 (.sav de 1 Mio ou .dsv DeSmuME).')throw Error(BB2_I18N.t("profile.save_format_srm"));
+  throw e;
+ }
 }
 function differentTrainer(decoded){
  const previous=state.imported;
@@ -1023,7 +1032,7 @@ async function pollSave(){
   const f=await h.getFile();
   if(!current())return;
   stage='Format';
-  if(!/\.(sav|dsv)$/i.test(f.name)||![1048576,1048698].includes(f.size))throw Error(BB2_T("Format ou taille incompatible (")+f.size+BB2_T(" octets)"));
+  if(!isSaveName(f)||!isSaveSize(f))throw Error(BB2_T("Format ou taille incompatible (")+f.size+BB2_T(" octets)"));
   stage=BB2_T("Lecture du fichier");
   const bytes=new Uint8Array(await f.arrayBuffer());
   if(!current())return;
@@ -1091,7 +1100,7 @@ syncChoose.addEventListener('click',async()=>{
  if(liveSession||!syncSupported||choosing||manualBusy)return;
  choosing=true;error.hidden=true;updateButtons();
  try{
-  const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:BB2_T("Sauvegardes Pokémon"),accept:{'application/octet-stream':['.sav','.dsv']}}],excludeAcceptAllOption:true});
+  const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:BB2_T("Sauvegardes Pokémon"),accept:{'application/octet-stream':SAVE_EXTENSIONS}}],excludeAcceptAllOption:true});
   if(!h)return;
   // Forget the previous link immediately, but retain its imported data until
   // a complete, validated new save has been accepted.

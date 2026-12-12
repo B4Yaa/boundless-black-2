@@ -3,12 +3,12 @@
 <base href="../" data-bb2-profile-base>
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Pokémon Boundless Black 2 — Profil &amp; suivi de progression</title>
-<meta name="description" content="Importez votre sauvegarde Pokémon Boundless Black 2 (.sav ou .dsv) pour suivre le Pokédex, les dresseurs, les objets, les shiny, les badges et votre progression.">
+<meta name="description" content="Importez votre sauvegarde Pokémon Boundless Black 2 (.sav, .dsv ou .srm) pour suivre le Pokédex, les dresseurs, les objets, les shiny, les badges et votre progression.">
 <meta content="#5aa9ff" name="theme-color">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boundless Black 2">
 <meta property="og:title" content="Boundless Black 2 — Trainer Profile &amp; Progress Tracker">
-<meta property="og:description" content="Import your Pokémon Boundless Black 2 save (.sav or .dsv) and automatically track your Pokédex, defeated trainers, collected items, shiny Pokémon, badges and overall completion.">
+<meta property="og:description" content="Import your Pokémon Boundless Black 2 save (.sav, .dsv or .srm) and automatically track your Pokédex, defeated trainers, collected items, shiny Pokémon, badges and overall completion.">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://b4yaa.github.io/boundless-black-2/docs/profile/" rel="canonical">
 <meta property="og:url" content="https://b4yaa.github.io/boundless-black-2/docs/profile/">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="css/companion-plus.css?v=77f7e4775c27aa82">
 <link rel="stylesheet" href="css/companion.css?v=1fea2adecc62418a">
 <link rel="icon" type="image/png" href="img/ae391b597d2758a3.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pokémon Boundless Black 2 — Profil & suivi de progression","description":"Importez votre sauvegarde Pokémon Boundless Black 2 (.sav ou .dsv) pour suivre le Pokédex, les dresseurs, les objets, les shiny, les badges et votre progression.","url":"https://b4yaa.github.io/boundless-black-2/docs/profile/","inLanguage":["fr","en","it"],"isPartOf":{"@type":"WebSite","name":"Boundless Black 2 — Documentation","url":"https://b4yaa.github.io/boundless-black-2/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Pokémon Boundless Black 2 — Profil & suivi de progression","description":"Importez votre sauvegarde Pokémon Boundless Black 2 (.sav, .dsv ou .srm) pour suivre le Pokédex, les dresseurs, les objets, les shiny, les badges et votre progression.","url":"https://b4yaa.github.io/boundless-black-2/docs/profile/","inLanguage":["fr","en","it"],"isPartOf":{"@type":"WebSite","name":"Boundless Black 2 — Documentation","url":"https://b4yaa.github.io/boundless-black-2/"}}</script>
 <link id="bb2-sh-styles" rel="stylesheet" href="shiny-hunt.css?v=72cc071795135740">
 <link rel="preload" as="script" href="js/companion-aliases.js?v=e5186bc919eff619">
 <link rel="preload" as="script" href="js/companion-search.js?v=792ca745fac022eb">
@@ -45,7 +45,7 @@
 <link rel="preload" as="script" href="js/pokedex.js?v=f924aabe41580c75">
 <link rel="preload" as="script" href="js/natures.js?v=0c2cc977c4a17e43">
 <link rel="preload" as="script" href="js/shiny-rates.js?v=04538068b634383b">
-<link rel="preload" as="script" href="js/navigation.js?v=60f9eae7881c49f5">
+<link rel="preload" as="script" href="js/navigation.js?v=a6fb989c2368a9e8">
 <link rel="preload" as="script" href="js/stats.js?v=7f1dfd5a02dc9267">
 <link rel="preload" as="script" href="js/memory-link.js?v=3f4ee6483fc0a784">
 <link rel="preload" as="script" href="js/search-and-layout.js?v=06a247a0db58b9bf">
@@ -55,7 +55,7 @@
 <link rel="preload" as="script" href="explore-zones.js?v=c185181643f7d982">
 <link rel="preload" as="script" href="carte.js?v=a63182e2d6904de2">
 <link rel="preload" as="script" href="js/badges.js?v=54c9c9484b3dbd82">
-<link rel="preload" as="script" href="profile.js?v=live6a1">
+<link rel="preload" as="script" href="profile.js?v=921f6bf6d3dc9979">
 <link rel="preload" as="script" href="story-guide-loader.js?v=live6a1">
 <link rel="preload" as="script" href="bb2-ui-extras.js?v=live6a2">
 <link rel="preload" as="script" href="team.js?v=6211d5d57715cedd">
@@ -90,7 +90,7 @@
 <main hidden="" id="dex" role="tabpanel"></main>
 <main hidden="" id="natures" role="tabpanel"></main>
 <main hidden id="shiny-rates" role="tabpanel"></main>
-<main id="story-guide" role="tabpanel" hidden><div id="story-guide-root"></div></main><main id="profile" role="tabpanel" data-bb2-profile-title="Pokémon Boundless Black 2 — Profil &amp; suivi de progression" data-bb2-profile-description="Importez votre sauvegarde Pokémon Boundless Black 2 (.sav ou .dsv) pour suivre le Pokédex, les dresseurs, les objets, les shiny, les badges et votre progression."><div class="pf-wrap" id="pf-root"></div><div class="pf-wrap"><section class="pf-panel" id="bb2-profile-about"><h2>Suivi de progression de Boundless Black 2</h2><p>Importez une sauvegarde .sav ou .dsv pour synchroniser votre Pokédex, vos Pokémon shiny, les dresseurs battus, les objets récupérés, les badges et votre progression générale. Consultez aussi votre équipe et le compteur de chasse aux shiny.</p><p class="pf-muted">La sauvegarde est lue localement, en lecture seule. La progression reste dans votre navigateur. La synchronisation automatique est disponible dans les navigateurs compatibles.</p></section></div></main>
+<main id="story-guide" role="tabpanel" hidden><div id="story-guide-root"></div></main><main id="profile" role="tabpanel" data-bb2-profile-title="Pokémon Boundless Black 2 — Profil &amp; suivi de progression" data-bb2-profile-description="Importez votre sauvegarde Pokémon Boundless Black 2 (.sav, .dsv ou .srm) pour suivre le Pokédex, les dresseurs, les objets, les shiny, les badges et votre progression."><div class="pf-wrap" id="pf-root"></div><div class="pf-wrap"><section class="pf-panel" id="bb2-profile-about"><h2>Suivi de progression de Boundless Black 2</h2><p>Importez une sauvegarde .sav, .dsv ou .srm pour synchroniser votre Pokédex, vos Pokémon shiny, les dresseurs battus, les objets récupérés, les badges et votre progression générale. Consultez aussi votre équipe et le compteur de chasse aux shiny.</p><p class="pf-muted">La sauvegarde est lue localement, en lecture seule. La progression reste dans votre navigateur. La synchronisation automatique est disponible dans les navigateurs compatibles.</p></section></div></main>
 <div aria-hidden="true" class="hscroll" hidden=""><div></div></div>
 <footer style="text-align:center;padding:18px 12px;color:inherit;font-size:13px;opacity:.85" data-bb2-i18n="73674">Documentation originale : <a style="color:inherit" href="https://magickappy.github.io/boundless-black-2/">magickappy</a> et les contributeurs du projet. Traduction et adaptation françaises : B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Italian translation &amp; implementations: Low priority. Projet de fans non officiel, gratuit et à but non lucratif.</footer>
 <link rel="stylesheet" href="css/pokemon-locations.css?v=cbbf9014d38ef014">
@@ -100,7 +100,7 @@
 <script src="js/companion-search.js?v=792ca745fac022eb"></script>
 <script src="js/language-init.js?v=20fe613554c996e7"></script><script src="js/items-catalogue.js?v=b624acda097acab3"></script><script src="js/wild-held-items.js?v=28da732f2d0db0e2"></script><script src="js/tms.js?v=f0a0f9445b5d7dc4"></script><script src="js/pokedex.js?v=f924aabe41580c75"></script><script src="js/natures.js?v=0c2cc977c4a17e43"></script>
 <script src="js/shiny-rates.js?v=04538068b634383b"></script>
-<script src="js/navigation.js?v=60f9eae7881c49f5"></script>
+<script src="js/navigation.js?v=a6fb989c2368a9e8"></script>
 <script src="js/stats.js?v=7f1dfd5a02dc9267"></script>
 <script src="js/memory-link.js?v=3f4ee6483fc0a784"></script>
 <script src="js/search-and-layout.js?v=06a247a0db58b9bf"></script>
@@ -111,7 +111,7 @@
 <script src="item-auto.js?v=f80eb2c11fb15727"></script><script src="explore-zones.js?v=c185181643f7d982"></script>
 <script src="carte.js?v=a63182e2d6904de2"></script>
 <script src="js/badges.js?v=54c9c9484b3dbd82"></script>
-<script src="profile.js?v=live6a1" data-reader-href="profile-save-reader.js?v=live6a1"></script>
+<script src="profile.js?v=921f6bf6d3dc9979" data-reader-href="profile-save-reader.js?v=live6a1"></script>
 <script src="live-sync-adapter.js?v=6a1"></script>
 <script src="live-sync-client.js?v=6c1"></script>
 <script src="story-guide-loader.js?v=live6a1"></script>

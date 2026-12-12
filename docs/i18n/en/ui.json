@@ -1,5 +1,8 @@
 {
   "messages": {
+    "profile.save_formats_srm": "Supported formats: .sav, .dsv and .srm · Read only",
+    "profile.choose_save_srm": "Choose a Boundless Black 2 .sav, .dsv or .srm file.",
+    "profile.save_format_srm": "Unrecognized format: choose a BB2 save (1 MiB .sav or .srm, or DeSmuME .dsv).",
     "items.shard_cheat_name": "Shards ×999",
     "items.shard_cheat_label": "Cheat code · v1.0.10",
     "items.shard_cheat_description": "Interact with the Wii in your room in Aspertia City after obtaining your first Pokémon, then select Shards. Up to 999 of each colour (red, blue, yellow, green), depending on available Bag space.",
