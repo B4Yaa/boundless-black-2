@@ -53,6 +53,7 @@
  }
  function domain(category,english,french=english){
   if(current.base==='fr')return french;
+  if(category==='locations')english=english.replace(/^Chenal (17|21|40|41)$/, 'Route $1');
   return lookup(pack.domains?.[category],english,english);
  }
  function mapText(fr){

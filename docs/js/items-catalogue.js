@@ -32,7 +32,7 @@
   }
  }
  const machines=new Map(C.machines.map(m=>[m.code,m]));
- must(machines.size===126,'machine count');
+ must(machines.size===201,'machine count');
  function bindMachines(){
   must(C.fragmentHashes.tms===BB2_ITEMS_MANIFEST.tms.sha256,'TM reference mismatch');
   const rows=document.querySelectorAll('#tms .tm-row');must(rows.length===machines.size,'TM row count');
@@ -147,6 +147,37 @@
   const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
   for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Codes de triche"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
  }
+ function injectV110Items(root){
+  const doc=root.ownerDocument;
+  const make=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const entries=[{category:'Codes de triche',cat:'items.cat_v110_cheat',kind:'egg_move_cheat',alias:'Egg Move Relearner Wii capacités Œuf Mirror Herb Herbe Miroir Erba Specchio Hierba Copia'}];
+  for(const entry of entries){
+   const sec=root.querySelector(`section.keyitems[data-item-category="${entry.category}"]`),grid=sec?.querySelector('.kigrid');
+   if(!grid||grid.querySelector(`[data-v110-item="${entry.kind}"]`))continue;
+   const art=make('article','kirow item-card');art.dataset.v110Item=entry.kind;art.dataset.itemAliases=entry.alias;
+   if(entry.id)art.dataset.romItemId=String(entry.id);
+   const head=make('div','item-card-head'),icon=make('span','kicon'),where=make('div','kiwhere');
+   const img=make('img');img.src='img/f50fcb7bb91c5dc3.png';img.alt='';img.width=28;img.height=32;img.loading='lazy';img.decoding='async';icon.append(img);
+   where.append(make('b','',translate('items.'+entry.kind+'_name')),make('span','',translate(entry.cat)));head.append(icon,where);
+   const sources=make('div','item-sources'),src=make('div','item-source');src.append(make('span','item-source-text',translate('items.'+entry.kind+'_description')));sources.append(src);
+   if(!entry.id){const state=make('span','item-source-label');state.dataset.v110Event='eggMoveCheat';state.hidden=true;sources.append(state);}
+   art.append(head,sources);grid.append(art);
+   const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
+   for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector(`.item-filter[data-item-filter="${entry.category}"] span`),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
+  }
+  refreshV110Events();
+ }
+ function refreshV110Events(){
+  const state=window.bb2Profile?.getV110EventState?.();
+  for(const node of document.querySelectorAll('[data-v110-event]')){
+   const k=node.dataset.v110Event,v=state?.[k];
+   node.hidden=v==null;
+   node.textContent=v==null?'':translate(k==='starter'?(v?'events.v110_obtained':'events.v110_not_obtained'):(v?'events.v110_on':'events.v110_off'));
+  }
+ }
+ window.addEventListener?.('bb2-profile-progress',refreshV110Events);
+ window.addEventListener?.('bb2-save-applied',refreshV110Events);
+ window.addEventListener?.('bb2:ready',refreshV110Events);
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -158,6 +189,7 @@
   injectCharmKeyItems(root);
   injectAmuletCoin(root);
   injectShardCheat(root);
+  injectV110Items(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);

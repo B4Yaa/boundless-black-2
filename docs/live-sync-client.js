@@ -8,10 +8,10 @@ es:['Obtener código','Desconectar','Descargar (Windows x64)','Cancelar','Inicia
 const lang=(window.BB2_LANG||document.documentElement.lang||'fr').split('-')[0],t=i=>(L[lang]||L.fr)[i],el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a;};
 const base='http://127.0.0.1:8765/api/v1/',box=el('div','pf-sync-panel'),title=el('strong','','Live Sync · Beta'),status=el('span','pf-sync-status',t(6)),help=el('p','pf-muted',t(4)),notice=el('p','pf-muted',t(14)+' '+t(15)),actions=el('div','pf-sync-actions');box.id='bb2-live-sync';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
 const connect=el('button','pf-btn',t(0)),stop=el('button','pf-btn',t(1));connect.type=stop.type='button';stop.hidden=true;
-const download=el('a','pf-btn',t(2));download.href=new URL('downloads/BB2-LiveSync-Windows.zip',document.baseURI);actions.append(download,connect,stop);
-const linkLabels={fr:['Code source (GitHub)','Rapport VirusTotal'],en:['Source code (GitHub)','VirusTotal report'],it:['Codice sorgente (GitHub)','Rapporto VirusTotal'],es:['Código fuente (GitHub)','Informe de VirusTotal']};
+const download=el('a','pf-btn',t(2));download.href=new URL('downloads/BB2-LiveSync-Windows.zip?v=bd8ab16086509f17',document.baseURI);actions.append(download,connect,stop);
+const linkLabels={fr:['Code source (GitHub)','Rapport VirusTotal (3/69)'],en:['Source code (GitHub)','VirusTotal report (3/69)'],it:['Codice sorgente (GitHub)','Rapporto VirusTotal (3/69)'],es:['Código fuente (GitHub)','Informe VirusTotal (3/69)']};
 const labels=linkLabels[lang]||linkLabels.fr,links=el('div','pf-sync-actions');
-for(const [label,url] of [[labels[0],'https://github.com/B4Yaa/BB2-LiveSync'],[labels[1],'https://www.virustotal.com/gui/file/5b220ba7828ba88ffa055199e77aeb2c9bc856ae78d824af11ae5577093b27cb']]){const link=el('a','pf-btn',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}
+for(const [label,url] of [[labels[0],'https://github.com/B4Yaa/BB2-LiveSync/tree/bb2-v1.1.0-support'],[labels[1],'https://www.virustotal.com/gui/file/bd8ab16086509f1776a2e3e5da3398bbfff0002ff7fcbcae1a9634582b11ccb1']]){const link=el('a','pf-btn',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}
 box.append(title,status,help,actions,links,notice);panel.after(box);
 let token='',generation=0,timer=null,controller=null,active=false,last='',starting=false;
 const opts={cache:'no-store',credentials:'omit',redirect:'error'};

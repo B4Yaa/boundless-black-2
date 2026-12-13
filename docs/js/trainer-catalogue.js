@@ -181,8 +181,7 @@
     const list=poke.querySelector('.pmoves'),old=[...(list?.querySelectorAll('li')??[])].map(li=>norm(li.textContent));
     must(same(old,oldNames),'legacy moves mismatch '+key+':'+slot);
     must(['explicit-rom-slots','facility-explicit','level-up-derived'].includes(source)&&Array.isArray(ids)&&ids.length>0&&ids.length<=4&&ids.every(n=>Number.isSafeInteger(n)&&n>0),'invalid slots '+key+':'+slot);
-    if(source==='level-up-derived')must(same(oldIds,ids),'derived moves disagree '+key+':'+slot);
-    else must(list,'missing move list '+key+':'+slot);
+    must(list,'missing move list '+key+':'+slot);
     plan.push({poke,list,oldIds,ids,source,identity,article:entry.article,grid:entry.grid,slot});
    }
   }
@@ -198,7 +197,7 @@
    if(fallback)return [en?window.BB2_I18N.domain('moves',fallback.en,fallback.en):fallback.fr,fallback.type];
    throw Error('Trainer catalogue: missing localized move '+id);
   }
-  for(const {ids,source} of plan)if(source!=='level-up-derived')for(const id of ids){
+  for(const {ids,source,oldIds} of plan)if(source!=='level-up-derived'||!same(oldIds,ids))for(const id of ids){
    const [name,type]=label(id);must(typeof name==='string'&&dex.types[type]&&dex.colours[type],'invalid localized move '+id);
   }
   for(const {poke,list,oldIds,ids,source,identity} of plan){
@@ -208,8 +207,8 @@
    // Multiple matching records may agree on moves without sharing a trainer ID.
    poke.dataset.romSpeciesId=String(species);poke.dataset.romForm=String(form);
    poke.dataset.romMovesSource=source;
-   poke.dataset.romMovesStatus=source==='level-up-derived'?'preserved-derived':same(oldIds,ids)?'same':'different';
-   if(source==='level-up-derived')continue;
+   poke.dataset.romMovesStatus=source==='level-up-derived'&&same(oldIds,ids)?'preserved-derived':same(oldIds,ids)?'same':'different';
+   if(source==='level-up-derived'&&same(oldIds,ids))continue;
    const doc=poke.ownerDocument;
    const nodes=ids.map(id=>{
     const [name,type]=label(id);
@@ -284,6 +283,14 @@
       // Detect Nature either from member.natureId or already rendered in .facts
       let nat = (m && Number.isInteger(m.natureId) && NATURES[m.natureId]) ? NATURES[m.natureId] : null;
       const factsEl = poke.querySelector('.facts');
+      if(factsEl&&m.nativeFacts){
+        const f=m.nativeFacts,li=['fr','en','it','es'].indexOf(window.BB2_LANG),append=(txt,cls='fact')=>{if(!txt)return;const n=doc.createElement('span');n.className=cls;n.textContent=txt;factsEl.append(n);};
+        if(f.facility){for(const node of [...factsEl.querySelectorAll('.fact')])if(node.querySelector('.held')||findNature(node.textContent))node.remove();}
+        else if(f.ability){factsEl.replaceChildren();append(dex.abilities[f.ability]?.[0]);}
+        else {for(const node of [...factsEl.querySelectorAll('.fact')])if(node.querySelector('.held')||findNature(node.textContent))node.remove();}
+        if(nat)append(T(nat.key),'fact tr-nat');
+        if(f.item){const n=doc.createElement('span');n.className='fact';const held=doc.createElement('span');held.className='held';held.textContent=f.item[Math.max(0,li)]||f.item[1];n.append(held);factsEl.append(n);}
+      }
       let hasNatFact = false;
       if (factsEl) {
         for (const f of factsEl.querySelectorAll('.fact')) {
@@ -411,7 +418,7 @@
     const c = (el.querySelector('.tclass')?.dataset.bb2Fr || el.querySelector('.tclass')?.textContent || '').trim();
     const n = (el.querySelector('.tname')?.dataset.bb2Fr || el.querySelector('.tname')?.textContent || '').trim();
     const classes = [
-      'Champion', 'Conseil 4', 'Maître de la Ligue',
+      'Champion', 'Championne', 'Conseil 4', 'Maître de la Ligue',
       'Chef Métro', 'Major', 'GAME FREAK',
       'Homme Mystérieux', 'Danseuse en Kimono',
       'Mère Chimère', 'Dresseur Boss',
@@ -1574,7 +1581,7 @@
     };
   }
 
-  function mountVenues(root) {
+  function mountVenues(root,nativeFacilities,nativeGroups) {
     if (!root || vnMounted) return;
     const sections = [...root.querySelectorAll(':scope > section.place.venue')];
     if (!sections.length) return;
@@ -1595,6 +1602,13 @@
 
     const lvPrefix = (window.BB2_T ? window.BB2_T('Niv. ') : 'Lv ');
     const poolMetaMap = new WeakMap();
+    const nativeSets=Object.fromEntries(Object.entries(nativeFacilities||{}).filter(([k])=>k.endsWith('Sets')).map(([k,rows])=>[k,new Map(rows.map(r=>[r.id,r]))]));
+    const langIndex=Math.max(0,['fr','en','it','es'].indexOf(window.BB2_LANG));
+    function nativeEntry(r){
+      const mon=dexLookup?.byKey.get(r.key);if(!mon)return null;
+      const name=mon.n,natName=NATURES[r.nature]?T(NATURES[r.nature].key):'',item=r.item?.[langIndex]||'',moves=r.moves.map(i=>dex.moves[i]?.[0]).filter(Boolean);
+      return {key:r.key,name,imgSrc:window.bb2Profile?.getNormalSprite?.(r.key)||'',imgW:64,imgH:64,item,natName,evs:r.evs,moves,searchText:[name,item,natName,...moves].join(' ').toLowerCase()};
+    }
 
     function buildPoolGrid(det) {
       const info = poolMetaMap.get(det);
@@ -1605,7 +1619,7 @@
       const ivs = [info.iv, info.iv, info.iv, info.iv, info.iv, info.iv];
 
       for (const entry of info.sets) {
-        const mon = dexLookup ? dexLookup.findByName(entry.name) : null;
+        const mon = dexLookup ? (dexLookup.byKey.get(entry.key)||dexLookup.findByName(entry.name)) : null;
         const poke = doc.createElement('div');
         poke.className = 'poke';
         poke.dataset.vnSearch = entry.searchText;
@@ -1727,7 +1741,10 @@
         const tnamesEl = whoEl?.querySelector('.tnames');
 
         const { iv, lv } = parsePoolMeta(tnamesEl?.textContent || '');
-        const sets = ssetSpans.map(parseSsetEntry);
+        const native=nativeGroups?.[card.dataset.calcArt];
+        const projected=native?.setIds.map(id=>nativeSets[native.bank]?.get(id)).filter(Boolean).map(nativeEntry).filter(Boolean);
+        const certified=projected?.length===native?.setIds.length&&projected?.length>0;
+        const sets=certified?projected:ssetSpans.map(parseSsetEntry);
 
         const det = document.createElement('details');
         det.className = 'trainer vn-pool';
@@ -1766,6 +1783,7 @@
 
         det.appendChild(summary);
         if (snamesEl) det.appendChild(snamesEl);
+        if(!certified){const warn=document.createElement('p');warn.className='tutor-note';warn.textContent=T('venues.v110_unverified_pool');det.append(warn);}
 
         const grid = document.createElement('div');
         grid.className = 'party-grid vn-pool-grid';
@@ -1801,6 +1819,29 @@
       attachCalcButton(card, 'venues', card.dataset.calcArt);
     });
 
+    // Browse every active native set (including groups whose guide mapping is ambiguous).
+    for(const sec of sections){
+      const fr=sec.querySelector('h2')?.dataset.bb2Fr||sec.querySelector('h2')?.textContent||'';
+      const legacyHeading=sec.querySelector('h2')?.getAttribute('data-bb2-i18n');
+      const bankOptions=Array.from(sec.querySelectorAll('[data-calc-art]')).map(x=>nativeGroups?.[x.dataset.calcArt]?.bank).filter(Boolean);
+      let bankNames=[...new Set(bankOptions)];
+      if(!bankNames.length&&(/pwt|tournament|tournoi|torneo/i.test(fr)||sec.querySelectorAll('[data-calc-art]').length>100))bankNames=['pwtDriftveilSets','pwtBasicSets','pwtAdvSets'];
+      if(!bankNames.length)continue;
+      const det=document.createElement('details');det.className='vn-native-browser';det.style.margin='12px 0';
+      const summary=document.createElement('summary');summary.textContent=T('venues.v110_native_title');det.append(summary);
+      det.addEventListener('toggle',()=>{if(!det.open||det.dataset.built)return;det.dataset.built='1';
+       const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
+       const note=make('p',T('venues.v110_native_note')),select=make('select'),input=make('input'),pool=make('input'),prev=make('button',T('venues.v110_native_previous')),next=make('button',T('venues.v110_native_next')),label=make('span'),list=make('div');
+       list.className='party-grid';input.type='search';input.placeholder=T('venues.v110_native_search');pool.type='number';pool.min='0';pool.placeholder=T('venues.v110_native_pool');pool.setAttribute('aria-label',pool.placeholder);
+       for(const b of bankNames)select.append(new Option(b.replace(/Sets$/,''),b));
+       det.append(note,select,input,pool,prev,label,next,list);let page=0;
+       function draw(){const b=select.value,q=norm(input.value).toLowerCase(),pid=pool.value===''?null:Number(pool.value),pools=nativeFacilities[b.replace('Sets','Trainers')]||[],ids=pid===null?null:new Set(pools.find(x=>x.id===pid)?.sets||[]);
+        const matches=[...(nativeSets[b]?.values()||[])].filter(r=>!ids||ids.has(r.id)).map(r=>[r,nativeEntry(r)]).filter(([r,e])=>e&&(!q||String(r.id)===q||norm(e.searchText).includes(q)));const max=Math.max(0,Math.ceil(matches.length/30)-1);page=Math.max(0,Math.min(page,max));label.textContent=` ${page+1} / ${max+1} (${matches.length}) `;prev.disabled=page===0;next.disabled=page===max;list.replaceChildren();
+        for(const [r,e] of matches.slice(page*30,page*30+30)){const card=make('article');card.className='poke';const h=make('p',`#${r.id} · ${e.name}`);h.className='pname';card.append(h,make('p',[e.item,e.natName].filter(Boolean).join(' · ')));const ul=make('ul');ul.className='pmoves';for(const mv of e.moves)ul.append(make('li',mv));card.append(ul,make('p',r.evs.join(' / ')));list.append(card);}
+       }
+       for(const el of [input,pool,select])el.addEventListener('input',()=>{page=0;draw();});prev.onclick=()=>{page--;draw();};next.onclick=()=>{page++;draw();};draw();
+      });sec.append(det);
+    }
     const venueBtns = sections.map((sec, i) => {
       const h2 = sec.querySelector(':scope > h2');
       const title = norm(h2 ? h2.textContent : `Venue ${i + 1}`);

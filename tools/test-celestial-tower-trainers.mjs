@@ -26,7 +26,7 @@ const decode=bytes=>{reader.bytes=bytes;return vm.runInContext('BB2SaveReader.re
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 if(process.argv[2]){
  const p=process.argv[2],bytes=fs.readFileSync(p),before=hash(bytes),r=decode(bytes);
- assert.equal(r.trainerEventVars[16622],7);assert.equal(r.storyEvents.firstLeague,true);assert.equal(r.trainerReadRevision,'20261211-celestial1');
+ assert.equal(r.trainerEventVars[16622],7);assert.equal(r.storyEvents.firstLeague,true);assert.equal(r.trainerReadRevision,'20261213-v110-preview1');
  ctx.state.imported=r;assert.equal(counts(),4);console.log('Real save: quest stage 7, regular victory bits '+[457,458,459,460].filter(i=>r.trainerWinsUnys.includes(i)).length+'/4, detected '+counts()+'/4.');
  // In-memory copies only: change the CRC-protected EventWork variable, not the user's save.
  for(const stage of [0,1,2,3,4,5,6,7,8,65535]){

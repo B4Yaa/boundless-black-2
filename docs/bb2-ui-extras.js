@@ -106,7 +106,7 @@ function compactTrainers(){
   const i=Number(ref);if(!refs.has(i))refs.set(i,new Set());refs.get(i).add(key);
  }
  const allKeys=new Set([...refs.values()].flatMap(s=>[...s]));
- if(cards.length!==771||allKeys.size!==758)throw Error('Unexpected trainer mapping '+cards.length+'/'+allKeys.size);
+ if(cards.length!==789||allKeys.size!==759)throw Error('Unexpected trainer mapping '+cards.length+'/'+allKeys.size);
  const tools=el('div','bb2-tracker-tools'),toggle=btn(BB2_I18N.t("extras.hide_teams"),'pf-btn bb2-tracker-toggle'),controls=el('div','bb2-tracker-filters');
  toggle.setAttribute('aria-pressed','false');
  const select=el('select','bb2-tracker-select');
