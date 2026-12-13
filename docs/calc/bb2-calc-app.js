@@ -59,7 +59,7 @@
   }
 
   function loadViewPrefs() {
-    const def = { width: 'narrow', teamLayout: 'horizontal', hpDisplay: 'pct', dmgDisplay: 'pct', showCrit: false, showCritChance: false, bdPos: 'bottom', bdOpen: false, vizOpen: false };
+    const def = { width: 'narrow', teamLayout: 'horizontal', hpDisplay: 'pct', dmgDisplay: 'pct', showCrit: false, showCritChance: false, showMultiHitAvg: false, bdPos: 'bottom', bdOpen: false, vizOpen: false };
     try {
       const raw = JSON.parse(localStorage.getItem(VIEW_KEY) || '{}');
       return {
@@ -69,6 +69,7 @@
         dmgDisplay: raw.dmgDisplay === 'flat' ? 'flat' : 'pct',
         showCrit: !!raw.showCrit,
         showCritChance: !!raw.showCritChance,
+        showMultiHitAvg: !!raw.showMultiHitAvg,
         bdPos: raw.bdPos === 'side' ? 'side' : 'bottom',
         bdOpen: false,
         vizOpen: false, // always collapsed on page load
@@ -87,6 +88,7 @@
         dmgDisplay: v.dmgDisplay,
         showCrit: !!v.showCrit,
         showCritChance: !!v.showCritChance,
+        showMultiHitAvg: !!v.showMultiHitAvg,
         bdPos: v.bdPos,
       }));
     } catch {}
@@ -230,6 +232,7 @@
       p2: defaultMon(adapter, '150-0'),
 
       selectedCalc: { side: 'p1', moveIdx: 0 },
+      multiHitOverride: {},
 
       breakdown: {
         groups: [],
@@ -339,6 +342,7 @@
             <div class="c-chips">
               <button type="button" class="c-chip" data-viz-tog="showCrit" aria-pressed="${view.showCrit}">${esc(T('calc.show_crit'))}</button>
               <button type="button" class="c-chip" data-viz-tog="showCritChance" aria-pressed="${view.showCritChance}">${esc(T('calc.show_crit_chance'))}</button>
+              <button type="button" class="c-chip" data-viz-tog="showMultiHitAvg" aria-pressed="${view.showMultiHitAvg}">${esc(T('calc.show_mh_avg'))}</button>
             </div>
           </div>
         </div>
@@ -601,15 +605,19 @@
       const p1Spe = adapter.effectiveSpeed(p1Calc, f1, false);
       const p2Spe = adapter.effectiveSpeed(p2Calc, f1, true);
 
-      const calcSide = (att, def, attState, defState, field) =>
+      const calcSide = (sideKey, att, def, attState, defState, field) =>
         [0, 1, 2, 3].map((idx) => {
           const rawMv = (attState.moves && attState.moves[idx]) || '';
           const enMv = adapter.resolveMoveEnName(rawMv);
           if (!enMv) {
-            return { idx, empty: true, label: '—', normal: null, crit: null, headline: '' };
+            return { idx, sideKey, empty: true, label: '—', normal: null, crit: null, headline: '' };
           }
           try {
-            const mvOpts = { singleTargetSpread: state.field.gameType !== 'Singles' && !!state.field.singleTargetSpread };
+            const ovHits = state.multiHitOverride[`${sideKey}:${idx}`];
+            const mvOpts = {
+              singleTargetSpread: state.field.gameType !== 'Singles' && !!state.field.singleTargetSpread,
+              ...(ovHits ? { hits: ovHits } : {}),
+            };
             const mvNorm = adapter.buildCalcMove(enMv, false, mvOpts);
             const mvCrit = adapter.buildCalcMove(enMv, true, mvOpts);
             const resNorm = adapter.calculate(att, def, mvNorm, field);
@@ -618,20 +626,24 @@
             const normal = adapter.summarizeRolls(resNorm, maxHp);
             const crit = adapter.summarizeRolls(resCrit, maxHp);
             const critInfo = adapter.computeCritInfo(att, def, mvNorm, attState, defState, state.field);
+            const mhInfo = adapter.computeMultiHitInfo ? adapter.computeMultiHitInfo(att, resNorm.move || mvNorm, attState, state.field) : null;
             const headline = adapter.formatLocalizedHeadline(resNorm, attState, defState, state.field);
             return {
               idx,
+              sideKey,
               empty: false,
               enName: enMv,
               label: adapter.localizeMoveName(enMv),
               normal,
               crit,
               critInfo,
+              mhInfo,
               headline,
             };
           } catch {
             return {
               idx,
+              sideKey,
               empty: false,
               enName: enMv,
               label: adapter.localizeMoveName(enMv),
@@ -642,8 +654,8 @@
           }
         });
 
-      const r1 = calcSide(p1Calc, p2Calc, state.p1, state.p2, f1);
-      const r2 = calcSide(p2Calc, p1Calc, state.p2, state.p1, f2);
+      const r1 = calcSide('p1', p1Calc, p2Calc, state.p1, state.p2, f1);
+      const r2 = calcSide('p2', p2Calc, p1Calc, state.p2, state.p1, f2);
 
       let aiRows = [];
       let hasBench = false;
@@ -922,6 +934,42 @@
           <span class="c-dmg-tag crit-stat">${esc(T('calc.crit_stat_avg'))}</span>
           <span class="c-dmg-nums">${avgDisplay}</span>
           <span class="c-dmg-crit-note">— ${esc(explain)}</span>
+        </div>`;
+    }
+
+    function renderMultiHitAvgLine(detail) {
+      if (!detail || detail.empty || !detail.mhInfo || !detail.mhInfo.isVariable || !detail.normal || detail.normal.max === 0) return '';
+      const mh = detail.mhInfo;
+      const ovKey = `${detail.sideKey}:${detail.idx}`;
+      const curOv = state.multiHitOverride[ovKey] || 0;
+      const optsHtml = [`<option value="0"${curOv === 0 ? ' selected' : ''}>Auto (${mh.curHits})</option>`];
+      for (let h = mh.minHits; h <= mh.maxHits; h++) {
+        optsHtml.push(`<option value="${h}"${curOv === h ? ' selected' : ''}>${h}</option>`);
+      }
+      const selHtml = `<select class="c-select c-mh-sel" data-mh-hits="${ovKey}" aria-label="${esc(T('calc.mh_hits_lbl'))}">${optsHtml.join('')}</select>`;
+
+      if (!view.showMultiHitAvg) {
+        return `
+          <div class="c-dmg-line c-dmg-mh-stat">
+            <span class="c-dmg-tag mh-stat">${esc(T('calc.mh_hits_lbl'))}</span>
+            ${selHtml}
+          </div>`;
+      }
+
+      const usedHits = Math.max(1, mh.curHits || 1);
+      const mhAvg = (detail.normal.avg / usedHits) * mh.avgHits;
+      const mhAvgPct = (detail.normal.avgPct / usedHits) * mh.avgHits;
+      const isFlat = view.dmgDisplay === 'flat';
+      const avgDisplay = isFlat
+        ? `<b>${mhAvg.toFixed(1)}</b>`
+        : `<b>${mhAvg.toFixed(1)}</b> (${mhAvgPct.toFixed(1)}%)`;
+      const explain = T('calc.mh_avg_note', { hits: mh.avgHits.toFixed(mh.avgHits % 1 === 0 ? 0 : 2).replace(/0$/, ''), src: mh.source });
+      return `
+        <div class="c-dmg-line c-dmg-mh-stat">
+          <span class="c-dmg-tag mh-stat">${esc(T('calc.mh_stat_avg'))}</span>
+          <span class="c-dmg-nums">${avgDisplay}</span>
+          <span class="c-dmg-crit-note">— ${esc(explain)}</span>
+          ${selHtml}
         </div>`;
     }
 
@@ -1908,6 +1956,7 @@
             ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.normal_hit'), activeDetail.normal, false) : ''}
             ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.crit_hit'), activeDetail.crit, true) : ''}
             ${renderCritChanceLine(activeDetail)}
+            ${renderMultiHitAvgLine(activeDetail)}
           </div>
         </section>
 
@@ -2531,6 +2580,13 @@
       if (el.id === 'c-bd-fx-turns') { state.breakdown.fxTurns = el.value; return; }
       if (el.dataset.buffTurn) {
         state.field.turns[el.dataset.buffTurn] = Math.max(1, Math.min(9, Number(el.value) || 1));
+        return;
+      }
+      if (el.dataset.mhHits) {
+        const v = Number(el.value) || 0;
+        if (v > 0) state.multiHitOverride[el.dataset.mhHits] = v;
+        else delete state.multiHitOverride[el.dataset.mhHits];
+        renderAll();
         return;
       }
       if (el.dataset.bdT && el.dataset.bdF) {

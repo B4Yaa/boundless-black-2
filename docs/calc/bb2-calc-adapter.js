@@ -1351,9 +1351,14 @@
     }
 
     function buildCalcMove(enName, isCrit, opts) {
-      const mv = new engine.Move(gen, enName, { isCrit: !!isCrit });
+      const mvOpts = { isCrit: !!isCrit };
+      if (opts && Number.isFinite(opts.hits) && opts.hits > 0) mvOpts.hits = opts.hits;
+      const mv = new engine.Move(gen, enName, mvOpts);
+      if (mvOpts.hits) mv._userHits = true;
       if (opts && opts.singleTargetSpread && (mv.target === 'allAdjacent' || mv.target === 'allAdjacentFoes')) {
-        return new engine.Move(gen, enName, { isCrit: !!isCrit, overrides: { target: 'normal' } });
+        const spreadMv = new engine.Move(gen, enName, { ...mvOpts, overrides: { target: 'normal' } });
+        if (mvOpts.hits) spreadMv._userHits = true;
+        return spreadMv;
       }
       return mv;
     }
@@ -1400,10 +1405,18 @@
       });
     }
 
-    function resolveDynamicMove(attPoke, calcMove, field) {
+    function resolveDynamicMove(attPoke, defPoke, calcMove, field) {
       if (!calcMove || !attPoke) return calcMove;
       const mvName = calcMove.name || '';
       let overrideType = null;
+      let overrideBp = null;
+      let overrideCat = null;
+      let overrideHits = null;
+      let overrideCrit = null;
+      let overrideTarget = null;
+
+      const isStellarTerapagos = attPoke._bb2Key === '1084-2' || String(attPoke.name || '').toLowerCase().includes('terapagos-stellar');
+
       if (mvName === 'Ivy Cudgel') {
         const maskInfo = OGERPON_MASK_TO_FORM[attPoke.item];
         if (maskInfo) {
@@ -1446,17 +1459,53 @@
         else if (attPoke.types && attPoke.types.includes('Water')) overrideType = 'Water';
         else if (attPoke.types && attPoke.types.includes('Fighting')) overrideType = 'Fighting';
         else overrideType = 'Normal';
+      } else if (mvName === 'Tera Starstorm' && isStellarTerapagos) {
+        overrideType = '???'; // Neutral Stellar effectiveness (hits Ghost/Rock/Steel 1x)
+        overrideBp = 144; // 120 BP * 1.2x Stellar STAB
+        const rawAtk = (attPoke.rawStats?.atk || attPoke.stats?.atk || 0) * ((attPoke.boosts?.atk || 0) >= 0 ? (2 + (attPoke.boosts?.atk || 0)) / 2 : 2 / (2 - (attPoke.boosts?.atk || 0)));
+        const rawSpa = (attPoke.rawStats?.spa || attPoke.stats?.spa || 0) * ((attPoke.boosts?.spa || 0) >= 0 ? (2 + (attPoke.boosts?.spa || 0)) / 2 : 2 / (2 - (attPoke.boosts?.spa || 0)));
+        overrideCat = rawAtk > rawSpa ? 'Physical' : 'Special';
+        if (calcMove.target !== 'normal') overrideTarget = 'allAdjacentFoes';
+      } else if (mvName === 'Tera Blast') {
+        const rawAtk = (attPoke.rawStats?.atk || attPoke.stats?.atk || 0) * ((attPoke.boosts?.atk || 0) >= 0 ? (2 + (attPoke.boosts?.atk || 0)) / 2 : 2 / (2 - (attPoke.boosts?.atk || 0)));
+        const rawSpa = (attPoke.rawStats?.spa || attPoke.stats?.spa || 0) * ((attPoke.boosts?.spa || 0) >= 0 ? (2 + (attPoke.boosts?.spa || 0)) / 2 : 2 / (2 - (attPoke.boosts?.spa || 0)));
+        if (rawAtk > rawSpa) overrideCat = 'Physical';
+        if (isStellarTerapagos) {
+          overrideType = '???';
+          overrideBp = 120; // 100 BP * 1.2x Stellar STAB
+        }
+      } else if (mvName === 'Population Bomb') {
+        if (!calcMove._userHits) overrideHits = 10;
+      } else if ((mvName === 'Bolt Beak' || mvName === 'Fishious Rend') && defPoke && field) {
+        const attSpe = effectiveSpeed(attPoke, field, false);
+        const defSpe = effectiveSpeed(defPoke, field, true);
+        if (attSpe > defSpe) overrideBp = 170;
       }
-      if (overrideType && calcMove.type !== overrideType) {
+
+      // Always-crit moves (Surging Strikes, Wicked Blow, Frost Breath, Storm Throw, Flower Trick)
+      if (!calcMove.isCrit && ALWAYS_CRIT_MOVES.has(mvName)) {
+        const attAbil = attPoke.ability || '';
+        const defAbil = defPoke?.ability || '';
+        const ignores = attAbil === 'Mold Breaker' || attAbil === 'Teravolt' || attAbil === 'Turboblaze';
+        const blocked = !ignores && (defAbil === 'Battle Armor' || defAbil === 'Shell Armor');
+        if (!blocked) overrideCrit = true;
+      }
+
+      if (overrideType || overrideBp !== null || overrideCat || overrideHits !== null || overrideCrit !== null || overrideTarget) {
         const cloned = calcMove.clone ? calcMove.clone() : new engine.Move(gen, mvName, { isCrit: !!calcMove.isCrit });
-        cloned.type = overrideType;
+        if (overrideType) cloned.type = overrideType;
+        if (overrideBp !== null) cloned.bp = overrideBp;
+        if (overrideCat) cloned.category = overrideCat;
+        if (overrideHits !== null) cloned.hits = overrideHits;
+        if (overrideCrit !== null) cloned.isCrit = overrideCrit;
+        if (overrideTarget) cloned.target = overrideTarget;
         return cloned;
       }
       return calcMove;
     }
 
     function calculate(attPoke, defPoke, calcMove, field) {
-      const effMove = resolveDynamicMove(attPoke, calcMove, field);
+      const effMove = resolveDynamicMove(attPoke, defPoke, calcMove, field);
       return engine.calculate(gen, attPoke, defPoke, effMove, field);
     }
 
@@ -1813,6 +1862,50 @@
       };
     }
 
+    const MULTI_HIT_2_5 = new Set([
+      'Arm Thrust', 'Barrage', 'Bone Rush', 'Bullet Seed', 'Comet Punch',
+      'Double Slap', 'Fury Attack', 'Fury Swipes', 'Icicle Spear', 'Pin Missile',
+      'Rock Blast', 'Scale Shot', 'Spike Cannon', 'Tail Slap', 'Water Shuriken',
+    ]);
+
+    function computeMultiHitInfo(attPoke, calcMove, attState, fieldState) {
+      const mvName = calcMove?.name || '';
+      const abil = attPoke?.ability || attState?.ability || '';
+      const item = fieldState?.isMagicRoom ? '' : (attPoke?.item || attState?.item || '');
+
+      if (mvName === 'Population Bomb') {
+        if (item === 'Loaded Dice') {
+          return { isVariable: true, minHits: 4, maxHits: 10, avgHits: 7.0, curHits: calcMove.hits || 10, source: localizeItemName('Loaded Dice') };
+        }
+        if (item === 'Wide Lens') {
+          // 99% per hit (assuming first hit lands): sum_{k=0..9} 0.99^k = 9.56
+          return { isVariable: true, minHits: 1, maxHits: 10, avgHits: 9.56, curHits: calcMove.hits || 10, source: localizeItemName('Wide Lens') };
+        }
+        // 90% per hit (assuming first hit lands): sum_{k=0..9} 0.9^k = 6.51
+        return { isVariable: true, minHits: 1, maxHits: 10, avgHits: 6.51, curHits: calcMove.hits || 10, source: T('calc.crit_base') };
+      }
+
+      if (MULTI_HIT_2_5.has(mvName)) {
+        if (abil === 'Skill Link') {
+          return { isVariable: true, minHits: 2, maxHits: 5, avgHits: 5.0, curHits: calcMove.hits || 5, source: localizeAbilityName('Skill Link') };
+        }
+        if (item === 'Loaded Dice') {
+          return { isVariable: true, minHits: 2, maxHits: 5, avgHits: 4.5, curHits: calcMove.hits || 4, source: localizeItemName('Loaded Dice') };
+        }
+        // Gen 5+ standard 2-5 distribution: 35%*2 + 35%*3 + 15%*4 + 15%*5 = 3.10
+        return { isVariable: true, minHits: 2, maxHits: 5, avgHits: 3.1, curHits: calcMove.hits || 3, source: T('calc.crit_base') };
+      }
+
+      if (mvName === 'Triple Axel' || mvName === 'Triple Kick') {
+        if (item === 'Wide Lens') {
+          return { isVariable: true, minHits: 1, maxHits: 3, avgHits: 2.97, curHits: calcMove.hits || 3, source: localizeItemName('Wide Lens') };
+        }
+        return { isVariable: true, minHits: 1, maxHits: 3, avgHits: 2.71, curHits: calcMove.hits || 3, source: T('calc.crit_base') };
+      }
+
+      return null;
+    }
+
     function localizeNature(enNat) {
       const idx = NATURES.indexOf(enNat);
       return idx >= 0 ? T(NATURE_I18N_KEYS[idx]) : enNat;
@@ -1859,6 +1952,7 @@
       localizeTerrain,
       summarizeRolls,
       computeCritInfo,
+      computeMultiHitInfo,
       formatLocalizedHeadline,
       getMegaInfo,
       getRequiredMegaItem,
