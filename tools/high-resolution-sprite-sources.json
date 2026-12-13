@@ -1,0 +1,448 @@
+{
+  "source": "https://github.com/PokeAPI/sprites/tree/d7b009d97244ac1454f6ef44ed808ad5b9f8edab/sprites/pokemon/versions/generation-v/black-white",
+  "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
+  "note": "Original Gen V battle sprites, normal and shiny; Pokémon assets belong to their owners. No resizing or AI reconstruction. PokeAPI form IDs 10023=Kyurem White, 10022=Kyurem Black; BB2 keys 646-1 and 646-2 respectively.",
+  "entries": [
+    {
+      "key": "144-0",
+      "name": "Artikodin",
+      "sourceId": 144,
+      "oldPath": "img/248757044fbb5d56.png",
+      "newPath": "img/sprites-hd/144-0.png",
+      "normalBlob": "7cc16ab1bd388a143b4098efe2b4b2f2c5c0f875",
+      "shinyBlob": "9392ca7515978493f13708a7c789b62f8fc538dd"
+    },
+    {
+      "key": "145-0",
+      "name": "Électhor",
+      "sourceId": 145,
+      "oldPath": "img/bd74854dc0bff898.png",
+      "newPath": "img/sprites-hd/145-0.png",
+      "normalBlob": "82c2c8c7a8c2bacb8c2a68122c27255667882a06",
+      "shinyBlob": "f71217cee0ded8be3b29149e2c7ad76cda0cbae5"
+    },
+    {
+      "key": "146-0",
+      "name": "Sulfura",
+      "sourceId": 146,
+      "oldPath": "img/653c0613be711ec4.png",
+      "newPath": "img/sprites-hd/146-0.png",
+      "normalBlob": "8a5036c39ec5d408283d7d0616297535a3c5e5d6",
+      "shinyBlob": "35479de845e1e7657882ff154994b6252f8c570c"
+    },
+    {
+      "key": "150-0",
+      "name": "Mewtwo",
+      "sourceId": 150,
+      "oldPath": "img/95a695f7f8d5a1dc.png",
+      "newPath": "img/sprites-hd/150-0.png",
+      "normalBlob": "680c474c150a9f58deeb6a476e67bb3876e8bb1b",
+      "shinyBlob": "cfa52333d8f63c3fae5f14368ca03cebb038c2f2"
+    },
+    {
+      "key": "151-0",
+      "name": "Mew",
+      "sourceId": 151,
+      "oldPath": "img/0bf039a17c397956.png",
+      "newPath": "img/sprites-hd/151-0.png",
+      "normalBlob": "ebf1adb18c5c9f03b096d4daebdce1f2e96c0d09",
+      "shinyBlob": "3aca2cadd58eb08549aabbc8f511e29cc3bc8c51"
+    },
+    {
+      "key": "243-0",
+      "name": "Raikou",
+      "sourceId": 243,
+      "oldPath": "img/39132602ab2c8f2c.png",
+      "newPath": "img/sprites-hd/243-0.png",
+      "normalBlob": "f0af056bfd92eab9f5cc862344716d7babffcfe3",
+      "shinyBlob": "e6f68154b60b3ed21b85f78bbc5ae80e8f650def"
+    },
+    {
+      "key": "244-0",
+      "name": "Entei",
+      "sourceId": 244,
+      "oldPath": "img/bce776022dd6e3bf.png",
+      "newPath": "img/sprites-hd/244-0.png",
+      "normalBlob": "ce1f23ed06c2b93e9db62de3d34fe61a212b48e6",
+      "shinyBlob": "4cc93f06a3622bdd771ec1d4d358462ca1e0c40a"
+    },
+    {
+      "key": "245-0",
+      "name": "Suicune",
+      "sourceId": 245,
+      "oldPath": "img/73b9ad30ae3c1b0b.png",
+      "newPath": "img/sprites-hd/245-0.png",
+      "normalBlob": "c3d5ea6627042009e32914dc19310723a99c0678",
+      "shinyBlob": "0a79a78ef51ddfb0017debca85076bf710173926"
+    },
+    {
+      "key": "249-0",
+      "name": "Lugia",
+      "sourceId": 249,
+      "oldPath": "img/c0aa0731a937ce86.png",
+      "newPath": "img/sprites-hd/249-0.png",
+      "normalBlob": "f360ceecbae6ba78bf7dcb5a126f331f4f147783",
+      "shinyBlob": "69c0d12c42122ed4045c6189600b3f488311f409"
+    },
+    {
+      "key": "250-0",
+      "name": "Ho-Oh",
+      "sourceId": 250,
+      "oldPath": "img/8bf917c4534ecdd8.png",
+      "newPath": "img/sprites-hd/250-0.png",
+      "normalBlob": "163f6ad3b62a9288513eb22ab1b7ea22c50bab71",
+      "shinyBlob": "72ced82ca365d535e17b04412334613fd5dc454e"
+    },
+    {
+      "key": "251-0",
+      "name": "Celebi",
+      "sourceId": 251,
+      "oldPath": "img/87d731a7e4d29bd4.png",
+      "newPath": "img/sprites-hd/251-0.png",
+      "normalBlob": "c419bf1f3111b140496214dff6442006c464fcbc",
+      "shinyBlob": "673a689ffe61b1983af282f931ee141634fdfaed"
+    },
+    {
+      "key": "377-0",
+      "name": "Regirock",
+      "sourceId": 377,
+      "oldPath": "img/30dae2de40047640.png",
+      "newPath": "img/sprites-hd/377-0.png",
+      "normalBlob": "7be9d83ea91595a3b0958cf31639d3499f68f21a",
+      "shinyBlob": "a7400bb672aec0939515bffd87d05de9362de788"
+    },
+    {
+      "key": "378-0",
+      "name": "Regice",
+      "sourceId": 378,
+      "oldPath": "img/0345d9325adeba39.png",
+      "newPath": "img/sprites-hd/378-0.png",
+      "normalBlob": "05ef564504346849c888388ebf589abde9210919",
+      "shinyBlob": "465319d725d2917ee93a2ef05ced5c2f2dd5cbd4"
+    },
+    {
+      "key": "379-0",
+      "name": "Registeel",
+      "sourceId": 379,
+      "oldPath": "img/1aac44ee1f66123c.png",
+      "newPath": "img/sprites-hd/379-0.png",
+      "normalBlob": "f282df2fe42dd18729e11c454b155b4008721381",
+      "shinyBlob": "287c6b464077e898a2cc5817405fbc2357bf6077"
+    },
+    {
+      "key": "380-0",
+      "name": "Latias",
+      "sourceId": 380,
+      "oldPath": "img/23e1c1dfb44ce4dd.png",
+      "newPath": "img/sprites-hd/380-0.png",
+      "normalBlob": "6ff7018c74a02d5a852ad766e825d59ac7da0fb5",
+      "shinyBlob": "e69d32102b8924c899af77c5bb9b97e6dbb07a70"
+    },
+    {
+      "key": "381-0",
+      "name": "Latios",
+      "sourceId": 381,
+      "oldPath": "img/4b8a88177cc055ee.png",
+      "newPath": "img/sprites-hd/381-0.png",
+      "normalBlob": "6d43378216ff832b78dbdb0ff182edceb8b85f55",
+      "shinyBlob": "6f4ff600c1e08b6a492da294cc9b17076e3d17e9"
+    },
+    {
+      "key": "382-0",
+      "name": "Kyogre",
+      "sourceId": 382,
+      "oldPath": "img/e788b50140a1589d.png",
+      "newPath": "img/sprites-hd/382-0.png",
+      "normalBlob": "66af0cfcb57d4ee47fc30b1672e6f927773f4441",
+      "shinyBlob": "4c508ab41815a0cbabbdb7cf5fcb0b9270b83e9b"
+    },
+    {
+      "key": "383-0",
+      "name": "Groudon",
+      "sourceId": 383,
+      "oldPath": "img/6c801a0e3ebfc3db.png",
+      "newPath": "img/sprites-hd/383-0.png",
+      "normalBlob": "99659afc667581a82e93fe5794b1394e0415a494",
+      "shinyBlob": "6e3609ff4c84e9cd5dc586c901864a5750ef7f41"
+    },
+    {
+      "key": "384-0",
+      "name": "Rayquaza",
+      "sourceId": 384,
+      "oldPath": "img/627bfca512c059e1.png",
+      "newPath": "img/sprites-hd/384-0.png",
+      "normalBlob": "0aca95eebc763a3ab435f512e9f52622ad03c0be",
+      "shinyBlob": "6d193e3513527338701961e95d96a66193f5bb43"
+    },
+    {
+      "key": "385-0",
+      "name": "Jirachi",
+      "sourceId": 385,
+      "oldPath": "img/2c5913b7757ea1e8.png",
+      "newPath": "img/sprites-hd/385-0.png",
+      "normalBlob": "aacfaa0462ed2feeadbab2074f0a1cd0781da081",
+      "shinyBlob": "b7f3be89e3176de724140364e0bf1d1e238adc86"
+    },
+    {
+      "key": "386-0",
+      "name": "Deoxys",
+      "sourceId": 386,
+      "oldPath": "img/b08867039c6fca84.png",
+      "newPath": "img/sprites-hd/386-0.png",
+      "normalBlob": "76b9fa2a2f29d8e9b20b7d6cccec67fb08149d39",
+      "shinyBlob": "ee3acc0d98df7b886efcd57e670ef65bde86edca"
+    },
+    {
+      "key": "480-0",
+      "name": "Créhelf",
+      "sourceId": 480,
+      "oldPath": "img/c4672f0c8485552d.png",
+      "newPath": "img/sprites-hd/480-0.png",
+      "normalBlob": "87ce810c072d3ba28c04b210e720e8ff2e9ec009",
+      "shinyBlob": "8f7a3f36dc02652fbc7ff1234ed7a34841e3027c"
+    },
+    {
+      "key": "481-0",
+      "name": "Créfollet",
+      "sourceId": 481,
+      "oldPath": "img/db07254bfc9dc1a7.png",
+      "newPath": "img/sprites-hd/481-0.png",
+      "normalBlob": "b9f95b89643b29ef9219aff45b53b2e3dab59e6f",
+      "shinyBlob": "0c033f4e18e8565a5e0efe84a753a9d687288a43"
+    },
+    {
+      "key": "482-0",
+      "name": "Créfadet",
+      "sourceId": 482,
+      "oldPath": "img/ac852db34e2bdede.png",
+      "newPath": "img/sprites-hd/482-0.png",
+      "normalBlob": "b1e5407a537cae1991ae98e318f72bc3c3717a11",
+      "shinyBlob": "548c739ae9750d61ee6210a21724f5774e47d63e"
+    },
+    {
+      "key": "483-0",
+      "name": "Dialga",
+      "sourceId": 483,
+      "oldPath": "img/2a95352616c29a61.png",
+      "newPath": "img/sprites-hd/483-0.png",
+      "normalBlob": "7d709732e6fb5174556eab2a88d7050a486b2aa8",
+      "shinyBlob": "9b2789aeba6a67d2cd1f3400edcc797883f21f64"
+    },
+    {
+      "key": "484-0",
+      "name": "Palkia",
+      "sourceId": 484,
+      "oldPath": "img/657e23246db9c167.png",
+      "newPath": "img/sprites-hd/484-0.png",
+      "normalBlob": "633fe849d649bd511d37c03aecc4ec980877d8bf",
+      "shinyBlob": "3adfb5a7cc23f25c80a595faa2bf7e2cea39c400"
+    },
+    {
+      "key": "485-0",
+      "name": "Heatran",
+      "sourceId": 485,
+      "oldPath": "img/1ceb79bd096a3a79.png",
+      "newPath": "img/sprites-hd/485-0.png",
+      "normalBlob": "0c16eb0f0c10516a2ae2ce3ae54c49856f453268",
+      "shinyBlob": "510c3ef0a8552e59470328a3b14f514289272c90"
+    },
+    {
+      "key": "486-0",
+      "name": "Regigigas",
+      "sourceId": 486,
+      "oldPath": "img/8de3c7cca98aad14.png",
+      "newPath": "img/sprites-hd/486-0.png",
+      "normalBlob": "2a17d0fea79be3c44a61d2040bef37b1c7bb208f",
+      "shinyBlob": "60aaadf9ef3c250c80e880831d19f2866c6d4a56"
+    },
+    {
+      "key": "487-0",
+      "name": "Giratina",
+      "sourceId": 487,
+      "oldPath": "img/2a05f8e778b155df.png",
+      "newPath": "img/sprites-hd/487-0.png",
+      "normalBlob": "b03b6a602db1931df743ecb6dd0b1073c6958777",
+      "shinyBlob": "cfcc14eb8c5f7cea1f35e6b02736279d8e299681"
+    },
+    {
+      "key": "488-0",
+      "name": "Cresselia",
+      "sourceId": 488,
+      "oldPath": "img/389ed2eb72f1a107.png",
+      "newPath": "img/sprites-hd/488-0.png",
+      "normalBlob": "67547e2437fd5a68452d8a196a1932ffaebb3867",
+      "shinyBlob": "bc2be003718bcdbe3dfacd44c3feb00176cae345"
+    },
+    {
+      "key": "489-0",
+      "name": "Phione",
+      "sourceId": 489,
+      "oldPath": "img/0bb472ee76a73396.png",
+      "newPath": "img/sprites-hd/489-0.png",
+      "normalBlob": "3cd9fc1ade22801899b0100ae9e8dff228eb2c48",
+      "shinyBlob": "75f3c0667d0ea1bcae1f5568a55a7a7daaa07b50"
+    },
+    {
+      "key": "490-0",
+      "name": "Manaphy",
+      "sourceId": 490,
+      "oldPath": "img/73ca4a4572191656.png",
+      "newPath": "img/sprites-hd/490-0.png",
+      "normalBlob": "2e5ef7faeddcf9b766d19cce6d89c9103b53de6f",
+      "shinyBlob": "0c3c0088d5e02475829cb6c42d9eb418f0e606b8"
+    },
+    {
+      "key": "491-0",
+      "name": "Darkrai",
+      "sourceId": 491,
+      "oldPath": "img/463b89f06564b8bc.png",
+      "newPath": "img/sprites-hd/491-0.png",
+      "normalBlob": "9e2004682121e9c961e14cf256b918388e2e988c",
+      "shinyBlob": "9154be73dbb84f6ca191cb8f30d5d8b0b84f1a30"
+    },
+    {
+      "key": "492-0",
+      "name": "Shaymin",
+      "sourceId": 492,
+      "oldPath": "img/ee1f7861eeca79c6.png",
+      "newPath": "img/sprites-hd/492-0.png",
+      "normalBlob": "6436be67b14ee650bb3859664fec4641c5b381c1",
+      "shinyBlob": "aabba176b8424d4a69ded97f1042173c57808a4a"
+    },
+    {
+      "key": "493-0",
+      "name": "Arceus",
+      "sourceId": 493,
+      "oldPath": "img/90ebb60c33e6eb09.png",
+      "newPath": "img/sprites-hd/493-0.png",
+      "normalBlob": "57ea8eaccfcf07ab092fd8515d361a002d054b5c",
+      "shinyBlob": "e09bddb2835f8a49e07caa2900703d7995524007"
+    },
+    {
+      "key": "638-0",
+      "name": "Cobaltium",
+      "sourceId": 638,
+      "oldPath": "img/55fa3c95470b778a.png",
+      "newPath": "img/sprites-hd/638-0.png",
+      "normalBlob": "2616e6ce616e97e5488a25d2d0bf4253ade33ff7",
+      "shinyBlob": "ad6254166fab7a625d21d3718a6149f62c09f18a"
+    },
+    {
+      "key": "639-0",
+      "name": "Terrakium",
+      "sourceId": 639,
+      "oldPath": "img/12740cb78de7a096.png",
+      "newPath": "img/sprites-hd/639-0.png",
+      "normalBlob": "1bb8cdf95011bd748cfd340a9879e2e49ca3521a",
+      "shinyBlob": "edcd362399ad3ca10a698bb3644d5bc154b1ad57"
+    },
+    {
+      "key": "640-0",
+      "name": "Viridium",
+      "sourceId": 640,
+      "oldPath": "img/5beb106ef8c6d994.png",
+      "newPath": "img/sprites-hd/640-0.png",
+      "normalBlob": "571cab9e49123c6369c4446bde2bd4db5fadfdaf",
+      "shinyBlob": "697a653f5aa02c4fc478e0952ce8c11bac9ebdc1"
+    },
+    {
+      "key": "641-0",
+      "name": "Boréas",
+      "sourceId": 641,
+      "oldPath": "img/8573ea71001d6705.png",
+      "newPath": "img/sprites-hd/641-0.png",
+      "normalBlob": "7eb267efd63ccdc5e5c328c08a660b17d49f953d",
+      "shinyBlob": "556dfdb90f656dd64ce6cb669a46dca9ddba2616"
+    },
+    {
+      "key": "642-0",
+      "name": "Fulguris",
+      "sourceId": 642,
+      "oldPath": "img/06d16fefeaab6adc.png",
+      "newPath": "img/sprites-hd/642-0.png",
+      "normalBlob": "a8588a342e37f527c859fecd44f371c07aabf330",
+      "shinyBlob": "2c7425dbb2a0e10b0d5bfbd93427070057bb0ec8"
+    },
+    {
+      "key": "643-0",
+      "name": "Reshiram",
+      "sourceId": 643,
+      "oldPath": "img/131d625953dd5915.png",
+      "newPath": "img/sprites-hd/643-0.png",
+      "normalBlob": "b077b17cbb21c34593bfbfc4e55635a46eb9b1fc",
+      "shinyBlob": "971b05c105f3cd5724632a6158bf87c95cebc00a"
+    },
+    {
+      "key": "644-0",
+      "name": "Zekrom",
+      "sourceId": 644,
+      "oldPath": "img/1ce7d9304a61617c.png",
+      "newPath": "img/sprites-hd/644-0.png",
+      "normalBlob": "c093a7006d475984bed392d5d4279e1751666327",
+      "shinyBlob": "7947c918f5bfffe89197882a36fc81cdd2203dc4"
+    },
+    {
+      "key": "645-0",
+      "name": "Démétéros",
+      "sourceId": 645,
+      "oldPath": "img/4d042d9b3210362f.png",
+      "newPath": "img/sprites-hd/645-0.png",
+      "normalBlob": "cb79f425f8eba8c3d70d27df72f96ce32e12b6b8",
+      "shinyBlob": "d7abbdd3894cb32d7730b06e88aca9ea38f3efc7"
+    },
+    {
+      "key": "646-0",
+      "name": "Kyurem",
+      "sourceId": 646,
+      "oldPath": "img/f5aeda00a7b86ee1.png",
+      "newPath": "img/sprites-hd/646-0.png",
+      "normalBlob": "c19873a2e97a05c63fda3fb9e0e1c266bc2f7192",
+      "shinyBlob": "126d1d12a055501fc5ac2f4ea5f75a63ea8ca74f"
+    },
+    {
+      "key": "647-0",
+      "name": "Keldeo",
+      "sourceId": 647,
+      "oldPath": "img/c8101acb27867d74.png",
+      "newPath": "img/sprites-hd/647-0.png",
+      "normalBlob": "e228a3c60e1323c1853ed6cc45d5d5006dc5c64d",
+      "shinyBlob": "10e877a2cd898239ac0d1fde53772dcd24380259"
+    },
+    {
+      "key": "648-0",
+      "name": "Meloetta",
+      "sourceId": 648,
+      "oldPath": "img/3c65e3d268f4e47b.png",
+      "newPath": "img/sprites-hd/648-0.png",
+      "normalBlob": "9b5bf95ce45f14e160fb32237fc279ef5570aca0",
+      "shinyBlob": "db6b4232f1807774716ea20a2ea5b524ac647658"
+    },
+    {
+      "key": "649-0",
+      "name": "Genesect",
+      "sourceId": 649,
+      "oldPath": "img/b90deac879c5deeb.png",
+      "newPath": "img/sprites-hd/649-0.png",
+      "normalBlob": "5d3a8f0e11ce6ceca50dd5cef99644990cddf3a4",
+      "shinyBlob": "040e2f951c266dafd75fa5a1d915e39fcf9a22d7"
+    },
+    {
+      "key": "646-2",
+      "name": "Kyurem Noir",
+      "sourceId": 10022,
+      "oldPath": "img/5770ade60626fa1f.png",
+      "newPath": "img/sprites-hd/646-2.png",
+      "normalBlob": "7824a32812eed66c91e0f843e0a68cd02a5c29e8",
+      "shinyBlob": "421ea784a1f78af3d460b39c29361bfd31cfdaaf"
+    },
+    {
+      "key": "646-1",
+      "name": "Kyurem Blanc",
+      "sourceId": 10023,
+      "oldPath": "img/974e47879a5fb57c.png",
+      "newPath": "img/sprites-hd/646-1.png",
+      "normalBlob": "b5a1721d83312e6cde13476b6ccbd4a14793f27a",
+      "shinyBlob": "9c461513f388067d9b933b305186e2a56d4280ee"
+    }
+  ]
+}

@@ -115,6 +115,34 @@
       }
     });
   }
+// BB2 type-change forms: existing storage identities, exposed as derived Pokédex entries.
+function exposeArceusTypes(dex,doc){
+ const table=doc.querySelector('.dextable tbody'),base=dex.mons.find(m=>m.k==='493-0'),fairy=dex.mons.find(m=>m.k==='493-17');
+ const source=table?.querySelector('tr[data-k="493-0"]'),before=table?.querySelector('tr[data-k="493-17"]');
+ if(!table||!source||!before||!base||!fairy)throw Error('Missing Arceus source rows');
+ const newMons=[],newRows=[];
+ for(let t=1;t<=16;t++){
+  const k='493-'+t,model=dex.mons.find(m=>m.k==='970-'+t),normal=dex.mons.find(m=>m.k==='970-0');
+  if(!model||!normal||model.t[0]!==t||dex.mons.some(m=>m.k===k))throw Error('Invalid type-form mapping '+k);
+  // Reuse the game's localized naming convention already used for Silvally.
+  const rename=(name,oldName,newName,fallback)=>name&&oldName&&newName&&name.includes(oldName)?name.replace(oldName,newName):fallback;
+  const m={...base,k,t:[t],n:rename(model.n,normal.n,base.n,base.n+' ('+dex.types[t]+')')};
+  if(base.frName)m.frName=rename(model.frName,normal.frName,base.frName,base.frName+' ('+dex.types[t]+')');
+  if(base.enName)m.enName=rename(model.enName,normal.enName,base.enName,base.enName+' ('+dex.types[t]+')');
+  newMons.push(m);
+  const row=source.cloneNode(true);
+  for(const node of [row,...row.querySelectorAll('[data-bb2-i18n]')])node.removeAttribute('data-bb2-i18n');
+  row.dataset.k=k;row.dataset.q=[m.n,m.frName,m.enName,'Arceus',dex.types[t],dex.abilities[m.a[0]]?.[0]].filter(Boolean).join(' ').toLowerCase();
+  row.querySelector('.dnm').textContent=m.n;
+  const image=row.querySelector('.dic img');image.src='img/storage-forms/'+k+'.png';image.width=60;image.height=60;
+  const chip=row.querySelector('.dty .type');chip.textContent=dex.types[t];chip.style.setProperty('--t',dex.colours[t]);
+  newRows.push(row);
+ }
+ dex.mons.splice(dex.mons.indexOf(fairy),0,...newMons);
+ before.before(...newRows);
+ const count=doc.querySelector('.tabs [data-tab="dex"] span');if(count&&/^\s*1[\s\u00a0\u202f,.]?317\s*$/.test(count.textContent))count.textContent=String(dex.mons.length);
+}
+
   async function boot() {
     if (location.protocol === 'file:') {
       throw new Error(BB2_I18N.t("loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t"));
@@ -169,6 +197,7 @@
     BB2WildCatalogue.render(wildPlan);
     const dexNode = document.getElementById('dexdata');
     if (!dexNode || !Array.isArray(dex.mons) || !Array.isArray(zones)) throw new Error('Invalid catalogues');
+    exposeArceusTypes(dex,document);
     window.BB2_DEX = dex;
     dexNode.textContent = JSON.stringify(dex);
     window.BB2_EXPLORE_ZONES = zones;

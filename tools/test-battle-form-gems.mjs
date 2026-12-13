@@ -23,6 +23,6 @@ t.apply(null,{'6-1':true});expect('6-1');assert(!t.locked('6-1'));
 t.apply({...full,itemBagIds:[...new Set(t.map.values()),880,886]});assert.equal(all().length,126);
 t.apply(full);expect();
 for(const [k,id] of t.map){t.apply({...full,itemBagIds:[id]});assert(t.done(k));assert.equal(all().length,[...t.map.values()].filter(v=>v===id).length);}
-assert(src.includes('if(battleFormGemIds.has(k))continue; // Gem ownership is not capture evidence.'));
-assert(src.includes('function completed(k){return battleFormGemIds.has(k)?gemFormCompleted(k):'));
+assert(src.includes('if(battleFormGemIds.has(k)||typeFormItems.has(k))continue; // Item ownership is not capture evidence.'));
+assert(src.includes('function completed(k){return typeFormItems.has(k)?typeFormCompleted(k):battleFormGemIds.has(k)?gemFormCompleted(k):'));
 console.log('OK: 126 mapped forms, 122 unique stones, X/Y/Z, shared stones, held items, partial reads, manual fallback, removal, no capture inference.');

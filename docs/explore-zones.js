@@ -3,7 +3,54 @@
 'use strict';
 const allyTrainerRefs=new Set([58, 101, 102, 151, 152, 203, 257, 325, 397, 572, 575, 641, 706]);
 const sourceData=BB2_I18N.usesEnglishData&&window.BB2_EN?.zones?window.BB2_EN.zones:window.BB2_EXPLORE_ZONES;
-const data=sourceData?.map(d=>({...d,trainers:d.trainers.filter(t=>!allyTrainerRefs.has(t.ref))}));
+// BB2 v1.1.0: audited missing machine locations in existing Explore Area sheets.
+// A machine uses the same canonical tm:CTnn key in every sector and language.
+// Source indexes refer to the individual acquisition method in the TM catalogue.
+const zoneTmAdditions=[
+ ['CT15',0,['route-9-1']],
+ ['CT21',0,['ranch-d-amaillide-1']],
+ ['CT68',0,['route-9-1']],
+ ['CT94',0,['z-i-d-ondes-sur-mer-exterieur-1','z-i-d-ondes-sur-mer-interieur-1']],
+ ['CT161',0,['grotte-cyclopeenne-foret-du-cratere-1']],
+ ['CT174',0,['mont-renenvers-exterieur-1','mont-renenvers-interieur-1']],
+ ['CT179',0,['mont-fore-1']],
+ ['CT180',0,['grotte-cyclopeenne-entree-1','grotte-cyclopeenne-grotte-1','grotte-cyclopeenne-foret-du-cratere-1']],
+ ['CT183',0,['tour-dragospire-1','tour-dragospire-2','tour-dragospire-3','tour-dragospire-4']],
+ ['CT187',0,['route-victoire-premiere-grotte-1','route-victoire-grotte-avec-eau-1','route-victoire-grotte-de-golemastoc-avec-eau-1','route-victoire-prairie-fleurie-1','route-victoire-exterieur-avec-eau-1','route-victoire-versant-des-combattants-1','route-victoire-grotte-des-dragons-1','route-victoire-derniere-grotte-matis-1']],
+ ['CT190',0,['chemin-enfoui-1','chemin-enfoui-2']],
+ ['CT191',0,['desert-delassant-exterieur-1','desert-delassant-interieur-1']],
+ ['CT192',0,['mont-renenvers-interieur-1']],
+ ['CT193',0,['foret-d-empoigne-interieur-de-la-foret-1','foret-d-empoigne-exterieur-de-la-foret-marais-des-combattants-1']],
+ ['CT194',0,['ogoesse-1']]
+];
+function enrichZoneTms(zones,doc){
+ if(!Array.isArray(zones))return zones;
+ const rows=[...doc.querySelectorAll('#tms .tm-row')];
+ const index=new Map(rows.map((row,ref)=>[row.dataset.code,{row,ref}]));
+ const byId=new Map(zones.map(z=>[z.id,{...z,tms:[...z.tms]}]));
+ for(const [code,sourceIndex,ids] of zoneTmAdditions){
+  const entry=index.get(code);
+  const source=entry?.row.querySelectorAll('.tm-source')[sourceIndex];
+  const title=entry?.row.querySelector('.tm-name b')?.textContent.trim();
+  const place=source?.querySelector('.tm-location strong')?.textContent.trim();
+  const detail=source?.querySelector('.tm-location')?.textContent.trim();
+  const method=source?.querySelector('.tm-method')?.textContent.trim();
+  if(!title||!place||!detail||!method||ids.some(id=>!byId.has(id))){
+   console.error('[BB2 zone TM audit] Missing source or zone:',code,ids);continue;
+  }
+  const key='tm:'+code;
+  for(const id of ids){
+   const zone=byId.get(id);
+   if(zone.tms.some(t=>t.key===key))continue;
+   // Text is already localized by language-init / items-catalogue.
+   zone.tms.push({key,title,ref:entry.ref,place,method,detail,shared:ids.length>1,localizedTm:true});
+  }
+ }
+ for(const z of byId.values())z.tms.sort((a,b)=>a.ref-b.ref);
+ return [...byId.values()];
+}
+
+const data=enrichZoneTms(sourceData,document)?.map(d=>({...d,trainers:d.trainers.filter(t=>!allyTrainerRefs.has(t.ref))}));
 const wild=document.getElementById('wild');
 if(!wild||!data)return;
 const routes=[...wild.querySelectorAll(':scope > .route')];
@@ -165,7 +212,7 @@ function headerNote(d){
  return p;
 }
 function sharedNote(r){
- return el('p','ex-shared', BB2_T("Secteur général · ")+BB2_I18N.domain('locations',r.place,r.place));
+ return el('p','ex-shared', BB2_T("Secteur général · ")+(r.localizedTm?r.place:BB2_I18N.domain('locations',r.place,r.place)));
 }
 function addPanel(cat,body){
  // FR : sur grand écran, les rubriques se rangent côte à côte (explore-zones.css) : toutes ouvertes, elles remplissent la largeur.
@@ -264,10 +311,10 @@ function tmPanel(d){
   const head=el('div','ex-item-head');
   const icon=el('span','ex-item-icon');
   const old=tms[r.ref]?.querySelector('.kicon img');if(old)icon.append(old.cloneNode(true));
-  const title=el('div');title.append(el('strong','',BB2_I18N.domain('items',r.title,r.title)),el('small','ex-muted',BB2_I18N.domain('methods',r.method,r.method)));
+  const title=el('div');title.append(el('strong','',r.localizedTm?r.title:BB2_I18N.domain('items',r.title,r.title)),el('small','ex-muted',r.localizedTm?r.method:BB2_I18N.domain('methods',r.method,r.method)));
   head.append(icon,title);card.append(head);
   if(r.shared)card.append(sharedNote(r));
-  card.append(el('p','',BB2_I18N.domain('zoneTexts',r.detail,r.detail)),bindCheck(r.key,BB2_T("CT/CS récupérée"),card,'tms'));
+  card.append(el('p','',r.localizedTm?r.detail:BB2_I18N.domain('zoneTexts',r.detail,r.detail)),bindCheck(r.key,BB2_T("CT/CS récupérée"),card,'tms'));
   grid.append(card);
  }
  addPanel('tms',grid);

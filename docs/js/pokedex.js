@@ -52,6 +52,18 @@
   return `<p class="devo-hours-legend">${e(labels.legend)} `+evoSeasons.map((season,i)=>`${season.icon} ${e(labels.seasons[i])} ${season.months}`).join(' · ')+'</p>';
  }
  const link=(k,cur)=>`<a href="#dex/${k}" data-dex="${k}"${k===cur?' aria-current="true"':''}>${e(by[k]?by[k].n:k)}</a>`;
+ const kubfuScrollNote=()=>window.BB2EvolutionScrolls?.text();
+ function kubfuEvolutionNote(m){
+  if(!['1069-0','962-0','962-1'].includes(m.k))return '';
+  const local=kubfuScrollNote();
+  return local?`<p class="dsame">${e(local.obtain)}</p>`:'';
+ }
+ function scrollEvolutionMethod(a,b,how){
+  const scrolls=window.BB2EvolutionScrolls,i=scrolls?.index(a,b)??-1;
+  if(i<0)return window.bb2EvoItems?.render(how)??e(how);
+  const name=scrolls.text().names[i];
+  return `<a class="evo-item" href="#key-items/${encodeURIComponent(name)}">${e(name)}</a>`;
+ }
  function details(m){
   const S=[BB2_T("PV"),BB2_T("Att."),BB2_T("Déf."),BB2_T("Att. Spé."),BB2_T("Déf. Spé."),BB2_T("Vit.")],max=Math.max(180,...m.s);
   let h=`<section><h4>${BB2_T("Statistiques de base · ")}${m.s.reduce((a,b)=>a+b,0)}</h4><div class="dbars">`+m.s.map((v,i)=>`<span>${S[i]}</span><b>${v}</b><i style="width:${v/max*100}%"></i>`).join('')+'</div></section>';
@@ -60,7 +72,7 @@
   h+=window.bb2Obtention?.render(m)||'';
   h+=window.BB2WildHeld.renderDex(m.k);
   const f=family(m.k);
-  h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}${evoTimeKinds[a+'>'+b]==='dayNoDusk'?e(evoTimeLang().except):''}</span>${evoTimeLine(a,b)}</li>`).join('')+'</ul>'+evoTimeLegend(f):BB2_T('<p class="dsame">N’évolue pas.</p>'))+'</section>';
+  h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${scrollEvolutionMethod(a,b,how)}${evoTimeKinds[a+'>'+b]==='dayNoDusk'?e(evoTimeLang().except):''}</span>${evoTimeLine(a,b)}</li>`).join('')+'</ul>'+evoTimeLegend(f):BB2_T('<p class="dsame">N’évolue pas.</p>'))+kubfuEvolutionNote(m)+'</section>';
   if(m.same){h+=`<section class="wide"><h4>${BB2_T("Capacités")}</h4><p class="dsame">${BB2_T("Identique à ")}${link(m.same,m.k)}.</p></section>`;return h}
   let left="",right="";
   if(m.lv&&m.lv.length)left+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;

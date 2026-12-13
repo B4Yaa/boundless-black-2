@@ -251,3 +251,7 @@ body.has-hscroll main::-webkit-scrollbar{display:none}
 #search-legendaries .legend-reset{font:inherit;font-size:13px;font-weight:650;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
 #search-legendaries .legend-reset:hover{color:var(--ink);background:var(--card)}
 #search-legendaries button:focus-visible,#legend-generation:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Native battle sprites: keep original proportions in the existing icon boxes. */
+img[src^="img/sprites-hd/"],img[src^="img/shiny/"]{object-fit:contain}
+.dic img[src^="img/sprites-hd/"],.legend .licon img[src^="img/sprites-hd/"]{width:60px;height:60px;max-width:100%;object-fit:contain;image-rendering:pixelated}

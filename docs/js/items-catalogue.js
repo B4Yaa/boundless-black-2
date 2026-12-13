@@ -178,6 +178,39 @@
  window.addEventListener?.('bb2-profile-progress',refreshV110Events);
  window.addEventListener?.('bb2-save-applied',refreshV110Events);
  window.addEventListener?.('bb2:ready',refreshV110Events);
+ // Evolution scrolls: the acquisition event is informational, not an Explore Area objective.
+ const scrollLocale=Object.freeze({
+  fr:{names:['Rouleau des Ténèbres','Rouleau de l’Eau'],category:'Évolution',obtain:'Parler à Goyah dans sa maison à Amaillide une fois le bonheur de Wushours au maximum, avec Wushours dans l’équipe. Il proposera un choix entre les deux rouleaux.',uses:['Permet de faire évoluer Wushours en Shifours (Style Poing Final, Combat/Ténèbres).','Permet de faire évoluer Wushours en Shifours (Style Mille Poings, Combat/Eau).']},
+  en:{names:['Scroll of Darkness','Scroll of Waters'],category:'Evolution',obtain:'Speak to Alder at his house in Floccesy Town once Kubfu has maximum friendship, with Kubfu in your party. He will offer a choice between the two scrolls.',uses:['Evolves Kubfu into Single Strike Urshifu (Fighting/Dark).','Evolves Kubfu into Rapid Strike Urshifu (Fighting/Water).']},
+  it:{names:['Rotolo del Buio','Rotolo dell’Acqua'],category:'Evoluzione',obtain:'Parla con Nardo nella sua casa a Venturia quando Kubfu ha raggiunto il massimo dell’amicizia, tenendolo in squadra. Ti proporrà di scegliere uno dei due rotoli.',uses:['Fa evolvere Kubfu in Urshifu Singolcolpo (Lotta/Buio).','Fa evolvere Kubfu in Urshifu Pluricolpo (Lotta/Acqua).']},
+  es:{names:['Rollo de las Sombras','Rollo de las Aguas'],category:'Evolución',obtain:'Habla con Mirto en su casa de Pueblo Ocre cuando Kubfu tenga la amistad al máximo y esté en tu equipo. Te ofrecerá elegir uno de los dos rollos.',uses:['Evoluciona a Kubfu en Urshifu Estilo Brusco (Lucha/Siniestro).','Evoluciona a Kubfu en Urshifu Estilo Fluido (Lucha/Agua).']},
+  ja:{names:['あくのかけじく','みずのかけじく'],category:'進化',obtain:'ダクマのなつき度を最大にし、手持ちに入れた状態でサンギタウンの家にいるアデクに話しかけます。2種類の掛け軸のうち、どちらか1つを選べます。',uses:['ダクマをウーラオス（いちげきのかた、かくとう・あく）に進化させる。','ダクマをウーラオス（れんげきのかた、かくとう・みず）に進化させる。']}
+ });
+ const scrollKeys=['962-0','962-1'];
+ const scrollImages=['scroll-of-darkness','scroll-of-waters'];
+ const scrollText=()=>scrollLocale[(window.BB2_LANG||window.BB2_I18N?.locale||'en').split('-')[0]]||scrollLocale.en;
+ const scrollIndex=(a,b)=>a==='1069-0'?scrollKeys.indexOf(b):-1;
+ window.BB2EvolutionScrolls=Object.freeze({text:scrollText,index:scrollIndex});
+ function injectEvolutionScrolls(root){
+  const sec=root.querySelector('section.keyitems[data-item-category="Évolution"]'),grid=sec?.querySelector('.kigrid');
+  must(grid,'evolution category missing');
+  const doc=root.ownerDocument,local=scrollText();
+  const make=(tag,cls,value)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  for(const [i,id] of scrollImages.entries()){
+   if(grid.querySelector(`[data-evolution-scroll="${id}"]`))continue;
+   const art=make('article','kirow item-card');art.dataset.evolutionScroll=id;
+   art.dataset.itemAliases=Object.values(scrollLocale).map(l=>l.names[i]).join(' ')+(i===0?' Darkness Scroll Rouleau Tenebres':' Water Scroll Rouleau Eau');
+   const head=make('div','item-card-head'),icon=make('span','kicon'),img=make('img');
+   img.src='img/items-rom/'+id+'.png';img.alt='';img.width=32;img.height=32;img.loading='lazy';img.decoding='async';icon.append(img);
+   const where=make('div','kiwhere');where.append(make('b','',local.names[i]),make('span','',local.category));head.append(icon,where);
+   const sources=make('div','item-sources');
+   for(const desc of [local.obtain,local.uses[i]]){const src=make('div','item-source');src.append(make('span','item-source-text',desc));sources.append(src);}
+   art.append(head,sources);grid.append(art);
+  }
+  const count=sec.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
+  for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Évolution"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
+ }
+
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -190,6 +223,7 @@
   injectAmuletCoin(root);
   injectShardCheat(root);
   injectV110Items(root);
+  injectEvolutionScrolls(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);
