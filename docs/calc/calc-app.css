@@ -949,6 +949,17 @@ select.c-select option, .c-stats-tbl select option { color: var(--ink); backgrou
   color: #c4b5fd;
   border-color: rgba(167, 139, 250, .4);
 }
+.c-dmg-tag.mh-stat {
+  background: rgba(56, 189, 248, .16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, .38);
+}
+.c-mh-sel {
+  height: 22px;
+  font-size: 11px;
+  padding: 0 22px 0 6px;
+  min-width: 72px;
+}
 .c-dmg-crit-note {
   color: var(--muted);
   font-size: 12px;
