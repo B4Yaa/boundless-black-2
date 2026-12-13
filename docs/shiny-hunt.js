@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const KEY='bb2-shiny-hunt-v1';
+const huntTitle=()=>window.BB2_LANG==='ja'?'✦ 色違い厳選':'✦ Shiny Hunt';
 const base=new URL('.',document.currentScript?.src||location.href);
 const fmt=n=>n.toLocaleString(BB2_I18N.locale);
 const cap=n=>Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Number.isSafeInteger(n)?n:0));
@@ -31,6 +32,7 @@ function init(launch){
   it:{detach:'Sgancia',attach:'Riaggancia',popup:'Finestra separata',pip:'Sempre in primo piano',blocked:'Finestra bloccata. Consenti i pop-up e riprova.',tip:'Lascia aperta la documentazione. Le scorciatoie da tastiera richiedono il focus del contatore; il controller dipende dal browser.',classic:'Per tenere la finestra in primo piano, usa PowerToys (Win + Ctrl + T).',cancel:'Annulla',confirm:'Conferma'},
   es:{detach:'Separar',attach:'Acoplar',popup:'Ventana independiente',pip:'Siempre visible',blocked:'Ventana bloqueada. Permite las ventanas emergentes y vuelve a intentarlo.',tip:'Mantén abierta la documentación. Los atajos de teclado requieren el foco del contador; el mando depende del navegador.',classic:'Para mantener la ventana en primer plano, usa PowerToys (Win + Ctrl + T).',cancel:'Cancelar',confirm:'Confirmar'}
  };
+ windowLabels.ja={detach:'別ウィンドウ',attach:'元に戻す',popup:'別ウィンドウ',pip:'常に手前に表示',blocked:'ウィンドウがブロックされました。ポップアップを許可して再試行してください。',tip:'攻略サイトを開いたままにしてください。キーボード操作にはカウンターのフォーカスが必要です。コントローラーの入力はブラウザーによって異なります。',classic:'ウィンドウを常に手前に表示するにはPowerToys（Win + Ctrl + T）を使用してください。',cancel:'キャンセル',confirm:'確認'};
  const words=windowLabels[BB2_I18N.locale.split('-')[0]]||windowLabels.en;
  // Browser-specific instructions stay with the detached-window UI translations.
  const windowGuides={
@@ -63,6 +65,7 @@ function init(launch){
    'Estas opciones son experimentales. Si no están disponibles o el modo no funciona, puedes seguir usando el contador en una ventana independiente normal. Mantén abierta la documentación.'
   ]}
  };
+ windowGuides.ja={title:'別ウィンドウ — Opera GX',lines:['アドレスバーなしで常に手前に表示するには、対応するOpera GXでインタラクティブなピクチャーインピクチャーを有効にしてください。','1. アドレスバーに opera://flags と入力します。','2. New Automatic Video Conferencing Popout と New Automatic Video Popout を検索し、両方を Enabled に設定します。','3. Opera GXを再起動し、攻略サイトの色違い厳選カウンターで「別ウィンドウ」を選択します。','これらは実験的な設定です。利用できない場合も通常の別ウィンドウでカウンターを使用できます。攻略サイトは開いたままにしてください。']};
  const windowGuide=windowGuides[BB2_I18N.locale.split('-')[0]]||windowGuides.en;
  try{
   const a=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -91,7 +94,7 @@ function init(launch){
  // The launcher already exists; the dialog is constructed only on first click.
 
  const modal=el('dialog','bb2-sh-dialog');modal.id='bb2-sh-dialog';modal.setAttribute('aria-labelledby','bb2-sh-title');
- const inner=el('div','bb2-sh-inner'), top=el('div','bb2-sh-top'), title=el('h2','', '✦ Shiny Hunt');title.id='bb2-sh-title';
+ const inner=el('div','bb2-sh-inner'), top=el('div','bb2-sh-top'), title=el('h2','', huntTitle());title.id='bb2-sh-title';
  const close=btn('×','bb2-sh-close');close.setAttribute('aria-label',BB2_I18N.t("hunt.close"));const tools=el('div','bb2-sh-top-tools'), help=btn(BB2_I18N.t("hunt.how_to_set_up")), history=btn(BB2_I18N.t("hunt.history"));
  help.setAttribute('aria-expanded','false');history.setAttribute('aria-expanded','false');
  const detach=btn(words.detach||'Detach','bb2-sh-btn bb2-sh-detach');
@@ -392,7 +395,7 @@ function init(launch){
  }
  function attachWindow(win,mode){
   const doc=win.document;
-  doc.title='Shiny Hunt · Boundless Black 2';doc.documentElement.lang=BB2_I18N.locale;
+  doc.title=(window.BB2_LANG==='ja'?'色違い厳選':'Shiny Hunt')+' · Boundless Black 2';doc.documentElement.lang=BB2_I18N.locale;
   const computed=getComputedStyle(document.body), rootStyle=getComputedStyle(document.documentElement);
   doc.documentElement.style.colorScheme='dark';
   for(const name of ['--ink','--bg','--card','--line','--soft','--muted','--accent'])doc.documentElement.style.setProperty(name,rootStyle.getPropertyValue(name));
@@ -465,7 +468,7 @@ function boot(){
  function attempt(){
   if(!root.querySelector('.pf-heading')||!document.getElementById('dexdata'))return;
   observer.disconnect();
-  const launch=btn('✦ Shiny Hunt','bb2-sh-launch');launch.id='bb2-sh-launch';
+  const launch=btn(huntTitle(),'bb2-sh-launch');launch.id='bb2-sh-launch';
   const mountLaunch=()=>{const heading=root.querySelector('.pf-heading');if(heading&&launch.parentNode!==heading)heading.append(launch);};
   const launcherObserver=new MutationObserver(mountLaunch);
   launcherObserver.observe(root,{childList:true,subtree:true});mountLaunch();

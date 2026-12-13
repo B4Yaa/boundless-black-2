@@ -1,6 +1,6 @@
 /* Search-only normalization and bounded Damerau distance. Never changes gameplay keys. */
 (function(root){'use strict';
-const norm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const norm=v=>String(v??'').toLowerCase().normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function distance(a,b){if(a===b)return 0;let prev=Array.from({length:b.length+1},(_,i)=>i),older;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){let v=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,older[j-2]+1);row.push(v);}older=prev;prev=row;}return prev[b.length];}
 let lastQuery='',lastRawQuery='',queryTokens=[],wordScores=new Map();
 const normalized=new Map();let normalizedChars=0;

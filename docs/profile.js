@@ -251,7 +251,7 @@ const buttons=new Map();
 for(const [k,l] of [['all',BB2_T("Tous")],['owned',BB2_T("Capturés")],['missing',BB2_T("Non capturés")],['seen',BB2_T("Espèces vues")]]){
  const b=button(l);b.addEventListener('click',()=>selectDexFilter(k));buttons.set(k,b);filters.append(b);
 }
-const shinyButton=button('★ Shiny','pf-btn pf-shiny-filter');
+const shinyButton=button(window.BB2_LANG==='ja'?'★ 色違い':'★ Shiny','pf-btn pf-shiny-filter');
 shinyButton.setAttribute('aria-pressed','false');
 shinyButton.addEventListener('click',()=>{shinyFilter=!shinyFilter;applyFilter();});
 filters.append(shinyButton);

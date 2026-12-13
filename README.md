@@ -2,7 +2,7 @@
 
 [**Ouvrir la documentation / Open the guide**](https://b4yaa.github.io/boundless-black-2/docs/) · [Crédits / Credits](https://b4yaa.github.io/boundless-black-2/credits/)
 
-Guide communautaire de Boundless Black 2 (FR/EN/IT/ES), maintenu par B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Documentation mise à jour pour la ROM v1.0.10. Les catalogues de jeu proviennent de la ROM anglaise v1.0.9 ; leur contenu extrait a été comparé à la v1.0.10 et reste inchangé pour les données couvertes. Les informations historiques sont conservées lorsqu’une correspondance reste incertaine.
+Guide communautaire de Boundless Black 2 (FR/EN/IT/ES/JA), maintenu par B4Ya et Dowflamingow, avec l’assistance de ChatGPT. Documentation mise à jour pour la ROM v1.0.10. Les catalogues de jeu proviennent de la ROM anglaise v1.0.9 ; leur contenu extrait a été comparé à la v1.0.10 et reste inchangé pour les données couvertes. Les informations historiques sont conservées lorsqu’une correspondance reste incertaine.
 
 ## Features
 
@@ -11,7 +11,7 @@ Guide communautaire de Boundless Black 2 (FR/EN/IT/ES), maintenu par B4Ya et Dow
 - 69 Move Tutor moves: 60 ROM-backed shard moves with costs and 9 special moves with locations and compatibility from Low Priority’s guide.
 - Explore Area, interactive map, player profile and read-only `.sav` / `.dsv` import.
 - Automatic trainer/item detection for supported objectives, local progression, shiny hunt counter and history.
-- FR/EN/IT/ES interface with shared progression.
+- FR/EN/IT/ES/JA interface with shared progression.
 - Experimental Adventure Guide and automatic Mega/Gigantamax form tracking from owned stones.
 - Damage calculator with Gen 5 AI support and read-only party/PC import.
 
@@ -59,6 +59,8 @@ See [REWORK-V6](tools/REWORK-V6.md) for the release workflow and outstanding dat
 ## Sources and credits
 
 Original documentation: [magickappy and contributors](https://magickappy.github.io/boundless-black-2/docs/). Original credits are preserved on the credits page.
+
+Japanese translation: [めたもん (Metamon)](https://github.com/metamongame-wq), with additional integration and review by B4Ya.
 
 Low Priority contributed ROM extraction research, catalogue comparisons and Italian translation reference data. Italian translation candidates must be reviewed before publication.
 

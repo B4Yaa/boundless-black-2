@@ -11,10 +11,10 @@
  let basePack={}, pack={};
  const missing=new Set();
  const startup={
-  'loading.retry':['Réessayer','Retry'],
-  'loading.unable_to_load_the_documentation':['Impossible de charger la documentation. ','Unable to load the documentation. '],
-  'loading.loading_documentation':['Chargement de la documentation…','Loading documentation…'],
-  'loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t':['Ouvrez la documentation via HTTP : node tools/serve-local.mjs depuis le dépôt.','Open the documentation via HTTP: node tools/serve-local.mjs from the repository.']
+  'loading.retry':['Réessayer','Retry',"再試行"],
+  'loading.unable_to_load_the_documentation':['Impossible de charger la documentation. ','Unable to load the documentation. ',"攻略データを読み込めませんでした。 "],
+  'loading.loading_documentation':['Chargement de la documentation…','Loading documentation…',"攻略データを読み込み中…"],
+  'loading.open_the_documentation_via_http_node_tools_serve_local_mjs_from_t':['Ouvrez la documentation via HTTP : node tools/serve-local.mjs depuis le dépôt.','Open the documentation via HTTP: node tools/serve-local.mjs from the repository.',"HTTP経由で開いてください（リポジトリで node tools/serve-local.mjs を実行）。"]
  };
  window.BB2_LANG=current.id;
  function selectLanguage(config){
@@ -46,15 +46,18 @@
   return result;
  }
  function t(key,params={}){
-  const fallback=lookup(basePack.messages,key,startup[key]?.[current.base==='en'?1:0]??key);
+  let earlyJa=current.id==='ja';
+  if(!registry){let saved;try{saved=localStorage.getItem(KEY);}catch{}const explicit=new URL(location.href).searchParams.get('lang');earlyJa=[explicit,saved,initialBrowser].find(id=>['fr','en','it','es','ja'].includes(id))==='ja';}
+  const fallback=lookup(basePack.messages,key,startup[key]?.[earlyJa?2:current.base==='en'?1:0]??key);
   if(!own(pack.messages,key)&&current.id!==current.base)missing.add('messages:'+key);
   const text=lookup(pack.messages,key,fallback);
   return text.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g,(all,k)=>own(params,k)?String(params[k]):all);
  }
  function domain(category,english,french=english){
   if(current.base==='fr')return french;
-  if(category==='locations')english=english.replace(/^Chenal (17|21|40|41)$/, 'Route $1');
-  return lookup(pack.domains?.[category],english,english);
+  if(category==='locations'){english=english.replace(/^Chenal (17|21|40|41)$/, 'Route $1');if(current.id==='ja'){const m=english.match(/^Route (\d+)$/i);if(m)return m[1]+'番道路';}}
+  if(current.id==='ja'&&pack.jaAudit?.[category])return lookup(pack.jaAudit[category],english,lookup(pack.jaAudit[category],french,english));
+  return lookup(pack.domains?.[category],english,current.id==='ja'?lookup(pack.domains?.[category+'Fr'],french,english):english);
  }
  function mapText(fr){
   return lookup(pack.map,fr,lookup(basePack.map,fr,fr));
@@ -92,6 +95,48 @@
   const entry=current.sections?.[id];
   return entry?overlayPatches(base,await store.entry(entry)):base;
  }
+ function jaDisplay(scope){
+  if(current.id!=='ja')return;
+  const D=pack.jaDisplay||{},items=pack.domains?.items||{},fr=pack.domains?.itemsFr||{},places=pack.domains?.locations||{},placesFr=pack.domains?.locationsFr||{},chars=pack.domains?.characters||{};
+  const text=n=>n.textContent.trim(), hasJP=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s);
+  function first(n,value){const a=[...n.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(a)a.nodeValue=value;else if(!n.children.length)n.textContent=value;}
+  for(const n of scope.querySelectorAll('.site-links a, .tabs [data-tab], .tabs .tabgroup > span, .tabselect option, h1')){const a=[...n.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());const s=a?.nodeValue.trim()||text(n);if(D[s])first(n,D[s]);}
+  for(const n of scope.querySelectorAll('.item-card .kiwhere b')){const s=text(n);if(hasJP(s))continue;const t=items[s]||fr[s];if(t){const c=n.closest('.item-card');c.dataset.itemAliases=[c.dataset.itemAliases,s,t].filter(Boolean).join(' ');n.textContent=t;}}
+  for(const n of scope.querySelectorAll('.item-source-label,.item-source-text,.item-locations li')){const s=text(n);if(hasJP(s))continue;const b=s.match(/^(\d+) badges?$/i);const core=s.endsWith('.')?s.slice(0,-1):s;const t=places[core]||placesFr[core];if(D[s])first(n,D[s]);else if(b)first(n,'バッジ'+b[1]+'個');else if(t)first(n,t+(s.endsWith('.')?'。':''));}
+  for(const n of scope.querySelectorAll('.trainer .tname')){const s=text(n);if(hasJP(s))continue;if(chars[s]){if(!n.dataset.bb2Fr)n.dataset.bb2Fr=s;n.textContent=chars[s];}}
+ }
+ // Japanese-only presentation adapter for source nodes omitted by the legacy slot generator.
+ // Exact aliases only; no substitutions in IDs, storage keys, filters, or gameplay data.
+ function jaAuditDisplay(scope){
+  if(current.id!=='ja')return;
+  const a=pack.jaAudit||{},d=pack.domains||{},labels=pack.jaDisplay||{};
+  const get=(map,s)=>lookup(map,s,undefined);
+  const exact=(maps,s)=>{for(const map of maps){const v=get(map,s);if(v&&v!==s)return v;}};
+  const place=s=>{const m=s.match(/^(?:Route|Chenal)\s+(\d+)(\.)?$/i);if(m)return m[1]+'番道路'+(m[2]?'。':'');const h=s.match(/^Route (\d+)\s*·\s*Trouée Cachée (\d+)$/);if(h)return h[1]+'番道路 · 隠し穴'+h[2];const q=s.match(/^Route (\d+)\s*·\s*(\d+) scripts distincts$/);if(q)return q[1]+'番道路 · '+q[2]+'か所';return exact([labels,d.locations,d.locationsFr],s);};
+  const badge=s=>{const m=s.match(/^(\d+) badges?$/i);return m?'バッジ'+m[1]+'個':undefined;};
+  const replace=(node,fn)=>{for(const child of node.childNodes){if(child.nodeType!==3)continue;const raw=child.nodeValue,s=raw.trim();if(!s)continue;const v=fn(s);if(v&&v!==s)child.nodeValue=raw.replace(s,v);}};
+  const select=(sel,fn)=>{for(const n of scope.querySelectorAll(sel))replace(n,fn);};
+  const pokemon=s=>exact([a.pokemon],s),type=s=>exact([a.types],s),item=s=>exact([d.items,d.itemsFr],s),move=s=>exact([a.moves],s);
+  select('.lname, #wild .name, .warp-ride li span, #warp-ride li span, .poke .name, .poke .pname, .dextable .dnm, .sset > span',pokemon);
+  for(const n of scope.querySelectorAll('img[alt]')){const s=n.alt.trim();const v=pokemon(s)||exact([d.characters,labels],s);if(v)n.alt=v;}
+  select('.type, .tm-name > span',type);
+  for(const n of scope.querySelectorAll('.dot[title]')){const v=type(n.title);if(v)n.title=v;replace(n.parentNode,move);}
+  select('.held,.vn-held',item);
+  select('.poke .fact',s=>{const v=exact([a.abilities,d.natures],s);if(v)return v;if(s.includes(' / ')){const x=s.split(' / ').map(t=>exact([a.abilities,d.natures],t)||t);if(x.join(' / ')!==s)return x.join(' / ');}});
+  select('.tname',s=>exact([d.characters],s));
+  select('.tclass,.vchip',s=>exact([labels,d.characters],s));
+  select('.vchip',pokemon);
+  select('#venues .cap',type);
+  select('#venues h2,#venues h3.sport,#venues th,#venues td,#venues span',s=>exact([labels],s));
+  select('#venues .tnames,#venues .snames p',s=>exact([labels],s));
+  select('#venues .vchip,#venues td',s=>{const m=s.match(/^(Normal|Super) (\d+(?:-\d+|\+)?)$/);if(m)return (m[1]==='Normal'?'ノーマル':'スーパー')+' '+m[2];});
+  select('footer,button.schip',s=>exact([labels],s));
+  select('.lneeds,.lcstage,.item-source-label',badge);
+  select('.lfacts dd,.route header h2,.place > h2,.tm-location strong,.item-locations li,.item-source-text',place);
+  select('.tm-section b,.dextable th,#natures h1,#natures .nat-muted,.site-links a,.tabs a,.tabs .tabgroup > span,.bb2-mini-team,.vchip,.starter-bar > span',s=>exact([labels],s));
+  select('[data-mode-pick]',s=>s==='Normal'?'ノーマル':exact([labels],s));
+  for(const n of scope.querySelectorAll('[aria-label],[title],[placeholder]'))for(const k of ['aria-label','title','placeholder']){const s=n.getAttribute(k);if(!s)continue;const v=exact([labels],s);if(v)n.setAttribute(k,v);}
+ }
  function translateScope(scope,skipDexRows=false){
   if(current.base!=='en')return;
   const data=window.BB2_EN;
@@ -111,6 +156,8 @@
     }else node.setAttribute(field,value);
    }
   }
+  jaDisplay(scope);
+  jaAuditDisplay(scope);
  }
  let dexRowsReady=false;
  function prepareDexRows(){

@@ -3,7 +3,8 @@ const read=p=>fs.readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');cons
 const S=c.BB2Search,B=c.BB2Storage,plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(S.distance('rayquasa','rayquaza'),1);assert.equal(S.distance('garchmop','garchomp'),1);assert.equal(S.score('Route 119','19'),Infinity);assert.equal(S.score('Ébènelle','ebenelle'),0);assert.equal(S.score('Carchacrok Garchomp','garchmop'),1);assert.equal(S.score('Rayquaza','zzzzz'),Infinity);
 const D=JSON.parse(read('data/pokedex.json')),by=new Map(D.mons.map(m=>[m.k,m]));for(const m of D.mons)assert(S.aliases('pokemon',m.k).length);assert(S.aliases('pokemon','445-0').includes('Garchomp'));assert(S.aliases('pokemon','445-0').includes('Carchacrok'));assert(S.aliases('pokemon','1-0').includes('Bulbasaur'));assert(S.aliases('pokemon','1-0').includes('Bulbizarre'));assert.equal(c.BB2Companion.findCompareMons(D.mons,'Rayquasa')[0].k,'384-0');assert.equal(c.BB2Companion.findCompareMons(D.mons,'Garchmop')[0].k,'445-0');
-for(const v of Object.values(c.BB2PlusLabels))assert(v.length===4&&v.every(s=>typeof s==='string'&&s.trim()));
+for(const v of Object.values(c.BB2PlusLabels))assert(v.length===5&&v.every(s=>typeof s==='string'&&s.trim()));
+assert.equal(S.norm('ガブリアス'),'ガブリアス');assert.equal(S.norm('ｶﾞﾌﾞﾘｱｽ'),'ガブリアス');assert.equal(S.score('ガブリアス','ｶﾞﾌﾞﾘｱｽ'),0);
 // Custom navigation: stable IDs, stale preferences, new tabs, both drop directions.
 const defaults=['wild','trainers','venues','dex'];
 assert.deepEqual(plain(B.normalizeTabOrder(['dex','unknown','dex','wild'],defaults)),['dex','wild','trainers','venues']);
@@ -21,7 +22,7 @@ assert.equal(B.unownForm('201-28'),null);assert.equal(B.boxEntry({key:'201-28'},
 assert.deepEqual(plain(B.boxSpritePaths({key:'201-14',shiny:true},k=>'normal/'+k)),['img/unown/shiny/201-14.png','img/unown/201-14.png','img/shiny/201-0.png','normal/201-0']);
 assert.deepEqual(plain(B.boxSpritePaths({key:'201-14',shiny:false},k=>'normal/'+k)),['img/unown/201-14.png','normal/201-0']);
 assert.deepEqual(plain(B.sortPreview([{key:'445-0',form:0,box:0,slot:0},{key:'201-14',form:14,box:4,slot:13},{key:'1-0',form:0,box:0,slot:1}],[],by).map(m=>m.key)),['1-0','201-14','445-0']);
-for(const lang of ['fr','en','it','es']){const labels=JSON.parse(read('i18n/'+lang+'/dex.json')).pokemon;const localized=new Map([['201-0',{...by.get('201-0'),n:labels['201-0']}]]);assert.equal(B.boxName({key:'201-14'},localized),labels['201-0']+' (O)');}
+for(const lang of ['fr','en','it','es','ja']){const labels=JSON.parse(read('i18n/'+lang+'/dex.json')).pokemon;const localized=new Map([['201-0',{...by.get('201-0'),n:labels['201-0']}]]);assert.equal(B.boxName({key:'201-14'},localized),labels['201-0']+' (O)');}
 // Favorite shiny showcase: exact forms, no eggs or historical captures, stable selection order.
 const favoriteTeam=[{key:'445-0',shiny:true,slot:0},{key:'1-0',shiny:false},{key:'201-14',shiny:true,slot:2}];
 const favoriteBoxes=[{key:'445-0',shiny:true,box:4,slot:2},{key:'384-0',shiny:true,box:4,slot:3},{key:'384-1',shiny:true,box:4,slot:4},{key:'201-15',shiny:true,box:4,slot:5},{key:'6-0',shiny:true,egg:true},{key:'25-0',shiny:false},{key:'99999-0',shiny:true}];

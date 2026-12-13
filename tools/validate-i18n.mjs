@@ -40,9 +40,9 @@ for(const lang of cfg.languages){
   assert(tokens(v).every(t=>tokens(base.messages[k]).includes(t)||tokens(packs.fr.messages[k]||'').includes(t)),'Unknown placeholder: '+k);
  }
  const missing=keys.filter(k=>!Object.hasOwn(pack.messages||{},k));
- if(['it','es'].includes(lang.id)&&lang.enabled){
-  assert.equal(missing.length,0,'Incomplete Italian UI');
-  for(const k of keys){assert(pack.messages[k].trim(),'Empty Italian message: '+k);assert.deepEqual(tokens(pack.messages[k]),tokens(base.messages[k]),'Italian placeholders: '+k);}
+ if(['it','es','ja'].includes(lang.id)&&lang.enabled){
+  assert.equal(missing.length,0,'Incomplete UI: '+lang.id);
+  for(const k of keys){assert(pack.messages[k].trim(),'Empty '+lang.id+' message: '+k);assert.deepEqual(tokens(pack.messages[k]),tokens(base.messages[k]),lang.id+' placeholders: '+k);}
  }
  console.log(`INFO ${lang.id}: ${keys.length-missing.length}/${keys.length} keyed UI messages; fallback for ${missing.length}`);
  for(const [id,e] of Object.entries(lang.sections||{})){
@@ -74,6 +74,8 @@ async function boot(saved,browser,explicit,registry=cfg,extra={}){
 assert.equal((await boot(null,'fr-FR')).context.BB2_LANG,'fr');
 assert.equal((await boot(null,'it-IT')).context.BB2_LANG,'it');
 assert.equal((await boot(null,'es-ES')).context.BB2_LANG,'es');
+assert.equal((await boot(null,'ja-JP')).context.BB2_LANG,'ja');
+assert.equal((await boot('fr','en-GB','ja')).context.BB2_LANG,'ja');
 assert.equal((await boot('fr','en-GB','es')).context.BB2_LANG,'es');
 const disabled=structuredClone(cfg);disabled.languages.find(l=>l.id==='es').enabled=false;
 assert.equal((await boot('fr','en-GB','es',disabled)).context.BB2_LANG,'fr');

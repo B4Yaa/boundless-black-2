@@ -1,6 +1,6 @@
 /* Companion Plus: local PC viewer, backup manager, share card and navigation QoL. */
 (()=>{'use strict';
-const lang=['fr','en','it','es'].indexOf(window.BB2_LANG),t=k=>BB2PlusLabels[k][lang<0?1:lang],fmt=n=>Number(n).toLocaleString(BB2_I18N.locale);
+const lang=['fr','en','it','es','ja'].indexOf(window.BB2_LANG),t=k=>BB2PlusLabels[k][lang<0?1:lang],fmt=n=>Number(n).toLocaleString(BB2_I18N.locale);
 const D=BB2Core.getDex(),by=new Map(D.mons.map(m=>[m.k,m])),base=new Map(D.mons.filter(m=>m.k.endsWith('-0')).map(m=>[+m.k.split('-')[0],m]));
 const profile=window.bb2Profile,el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const btn=(txt,fn,cls='cp-btn')=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b;};

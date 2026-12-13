@@ -14,12 +14,14 @@ const bb2GuideMeta={
  description:document.documentElement.dataset.bb2GuideDescription||document.querySelector('meta[name="description"]')?.content||'',
  url:bb2InitialProfile?new URL('../',bb2Canonical.href).href:bb2Canonical.href
 };
+if(window.BB2_LANG==='ja'){bb2GuideMeta.title='Pokémon Boundless Black 2 — 攻略情報・ポケモン図鑑';bb2GuideMeta.description='ポケモン図鑑、出現場所、トレーナー、道具、攻略ガイド、進捗管理をまとめた非公式攻略情報。';}
 const bb2ProfileCopy={
  fr:{title:bb2ProfilePanel.dataset.bb2ProfileTitle,description:bb2ProfilePanel.dataset.bb2ProfileDescription},
  en:{title:'Boundless Black 2 — Trainer Profile & Progress Tracker',description:'Import your Pokémon Boundless Black 2 save (.sav, .dsv or .srm) to track your Pokédex, defeated trainers, collected items, shiny Pokémon, badges and overall progress.',heading:'Boundless Black 2 progress tracker',body:'Import a .sav, .dsv or .srm save to sync your Pokédex, shiny Pokémon, defeated trainers, collected items, badges and overall completion. You can also view your team and use the shiny hunt counter.',privacy:'Your save is read locally, in read-only mode. Progress stays in your browser. Auto-sync is available in compatible browsers.'},
  es:{title:'Pokémon Boundless Black 2 — Perfil y progreso',description:'Importa tu partida de Pokémon Boundless Black 2 (.sav, .dsv o .srm) para seguir tu Pokédex, entrenadores derrotados, objetos recogidos, Pokémon variocolor, medallas y progreso.',heading:'Progreso en Boundless Black 2',body:'Importa una partida .sav, .dsv o .srm para sincronizar la Pokédex, los Pokémon variocolor, los entrenadores derrotados, los objetos recogidos, las medallas y el progreso total. También puedes consultar tu equipo y usar el contador de búsqueda de Pokémon variocolor.',privacy:'La partida se lee localmente, en modo de solo lectura. El progreso se guarda en tu navegador. La sincronización automática está disponible en navegadores compatibles.'},
  it:{title:'Pokémon Boundless Black 2 — Profilo e progressi',description:'Importa il salvataggio di Pokémon Boundless Black 2 (.sav, .dsv o .srm) per tenere traccia del Pokédex, degli allenatori sconfitti, degli strumenti, dei Pokémon cromatici, delle medaglie e dei progressi.',heading:'Progressi in Boundless Black 2',body:'Importa un salvataggio .sav, .dsv o .srm per sincronizzare il Pokédex, i Pokémon cromatici, gli allenatori sconfitti, gli strumenti raccolti, le medaglie e i progressi complessivi. Puoi anche consultare la squadra e usare il contatore per la caccia ai Pokémon cromatici.',privacy:'Il salvataggio viene letto localmente, in sola lettura. I progressi rimangono nel browser. La sincronizzazione automatica è disponibile nei browser compatibili.'}
 };
+bb2ProfileCopy.ja={title:'Boundless Black 2 — トレーナープロフィールと進捗',description:'セーブデータを読み込んで、ポケモン図鑑、倒したトレーナー、入手した道具、色違い、バッジ、全体の進捗を確認できます。',heading:'Boundless Black 2 の進捗',body:'.sav、.dsv、.srm のセーブデータを読み込んで、図鑑・色違い・トレーナー・道具・バッジの進捗を同期できます。手持ちの確認や色違い厳選カウンターも利用できます。',privacy:'セーブデータは端末内で読み取り専用として処理され、進捗はブラウザーに保存されます。対応ブラウザーでは自動同期も利用できます。'};
 const bb2ProfileText=bb2ProfileCopy[window.BB2_LANG]||bb2ProfileCopy.en;
 if(bb2ProfileText.heading){
  const about=document.getElementById('bb2-profile-about');
@@ -35,6 +37,7 @@ function bb2RouteMetadata(profile){
  const node=document.querySelector('script[type="application/ld+json"]');
  if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url});node.textContent=JSON.stringify(data);}
 }
+if(window.BB2_LANG==='ja')bb2RouteMetadata(bb2InitialProfile);
 function bb2ProfileRoute(id,quiet){
  const guide=new URL(bb2GuideURL.href);guide.search=location.search;
  if(id==='profile'){
