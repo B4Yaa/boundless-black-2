@@ -147,13 +147,13 @@
 
   function detectLang() {
     const qp = new URLSearchParams(location.search).get('lang');
-    if (qp && ['fr', 'en', 'it', 'es'].includes(qp.toLowerCase())) return qp.toLowerCase();
+    if (qp && ['fr', 'en', 'it', 'es', 'ja'].includes(qp.toLowerCase())) return qp.toLowerCase();
     try {
       const saved = localStorage.getItem('bb2-language-v1') || localStorage.getItem('bb2_lang') || localStorage.getItem('bb2-lang');
-      if (saved && ['fr', 'en', 'it', 'es'].includes(saved.toLowerCase())) return saved.toLowerCase();
+      if (saved && ['fr', 'en', 'it', 'es', 'ja'].includes(saved.toLowerCase())) return saved.toLowerCase();
     } catch {}
     const browser=(navigator.language||'en').split('-')[0].toLowerCase();
-    return ['fr','en','it','es'].includes(browser)?browser:'en';
+    return ['fr','en','it','es','ja'].includes(browser)?browser:'en';
   }
 
   // Match the wiki's manifest-versioned requests. Unversioned URLs may
@@ -206,7 +206,7 @@
     ]);
 
     const localDex = dexLocal || dexEn;
-    const baseUi = ['it','es'].includes(lang) ? await fetchJson('../i18n/en/ui.json') : uiJson;
+    const baseUi = ['it','es','ja'].includes(lang) ? await fetchJson('../i18n/en/ui.json') : uiJson;
     const uiMsgs = {...(baseUi.messages||{}), ...(uiJson.messages||{})};
     const uiDomains = uiJson.domains || {};
 
@@ -523,7 +523,7 @@
       const id = Number(idStr);
       const enName = Array.isArray(pair) ? pair[0] : String(pair);
       const locPair = localDex.abilities && localDex.abilities[idStr];
-      const locName = locPair ? (Array.isArray(locPair) ? locPair[0] : String(locPair)) : enName;
+      const locName = locPair ? (Array.isArray(locPair) ? locPair[0] : typeof locPair==='object' ? (locPair.name||enName) : String(locPair)) : enName;
       abilById.set(id, { id, enName, locName });
       abilByLower.set(norm(enName).toLowerCase(), enName);
       abilByLower.set(norm(locName).toLowerCase(), enName);
@@ -550,7 +550,7 @@
     // 4. Lazy-loaded Trainers (Unova + Johto) & Venues datasets
     const venuesLabel = (uiMsgs['calc.region_venues'] && uiMsgs['calc.region_venues'] !== 'calc.region_venues')
       ? uiMsgs['calc.region_venues']
-      : (lang === 'fr' ? 'Lieux' : lang === 'it' ? 'Luoghi' : lang === 'es' ? 'Lugares' : 'Venues');
+      : (lang === 'fr' ? 'Lieux' : lang === 'it' ? 'Luoghi' : lang === 'es' ? 'Lugares' : lang === 'ja' ? '施設' : 'Venues');
     const regionsMap = {
       unova: { id: 'unova', label: T('trainers.region_unova'), loaded: false, routes: [] },
       johto: { id: 'johto', label: T('trainers.region_johto'), loaded: false, routes: [] },
@@ -563,7 +563,7 @@
     function translateSlot(el, fallbackFr, enDict, itDict) {
       const slot = el?.getAttribute('data-bb2-i18n');
       if (!slot) return fallbackFr;
-      if (['it','es'].includes(lang) && itDict && itDict[slot]?.text) return norm(itDict[slot].text);
+      if (['it','es','ja'].includes(lang) && itDict && itDict[slot]?.text) return norm(itDict[slot].text);
       if (lang !== 'fr' && enDict && enDict[slot]?.text) return norm(enDict[slot].text);
       return fallbackFr;
     }
@@ -576,7 +576,7 @@
       const slot = el.getAttribute('data-bb2-i18n');
       let txt = frText;
       if (slot) {
-        if (['it','es'].includes(lang) && itDict && itDict[slot]?.text) txt = norm(itDict[slot].text);
+        if (['it','es','ja'].includes(lang) && itDict && itDict[slot]?.text) txt = norm(itDict[slot].text);
         else if (lang !== 'fr' && enDict && enDict[slot]?.text) txt = norm(enDict[slot].text);
       } else if (uiDomains.locations && uiDomains.locations[frText]) {
         txt = uiDomains.locations[frText];
@@ -903,7 +903,7 @@
         getTrainersGame(),
         fetchText(datasetUrl(manifest.sections.trainers)),
         fetchJson(datasetUrl(manifest.englishSections.trainers)),
-        ['it','es'].includes(lang) ? fetchJson('../i18n/'+lang+'/trainers.json') : Promise.resolve(null),
+        ['it','es','ja'].includes(lang) ? fetchJson('../i18n/'+lang+(lang==='ja'?'/sections':'')+'/trainers.json') : Promise.resolve(null),
       ]);
 
       const partyByArtGrid = new Map();
@@ -979,7 +979,7 @@
         getTrainersGame(),
         fetchText(datasetUrl(manifest.sections.venues)),
         fetchJson(datasetUrl(manifest.englishSections.venues)),
-        ['it','es'].includes(lang) ? fetchJson('../i18n/'+lang+'/venues.json') : Promise.resolve(null),
+        ['it','es','ja'].includes(lang) ? fetchJson('../i18n/'+lang+(lang==='ja'?'/sections':'')+'/venues.json') : Promise.resolve(null),
       ]);
 
       const partyByArtGrid = new Map();
@@ -1761,7 +1761,10 @@
         const enL = norm(enIt).toLowerCase();
         const locL = norm(locIt).toLowerCase();
         if (enL && locIt) itemLocalByEnLower.set(enL, locIt);
-        if (locL && enIt) itemEnByLocalLower.set(locL, enIt);
+        if (locL && enIt) {
+          if(lang!=='ja') itemEnByLocalLower.set(locL, enIt);
+          else {const exact=itemList.find(x=>norm(x).toLowerCase()===enL);if(exact&&!itemEnByLocalLower.has(locL))itemEnByLocalLower.set(locL,exact);}
+        }
       }
     }
     const itemEnByLower = new Map(itemList.map((it) => [norm(it).toLowerCase(), it]));

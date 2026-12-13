@@ -1,5 +1,12 @@
 # Documentation rework
 
+## Japanese translation (JA)
+
+- Added Japanese as the fifth documentation language, with the original translation pack contributed by Metamon (めたもん).
+- Integrated Japanese across the Pokédex, encounters, trainers, battle facilities, items, TMs/HMs, legendary encounters and Adventure Guide.
+- Added Japanese support to the Profile, Auto Sync and Live Sync interface, calculator, search, shiny hunt tracker and OBS overlay.
+- Reviewed missing translations, trainer names from the original BW2 text tables and language switching. Existing gameplay data and progression keys are unchanged.
+
 ## ROM v1.0.10 compatibility
 
 - Documented the new Wii cheat for 999 shards of each colour in Items and Move Tutors.

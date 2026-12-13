@@ -29,6 +29,7 @@
   {icon:'❄️',months:'04 / 08 / 12',start:7,dusk:17,night:19}
  ];
  const evoTimeLabels={
+  ja:{title:"ゲーム内の時間帯",seasons:["春","夏","秋","冬"],except:"（夕方を除く）",legend:"ゲーム内の季節（月）："},
   fr:{title:'Horaires en jeu',seasons:['Printemps','Été','Automne','Hiver'],except:' (hors soirée)',legend:'Saisons en jeu (mois) :'},
   en:{title:'In-game hours',seasons:['Spring','Summer','Autumn','Winter'],except:' (excluding evening)',legend:'In-game seasons (months):'},
   it:{title:'Orari di gioco',seasons:['Primavera','Estate','Autunno','Inverno'],except:' (esclusa la sera)',legend:'Stagioni di gioco (mesi):'},

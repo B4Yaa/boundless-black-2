@@ -2,7 +2,7 @@
 /* Recherches de la documentation FR : indépendantes des filtres d'origine. */
 {
  const $=(root,sel)=>root.querySelector(sel), $$=(root,sel)=>Array.from(root.querySelectorAll(sel));
- const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/♀/g,' femelle ').replace(/♂/g,' male ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const norm=value=>String(value||'').toLowerCase().normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/♀/g,' femelle ').replace(/♂/g,' male ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const text=(node,sel)=>$(node,sel)?.textContent||'';
  const words=value=>norm(value).split(/\s+/).filter(Boolean);
  // Fragments de mots acceptés ; un numéro de route doit correspondre en entier.
@@ -112,7 +112,7 @@ function trainers(p,tokens){
    for(const g of s.groups){let groupCount=0;
     for(const row of g.rows){
      const alias=norm(row.el.dataset.itemAliases||'');
-     const hit=categoryHit&&(category!=='wild-held'||row.el.hasAttribute('data-wh-source'))&&(exact?(row.name===exact||(window.BB2_LANG==='es'&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias+' '+BB2Search.label(text(row.el,'.kiwhere b'))),tokens));
+     const hit=categoryHit&&(category!=='wild-held'||row.el.hasAttribute('data-wh-source'))&&(exact?(row.name===exact||(['es','ja'].includes(window.BB2_LANG)&&row.name===norm(BB2_I18N.domain('items',window.BB2_EN?.evoItemAliases?.[p.input.dataset.evoItemQuery]||p.input.dataset.evoItemQuery)))):matches(norm($$(row.el,'b,.item-source-text,.item-locations li,.item-source-label').map(el=>el.textContent).join(' ')+' '+alias+' '+BB2Search.label(text(row.el,'.kiwhere b'))),tokens));
      showMatch(row.el,hit);
      if(hit)groupCount++;
     }

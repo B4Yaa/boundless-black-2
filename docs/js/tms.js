@@ -3,7 +3,7 @@
 const root=document.getElementById('tms');
 if(!root)return;
 const q=root.querySelector('#tm-search'), kind=root.querySelector('#tm-kind'), method=root.querySelector('#tm-method');
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const norm=s=>s.normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const rows=Array.from(root.querySelectorAll('.tm-row'));
 try{const s=JSON.parse(localStorage.getItem('bb2-tm-filters-v1')||'{}');q.value=typeof s.q==='string'?s.q.slice(0,200):'';if([...kind.options].some(o=>o.value===s.kind))kind.value=s.kind;if([...method.options].some(o=>o.value===s.method))method.value=s.method;}catch{}
 function update(){

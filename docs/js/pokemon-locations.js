@@ -16,7 +16,7 @@
  const phases={
    pre:BB2_T("Avant la Ligue"),
    post:BB2_T("Après la Ligue"),
-   johto:'Johto'
+   johto:window.BB2_LANG==='ja'?'ジョウト':'Johto'
  };
 
  function keyFor(name){

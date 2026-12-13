@@ -4,8 +4,8 @@
  'use strict';
  const C=window.BB2_WILD_HELD,D=BB2Core.getDex(),by=new Map(D.mons.map(m=>[m.k,m]));
  const esc=BB2Core.escapeHTML,t=k=>BB2_I18N.t('wild_held.'+k),lang=BB2_LANG;
- const name=id=>C.items[id]?.names[lang]||C.items[id]?.names.en||String(id);
- const names=id=>Object.values(C.items[id]?.names||{}).join(' ');
+ const name=id=>C.items[id]?.names[lang]||(lang==='ja'?BB2_I18N.domain('items',C.items[id]?.names.en||String(id),C.items[id]?.names.fr):C.items[id]?.names.en)||String(id);
+ const names=id=>[...Object.values(C.items[id]?.names||{}),name(id)].join(' ');
  const slots=(k,dark=true)=>{
   const a=C.byKey[k]||[];
   // The ROM returns immediately when the first two slots match, even if both are empty.

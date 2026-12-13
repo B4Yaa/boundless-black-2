@@ -51,7 +51,7 @@
 
   function findNature(value){
     const name=norm(value).toLowerCase();
-    if(window.BB2_LANG==='es'){const local=NATURES.find(n=>norm(T(n.key)).toLowerCase()===name);if(local)return local;}
+    if(['es','ja'].includes(window.BB2_LANG)){const local=NATURES.find(n=>norm(T(n.key)).toLowerCase()===name);if(local)return local;}
     return NAT_LOOKUP.get(name);
   }
 
@@ -120,7 +120,7 @@
     });
 
     const lang=doc.documentElement.lang;
-    tbl.title=({fr:'— : valeur non disponible dans la ROM ; ~ : total estimé avec une nature neutre.',es:'—: valor no disponible en la ROM; ~: total estimado con una naturaleza neutra.',it:'—: valore non disponibile nella ROM; ~: totale stimato con natura neutra.',en:'—: value unavailable in ROM data; ~: total estimated with a neutral nature.'})[lang]||'—: unavailable; ~: neutral nature estimate.';
+    tbl.title=({ja:'—：ROMデータで未設定。~：補正なしの性格で算出した推定値。',fr:'— : valeur non disponible dans la ROM ; ~ : total estimé avec une nature neutre.',es:'—: valor no disponible en la ROM; ~: total estimado con una naturaleza neutra.',it:'—: valore non disponibile nella ROM; ~: totale stimato con natura neutra.',en:'—: value unavailable in ROM data; ~: total estimated with a neutral nature.'})[lang]||'—: unavailable; ~: neutral nature estimate.';
     tbl.innerHTML =
       `<tr><th></th>${statLabels.map((x) => `<th>${x}</th>`).join('')}</tr>` +
       `<tr class="tr-row-iv"><td>${T('trainers.ivs')}</td>${ivs.map((v) => `<td>${v??'—'}</td>`).join('')}</tr>` +
@@ -289,7 +289,7 @@
         else if(f.ability){factsEl.replaceChildren();append(dex.abilities[f.ability]?.[0]);}
         else {for(const node of [...factsEl.querySelectorAll('.fact')])if(node.querySelector('.held')||findNature(node.textContent))node.remove();}
         if(nat)append(T(nat.key),'fact tr-nat');
-        if(f.item){const n=doc.createElement('span');n.className='fact';const held=doc.createElement('span');held.className='held';held.textContent=f.item[Math.max(0,li)]||f.item[1];n.append(held);factsEl.append(n);}
+        if(f.item){const n=doc.createElement('span');n.className='fact';const held=doc.createElement('span');held.className='held';held.textContent=window.BB2_LANG==='ja'?BB2_I18N.domain('items',f.item[1],f.item[0]):(f.item[li<0?1:li]||f.item[1]);n.append(held);factsEl.append(n);}
       }
       let hasNatFact = false;
       if (factsEl) {
@@ -937,6 +937,7 @@
       en: ['Active filters', 'Reset filters', 'Search'],
       it: ['Filtri attivi', 'Reimposta filtri', 'Ricerca'],
       es: ['Filtros activos', 'Restablecer filtros', 'B\u00fasqueda'],
+      ja: ['有効な絞り込み', '絞り込みをリセット', '検索'],
     })[lang] || ['Active filters', 'Reset filters', 'Search'];
     const active = [];
     if (normCh(st.ch) !== 'all') {
@@ -1526,15 +1527,16 @@
     ['def', 2], ['déf', 2], ['déf.', 2], ['dif', 2], ['dif.', 2],
     ['spa', 3], ['att. spé.', 3], ['att. spé', 3], ['att. sp.', 3], ['att. sp', 3], ['atts', 3],
     ['spd', 4], ['déf. spé.', 4], ['déf. spé', 4], ['dif. sp.', 4], ['dif. sp', 4], ['difs', 4],
+    ['攻撃',1],['防御',2],['特攻',3],['特防',4],['素早さ',5],['すばやさ',5],
     ['spe', 5], ['vit', 5], ['vit.', 5], ['vel', 5], ['vel.', 5],
   ]);
 
   function parsePoolEvs(evText) {
     const evs = [0, 0, 0, 0, 0, 0];
     if (!evText) return evs;
-    const cleaned = evText.replace(/^EVs?\s+/i, '').trim();
+    const cleaned = evText.replace(/^(?:EVs?|努力値)\s*/i, '').trim();
     const idxs = [];
-    for (const part of cleaned.split('/')) {
+    for (const part of cleaned.split(/[\/・]/)) {
       const k = norm(part).toLowerCase();
       const idx = EV_STAT_INDEX.get(k);
       if (idx !== undefined && !idxs.includes(idx)) idxs.push(idx);
@@ -1549,9 +1551,9 @@
     let iv = 31;
     let lv = 50;
     const s = norm(tnamesText || '');
-    const ivM = s.match(/IVs?\s*(\d+)/i);
+    const ivM = s.match(/(?:IVs?|個体値)\s*(\d+)/i);
     if (ivM) iv = Math.min(31, Math.max(0, Number(ivM[1])));
-    const lvM = s.match(/(?:Lv\.?|Niv\.?|Liv\.?)\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+    const lvM = s.match(/(?:Lv\.?|Niv\.?|Liv\.?)\s*(\d+)(?:\s*[-–〜～]\s*(\d+))?/i);
     if (lvM) lv = Number(lvM[2] || lvM[1]) || 50;
     return { iv, lv };
   }
@@ -1560,16 +1562,17 @@
     const title = spanEl.getAttribute('title') || '';
     const img = spanEl.querySelector('img');
     const nameSpan = spanEl.querySelector('span');
-    const colonIdx = title.indexOf(': ');
+    const separator = window.BB2_LANG==='ja'&&title.includes('：')?'：':': ';
+    const colonIdx = title.indexOf(separator);
     const displayName = norm((nameSpan ? nameSpan.textContent : '') || (colonIdx >= 0 ? title.slice(0, colonIdx) : title));
-    const after = colonIdx >= 0 ? title.slice(colonIdx + 2) : '';
+    const after = colonIdx >= 0 ? title.slice(colonIdx + separator.length) : '';
     const parts = after.split(' · ').map((x) => norm(x));
-    const item = parts[0] || '';
-    const natName = parts[1] || '';
+    const item = window.BB2_LANG==='ja'?BB2_I18N.domain('items',parts[0]||'',parts[0]||''):(parts[0]||'');
+    const natName = window.BB2_LANG==='ja'?(findNature(parts[1])?T(findNature(parts[1]).key):BB2_I18N.domain('natures',parts[1]||'')):(parts[1]||'');
     const evText = parts[2] || '';
-    const moves = (parts[3] || '').split(' / ').map((x) => norm(x)).filter(Boolean);
+    const moves = (parts[3] || '').split(' / ').map((x) => norm(x)).filter(Boolean).map(x=>window.BB2_LANG==='ja'?BB2_I18N.domain('moves',x):x);
     return {
-      name: displayName,
+      name: window.BB2_LANG==='ja'?BB2_I18N.domain('pokemon',displayName):displayName,
       imgSrc: img ? img.getAttribute('src') : '',
       imgW: img ? img.getAttribute('width') : '',
       imgH: img ? img.getAttribute('height') : '',
@@ -1603,10 +1606,10 @@
     const lvPrefix = (window.BB2_T ? window.BB2_T('Niv. ') : 'Lv ');
     const poolMetaMap = new WeakMap();
     const nativeSets=Object.fromEntries(Object.entries(nativeFacilities||{}).filter(([k])=>k.endsWith('Sets')).map(([k,rows])=>[k,new Map(rows.map(r=>[r.id,r]))]));
-    const langIndex=Math.max(0,['fr','en','it','es'].indexOf(window.BB2_LANG));
+    const langIndex=(['fr','en','it','es'].includes(window.BB2_LANG)?['fr','en','it','es'].indexOf(window.BB2_LANG):1);
     function nativeEntry(r){
       const mon=dexLookup?.byKey.get(r.key);if(!mon)return null;
-      const name=mon.n,natName=NATURES[r.nature]?T(NATURES[r.nature].key):'',item=r.item?.[langIndex]||'',moves=r.moves.map(i=>dex.moves[i]?.[0]).filter(Boolean);
+      const name=mon.n,natName=NATURES[r.nature]?T(NATURES[r.nature].key):'',item=(window.BB2_LANG==='ja'&&r.item?BB2_I18N.domain('items',r.item[1],r.item[0]):r.item?.[langIndex])||'',moves=r.moves.map(i=>dex.moves[i]?.[0]).filter(Boolean);
       return {key:r.key,name,imgSrc:window.bb2Profile?.getNormalSprite?.(r.key)||'',imgW:64,imgH:64,item,natName,evs:r.evs,moves,searchText:[name,item,natName,...moves].join(' ').toLowerCase()};
     }
 
