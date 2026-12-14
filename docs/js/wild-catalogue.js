@@ -382,7 +382,7 @@
 
   function scheduleColumns() {
     if (columnFrame) return;
-    columnFrame = requestAnimationFrame(() => { columnFrame = 0; syncColumns(); });
+    columnFrame = requestAnimationFrame(() => { columnFrame = 0; syncColumns(); scheduleRenderWindow(); });
   }
 
   function watchColumnWidth() {
@@ -390,6 +390,7 @@
       addEventListener('resize', () => {
         if (document.getElementById('wild').hidden) return;
         columnWidth = 0;
+        invalidateParkHeights();
         scheduleColumns();
       });
       return;
@@ -398,6 +399,7 @@
       const width = Math.round(entries[0].contentRect.width);
       if (width > 0 && width !== columnWidth) {
         columnWidth = width;
+        invalidateParkHeights();
         scheduleColumns();
       }
     });
@@ -423,8 +425,75 @@
       root.classList.toggle('wl-w-wide', st.width === 'wide');
       root.classList.toggle('wl-w-full', st.width === 'full');
     }
-    uiRefs.mod.setAttribute('data-wlayout', st.wlayout);
+    if (uiRefs.mod.getAttribute('data-wlayout') !== st.wlayout) {
+      uiRefs.mod.setAttribute('data-wlayout', st.wlayout);
+      invalidateParkHeights();
+    }
     scheduleColumns();
+  }
+
+  // Keep the actual route nodes (including every encounter) in the catalogue.
+  // Park only their visual bodies. Native automatic display locks are not used.
+  const RENDER_ENTER = 600, RENDER_EXIT = 1500;
+  let renderFrame = 0, renderRuns = 0, lastRenderMs = 0, peakActive = 0;
+  function routeRenderAction(parked, hidden, top, bottom, viewport, focused) {
+    if (hidden) return parked ? 0 : -1;
+    if (parked) return (focused || (bottom >= -RENDER_ENTER && top <= viewport + RENDER_ENTER)) ? 1 : 0;
+    return !focused && (bottom < -RENDER_EXIT || top > viewport + RENDER_EXIT) ? -1 : 0;
+  }
+  function invalidateParkHeights() {
+    for (const {el} of routeRecords) el.style.removeProperty('--wl-park-height');
+  }
+  function setRouteParked(route, parked, height = 0) {
+    if (parked === route.hasAttribute('data-wl-parked')) return false;
+    if (parked) {
+      if (height > 0) route.style.setProperty('--wl-park-height', Math.ceil(height) + 'px');
+      route.setAttribute('data-wl-parked', '');
+    } else {
+      route.removeAttribute('data-wl-parked');
+      mountVisibleEncounters(route, true);
+    }
+    return true;
+  }
+  function syncRenderWindow() {
+    const root = document.getElementById('wild');
+    if (!uiRefs || !root || root.hidden || document.visibilityState === 'hidden') return;
+    const start = performance.now(), viewport = window.innerHeight;
+    const focused = document.activeElement;
+    const park = [], unpark = [];
+    let active = 0;
+    // All geometry reads precede writes, so this never forces a layout per card.
+    for (const {el} of routeRecords) {
+      const parked = el.hasAttribute('data-wl-parked');
+      if (el.hidden) { if (!parked) park.push([el, 0]); continue; }
+      const rect = el.getBoundingClientRect();
+      if (!rect.width) continue;
+      const action = routeRenderAction(parked, false, rect.top, rect.bottom, viewport, focused && el.contains(focused));
+      if (action < 0) park.push([el, rect.height]);
+      else if (action > 0) unpark.push(el);
+      if (action > 0 || (!parked && action === 0)) active++;
+    }
+    // Release far-away bodies before activating the next window.
+    for (const [el, height] of park) setRouteParked(el, true, height);
+    for (const el of unpark) setRouteParked(el, false);
+    renderRuns++;
+    lastRenderMs = performance.now() - start;
+    peakActive = Math.max(peakActive, active);
+    // Actual card heights can differ from their reserve; settle on the next
+    // animation frame. Hysteresis prevents mount/unmount oscillation.
+    if (park.length || unpark.length) scheduleRenderWindow();
+  }
+  function scheduleRenderWindow() {
+    if (renderFrame || !uiRefs || document.getElementById('wild')?.hidden) return;
+    renderFrame = requestAnimationFrame(() => { renderFrame = 0; syncRenderWindow(); });
+  }
+  function renderStats() {
+    const visible = routeRecords.filter(({el}) => !el.hidden);
+    const active = visible.filter(({el}) => !el.hasAttribute('data-wl-parked'));
+    return {strategy:'explicit-body-window', routes:routeRecords.length, visible:visible.length,
+      active:active.length, parked:visible.length-active.length, peakActive, renderRuns,
+      activeRows:active.reduce((n,{el})=>n+el.querySelectorAll('.method:not([hidden]) ol > li:not([hidden])').length,0),
+      lastRenderMs:Math.round(lastRenderMs*100)/100};
   }
 
   function applyFilters() {
@@ -513,12 +582,16 @@
         visibleCount++;
         rr.weight = weight;
         const reserve = weight + 'px';
-        if (rr.el.style.getPropertyValue('--wl-route-height') !== reserve) rr.el.style.setProperty('--wl-route-height', reserve);
+        if (rr.el.style.getPropertyValue('--wl-route-height') !== reserve) {
+          rr.el.style.setProperty('--wl-route-height', reserve);
+          rr.el.style.removeProperty('--wl-park-height');
+        }
       }
     }
 
     setHidden(uiRefs.emptyMsg,visibleCount > 0);
     syncColumns();
+    scheduleRenderWindow();
     BB2Core.requestLayout();
   }
 
@@ -642,6 +715,7 @@
       const methodsWrap = routeEl.querySelector(':scope > .methods');
       decorateSeasonLabels(routeEl);
       mergeSameMethods(methodsWrap);
+      routeEl.setAttribute('data-wl-parked', '');
       zonesBox.appendChild(routeEl);
       return {
         el: routeEl,
@@ -747,15 +821,23 @@
     syncBars();
     applyFilters();
     watchColumnWidth();
-    // Mount badges once near the viewport. Removing and reinserting them can
-    // change wrapping and trigger another multicolumn layout on every scroll.
-    BB2Core.observeViewport(routeRecords.map(r=>r.el),mountVisibleEncounters,{rootMargin:'900px 0px',batch:3});
+    // Prepare the first visible window before returning to the browser.
+    syncRenderWindow();
+    window.addEventListener('scroll', scheduleRenderWindow, {passive:true});
+    window.addEventListener('resize', scheduleRenderWindow, {passive:true});
+    window.addEventListener('bb2-zone-close', scheduleRenderWindow);
+    document.addEventListener('visibilitychange', scheduleRenderWindow);
+    zonesBox.addEventListener('focusin', e => {
+      const route = e.target.closest('.route[data-wl-parked]');
+      if (route) { setRouteParked(route, false); scheduleRenderWindow(); }
+    });
   }
 
   window.bb2Wild = Object.freeze({
     mount,
     enhanceExploreWild,
-    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}saveState();syncBars();applyFilters();return routeRecords[index]?.el;},
+    renderStats,
+    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}saveState();syncBars();applyFilters();const target=routeRecords[index]?.el;if(target&&!target.hidden)setRouteParked(target,false);scheduleRenderWindow();return target;},
   });
 
   // The raw encounter DOM remains available to maps, progression and the location index.
@@ -763,6 +845,6 @@
   window.addEventListener('bb2:ready', () => {
     prepareHeadings();
     if (!document.getElementById('wild').hidden) mount();
-    window.addEventListener('bb2:tab-active', e => { if(e.detail.id==='wild') mount(); });
+    window.addEventListener('bb2:tab-active', e => { if(e.detail.id==='wild') { mount(); scheduleRenderWindow(); } });
   });
 })();
