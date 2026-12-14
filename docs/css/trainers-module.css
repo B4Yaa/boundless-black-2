@@ -394,6 +394,7 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
 .tr-tgrid {
   display: grid;
   grid-template-columns: repeat(var(--tr-cols, 2), minmax(0, 1fr));
+  align-items: start;
   gap: 12px;
   padding: 12px;
 }
@@ -415,11 +416,25 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   grid-column: auto !important;
 }
 
-/* Adaptive auto-fit grid */
+/* Adaptive masonry: wider columns than Mosaic, no stretched cards or
+   empty row-height gaps; a single visible trainer uses the whole zone. */
 .tr-mod[data-tlayout="auto"] .tr-tgrid,
 .ex-trainer-grid[data-tlayout="auto"] {
-  grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)) !important;
+  display: block !important;
+  column-width: 480px;
+  column-count: var(--tr-adaptive-count, auto);
+  column-gap: 12px;
 }
+.tr-mod[data-tlayout="auto"] .tr-tgrid > .trainer,
+.ex-trainer-grid[data-tlayout="auto"] > .ex-trainer {
+  break-inside: avoid;
+  display: inline-block;
+  vertical-align: top;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+}
+.tr-mod[data-tlayout="auto"] .tr-tgrid > .trainer[hidden],
+.ex-trainer-grid[data-tlayout="auto"] > .ex-trainer[hidden] {display:none!important;}
 
 /* Mosaic layout (true CSS masonry filling vertical gaps) */
 .tr-mod[data-tlayout="mosaic"] .tr-tgrid,
@@ -699,6 +714,18 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   font-weight: 700;
 }
 
+/* Reserve stat height without creating table rows and cells off-screen. */
+.tr-hide-iv {--tr-iv-rows:0;}
+.tr-hide-ev {--tr-ev-rows:0;}
+.tr-hide-tot {--tr-tot-rows:0;}
+#trainers .poke[data-tr-stat-pending]::after{
+  content:"";
+  display:block;
+  flex:none;
+  block-size:calc(19px * (1 + var(--tr-iv-rows,1) + var(--tr-ev-rows,1) + var(--tr-tot-rows,1)));
+  margin-top:auto;
+}
+.tr-hide-iv.tr-hide-ev.tr-hide-tot .poke[data-tr-stat-pending]::after{display:none;}
 /* IV / EV / TOT Stat Table inside .poke */
 .tr-stbl {
   width: 100%;
@@ -859,3 +886,6 @@ main#trainers.tr-w-full { --tr-max-w: 100%; }
   .tr-mod .party-grid,
   #explore-zone .party-grid { grid-template-columns: 1fr; }
 }
+
+/* Compact mode is a checklist rather than a masonry layout. */
+.tr-mod.is-compact[data-tlayout="auto"] .tr-tgrid,.tr-mod.is-compact[data-tlayout="mosaic"] .tr-tgrid{display:grid!important;grid-template-columns:1fr!important;column-count:auto;column-width:auto;}

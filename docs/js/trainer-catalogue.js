@@ -11,6 +11,7 @@
 
   // Keep per-element metadata for live stat recalculation on Mode change (no global DOM mutation leaks)
   const POKE_META = new WeakMap(), STAT_RENDERED = new WeakMap();
+  let statsViewport=null;
 
   // 25 Natures in official Gen III-IX index order (0..24)
   // Stat indices: 1=Atk, 2=Def, 3=SpA, 4=SpD, 5=Spe
@@ -130,6 +131,7 @@
         return `<td${cls}>${v}</td>`;
       }).join('')}</tr>`;
     STAT_RENDERED.set(poke,{table:tbl,meta,lv,pick,lang});
+    poke.removeAttribute?.('data-tr-stat-pending');
   }
 
   function buildDexLookup(dex) {
@@ -211,13 +213,26 @@
    poke.dataset.romMovesStatus=source==='level-up-derived'&&same(oldIds,ids)?'preserved-derived':same(oldIds,ids)?'same':'different';
    if(source==='level-up-derived'&&same(oldIds,ids))continue;
    const doc=poke.ownerDocument;
-   const nodes=ids.map(id=>{
-    const [name,type]=label(id);
-    const li=doc.createElement('li');li.dataset.romMoveId=String(id);
-    const dot=doc.createElement('span');dot.className='dot';dot.style.setProperty('--t',dex.colours[type]);dot.title=dex.types[type];
-    li.append(dot,doc.createTextNode(name));return li;
-   });
-   list.replaceChildren(...nodes);
+   const existing=[...list.children];
+   if(existing.length===ids.length&&existing.every(li=>li.tagName==='LI'&&li.firstElementChild?.classList.contains('dot'))){
+    for(const [i,id] of ids.entries()){
+      const [name,type]=label(id),li=existing[i],dot=li.firstElementChild;
+      li.dataset.romMoveId=String(id);
+      if(dot.style.getPropertyValue('--t')!==dex.colours[type])dot.style.setProperty('--t',dex.colours[type]);
+      if(dot.title!==dex.types[type])dot.title=dex.types[type];
+      const text=dot.nextSibling;
+      if(text?.nodeType===3&&text.nextSibling===null){if(text.nodeValue!==name)text.nodeValue=name;}
+      else li.replaceChildren(dot,doc.createTextNode(name));
+    }
+   }else{
+    const nodes=ids.map(id=>{
+      const [name,type]=label(id);
+      const li=doc.createElement('li');li.dataset.romMoveId=String(id);
+      const dot=doc.createElement('span');dot.className='dot';dot.style.setProperty('--t',dex.colours[type]);dot.title=dex.types[type];
+      li.append(dot,doc.createTextNode(name));return li;
+    });
+    list.replaceChildren(...nodes);
+   }
   }
  }
   function prepare(root,id,catalogue,fragment,translation,meta) {
@@ -335,7 +350,9 @@
       const meta = { base: mon.s, ivs, evs, nat, lv, dl, byVariant:m.byVariant };
       POKE_META.set(poke, meta);
       poke.dataset.trStat = JSON.stringify({ b: mon.s, i: ivs, e: evs, n: nat ? NATURES.indexOf(nat) : -1, l: lv, d: dl, v:m.byVariant });
-      buildStatTable(doc, poke, meta,mode);
+      // Keep audited stat metadata without allocating every table at startup.
+      if(trainersMain.id==='trainers'&&typeof IntersectionObserver!=='undefined')poke.setAttribute('data-tr-stat-pending','');
+      else buildStatTable(doc, poke, meta,mode);
     });
   }
 
@@ -685,6 +702,7 @@
 
   function refreshStatTablesInScope(scopeEl,mode=currentMode()) {
     if (!scopeEl) return;
+    if(scopeEl.id==='trainers'&&statsViewport){statsViewport.refresh();return;}
     scopeEl.querySelectorAll('.poke').forEach((poke) => {
       let meta = POKE_META.get(poke);
       if (!meta && poke.dataset.trStat) {
@@ -696,6 +714,53 @@
       }
       if (meta) buildStatTable(poke.ownerDocument, poke, meta,mode);
     });
+  }
+
+  const statSearchCache=new WeakMap();
+  function statSearchText(card,mode){
+    const pick=card.querySelector('.vchip[aria-pressed="true"]')?.dataset.pick??'0';
+    const key=mode+'|'+pick;
+    const cached=statSearchCache.get(card);
+    if(cached?.key===key)return cached.text;
+    const labels=['stat_hp','stat_atk','stat_def','stat_spa','stat_spd','stat_spe','ivs','evs','tot'].map(k=>T('trainers.'+k)).join(' ');
+    const rows=[];
+    for(const poke of card.querySelectorAll('.poke[data-tr-stat]')){
+      const m=POKE_META.get(poke);if(!m)continue;
+      const v=m.byVariant?.[pick],ivs=v?.ivs??m.ivs,evs=v?.evs??m.evs,nat=Number.isInteger(v?.natureId)?NATURES[v.natureId]:m.nat;
+      const lv=getEffectiveLevel(poke,m,mode);
+      const totals=m.base.map((b,i)=>{
+        if(!Number.isInteger(ivs[i])||!Number.isInteger(evs[i]))return '—';
+        if(i===0)return calcHp(b,ivs[0],evs[0],lv);
+        const value=calcStat(b,ivs[i],evs[i],lv,nat&&nat.up===i?1.1:nat&&nat.down===i?0.9:1);
+        return nat?value:'~'+value;
+      });
+      rows.push([...ivs,...evs,...totals].map(x=>x??'—').join(' '));
+    }
+    const text=labels+' '+rows.join(' ');
+    statSearchCache.set(card,{key,text});
+    return text;
+  }
+  function releaseCardStats(card){
+    for(const poke of card.querySelectorAll('.poke[data-tr-stat]')){
+      const table=poke.querySelector(':scope > .tr-stbl');
+      if(!table)continue;
+      poke.setAttribute('data-tr-stat-pending','');
+      table.remove();
+      STAT_RENDERED.delete(poke);
+    }
+  }
+  function cardShowsTeams(card){
+    return !st.compact&&!card.closest('#trainers')?.hidden&&
+      !card.hidden&&!card.closest('.place')?.hidden&&
+      !((card.classList.contains('bb2-tracker-done')||card.classList.contains('is-done'))&&!card.classList.contains('is-expanded'));
+  }
+  function updateViewportStats(card,near){
+    if(near&&cardShowsTeams(card))refreshStatTablesInScope(card,st.md);
+    else releaseCardStats(card);
+  }
+  function mountViewportStats(){
+    if(statsViewport||typeof IntersectionObserver==='undefined')return;
+    statsViewport=BB2Core.observeViewport(placeRecords.flatMap(zone=>zone.cards.map(card=>card.el)),updateViewportStats,{rootMargin:'800px 0px',batch:3});
   }
 
   function createExploreDisplayBar(gridEl) {
@@ -792,7 +857,9 @@
     if (!trainerEl) return;
     attachCalcButton(trainerEl);
     attachFoldControls(trainerEl);
-    // Attach POKEMON meta from original if cloned (WeakMap doesn't copy on cloneNode) -> recalculate works via .tr-stbl in place!
+    // Explorer clones can originate from offscreen cards without tables.
+    // The audited data attribute is authoritative for their statistics.
+    refreshStatTablesInScope(trainerEl,st.md);
     cardWrap.addEventListener('click', (ev) => {
       const fold = ev.target.closest('.tr-fold-btn');
       if (fold) {
@@ -864,6 +931,7 @@
     updateTrackerSummary();
     // The tracker can affect filtering only when status or text search is active.
     if(st.status!=='all'||st.q.trim())applyFilters();
+    statsViewport?.refresh();
   }
 
   function applyStarterAndModeToDom() {
@@ -1054,13 +1122,15 @@
         }
         if (ok && !cardStatusOk(c.el)) ok = false;
         if (ok && w && !hitZone) {
-          ok=Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass')),w));
+          ok=Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass'))+' '+statSearchText(c.el,st.md),w));
         }
         if(c.el.hidden===ok)c.el.hidden=!ok;
         if (ok) visibleInZone++;
       }
 
       zr.el.hidden = visibleInZone === 0;
+      const count=String(Math.max(1,visibleInZone));
+      if(zr.el.style.getPropertyValue('--tr-adaptive-count')!==count)zr.el.style.setProperty('--tr-adaptive-count',count);
       if (visibleInZone > 0) {
         visibleZones++;
         const smallCnt = zr.h2?.querySelector(':scope > small:not(.bb2-tracker-group-count)');
@@ -1073,6 +1143,7 @@
     }
 
     if(uiRefs.emptyMsg.hidden!==(visibleZones>0))uiRefs.emptyMsg.hidden=visibleZones>0;
+    statsViewport?.refresh();
     BB2Core.requestLayout();
   }
 
@@ -1413,6 +1484,7 @@
         if (!card) return;
         card.classList.toggle('is-expanded');
         updateFoldButton(card);
+        if(statsViewport)updateViewportStats(card,true);
         return;
       }
       const vchip = ev.target.closest('.vchip');
@@ -1434,6 +1506,7 @@
     // The tracker hook updates its DOM before calling syncTrackerState.
     // Listening to both events here repeated the same full catalogue pass.
     buildChapterBar();
+    mountViewportStats();
     applyStarterAndModeToDom();
     syncTrackerState();
     syncBars();

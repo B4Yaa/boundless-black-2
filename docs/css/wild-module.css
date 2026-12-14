@@ -247,8 +247,19 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
 .wl-mod[data-wlayout="3"] .wl-zones { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .wl-mod[data-wlayout="4"] .wl-zones { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 .wl-mod[data-wlayout="auto"] .wl-zones {
-  grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)) !important;
+  display: block !important;
+  column-width: 440px;
+  column-count: var(--wl-adaptive-count, auto);
+  column-gap: 14px;
 }
+.wl-mod[data-wlayout="auto"] .wl-zones > .route{
+  break-inside:avoid;
+  display:inline-block;
+  vertical-align:top;
+  width:100%!important;
+  margin-bottom:14px;
+}
+.wl-mod[data-wlayout="auto"] .wl-zones > .route[hidden]{display:none!important;}
 .wl-mod[data-wlayout="mosaic"] .wl-zones {
   display: block !important;
   column-width: 340px;
@@ -260,7 +271,8 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   display: inline-block;
   width: 100% !important;
   margin-bottom: 14px;
-  content-visibility: visible;
+  vertical-align: top;
+  content-visibility: auto;
 }
 .wl-mod[data-wlayout="mosaic"] .wl-zones > .route[hidden] {
   display: none !important;
@@ -612,3 +624,7 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
 
 /* A verified historical encounter subset is not a second visible zone. */
 #wild .route[data-wl-alias]{display:none!important}
+
+/* Columns need a realistic reserve when the route is outside the viewport. */
+.wl-mod[data-wlayout="mosaic"] .wl-zones > .route,
+.wl-mod[data-wlayout="auto"] .wl-zones > .route {contain-intrinsic-size:auto var(--wl-estimated-height,340px);}

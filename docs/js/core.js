@@ -89,5 +89,39 @@
       layoutFrame=0;root.dispatchEvent(new Event('resize'));
     });
   }
-  root.BB2Core = Object.freeze({escapeHTML,lookup,createDataStore,getDex,observeTopbarOffset,requestLayout});
+  // Bound expensive decoration work to the viewport plus a small look-ahead.
+  // Ignore the initial non-intersecting entries: they have never been mounted.
+  function observeViewport(nodes,update,{rootMargin='700px 0px',batch=4}={}){
+    const near=new Set(),pending=new Map();
+    let frame=0;
+    const schedule=()=>{if(!frame&&pending.size)frame=requestAnimationFrame(flush);};
+    function flush(){
+      frame=0;
+      const start=performance.now();
+      let count=0;
+      try{
+        for(const [node,visible] of pending){
+          pending.delete(node);
+          update(node,visible);
+          if(++count>=batch||performance.now()-start>=8)break;
+        }
+      }finally{schedule();}
+    }
+    function enqueue(node,visible){pending.set(node,visible);schedule();}
+    if(typeof IntersectionObserver==='undefined'){
+      for(const node of nodes){near.add(node);update(node,true);}
+      return {refresh(){for(const node of near)update(node,true);},refreshOne(node){update(node,true);},near};
+    }
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        const node=entry.target;
+        if(entry.isIntersecting){
+          if(!near.has(node)){near.add(node);enqueue(node,true);}
+        }else if(near.delete(node)){enqueue(node,false);}
+      }
+    },{rootMargin});
+    for(const node of nodes)observer.observe(node);
+    return {near,refresh(){for(const node of near)enqueue(node,true);},refreshOne(node){if(near.has(node))enqueue(node,true);}};
+  }
+  root.BB2Core = Object.freeze({escapeHTML,lookup,createDataStore,getDex,observeTopbarOffset,requestLayout,observeViewport});
 })(globalThis);

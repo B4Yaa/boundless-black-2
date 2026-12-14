@@ -40,17 +40,19 @@
  const renderList=(k,list)=>`<ul class="wh-list">${list.map(([id,a,nav])=>`<li><div class="wh-item-name">${itemLabel(id)}<small class="wh-rarity">${esc(rarityLabel(k,id,a,nav))}</small></div>${hasSource(id,k)?nav&&!navFarm[id]?.[k]?`<small class="wh-note">${esc(t('nav_unlisted'))}</small>`:'':`<small class="wh-note">${esc(t('unlisted'))}</small>`}</li>`).join('')}</ul>`;
  function renderDex(k){const list=displaySlots(k);return list.length?`<section class="wh-dex"><h4>${esc(t('title'))}</h4>${renderList(k,list)}${note()}</section>`:'';}
  // Only the verified ROM rows receive badges; clone-safe delegation also serves Explore Zone.
- let encountersMounted=false;
- function mountEncounters(){
- if(encountersMounted)return;
- encountersMounted=true;
- for(const row of document.querySelectorAll('#wild .method ol > li')){
+ function mountEncounters(scope=document.getElementById('wild')){
+ if(!scope)return;
+ for(const row of scope.querySelectorAll('.method ol > li')){
+  if(row.querySelector('[data-wh-encounter]'))continue;
   const list=encounterSlots(row);if(!list.length)continue;
   const b=document.createElement('button');b.type='button';b.className='wh-badge';b.dataset.whEncounter='';
   b.title=t('badge')+': '+list.map(([id])=>name(id)).join(', ');b.setAttribute('aria-label',b.title);
   b.innerHTML=img(list[0][0])+`<span>${list.length}</span>`;
   row.insertBefore(b,row.querySelector('.lv'));
  }
+ }
+ function unmountEncounters(scope){
+  for(const badge of scope.querySelectorAll('[data-wh-encounter]'))badge.remove();
  }
  function openEncounter(row){
   const k=row.querySelector('.name')?.dataset.romPokedexKey,list=encounterSlots(row);if(!list.length)return;
@@ -99,5 +101,5 @@
   card.querySelector('.wh-source').open=true;card.scrollIntoView({block:'start'});
  }
  document.addEventListener('click',e=>{const b=e.target.closest('[data-wh-encounter],[data-wh-item],[data-wh-rates]');if(!b)return;e.preventDefault();if(b.hasAttribute('data-wh-rates')){document.querySelector('dialog.wh-dialog[open]')?.close();document.querySelector('[data-tab="shiny-rates"]')?.click();}else if(b.hasAttribute('data-wh-item'))openItem(b.dataset.whItem).catch(console.error);else openEncounter(b.closest('li'));});
- window.BB2WildHeld=Object.freeze({renderDex,aliases,encounterAliases,slots,navItem,displaySlots,openItem,mountEncounters});
+ window.BB2WildHeld=Object.freeze({renderDex,aliases,encounterAliases,slots,navItem,displaySlots,openItem,mountEncounters,unmountEncounters});
 })();

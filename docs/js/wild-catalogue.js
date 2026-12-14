@@ -266,6 +266,7 @@
   function enhanceExploreWild(methodsContainer) {
     if (!methodsContainer) return;
     mergeSameMethods(methodsContainer);
+    window.BB2WildHeld?.mountEncounters(methodsContainer);
     methodsContainer.querySelectorAll('.method').forEach((m) => {
       if (m.dataset.wlMerged === '1') { m.hidden = true; return; }
       enhanceMethodEl(m, 'all');
@@ -362,7 +363,7 @@
       }
 
       const zoneHit = !exact&&(!w || Number.isFinite(BB2Search.score(rr.zoneText+' '+BB2Search.node(rr.el.querySelector('h2')),w)));
-      let anyMethodVis = false;
+      let anyMethodVis = false,estimatedHeight=62;
 
       const effectiveSeason=st.season;
       rr.el.querySelectorAll('button[data-season-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seasonPick===effectiveSeason)));
@@ -382,7 +383,7 @@
           }
           const rows = rowsFor(m);
           const methodTitleHit = zoneHit || !w || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
-          let anyRowVis = false;
+          let anyRowVis = false,visibleRows=0;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
@@ -393,17 +394,18 @@
             const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             setHidden(li,!(seasonOk && searchOk));
             li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
-            if (!li.hidden) anyRowVis = true;
+            if (!li.hidden){anyRowVis=true;visibleRows++;}
           }
           // Handle ".same" reference methods (no ol > li)
           if (!rows.length) {
             setHidden(m,!!exact || !methodTitleHit);
-            if (!m.hidden) anyMethodVis = true;
+            if (!m.hidden){anyMethodVis=true;estimatedHeight+=58;}
           } else {
             setHidden(m,!anyRowVis);
             if (anyRowVis) {
               enhanceMethodEl(m, effectiveSeason);
               anyMethodVis = true;
+              estimatedHeight+=54+44*visibleRows;
             }
           }
         }
@@ -411,14 +413,21 @@
         rr.methodsWrap.querySelectorAll(':scope > .season').forEach((sh) => {
           const sArr = sh.dataset.seasons ? sh.dataset.seasons.split(/\s+/).filter(Boolean) : null;
           setHidden(sh,Boolean(sArr && effectiveSeason !== 'all' && !sArr.includes(effectiveSeason)));
+          if(!sh.hidden)estimatedHeight+=36;
         });
       }
 
       setHidden(rr.el,!anyMethodVis);
-      if (!rr.el.hidden) visibleCount++;
+      if(!rr.el.hidden){
+        visibleCount++;
+        const estimate=estimatedHeight+'px';
+        if(rr.el.style.getPropertyValue('--wl-estimated-height')!==estimate)rr.el.style.setProperty('--wl-estimated-height',estimate);
+      }
     }
 
     setHidden(uiRefs.emptyMsg,visibleCount > 0);
+    const count=String(Math.max(1,visibleCount));
+    if(uiRefs.mod.style.getPropertyValue('--wl-adaptive-count')!==count)uiRefs.mod.style.setProperty('--wl-adaptive-count',count);
     BB2Core.requestLayout();
   }
 
@@ -462,7 +471,7 @@
     if (!rawRoutes.length) return;
     mounted = true;
     prepareHeadings();
-    window.BB2WildHeld?.mountEncounters();
+    // Held-item controls are allocated per route as it approaches the viewport.
 
     const mod = document.createElement('div');
     mod.className = 'wl-mod';
@@ -646,6 +655,10 @@
 
     syncBars();
     applyFilters();
+    BB2Core.observeViewport(routeRecords.map(r=>r.el),(route,near)=>{
+      if(near)window.BB2WildHeld?.mountEncounters(route);
+      else window.BB2WildHeld?.unmountEncounters(route);
+    },{rootMargin:'900px 0px',batch:3});
   }
 
   window.bb2Wild = Object.freeze({
