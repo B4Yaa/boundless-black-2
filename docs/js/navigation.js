@@ -7,6 +7,10 @@ const bb2ProfileURL=new URL('profile/',bb2GuideURL);
 // Shared with tools/build-seo-pokedex.mjs: canonical route and localized metadata.
 const bb2DexCopy=/* BB2_SEO_DEX_COPY */ {"fr":{"name":"Français","title":"Pokémon Boundless Black 2 — Pokédex, types et statistiques","description":"Consultez le Pokédex de Boundless Black 2 : types, statistiques, talents, capacités, évolutions, lieux de capture et suivi des Pokémon obtenus.","heading":"Pokédex de Pokémon Boundless Black 2","search":"Rechercher un nom, un type ou un talent","headers":["Nº","","Nom","Type","PV","Att.","Déf.","Att. Spé.","Déf. Spé.","Vit.","Total"],"mega":"Méga"},"en":{"name":"English","title":"Pokémon Boundless Black 2 Pokédex — Types & Base Stats","description":"Explore the Boundless Black 2 Pokédex: Pokémon types, base stats, abilities, moves, evolutions, encounter locations and capture tracking.","heading":"Pokémon Boundless Black 2 Pokédex","search":"Search name, type or ability","headers":["No.","","Name","Type","HP","Atk","Def","SpA","SpD","Spe","Total"],"mega":"Mega"},"it":{"name":"Italiano","title":"Pokémon Boundless Black 2 — Pokédex, tipi e statistiche","description":"Consulta il Pokédex di Boundless Black 2: tipi, statistiche base, abilità, mosse, evoluzioni, luoghi di cattura e progressi.","heading":"Pokédex di Pokémon Boundless Black 2","search":"Cerca nome, tipo o abilità","headers":["N°","","Nome","Tipo","PS","Att.","Dif.","Att. Sp.","Dif. Sp.","Vel.","Totale"],"mega":"Mega"},"es":{"name":"Español","title":"Pokémon Boundless Black 2 — Pokédex, tipos y estadísticas","description":"Consulta la Pokédex de Boundless Black 2: tipos, estadísticas base, habilidades, movimientos, evoluciones, ubicaciones y seguimiento de capturas.","heading":"Pokédex de Pokémon Boundless Black 2","search":"Buscar nombre, tipo o habilidad","headers":["N.º","","Nombre","Tipo","PS","At.","Def.","At. Esp.","Def. Esp.","Vel.","Total"],"mega":"Mega"},"ja":{"name":"日本語","title":"Pokémon Boundless Black 2 ポケモン図鑑・タイプ・種族値","description":"Boundless Black 2のポケモン図鑑。タイプ、種族値、特性、技、進化、出現場所、捕獲状況を確認できます。","heading":"Boundless Black 2 ポケモン図鑑","search":"ポケモン名・タイプ・特性で検索","headers":["No.","","名前","タイプ","HP","攻撃","防御","特攻","特防","素早さ","合計"],"mega":"メガ"}} /* END_BB2_SEO_DEX_COPY */;
 const bb2DexLanguages=Object.keys(bb2DexCopy);
+const bb2GuideCopy=/* BB2_SEO_GUIDE_COPY */ {"fr":{"name":"Français","title":"Pokémon Boundless Black 2 — Wiki, Pokédex & Guide","description":"Wiki communautaire de Pokémon Boundless Black 2 : lieux de capture, Pokédex, dresseurs, objets, légendaires, guide et suivi de progression.","heading":"Wiki de Pokémon Boundless Black 2","intro":"Retrouvez les zones de Pokémon Boundless Black 2, les rencontres sauvages, les équipes des dresseurs, les objets, les Pokémon légendaires et le guide de l’aventure. Le wiki interactif permet aussi de suivre votre progression.","zones":"Zones répertoriées","dex":"Pokédex","profile":"Profil et progression","calc":"Calculateur de dégâts","languages":"Langues du wiki","links":"Outils et documentation"},"en":{"name":"English","title":"Pokémon Boundless Black 2 Wiki — Pokédex & Walkthrough","description":"Community wiki for Boundless Black 2: Pokémon locations, Pokédex, trainers, items, legendaries, shiny rates, walkthrough and progress tracker.","heading":"Pokémon Boundless Black 2 Wiki","intro":"Explore the locations, wild Pokémon, trainer teams, items, legendary Pokémon and story walkthrough of Boundless Black 2. The interactive wiki also lets you track your progress.","zones":"Listed locations","dex":"Pokédex","profile":"Profile and progress tracker","calc":"Damage calculator","languages":"Wiki languages","links":"Wiki tools and documentation"},"it":{"name":"Italiano","title":"Pokémon Boundless Black 2 Wiki — Pokédex e Guida","description":"Wiki di Boundless Black 2: luoghi di cattura, Pokédex, allenatori, strumenti, Pokémon leggendari, guida e monitoraggio dei progressi.","heading":"Wiki di Pokémon Boundless Black 2","intro":"Consulta i luoghi, i Pokémon selvatici, le squadre degli allenatori, gli strumenti, i Pokémon leggendari e la guida dell’avventura di Boundless Black 2. Il wiki interattivo consente anche di seguire i progressi.","zones":"Zone elencate","dex":"Pokédex","profile":"Profilo e progressi","calc":"Calcolatore danni","languages":"Lingue del wiki","links":"Strumenti e documentazione"},"es":{"name":"Español","title":"Pokémon Boundless Black 2 Wiki — Pokédex y Guía","description":"Wiki de Boundless Black 2: ubicaciones de Pokémon, Pokédex, entrenadores, objetos, legendarios, guía y seguimiento del progreso.","heading":"Wiki de Pokémon Boundless Black 2","intro":"Consulta las ubicaciones, los Pokémon salvajes, los equipos de entrenadores, los objetos, los Pokémon legendarios y la guía de la aventura de Boundless Black 2. La wiki interactiva permite seguir tu progreso.","zones":"Zonas registradas","dex":"Pokédex","profile":"Perfil y progreso","calc":"Calculadora de daño","languages":"Idiomas de la wiki","links":"Herramientas y documentación"},"ja":{"name":"日本語","title":"Pokémon Boundless Black 2 攻略Wiki・ポケモン図鑑","description":"Boundless Black 2の攻略Wiki。出現場所、ポケモン図鑑、トレーナー、道具、伝説のポケモン、攻略ガイド、進捗管理を掲載。","heading":"Boundless Black 2 攻略Wiki","intro":"Boundless Black 2の出現場所、野生ポケモン、トレーナーの手持ち、道具、伝説のポケモン、ストーリー攻略を確認できます。攻略Wikiの機能で進捗も管理できます。","zones":"掲載エリア","dex":"ポケモン図鑑","profile":"プロフィール・進捗管理","calc":"ダメージ計算","languages":"Wikiの言語","links":"攻略情報・ツール"}} /* END_BB2_SEO_GUIDE_COPY */;
+const bb2LocalizedGuideURL=(lang,base=bb2GuideURL)=>new URL((bb2GuideCopy[lang]?lang:'en')+'/',base);
+const bb2IsLocalizedGuideRoute=()=>bb2DexLanguages.some(lang=>location.pathname.replace(/index\.html$/,'')===bb2LocalizedGuideURL(lang).pathname);
+const bb2InitialLocalizedGuide=bb2IsLocalizedGuideRoute();
 const bb2DexPath=lang=>lang==='fr'?'pokedex/':lang+'/pokedex/';
 const bb2DexURL=(lang,base=bb2GuideURL)=>new URL(bb2DexPath(bb2DexCopy[lang]?lang:'en'),base);
 const bb2IsDexRoute=()=>bb2DexLanguages.some(lang=>location.pathname.replace(/index\.html$/,'')===bb2DexURL(lang).pathname);
@@ -37,43 +41,45 @@ if(bb2ProfileText.heading){
 }
 function bb2RouteMetadata(kind){
  const lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
- const meta=kind==='dex'?{...bb2DexCopy[lang],url:bb2DexURL(lang,bb2GuideMeta.url).href}:kind==='profile'?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:bb2GuideMeta;
+ const meta=kind==='dex'?{...bb2DexCopy[lang],url:bb2DexURL(lang,bb2GuideMeta.url).href}:kind==='profile'?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:kind==='localized-guide'?{...bb2GuideCopy[lang],url:bb2LocalizedGuideURL(lang,bb2GuideMeta.url).href}:bb2GuideMeta;
  document.title=meta.title;bb2Canonical.href=meta.url;
  for(const [selector,value] of [['meta[name="description"]',meta.description],['meta[property="og:title"]',meta.title],['meta[property="og:description"]',meta.description],['meta[property="og:url"]',meta.url]]){
   const node=document.querySelector(selector);if(node)node.content=value;
  }
  const node=document.querySelector('script[type="application/ld+json"]');
- if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url,inLanguage:kind==='dex'?lang:bb2DexLanguages});node.textContent=JSON.stringify(data);}
+ if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url,inLanguage:kind==='dex'||kind==='localized-guide'?lang:bb2DexLanguages});node.textContent=JSON.stringify(data);}
  for(const link of document.querySelectorAll('link[data-bb2-dex-alternate]'))link.remove();
- if(kind==='dex')for(const [id,target] of [...bb2DexLanguages.map(id=>[id,id]),['x-default','en']]){
-  const link=document.createElement('link');link.rel='alternate';link.hreflang=id;link.href=bb2DexURL(target,bb2GuideMeta.url).href;link.setAttribute('data-bb2-dex-alternate','');document.head.append(link);
+ if(kind==='dex'||kind==='localized-guide')for(const [id,target] of [...bb2DexLanguages.map(id=>[id,id]),['x-default','en']]){
+  const link=document.createElement('link');link.rel='alternate';link.hreflang=id;link.href=(kind==='dex'?bb2DexURL:bb2LocalizedGuideURL)(target,bb2GuideMeta.url).href;link.setAttribute('data-bb2-dex-alternate','');document.head.append(link);
  }
 }
 function bb2ProfileRoute(id,quiet){
  const guide=new URL(bb2GuideURL.href);guide.search=location.search;
- const wasDex=bb2IsDexRoute(),lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
+ const wasDex=bb2IsDexRoute(),wasGuide=bb2IsLocalizedGuideRoute(),lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
+ const localizedWild=id==='wild'&&bb2InitialLocalizedGuide;
  // An explicit language path must remain selected when returning to the legacy guide or Profile.
- if(wasDex||id==='dex')guide.searchParams.set('lang',lang);
- if(id==='profile'||id==='dex'){
+ if(wasDex||wasGuide||id==='dex'||localizedWild)guide.searchParams.set('lang',lang);
+ if(id==='profile'||id==='dex'||localizedWild){
   if(!bb2ProfileBase){bb2ProfileBase=document.createElement('base');bb2ProfileBase.setAttribute('data-bb2-profile-base','');}
   bb2ProfileBase.href=guide.href;
   if(!bb2ProfileBase.isConnected)document.head.prepend(bb2ProfileBase);
-  const next=id==='dex'?bb2DexURL(lang):new URL(bb2ProfileURL.href);
+  const next=id==='dex'?bb2DexURL(lang):localizedWild?bb2LocalizedGuideURL(lang):new URL(bb2ProfileURL.href);
   next.search=guide.search;
+  if(localizedWild)next.searchParams.delete('lang');
   if(id==='dex'){
    next.searchParams.delete('lang');
    if(location.hash.startsWith('#dex/'))next.hash=location.hash;
   }
   if(location.href!==next.href)history.replaceState(null,'',next.href);
-  bb2RouteMetadata(id);
- }else if(bb2IsProfileRoute()||wasDex||bb2ProfileBase){
+  bb2RouteMetadata(localizedWild?'localized-guide':id);
+ }else if(bb2IsProfileRoute()||wasDex||wasGuide||bb2ProfileBase){
   const hash=location.hash;guide.hash=quiet&&hash.slice(1).split('/')[0]===id?hash:'#'+id;
   history.replaceState(null,'',guide.href);
   bb2ProfileBase?.remove();bb2ProfileBase=null;bb2RouteMetadata('guide');
  }else if(!quiet)history.replaceState(null,'','#'+id);
 }
 for(const tab of tabs)if(tab.dataset.tab==='dex'&&tab.tagName==='A')tab.href=bb2DexURL(window.BB2_LANG).href;
-if(window.BB2_LANG==='ja'&&!bb2InitialDex)bb2RouteMetadata(bb2InitialProfile?'profile':'guide');
+if(window.BB2_LANG==='ja'&&!bb2InitialDex&&!bb2InitialLocalizedGuide)bb2RouteMetadata(bb2InitialProfile?'profile':'guide');
 
 const bb2TabPositions=new Map();
 let bb2ActiveTab=null,bb2ScrollToken=0;

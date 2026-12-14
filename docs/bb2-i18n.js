@@ -5,7 +5,8 @@
  'use strict';
  const KEY='bb2-language-v1';
  const dexRoute=url=>url.pathname.match(/^(.*\/docs\/)(?:(fr|en|it|es|ja)\/)?pokedex\/(?:index\.html)?$/);
- const routeLanguage=url=>{const m=dexRoute(url);return m?(m[2]||'fr'):null;};
+ const guideRoute=url=>url.pathname.match(/^(.*\/docs\/)(fr|en|it|es|ja)\/(?:index\.html)?$/);
+ const routeLanguage=url=>{const m=dexRoute(url);return m?(m[2]||'fr'):(guideRoute(url)?.[2]||null);};
  const own=(obj,key)=>obj!=null&&Object.prototype.hasOwnProperty.call(obj,key);
  const lookup=(obj,key,fallback)=>own(obj,key)&&typeof obj[key]==='string'?obj[key]:fallback;
  const initialBrowser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
@@ -76,6 +77,13 @@
   const route=dexRoute(next);
   if(route){
    next.pathname=route[1]+(value==='fr'?'':value+'/')+'pokedex/';
+   next.searchParams.delete('lang');
+   location.href=next.href;return;
+  }
+  const guide=guideRoute(next);
+  const legacy=next.pathname.match(/^(.*\/docs\/)(?:index\.html)?$/);
+  if(guide||(legacy&&(!next.hash||next.hash==='#wild'))){
+   next.pathname=(guide||legacy)[1]+value+'/';
    next.searchParams.delete('lang');
    location.href=next.href;return;
   }

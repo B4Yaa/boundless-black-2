@@ -37,8 +37,9 @@
   const explicit=new URLSearchParams(location.search).get('lang');
   const browser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
   const route=location.pathname.match(/\/docs\/(?:(fr|en|it|es|ja)\/)?pokedex\/(?:index\.html)?$/);
+  const guide=location.pathname.match(/\/docs\/(fr|en|it|es|ja)\/(?:index\.html)?$/);
   return isGuide
-   ? pick(window.BB2_LANG,route&&(route[1]||'fr'),explicit,saved,browser,'en')
+   ? pick(window.BB2_LANG,route&&(route[1]||'fr'),guide?.[1],explicit,saved,browser,'en')
    : pick(explicit,saved,browser,'fr');
  }
  function render(){
