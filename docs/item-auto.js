@@ -3085,8 +3085,14 @@ const rules=Object.freeze({
 "tm:CT191":{"t": [1119]},
 "tm:CT192":{"t": [1120]},
 "tm:CT193":{"t": [1121]},
-"tm:CT194":{"t": [1122]}
+"tm:CT194":{"t": [1122]},
+"tm:CT15":{"t":[342]},
+"tm:CT21":{"t":[348]},
+"tm:CT68":{"t":[395]}
 });
+// BB2 v1.1.0: field pickup flags precede serialized TM ownership.
+// Do not infer purchases, casino rewards or CT171 from these flags.
+const liveFieldTmFlags=Object.freeze({"tm:CT153":12789,"tm:CT161":12788,"tm:CT170":12790,"tm:CT172":12791,"tm:CT173":12792,"tm:CT174":12793,"tm:CT175":12794,"tm:CT176":12795,"tm:CT177":12796,"tm:CT178":12797,"tm:CT179":12798,"tm:CT180":12799,"tm:CT181":12686,"tm:CT182":12689,"tm:CT183":12690,"tm:CT185":12692,"tm:CT186":12470,"tm:CT187":12471,"tm:CT188":12472,"tm:CT189":12473,"tm:CT190":12474,"tm:CT191":12475,"tm:CT192":12476,"tm:CT193":12477,"tm:CT194":12478});
 const cache=new WeakMap();
 function evidence(decoded){
  let e=cache.get(decoded);
@@ -3094,7 +3100,9 @@ function evidence(decoded){
   e={flags:new Set(decoded.itemEventFlags||[]),
      vars:decoded.itemEventVars||{},
      items:new Set([...(decoded.itemBagIds||[]),...(decoded.heldItemIds||[])]),
-     tms:new Set([...(decoded.tmBagIds||[]),...(decoded.extraTmIds||[])])};
+     // Full live-bag IDs only match a canonical permanent machine rule (r.t).
+     // They never establish collection of ordinary consumables or unrelated items.
+     tms:new Set([...(decoded.tmBagIds||[]),...(decoded.extraTmIds||[]),...(decoded.live===true&&Array.isArray(decoded.liveBagIds)?decoded.liveBagIds:[])])};
   cache.set(decoded,e);
  }
  return e;
@@ -3102,7 +3110,8 @@ function evidence(decoded){
 function isCollected(decoded,key){
  if(!decoded||decoded.itemReadRevision!==revision||!Object.prototype.hasOwnProperty.call(rules,key))return false;
  const r=rules[key],e=evidence(decoded);
- return !!(r.f?.some(id=>e.flags.has(id))||
+ return !!((decoded.live===true&&decoded.liveLayout==='bb2-110-layout-v1'&&Object.prototype.hasOwnProperty.call(liveFieldTmFlags,key)&&e.flags.has(liveFieldTmFlags[key]))||
+  r.f?.some(id=>e.flags.has(id))||
   (r.v&&e.vars[r.v[0]]===r.v[1])||
   r.i?.some(id=>e.items.has(id))||
   r.t?.some(id=>e.tms.has(id)));

@@ -1,0 +1,21 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';
+const root=process.argv[2]||process.cwd();const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
+const profile=read('docs/profile.js'),game=JSON.parse(read('docs/data/dex-game.json'));
+const data=[...game.mons];for(let i=1;i<=16;i++)data.push({...data.find(m=>m.k==='493-0'),k:'493-'+i,t:[i]});
+const prefix=profile.slice(profile.indexOf('const data=BB2Core'),profile.indexOf('const el=(tag,cls,txt)'));
+assert(prefix.includes('function typeFormCompleted'));
+const window={BB2_LANG:'fr'};const ctx=vm.createContext({window,BB2Core:{getDex:()=>({mons:data.map(m=>({...m,n:m.k}))})},BB2_T:x=>x,localStorage:{getItem:()=>null}});
+vm.runInContext(prefix+`\nglobalThis.test={apply:(imported,manual={})=>{state=empty();state.imported=imported;state.manual=manual;build();},done:completed,owned,forms:forms.length,count:data.length,map:typeFormItems};`,ctx);
+const t=ctx.test;assert.equal(t.map.size,34);assert.equal(t.count,1333);assert.equal(t.forms,308);
+const save=(caught=[],bag=[],held=[],extra={})=>({caught,seen:caught,present:[],confirmed:[],itemBagRead:true,itemBagIds:bag,heldItemIds:held,...extra});
+for(const [k,id] of t.map){const base=k.split('-')[0]+'-0',species=Number(k.split('-')[0]);
+ t.apply(save([], [id]));assert(!t.done(k),k+' item only');
+ t.apply(save([species]));assert(!t.done(k),k+' base only');assert(t.done(base));
+ t.apply(save([species],[id]));assert(t.done(k),k+' base + bag');assert(t.done(base));assert(!t.owned(k),'derived form must not be exact capture evidence');
+ t.apply(save([species],[],[id]));assert(!t.done(k),k+' held only is not bag');
+ t.apply(save([species],[],[],{live:true,liveBagIds:[id]}));assert(t.done(k),k+' live full bag');
+ t.apply(save([species],[],[],{live:true,liveBagIds:[]}));assert(!t.done(k),k+' removal');
+ t.apply(save([species],[id],[],{itemBagRead:false}),{[k]:true});assert(!t.done(k),k+' unknown bag / manual cannot bypass');
+ t.apply(save([],[],[],{present:[k],confirmed:[k]}));assert(t.done(base),'captured type confirms reversible base');assert(!t.done(k),'physical typed form alone is not bag proof');
+}
+console.log('PASS 34 item-dependent forms: base, bag, live, removal, held-only, missing bag, exact capture separation, counters');

@@ -79,7 +79,8 @@
 #explore-zone .ex-item-grid,#explore-zone .ex-trainer-grid,#explore-zone .ex-legend-grid{display:grid;gap:10px;padding:12px;align-items:start}
 #explore-zone .ex-item-grid{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr))}
 #explore-zone .ex-trainer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#explore-zone .ex-legend-grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#explore-zone .ex-legend-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),320px));justify-content:start}
+#explore-zone .ex-legend-grid .legend>img{width:100%;height:auto;max-height:240px;aspect-ratio:auto;object-fit:contain}
 #explore-zone .ex-objective{min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:12px;overflow:hidden}
 #explore-zone .ex-objective>.ex-check{border-top:1px solid var(--line);padding:10px 12px;margin-top:8px}
 #explore-zone .ex-trainer>.trainer{margin:0;border:0;border-radius:0}

@@ -17,6 +17,19 @@ function story(x,G){const f=fields(x),{flags,variables,unovaMask,johtoMask}=f;co
  const context={map:f.map<G.zones.length?f.map:null,members:complete?members:null,partyCount:complete?members.length:null,xerneas:complete?members.some(m=>m.species===1000&&!m.egg):null,battleReady:complete?members.filter(m=>!m.egg&&m.hp>0&&m.hp<=m.maxHp).length:null};
  return {...f,guide:G.inspectState({flags,variables,issues:[]},m,context)};
 }
+// Only positive inventory quantities are evidence; no cross-session union.
+// The bridge exposes the complete bag as well as classified pockets.
+function liveMachineEvidence(x){
+ const ids=a=>Array.isArray(a)?a.filter(id=>Number.isInteger(id)&&id>0&&id<1536):[];
+ const liveBagIds=Object.entries(x.bag&&typeof x.bag==='object'&&!Array.isArray(x.bag)?x.bag:{}).filter(([id,qty])=>/^[1-9][0-9]*$/.test(id)&&Number(id)<1536&&Number.isInteger(qty)&&qty>0&&qty<=9999).map(([id])=>Number(id));
+ const max=x.layout==='bb2-110-layout-v1'?99:24;
+ const extra=new Set(ids(x.extraTmIds).filter(id=>id>=1024&&id<1024+max));
+ // Fallback to the actual live bitmap when the bridge's derived list is incomplete.
+ if(typeof x.extraTm==='string'&&/^[a-f0-9]{128}$/i.test(x.extraTm)){
+  const bitmap=bytes(x.extraTm,0x40);for(let i=0;i<max;i++)if(bit(bitmap,i))extra.add(1024+i);
+ }
+ return {tmBagIds:ids(x.tmBagIds),extraTmIds:[...extra],liveBagIds};
+}
 function profile(x,known,R){const f=fields(x),{flags,variables,unovaMask,johtoMask}=f;const dex=bytes(x.dex,0x9a),vanilla=(x.vanillaDex||[]).map(h=>bytes(h,82)),seenArrays=(x.seenDex||[]).map(h=>bytes(h,0x9a));if(seenArrays.length!==4||vanilla.length!==5)throw Error('Incomplete Pokédex');
  const caught=[...known].filter(i=>i<=649?bit(vanilla[0],i-1):i<dex.length*8&&bit(dex,i)),caughtSet=new Set(caught),seen=[...known].filter(i=>caughtSet.has(i)||(i<=649?vanilla.slice(1).some(a=>bit(a,i-1)):seenArrays.some(a=>i<a.length*8&&bit(a,i))));
  if(!Array.isArray(x.party)||!Array.isArray(x.boxes)||!Array.isArray(x.eggs)||x.party.length>6||x.boxes.length>1200||x.eggs.length>1206||![24,40].includes(x.boxesRead)||typeof R.readLiveMon!=='function')throw Error('Update BB2 Live Sync');
@@ -27,7 +40,7 @@ function profile(x,known,R){const f=fields(x),{flags,variables,unovaMask,johtoMa
  const storyEvents={rivalPavonnay:flags[0x2e9],rivalRanch:variables[0x40a7]>=1&&variables[0x40a7]<=5,rivalVaguelone:variables[0x40cd]===1,rivalVictoryRoad:variables[0x4124]===1,ghetsis,firstLeague,shadowItemCollected:flags[0x52b],plasmaFinal:ghetsis,colressFinal:variables[0x40f3]===3||ghetsis,sewers:badge(2)||firstLeague,driftveilFrigate:badge(5)||firstLeague,lacunos:badge(6)||firstLeague,opelucid:badge(7)||firstLeague};
  // Hall of Fame rematch count and Shadow Triad history are not inferred from unrelated flags.
  const playTime=x.playValid&&Number.isInteger(x.playSeconds)&&x.playSeconds>=0?{hours:Math.floor(x.playSeconds/3600),minutes:Math.floor(x.playSeconds/60)%60,seconds:x.playSeconds%60}:null;
- return {live:true,trainer:f.name,trainerId:f.trainerId,shadowIdentity:f.identity,gender:x.gender,caught,seen,unysBadgeMask:unovaMask,johtoBadgeMask:johtoMask,unysBadges:pop(unovaMask),johtoBadges:pop(johtoMask),schoolBattlesComplete:flags[12432],money:x.moneyValid?x.money:null,playTime,trainerWinsUnys:f.unys,trainerWinsJohto:f.johto,storyEvents,trainerEventFlags:flags,trainerEventVars:variables,trainerReadRevision:'20261213-v110-preview1',itemEventFlags:Object.keys(flags).filter(k=>flags[k]).map(Number),itemEventVars:variables,itemBagIds:x.itemBagIds,tmBagIds:x.tmBagIds,extraTmIds:x.extraTmIds,itemReadRevision:'20261205-items1',itemBagRead:true,heldItemIds:[...heldItemIds],present:[...present],confirmed:[...present],shinySpecies:[...shinySpecies],shinyForms:[...shinyForms],partyMons,boxMons,boxEggs,boxesRead:x.boxesRead,partyRead:x.partyComplete,unrecognized,file:'Live Sync',fileModifiedAt:Date.now()};
+ return {live:true,liveLayout:x.layout,trainer:f.name,trainerId:f.trainerId,shadowIdentity:f.identity,gender:x.gender,caught,seen,unysBadgeMask:unovaMask,johtoBadgeMask:johtoMask,unysBadges:pop(unovaMask),johtoBadges:pop(johtoMask),schoolBattlesComplete:flags[12432],money:x.moneyValid?x.money:null,playTime,trainerWinsUnys:f.unys,trainerWinsJohto:f.johto,storyEvents,trainerEventFlags:flags,trainerEventVars:variables,trainerReadRevision:'20261213-v110-preview1',itemEventFlags:Object.keys(flags).filter(k=>flags[k]).map(Number),itemEventVars:variables,itemBagIds:x.itemBagIds,...liveMachineEvidence(x),itemReadRevision:'20261205-items1',itemBagRead:true,heldItemIds:[...heldItemIds],present:[...present],confirmed:[...present],shinySpecies:[...shinySpecies],shinyForms:[...shinyForms],partyMons,boxMons,boxEggs,boxesRead:x.boxesRead,partyRead:x.partyComplete,unrecognized,file:'Live Sync',fileModifiedAt:Date.now()};
 }
 root.BB2LiveAdapter={fields,story,profile};
 })(typeof window==='undefined'?globalThis:window);

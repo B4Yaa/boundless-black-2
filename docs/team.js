@@ -17,8 +17,14 @@ const fmt=n=>Number(n).toLocaleString(BB2_I18N.locale);
 
 // Images : celles du Pokédex du site (normales), img/shiny/ pour les chromatiques.
 const dexImg=k=>window.bb2Profile?.getNormalSprite?.(k)||document.querySelector(`#dex tr[data-k="${CSS.escape(k)}"] .dic img`)?.getAttribute('src')||'';
-const sprite=m=>m.shiny?'img/shiny/'+m.key+'.png':dexImg(m.key);
-const species=k=>mons.get(k)||mons.get(k.split('-')[0]+'-0');
+// Type forms 1–16 are storage identities, not additional Pokédex entries.
+const arceusType=k=>/^493-(?:[1-9]|1[0-6])$/.test(k)?Number(k.split('-')[1]):null;
+const sprite=m=>arceusType(m.key)!==null?'img/storage-forms/'+(m.shiny?'shiny/':'')+m.key+'.png':m.shiny?'img/shiny/'+m.key+'.png':dexImg(m.key);
+const species=k=>{
+ const type=arceusType(k),base=mons.get('493-0');
+ if(type!==null&&base)return {...base,n:base.n+' ('+dex.types[type]+')',t:[type]};
+ return mons.get(k)||mons.get(k.split('-')[0]+'-0');
+};
 
 // Noms d'objets, de lieux et de natures (data/team-names.json, versionné par le manifeste) : chargés seulement s'il y a une équipe.
 let names=null,namesLoading=false;
@@ -161,7 +167,7 @@ function typeChip(i){const c=el('span','type',dex.types[i]);c.style.setProperty(
 function monCard(m){
  const sp=species(m.key),art=el('article','tm-mon'),name=m.nickname||sp?.n||m.key;
  // En-tête : image (lien vers le Pokédex), nom, espèce, niveau, sexe, chromatique, types.
- const top=el('div','tm-top'),pic=el('a','tm-pic');pic.href='#dex/'+encodeURIComponent(m.key);pic.title=t('view_dex');
+ const top=el('div','tm-top'),pic=el('a','tm-pic');pic.href='#dex/'+encodeURIComponent(arceusType(m.key)!==null?'493-0':m.key);pic.title=t('view_dex');
  const src=sprite(m);if(src)pic.append(img(src,sp?.n||''));
  const id=el('div','tm-id'),line=el('h2','',name);
  if(m.gender===0||m.gender===1){const g=el('span','tm-gender '+(m.gender?'is-f':'is-m'),m.gender?'♀':'♂');g.setAttribute('aria-label',t(m.gender?'female':'male'));line.append(g);}
