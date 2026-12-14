@@ -82,6 +82,6 @@ async function prepare(input,entries){const a=new Uint8Array(input),{targets,m,k
  return {bytes:result,summary,layout,targets,boxNames:Array.from({length:40},(_,i)=>boxName(i,targets))};
 }
 // DeSmuME footer for a 1 MiB raw BB2 flash save; existing DSV footer is retained verbatim.
-function exportBytes(input,format){const a=new Uint8Array(input);if(format==='sav')return a.slice(0,RAW);if(format!=='dsv')fail('format');if(a.length===RAW+122)return a.slice();if(a.length!==RAW)fail('format');const out=new Uint8Array(RAW+122);out.set(a);const text=new TextEncoder().encode('|<--Snip above here to create a raw sav by excluding this DeSmuME savedata footer:');out.set(text,RAW);const v=view(out);[RAW,RAW,7,3,RAW,0].forEach((n,i)=>v.setUint32(RAW+82+i*4,n,true));out.set(new TextEncoder().encode('|-DESMUME SAVE-|'),RAW+106);return out;}
+function exportBytes(input,format){const a=new Uint8Array(input);if(format==='sav'||format==='srm')return a.slice(0,RAW);if(format!=='dsv')fail('format');if(a.length===RAW+122)return a.slice();if(a.length!==RAW)fail('format');const out=new Uint8Array(RAW+122);out.set(a);const text=new TextEncoder().encode('|<--Snip above here to create a raw sav by excluding this DeSmuME savedata footer:');out.set(text,RAW);const v=view(out);[RAW,RAW,7,3,RAW,0].forEach((n,i)=>v.setUint32(RAW+82+i*4,n,true));out.set(new TextEncoder().encode('|-DESMUME SAVE-|'),RAW+106);return out;}
 root.BB2LivingDex=Object.freeze({prepare,plan,inspect,boxName,catalogue,exportBytes});
 })(typeof self==='undefined'?globalThis:self);

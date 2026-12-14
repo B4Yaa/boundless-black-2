@@ -1,4 +1,4 @@
-// Run with Node 20+; optional real SAV/DSV paths (read-only) after the script name.
+// Run with Node 20+; optional real SAV/DSV/SRM paths (read-only) after the script name.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash,webcrypto} from 'node:crypto';
@@ -57,7 +57,13 @@ const extraStart=1110, dedicated=90;
 function assertExtraPriority(out){const count=out.summary.extras;assert.equal(out.layout.slice(extraStart).filter(Boolean).length,Math.min(count,dedicated));assert(out.layout.slice(extraStart,extraStart+Math.min(count,dedicated)).every(Boolean));assert.equal(out.layout.slice(limit,extraStart).filter(Boolean).length,Math.min(Math.max(0,count-dedicated),capacity-dedicated));assert(out.layout.slice(limit,limit+Math.min(Math.max(0,count-dedicated),capacity-dedicated)).every(Boolean));assert.equal(out.layout.slice(0,limit).filter(m=>m?.overflow).length,Math.max(0,count-capacity));}
 assertExtraPriority(r);
 const sav=E.exportBytes(r.bytes,'sav'),dsv=E.exportBytes(r.bytes,'dsv');assert.equal(sav.length,1048576);assert.equal(dsv.length,1048698);assert.deepEqual(Buffer.from(dsv),Buffer.from(r.bytes));assert.deepEqual(Buffer.from(E.exportBytes(dsv,'sav')),Buffer.from(sav));const converted=E.exportBytes(sav,'dsv');assert.equal(converted.length,1048698);assert.deepEqual(Buffer.from(converted.slice(0,1048576)),Buffer.from(sav));assert.equal(Buffer.from(converted.slice(-16)).toString(),'|-DESMUME SAVE-|');await E.inspect(converted);
-console.log('OK: regional identities, Zen alias, shiny priority within form, names, fixed gaps, egg, native ID mapping and both export formats.');
+console.log('OK: regional identities, Zen alias, shiny priority within form, names, fixed gaps, egg, native ID mapping and legacy export formats.');
+// SRM is the raw 1 MiB battery image, not a savestate. Verify all nine conversions.
+const srm=E.exportBytes(r.bytes,'srm');assert.equal(srm.length,1048576);assert.deepEqual(Buffer.from(srm),Buffer.from(sav));
+const formats=['sav','dsv','srm'];
+for(const from of formats){const input=E.exportBytes(r.bytes,from),sorted=await test(Buffer.from(input));for(const to of formats){const output=E.exportBytes(sorted.bytes,to);assert.equal(output.length,to==='dsv'?1048698:1048576);assert.deepEqual(Buffer.from(output.slice(0,1048576)),Buffer.from(sav));verify(Buffer.from(output));await E.inspect(output);}}
+console.log('OK: all nine SAV/DSV/SRM conversions, raw SRM bytes and integrity checks.');
+
 r=await test(fixture([]));assert.equal(r.summary.total,0);assert.equal(r.summary.missing,limit);assert(r.layout.every(x=>x===null));
 const full=Array.from({length:1200},(_,i)=>{const m=map[i]||map[ix(25)];return [i,pk(m.dex,i+1,i===1199,false,+m.key.split('-')[1])]});r=await test(fixture(full));assert.equal(r.summary.unique,limit);assert.equal(r.summary.extras,capacity);assert.equal(r.summary.overflow,0);assert(r.layout.slice(0,limit).every((m,i)=>m.key===map[i].key));assert(r.layout[ix(25)].shiny);
 console.log('OK: empty PC and full 1200-slot PC with exactly 118 extras.');
@@ -80,4 +86,4 @@ console.log('OK: corrupt CRC, binding, self hash, unknown species, corrupt PK5, 
 for(const f of process.argv.slice(2)){const a=fs.readFileSync(f),start=performance.now(),before=R.read(a,known),out=await test(a),after=R.read(out.bytes,known);assert.equal(before.boxesRead,40);assert.equal(after.boxesRead,40);assertExtraPriority(out);assert.equal(before.unrecognized,0);assert.equal(after.unrecognized,0);assert.equal(before.boxMons.length+before.boxEggs.length,out.summary.total);assert.equal(after.boxMons.length+after.boxEggs.length,out.summary.total);assert.deepEqual(after.boxNames,Array.from({length:40},(_,i)=>names[i]));const skip=new Set(['boxNames','boxMons','boxEggs']);for(const key of Object.keys(before)){if(skip.has(key))continue;if(['heldItemIds','present','shinyForms'].includes(key))assert.deepEqual([...before[key]].sort(),[...after[key]].sort(),key);else assert.deepEqual(before[key],after[key],key);}const normalized=a=>a.map(({box,slot,...m})=>JSON.stringify(m)).sort();assert.deepEqual(normalized(before.boxMons),normalized(after.boxMons));for(const m of after.boxMons){const i=m.box*30+m.slot;assert.equal(out.layout[i].key,m.key);assert.equal(out.layout[i].shiny,m.shiny);}
  const uniqueNational=new Set([...before.boxMons,...before.partyMons].map(m=>D.mons.find(x=>x.k===`${m.id}-0`)?.d)).size;assert.equal(profileCount.livingCount(before),uniqueNational);assert.equal(profileCount.livingCount(after),uniqueNational);
  console.log('OK real',f,'national owned='+uniqueNational,JSON.stringify(out.summary),`${Math.round(performance.now()-start)} ms including independent validation and readback`);}
-console.log('PASS Living Dex V2.2');
+console.log('PASS Living Dex V2.4');
