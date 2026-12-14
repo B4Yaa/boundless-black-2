@@ -139,13 +139,16 @@ function compactTrainers(){
  function nativeVisible(e){return !e.card.hidden&&!e.card.hasAttribute('data-doc-search-hidden');}
  function refresh(syncCatalogue=true){
   const mode=select.value;
+  const states=new Map();
   for(const e of entries){
-   const status=e.key?api.getTrainerState(e.key):null;
+   if(e.key&&!states.has(e.key))states.set(e.key,api.getTrainerState(e.key));
+   const status=e.key?states.get(e.key):null;
    if(status){
     e.input.checked=status.done;e.input.disabled=status.automatic&&!status.manual;
     const source=status.automatic?'Auto':status.manual?BB2_I18N.t("extras.manual"):'';
-    e.hint.textContent=source;
-    e.input.title=status.automatic?BB2_I18N.t("extras.confirmed_by_the_save"):'';
+    if(e.hint.textContent!==source)e.hint.textContent=source;
+    const title=status.automatic?BB2_I18N.t("extras.confirmed_by_the_save"):'';
+    if(e.input.title!==title)e.input.title=title;
    }
    e.card.classList.toggle('bb2-tracker-done',!!status?.done);
    const visible=mode==='all'||(mode==='done'&&status?.done)||(mode==='missing'&&status&&!status.done)||(mode==='auto'&&status?.automatic)||(mode==='manual'&&status?.manual);
@@ -153,8 +156,9 @@ function compactTrainers(){
   }
   for(const [group,g] of groups){
    const keys=[...new Set(g.entries.map(e=>e.key).filter(Boolean))];
-   const complete=keys.filter(k=>api.getTrainerState(k)?.done).length;
-   g.badge.textContent=keys.length?complete+' / '+keys.length:'';
+   const complete=keys.filter(k=>states.get(k)?.done).length;
+   const label=keys.length?complete+' / '+keys.length:'';
+   if(g.badge.textContent!==label)g.badge.textContent=label;
    group.classList.toggle('bb2-tracker-group-empty',compact&&!g.entries.some(e=>nativeVisible(e)&&!e.card.classList.contains('bb2-tracker-status-hidden')));
   }
   const s=api.getTrainerStats();count.textContent=s.complete+' / '+s.total+BB2_I18N.t("extras.trainers_defeated");
@@ -168,7 +172,7 @@ function compactTrainers(){
  }
  toggle.addEventListener('click',()=>setCompact(!compact));select.addEventListener('change',refresh);
  // Ignore same-value writes and never feed observer-driven visibility updates back into the catalogue.
- new MutationObserver(records=>{if(records.some(r=>r.oldValue!==r.target.getAttribute(r.attributeName)))schedule();}).observe(root,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['hidden','data-doc-search-hidden']});
+ new MutationObserver(records=>{if(compact&&records.some(r=>r.oldValue!==r.target.getAttribute(r.attributeName)))schedule();}).observe(root,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['hidden','data-doc-search-hidden']});
  window.bb2CompactTrainers={open:()=>{
   document.querySelector('[data-tab="trainers"]')?.click();
   if(window.bb2Trainers?.openCompactTracker){window.bb2Trainers.openCompactTracker();return;}

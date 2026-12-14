@@ -422,7 +422,7 @@
   function setupTopbarOffset() {
     const topEl = document.querySelector('.topbar');
     if (!topEl) return;
-    const upd = () => document.documentElement.style.setProperty('--wl-top-h', topEl.offsetHeight + 'px');
+    const upd = () => {const style=document.documentElement.style,value=topEl.offsetHeight+'px';if(style.getPropertyValue('--wl-top-h')!==value)style.setProperty('--wl-top-h',value);};
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(upd).observe(topEl);
     window.addEventListener('resize', upd);
     upd();

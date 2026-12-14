@@ -85,10 +85,13 @@ const phases={pre:BB2_T("Unys · Avant la Ligue"),post:BB2_T("Unys · Après la 
 const categoryNames={wild:BB2_T("Pokémon sauvages"),trainers:BB2_T("Dresseurs"),items:BB2_T("Objets"),tms:BB2_T("CT/CS"),legends:BB2_T("Légendaires")};
 const main=el('main','ex-main');main.id='explore-zone';main.hidden=true;wild.after(main);
 let active=null, saved=null, onlyMissing=false, onlyWildMissing=false, controls=new Map(), units=[], panels={}, summary=null, pageScroll=0;
+function updateStorageStatus(){
+ if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':BB2_T("Stockage indisponible : la progression reste disponible uniquement pendant cette visite.");}
+}
 function save(){
  try{localStorage.setItem(STORAGE,JSON.stringify(progress));persistent=true;}catch(e){persistent=false;}
  window.dispatchEvent(new Event('bb2-zone-progress'));
- if(summary){summary.status.hidden=persistent;summary.status.textContent=persistent?'':BB2_T("Stockage indisponible : la progression reste disponible uniquement pendant cette visite.");}
+ updateStorageStatus();
 }
 // Mutually exclusive Bell Tower battles share one manual completion choice.
 // Read either legacy checkbox; editing either updates both, including clearing.
@@ -173,9 +176,11 @@ const launchers=[];
 function refreshLaunchers(){
  launchers.forEach((b,i)=>{
   const ks=keySets[i],n=ks.filter(done).length;
-  b.textContent=(ks.length>0&&n===ks.length?BB2_T("✓ Zone complétée"):BB2_T("Explorer la zone"))+' · '+n+'/'+ks.length;
+  const text=(ks.length>0&&n===ks.length?BB2_T("✓ Zone complétée"):BB2_T("Explorer la zone"))+' · '+n+'/'+ks.length;
+  if(b.textContent!==text)b.textContent=text;
   b.classList.toggle('ex-complete',ks.length>0&&n===ks.length);
-  b.setAttribute('aria-label',BB2_T("Explorer ")+BB2_I18N.domain('locations',data[i].name,data[i].name)+(data[i].parts>1?BB2_T(" – secteur ")+(routes[i].dataset.wlPart||data[i].part):'')+' : '+n+BB2_T(" objectifs sur ")+ks.length);
+  const label=BB2_T("Explorer ")+BB2_I18N.domain('locations',data[i].name,data[i].name)+(data[i].parts>1?BB2_T(" – secteur ")+(routes[i].dataset.wlPart||data[i].part):'')+' : '+n+BB2_T(" objectifs sur ")+ks.length;
+  if(b.getAttribute('aria-label')!==label)b.setAttribute('aria-label',label);
  });
 }
 routes.forEach((r,i)=>{
@@ -439,12 +444,12 @@ async function open(i,button){
   const a=el('div','ex-stat');a.dataset.stat=cat;a.append(el('span','ex-muted',categoryNames[cat]),el('strong'));stats.append(a);
  }
  const status=el('p','ex-save');main.append(status);
- summary={pct,bar,number,stats,status};save();refresh();
+ summary={pct,bar,number,stats,status};updateStorageStatus();refresh();
  window.scrollTo(0,0);back.focus({preventScroll:true});return true;
 }
 function close(restore){
  if(active===null)return;
- const old=saved;main.hidden=true;main.replaceChildren();active=null;saved=null;summary=null;
+ const old=saved;main.hidden=true;main.replaceChildren();active=null;saved=null;summary=null;controls.clear();units=[];panels={};
  for(const [a,hidden] of old.bars)a.hidden=hidden;
  wild.hidden=false;
  if(restore){
@@ -463,7 +468,7 @@ document.addEventListener('click',e=>{
  }
 },true);
 document.addEventListener('keydown',e=>{if(active!==null&&e.key==='Escape'){e.preventDefault();close(true);}});
-window.addEventListener('bb2-profile-progress',()=>{refreshLaunchers();refresh();});
+window.addEventListener('bb2-profile-progress',()=>{if(active===null)refreshLaunchers();else refresh();});
  window.dispatchEvent(new Event('bb2-zone-progress'));
-window.addEventListener('storage',e=>{if(e.key===STORAGE){try{progress=JSON.parse(e.newValue||'{}')||{};}catch{}refreshLaunchers();refresh();window.dispatchEvent(new Event('bb2-zone-progress'));}});
+window.addEventListener('storage',e=>{if(e.key===STORAGE){try{progress=JSON.parse(e.newValue||'{}')||{};}catch{}if(!window.bb2Profile){if(active===null)refreshLaunchers();else refresh();}window.dispatchEvent(new Event('bb2-zone-progress'));}});
 })();

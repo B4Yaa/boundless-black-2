@@ -185,6 +185,7 @@
  let dexRowsReady=false;
  function prepareDexRows(){
   if(dexRowsReady)return;
+  window.BB2_mountDexRows?.();
   const table=document.querySelector('.dextable tbody');
   if(!table||!window.BB2DexCatalogue)return;
   translateScope(table);

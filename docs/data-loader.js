@@ -116,8 +116,8 @@
     });
   }
 // BB2 type-change forms: existing storage identities, exposed as derived Pokédex entries.
-function exposeArceusTypes(dex,doc){
- const table=doc.querySelector('.dextable tbody'),base=dex.mons.find(m=>m.k==='493-0'),fairy=dex.mons.find(m=>m.k==='493-17');
+function exposeArceusTypes(dex,doc,table=doc.querySelector('.dextable tbody')){
+ const base=dex.mons.find(m=>m.k==='493-0'),fairy=dex.mons.find(m=>m.k==='493-17');
  const source=table?.querySelector('tr[data-k="493-0"]'),before=table?.querySelector('tr[data-k="493-17"]');
  if(!table||!source||!before||!base||!fairy)throw Error('Missing Arceus source rows');
  const newMons=[],newRows=[];
@@ -142,6 +142,45 @@ function exposeArceusTypes(dex,doc){
  before.before(...newRows);
  const count=doc.querySelector('.tabs [data-tab="dex"] span');if(count&&/^\s*1[\s\u00a0\u202f,.]?317\s*$/.test(count.textContent))count.textContent=String(dex.mons.length);
 }
+
+  // The generated Pokédex fragment contains a single tbody of complete keyed
+  // rows. Keep its expensive row markup as text until the first Pokédex visit.
+  // Validate against the ROM catalogue; if the generator changes, fall back
+  // to the original eager parser rather than risk losing an entry or sprite.
+  function splitDexRows(html,dex) {
+    const body=html.match(/(<tbody(?:\s[^>]*)?>)([\s\S]*?)(<\/tbody>)/i);
+    if(!body)return null;
+    const rows=new Map(),sprites=new Map();
+    for(const match of body[2].matchAll(/<tr\b[^>]*\bdata-k="([^"]+)"[^>]*>[\s\S]*?<\/tr>/gi)){
+      const key=match[1],sprite=match[0].match(/class="dic"[^>]*>\s*<img\b[^>]*\bsrc="([^"]+)"/i);
+      if(rows.has(key)||!sprite)return null;
+      rows.set(key,match[0]);sprites.set(key,sprite[1]);
+    }
+    if(rows.size!==dex.mons.length||dex.mons.some(m=>!rows.has(m.k))||!rows.has('493-0')||!rows.has('493-17'))return null;
+    return {shell:html.slice(0,body.index)+body[1]+body[3]+html.slice(body.index+body[0].length),body:body[2],rows,sprites};
+  }
+  function prepareDexShell(target,html,dex){
+    const split=splitDexRows(html,dex);
+    if(!split)return false;
+    target.innerHTML=split.shell;
+    const tbody=target.querySelector('.dextable tbody');
+    if(!tbody)return false;
+    // Only the two source rows are needed to create the derived Arceus types.
+    // Reuse the existing audited construction, including all localized names.
+    const sources=document.createElement('tbody');
+    sources.innerHTML=split.rows.get('493-0')+split.rows.get('493-17');
+    exposeArceusTypes(dex,document,sources);
+    const derived=[...sources.querySelectorAll('tr[data-k]')].filter(row=>!split.rows.has(row.dataset.k));
+    for(const row of derived)split.sprites.set(row.dataset.k,row.querySelector('.dic img').getAttribute('src'));
+    let markup=split.body.replace(split.rows.get('493-17'),row=>derived.map(r=>r.outerHTML).join('')+row);
+    window.BB2_DEX_SPRITES=split.sprites;
+    window.BB2_mountDexRows=()=>{
+      if(markup===null)return;
+      tbody.innerHTML=markup;
+      markup=null;
+    };
+    return true;
+  }
 
   async function boot() {
     if (location.protocol === 'file:') {
@@ -187,17 +226,28 @@ function exposeArceusTypes(dex,doc){
     window.BB2_TEAM_NAMES=manifest.data.teamNames;   // team.js: item, place and nature names, loaded only when a team is shown
     const dex=BB2DexCatalogue.create(game,en?enLabels:frLabels,frLabels,overlay);
     await domReady();
+    // Resolve the asset base once, before inserting the large HTML catalogues.
+    // In-place SEO navigation must never change relative resource resolution.
+    const stableBase=new URL(base.href);
+    stableBase.search=location.search;
+    if(window.BB2_LANG)stableBase.searchParams.set('lang',window.BB2_LANG);
+    let baseNode=document.querySelector('base[data-bb2-profile-base]');
+    if(!baseNode){baseNode=document.createElement('base');baseNode.setAttribute('data-bb2-profile-base','');baseNode.href=stableBase.href;document.head.prepend(baseNode);}
+    else baseNode.href=stableBase.href;
+    let deferredDex=false;
     for (const [id, html] of fragments) {
       const target = document.getElementById(id);
       if (!target || target.tagName !== 'MAIN') throw new Error('Missing section: '+id);
-      target.innerHTML = spriteHTML(html);
+      const markup=spriteHTML(html);
+      if(id==='dex')deferredDex=prepareDexShell(target,markup,dex);
+      if(id!=='dex'||!deferredDex)target.innerHTML=markup;
       store.release(manifest.sections[id]);
     }
     const wildPlan=BB2WildCatalogue.prepare(document.getElementById('wild'),wildCatalogue,manifest,game);
     BB2WildCatalogue.render(wildPlan);
     const dexNode = document.getElementById('dexdata');
     if (!dexNode || !Array.isArray(dex.mons) || !Array.isArray(zones)) throw new Error('Invalid catalogues');
-    exposeArceusTypes(dex,document);
+    if(!deferredDex)exposeArceusTypes(dex,document);
     window.BB2_DEX = dex;
     dexNode.textContent = JSON.stringify(dex);
     window.BB2_EXPLORE_ZONES = zones;

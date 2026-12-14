@@ -101,7 +101,7 @@
  function openRow(k,scroll){if(!Object.hasOwn(by,k))return;if(scroll)window.bb2Profile?.resetFilter();const r=tbody.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');closeRows();if(was&&!scroll)return;
   r.hidden=false;r.setAttribute('aria-expanded','true');const d=document.createElement('tr');d.className='dexd';
   d.innerHTML=`<td colspan="12"><div class="dbox">${details(by[k])}</div></td>`;r.after(d);
-  history.replaceState(null,'',new URL('#dex/'+k,location.href).href);if(scroll){const top=document.querySelector('.topbar');   /* the row just under the sticky bar */
+  const next=new URL('#dex/'+k,location.href).href;if(location.href!==next)history.replaceState(null,'',next);if(scroll){const top=document.querySelector('.topbar');   /* the row just under the sticky bar */
   scrollTo(0,r.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8)}}
  tbody.addEventListener('click',ev=>{if(ev.target.closest('.pf-dex-check,[data-wh-item]'))return;const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';tbody.querySelectorAll('tr[hidden]').forEach(r=>r.hidden=false);return openRow(a.dataset.dex,true)}
   const r=ev.target.closest('tr[data-k]');if(r)openRow(r.dataset.k,false)});

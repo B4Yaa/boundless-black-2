@@ -250,9 +250,10 @@ function countSpecialCaught(objectives,caught){
  return matched.size;
 }
 const root=document.getElementById('pf-root'),dex=document.getElementById('dex'),q=document.getElementById('dexq'),table=dex.querySelector('.dextable');
-const rows=[...table.querySelectorAll('tr[data-k]')];
+let rows=[...table.querySelectorAll('tr[data-k]')];
 const checks=new Map();
-const normalSprites=new Map(rows.map(r=>[r.dataset.k,r.querySelector('.dic img')?.getAttribute('src')||'']));
+// The loader extracts this small sprite index without constructing the full table.
+const normalSprites=window.BB2_DEX_SPRITES||new Map(rows.map(r=>[r.dataset.k,r.querySelector('.dic img')?.getAttribute('src')||'']));
 let dexChecksMounted=false,dexChecksDirty=true;
 let filter='all',generation='all',formFilter='all',shinyFilter=false,legendOnly=false;
 let legendRows=new Set();
@@ -320,6 +321,8 @@ bar.append(shinyResults,shinyEmpty);
 dex.querySelector('.dexbar').append(bar);
 function mountDexChecks(){
  if(dexChecksMounted)return;
+ window.BB2_prepareDexRows?.();
+ rows=[...table.querySelectorAll('tr[data-k]')];
  dexChecksMounted=true;
  const th=el('th','pf-dex-col',BB2_T("Obtenu"));table.tHead.rows[0].append(th);
 for(const r of rows){
@@ -827,23 +830,31 @@ function refreshDexChecks(){
  if(!dexChecksDirty)return;
  dexChecksDirty=false;
  for(const [k,{input,hint,r,mark,sprite,normalSrc}] of checks){
-  input.checked=completed(k);r.classList.toggle('pf-obtained',input.checked);
-  hint.textContent=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):input.checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
+  const checked=completed(k);
+  if(input.checked!==checked)input.checked=checked;
+  r.classList.toggle('pf-obtained',checked);
+  let label=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
+  let disabled=input.disabled,title=input.title;
   if(isRotomForm(k)){
-   input.disabled=rotomAutoCompleted();
-   if(rotomCompleted()&&!hint.textContent)hint.textContent=rotomCompletionHint();
-   input.title=hint.textContent;
+   disabled=rotomAutoCompleted();
+   if(rotomCompleted()&&!label)label=rotomCompletionHint();
+   title=label;
   }else if(typeFormItems.has(k)){
-   input.disabled=true;hint.textContent=typeFormHint(k);input.title=hint.textContent;
+   disabled=true;label=typeFormHint(k);title=label;
   }else if(battleFormGemIds.has(k)){
-   input.disabled=gemFormLocked(k);
-   hint.textContent=battleFormGemEvidence.has(k)?BB2_I18N.t('profile.battle_form_gem_detected'):battleFormInventoryComplete?BB2_I18N.t('profile.battle_form_gem_missing'):'';
-   input.title=state.imported&&!gemFormLocked(k)?BB2_I18N.t('profile.battle_form_gem_partial'):BB2_I18N.t('profile.battle_form_gems');
+   disabled=gemFormLocked(k);
+   label=battleFormGemEvidence.has(k)?BB2_I18N.t('profile.battle_form_gem_detected'):battleFormInventoryComplete?BB2_I18N.t('profile.battle_form_gem_missing'):'';
+   title=state.imported&&!disabled?BB2_I18N.t('profile.battle_form_gem_partial'):BB2_I18N.t('profile.battle_form_gems');
   }
-  hint.hidden=!hint.textContent;
-  mark.hidden=!shinyRows.has(k);
-  mark.title=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
-  mark.setAttribute('aria-label',mark.title);
+  if(input.disabled!==disabled)input.disabled=disabled;
+  if(input.title!==title)input.title=title;
+  if(hint.textContent!==label)hint.textContent=label;
+  if(hint.hidden===!!label)hint.hidden=!label;
+  const shiny=shinyRows.has(k);
+  if(mark.hidden===shiny)mark.hidden=!shiny;
+  const markTitle=exactShiny.has(k)?BB2_T("Forme obtenue en shiny"):pendingShiny.has(k)?(BB2_I18N.t("profile.shiny_declared_pending_save_verification")):BB2_T("Espèce obtenue en shiny · forme exacte non confirmée (actualisez la sauvegarde)");
+  if(mark.title!==markTitle)mark.title=markTitle;
+  if(mark.getAttribute('aria-label')!==markTitle)mark.setAttribute('aria-label',markTitle);
   if(sprite&&normalSrc){
    const useShiny=(exactShiny.has(k)||pendingShiny.has(k))&&shinyAssetKeys.has(k);
    const target=useShiny?'img/shiny/'+k+'.png':normalSrc;

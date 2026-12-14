@@ -1078,7 +1078,7 @@
     const topEl = document.querySelector('.topbar');
     if (!topEl) return;
     const upd = () => {
-      document.documentElement.style.setProperty('--tr-top-h', topEl.offsetHeight + 'px');
+      const style=document.documentElement.style,value=topEl.offsetHeight+'px';if(style.getPropertyValue('--tr-top-h')!==value)style.setProperty('--tr-top-h',value);
     };
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(upd).observe(topEl);
     window.addEventListener('resize', upd);

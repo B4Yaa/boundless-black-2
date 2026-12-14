@@ -21,7 +21,15 @@ const bb2SectionURL=(id,lang,base=bb2GuideURL)=>new URL((bb2DexCopy[lang]?lang:'
 const bb2SectionRoute=()=>Object.keys(bb2SectionCopy).find(id=>bb2DexLanguages.some(l=>location.pathname.replace(/index\.html$/,'')===bb2SectionURL(id,l).pathname));
 const bb2InitialSection=bb2SectionRoute();
 const bb2IsProfileRoute=()=>location.pathname.replace(/index\.html$/,'')===bb2ProfileURL.pathname;
+// The loader normally installs an absolute base before the large catalogues are mounted.
+// Keep it for the lifetime of the document; changing a base invalidates relative URLs
+// throughout the DOM. The fallback also supports old cached loaders.
 let bb2ProfileBase=document.querySelector('base[data-bb2-profile-base]');
+const bb2StableBase=new URL(bb2GuideURL.href);
+bb2StableBase.search=location.search;
+if(window.BB2_LANG)bb2StableBase.searchParams.set('lang',window.BB2_LANG);
+if(!bb2ProfileBase){bb2ProfileBase=document.createElement('base');bb2ProfileBase.setAttribute('data-bb2-profile-base','');bb2ProfileBase.href=bb2StableBase.href;document.head.prepend(bb2ProfileBase);}
+else if(bb2ProfileBase.href!==bb2StableBase.href)bb2ProfileBase.href=bb2StableBase.href;
 const bb2Canonical=document.querySelector('link[rel="canonical"]');
 const bb2ProfilePanel=document.getElementById('profile');
 const bb2InitialProfile=bb2IsProfileRoute();
@@ -44,12 +52,16 @@ if(bb2ProfileText.heading){
  about.querySelector('h2').textContent=bb2ProfileText.heading;
  const paragraphs=about.querySelectorAll('p');paragraphs[0].textContent=bb2ProfileText.body;paragraphs[1].textContent=bb2ProfileText.privacy;
 }
+let bb2MetadataKey='';
 function bb2RouteMetadata(kind){
  const lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
+ const key=kind+'|'+lang;
+ if(key===bb2MetadataKey)return;
+ bb2MetadataKey=key;
  const meta=kind==='dex'?{...bb2DexCopy[lang],url:bb2DexURL(lang,bb2GuideMeta.url).href}:Object.hasOwn(bb2SectionCopy,kind)?{...bb2SectionCopy[kind][lang],url:bb2SectionURL(kind,lang,bb2GuideMeta.url).href}:kind==='profile'?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:kind==='localized-guide'?{...bb2GuideCopy[lang],url:bb2LocalizedGuideURL(lang,bb2GuideMeta.url).href}:bb2GuideMeta;
- document.title=meta.title;bb2Canonical.href=meta.url;
+ if(document.title!==meta.title)document.title=meta.title;if(bb2Canonical.href!==meta.url)bb2Canonical.href=meta.url;
  for(const [selector,value] of [['meta[name="description"]',meta.description],['meta[property="og:title"]',meta.title],['meta[property="og:description"]',meta.description],['meta[property="og:url"]',meta.url]]){
-  const node=document.querySelector(selector);if(node)node.content=value;
+  const node=document.querySelector(selector);if(node&&node.content!==value)node.content=value;
  }
  const node=document.querySelector('script[type="application/ld+json"]');
  if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url,inLanguage:kind==='dex'||kind==='localized-guide'||Object.hasOwn(bb2SectionCopy,kind)?lang:bb2DexLanguages});node.textContent=JSON.stringify(data);}
@@ -65,9 +77,6 @@ function bb2ProfileRoute(id,quiet){
  // An explicit language path must remain selected when returning to the legacy guide or Profile.
  if(wasDex||wasGuide||wasSection||section||id==='dex'||localizedWild)guide.searchParams.set('lang',lang);
  if(id==='profile'||id==='dex'||section||localizedWild){
-  if(!bb2ProfileBase){bb2ProfileBase=document.createElement('base');bb2ProfileBase.setAttribute('data-bb2-profile-base','');}
-  bb2ProfileBase.href=guide.href;
-  if(!bb2ProfileBase.isConnected)document.head.prepend(bb2ProfileBase);
   const next=id==='dex'?bb2DexURL(lang):section?bb2SectionURL(id,lang):localizedWild?bb2LocalizedGuideURL(lang):new URL(bb2ProfileURL.href);
   next.search=guide.search;
   if(localizedWild||section)next.searchParams.delete('lang');
@@ -78,11 +87,11 @@ function bb2ProfileRoute(id,quiet){
   }
   if(location.href!==next.href)history.replaceState(null,'',next.href);
   bb2RouteMetadata(localizedWild?'localized-guide':id);
- }else if(bb2IsProfileRoute()||wasDex||wasGuide||wasSection||bb2ProfileBase){
+ }else if(bb2IsProfileRoute()||wasDex||wasGuide||wasSection){
   const hash=location.hash;guide.hash=quiet&&hash.slice(1).split('/')[0]===id?hash:'#'+id;
-  history.replaceState(null,'',guide.href);
-  bb2ProfileBase?.remove();bb2ProfileBase=null;bb2RouteMetadata('guide');
- }else if(!quiet)history.replaceState(null,'','#'+id);
+  if(location.href!==guide.href)history.replaceState(null,'',guide.href);
+  bb2RouteMetadata('guide');
+ }else if(!quiet&&location.hash!=='#'+id)history.replaceState(null,'',new URL('#'+id,location.href).href);
 }
 for(const tab of tabs)if(tab.tagName==='A'){
  if(tab.dataset.tab==='dex')tab.href=bb2DexURL(window.BB2_LANG).href;
@@ -101,9 +110,11 @@ function show(id,quiet){
  if(id==='dex')window.BB2_prepareDexRows?.();
  const changed=bb2ActiveTab!==id;if(changed)bb2RememberTab();bb2ActiveTab=id;
  const token=++bb2ScrollToken;
- tabs.forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);
- document.getElementById(b.dataset.tab).hidden=!on});
- document.querySelectorAll('[data-for]').forEach(x=>x.hidden=!x.dataset.for.split(' ').includes(id));bb2ProfileRoute(id,quiet);const ready=window.BB2Lazy.ensure(id);
+ tabs.forEach(b=>{const on=b.dataset.tab===id,panel=document.getElementById(b.dataset.tab);
+ if(b.getAttribute('aria-selected')!==String(on))b.setAttribute('aria-selected',on);
+ if(panel.hidden===on)panel.hidden=!on;});
+ document.querySelectorAll('[data-for]').forEach(x=>{const hide=!x.dataset.for.split(' ').includes(id);if(x.hidden!==hide)x.hidden=hide;});
+ bb2ProfileRoute(id,quiet);const ready=window.BB2Lazy.ensure(id);
  if(document.documentElement.dataset.bb2Ready==='true')window.dispatchEvent(new CustomEvent('bb2:tab-active',{detail:{id}}));
  if(changed&&!quiet){const y=bb2TabPositions.get(id)||0;
   if(window.BB2Lazy.isLoaded(id))window.scrollTo(0,y);
@@ -112,6 +123,18 @@ function show(id,quiet){
  ready.catch(()=>{});}
 tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
+// A stable absolute base must not turn a fragment-only link into a full
+// page load. Respect every existing document click handler first.
+addEventListener('click',e=>{
+ if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ const link=e.target.closest?.('a[href^="#"]');
+ if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+ const hash=link.getAttribute('href');
+ if(!hash||hash==='#')return;
+ e.preventDefault();
+ if(location.hash!==hash)location.hash=hash;
+ else {let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}document.getElementById(id)?.scrollIntoView();}
+});
 const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':bb2InitialDex?'dex':bb2InitialSection||'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
 function starter(k){document.querySelectorAll('[data-starter-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.starterPick===k));
@@ -152,22 +175,45 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
   a.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==k)});
  v.querySelectorAll('[data-tier-only]').forEach(a=>a.hidden=a.dataset.tierOnly!==k)});
 {const bar=document.querySelector('.hscroll'),inner=bar.firstElementChild,fine=matchMedia('(pointer:fine)');
- let main=null,idle;
- const near=(a,b)=>Math.abs(a-b)<1;   /* each side follows the other unless they already agree */
- function fit(){   /* the bar over the open tab: as wide as it, scrolling as far */
+ let main=null,idle,frame=0,dragMain=null,dragSnap='';
+ const near=(a,b)=>Math.abs(a-b)<1;
+ const watched=new Set();
+ const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(scheduleFit);
+ function scheduleFit(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;fit();});}
+ function syncObserved(next){
+  // Observe only the visible section and a bounded set of direct children.
+  // Hidden catalogues do not need thousands of ResizeObserver registrations.
+  const children=next?[...next.children]:[];
+  const wanted=new Set(next?[next,...(children.length<=8?children:[children[0],children.at(-1)])]:[]);
+  for(const node of watched)if(!wanted.has(node)){observer?.unobserve(node);watched.delete(node);}
+  for(const node of wanted)if(!watched.has(node)){observer?.observe(node);watched.add(node);}
+ }
+ function setStyle(node,key,value){if(node.style[key]!==value)node.style[key]=value;}
+ function fit(){
   main=[...document.querySelectorAll('main')].find(m=>!m.hidden)||null;
-  const on=!!main&&fine.matches&&main.scrollWidth>main.clientWidth+1;
-  bar.hidden=!on;document.body.classList.toggle('has-hscroll',on);if(!on)return;
-  const r=main.getBoundingClientRect();bar.style.left=r.left+'px';bar.style.width=main.clientWidth+'px';
-  inner.style.width=main.scrollWidth+'px';if(!near(bar.scrollLeft,main.scrollLeft))bar.scrollLeft=main.scrollLeft}
- bar.addEventListener('scroll',()=>{if(!main||near(bar.scrollLeft,main.scrollLeft))return;
-  main.style.scrollSnapType='none';main.scrollLeft=bar.scrollLeft;   /* no snapping while the bar is dragged */
-  clearTimeout(idle);idle=setTimeout(()=>{main.style.scrollSnapType=''},200)});
- document.querySelectorAll('main').forEach(m=>{m.addEventListener('scroll',()=>{if(m===main&&!near(bar.scrollLeft,m.scrollLeft))bar.scrollLeft=m.scrollLeft});
-  const ro=new ResizeObserver(()=>requestAnimationFrame(fit));[...m.children].forEach(c=>ro.observe(c))});
- addEventListener('resize',fit);fine.addEventListener('change',fit);
- document.addEventListener('click',()=>requestAnimationFrame(fit));   /* a tab, story, season or starter pick */
- requestAnimationFrame(fit)}
+  syncObserved(main);
+  // Read geometry together, then write only changed values.
+  const width=main&&fine.matches?main.clientWidth:0;
+  const scrollWidth=width?main.scrollWidth:0;
+  const on=!!main&&scrollWidth>width+1;
+  const left=on?main.getBoundingClientRect().left:0,x=on?main.scrollLeft:0;
+  if(bar.hidden===on)bar.hidden=!on;
+  if(document.body.classList.contains('has-hscroll')!==on)document.body.classList.toggle('has-hscroll',on);
+  if(!on)return;
+  setStyle(bar,'left',left+'px');setStyle(bar,'width',width+'px');setStyle(inner,'width',scrollWidth+'px');
+  if(!near(bar.scrollLeft,x))bar.scrollLeft=x;
+ }
+ function endDrag(){if(dragMain){dragMain.style.scrollSnapType=dragSnap;dragMain=null;}}
+ bar.addEventListener('scroll',()=>{if(!main||main.hidden||near(bar.scrollLeft,main.scrollLeft))return;
+  if(dragMain!==main){endDrag();dragMain=main;dragSnap=main.style.scrollSnapType;main.style.scrollSnapType='none';}
+  main.scrollLeft=bar.scrollLeft;clearTimeout(idle);idle=setTimeout(endDrag,200);
+ });
+ document.addEventListener('scroll',e=>{if(e.target===main&&!near(bar.scrollLeft,main.scrollLeft))bar.scrollLeft=main.scrollLeft;},true);
+ for(const event of ['resize','bb2:ready','bb2:tab-active','bb2:section-ready','bb2-zone-close'])addEventListener(event,scheduleFit);
+ fine.addEventListener('change',scheduleFit);
+ document.addEventListener('click',e=>{if(e.target.closest?.('main:not([hidden]),.tabs,.tabselect,[data-tab],[data-for]'))scheduleFit();});
+ scheduleFit();
+}
 
 /* Apply current story, starter, mode and season settings to newly mounted content. */
 for(const id of ['trainers','venues','key-items','level-caps','natures']){

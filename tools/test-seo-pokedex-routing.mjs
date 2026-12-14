@@ -94,6 +94,23 @@ for(const lang of langs){
  deep.c.bb2ProfileRoute('dex',false);
  assert.equal(deep.location.href,origin+route(lang));
 }
+
+for(const lang of langs){
+ const f=fixture(lang,lang+'/trainers/');
+ const base=f.document.querySelector('base[data-bb2-profile-base]');
+ const href=base.href;
+ f.c.bb2ProfileRoute('trainers',true);
+ const alternatives=[...f.alternates];
+ f.c.bb2ProfileRoute('trainers',false);
+ assert.deepEqual(f.alternates,alternatives,'Repeated route replaced SEO links');
+ for(const id of ['profile','dex','venues','wild','key-items','level-caps','legendaries','shiny-rates','trainers']){
+  f.c.bb2ProfileRoute(id,false);
+  assert.equal(f.document.querySelector('base[data-bb2-profile-base]'),base,'Asset base replaced');
+  assert.equal(base.href,href,'Asset base rewritten during navigation');
+ }
+}
+console.log('OK: all five languages retain one stable asset base across every indexable route.');
+
 const i18n=read('bb2-i18n.js').replace('window.BB2_T=legacy;','window.testChangeLanguage=changeLanguage;window.BB2_T=legacy;');
 const languages=langs.map(id=>({id,enabled:true,locale:id,base:id==='fr'?'fr':'en',ui:{path:id}}));
 for(const lang of langs){

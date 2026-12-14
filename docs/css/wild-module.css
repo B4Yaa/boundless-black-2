@@ -10,7 +10,7 @@ main#wild:not([hidden]) {
   padding: 10px 16px 56px !important;
   width: 100%;
   box-sizing: border-box;
-  transition: max-width .15s ease;
+  /* Avoid animating the layout of an entire catalogue on every frame. */
 }
 
 main#wild.wl-w-wide { --wl-max-w: 1620px; }
