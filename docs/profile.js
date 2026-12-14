@@ -7,6 +7,21 @@ const byName=new Map(data.flatMap(m=>[m.n,m.frName].filter(Boolean).map(n=>[n.no
 const sid=k=>Number(k.split('-')[0]);
 const bases=data.filter(m=>m.k.endsWith('-0'));
 const known=new Set(bases.map(m=>sid(m.k)));
+// Regional identities are stable ROM keys, independent of interface language.
+// Galarian Darmanitan Zen Mode is the same permanent identity as standard Galarian Darmanitan.
+const livingRegional=new Set(["19-1","20-1","26-1","27-1","28-1","37-1","38-1","50-1","51-1","52-1","52-2","53-1","58-1","59-1","74-1","75-1","76-1","77-1","78-1","79-1","80-1","83-1","88-1","89-1","100-1","101-1","103-1","105-1","110-1","122-1","128-1","128-2","128-3","144-1","145-1","146-1","157-1","194-1","199-1","211-1","215-1","222-1","263-1","264-1","503-1","549-1","554-1","555-2","562-1","570-1","571-1","618-1","628-1","875-1","876-1","951-1","975-1"]);
+const livingCatalogue=data.filter(m=>m.k.endsWith('-0')||livingRegional.has(m.k)).map(m=>({key:m.k,dex:m.d})).sort((a,b)=>a.dex-b.dex||Number(a.key.split('-')[1])-Number(b.key.split('-')[1]));
+// The profile metric counts distinct National Dex numbers, not sorting targets.
+const livingNational=new Map(data.filter(m=>m.k.endsWith('-0')).map(m=>[sid(m.k),m.d]));
+function livingCount(imported){
+ if(!imported||imported.boxesRead!==40||imported.partyRead!==true||imported.unrecognized>0||!Array.isArray(imported.boxMons)||!Array.isArray(imported.partyMons))return null;
+ const owned=new Set();
+ for(const m of [...imported.boxMons,...imported.partyMons]){if(!m||m.egg)continue;const dex=livingNational.get(m.id??sid(m.key||''));if(Number.isInteger(dex)&&dex>=1&&dex<=1025)owned.add(dex);}
+ return owned.size;
+}
+const livingTitle={fr:'Progression du Living Dex',en:'Living Dex progress',it:'Progresso del Living Dex',es:'Progreso del Living Dex',ja:'リビング図鑑の進捗'}[window.BB2_LANG]||'Living Dex progress';
+const livingHint={fr:'Espèces actuellement possédées (PC + équipe), un seul Pokémon par numéro national, toutes formes confondues. Les œufs et les doublons ne comptent pas.',en:'Currently owned species (PC + party), one per National Pokédex number regardless of form. Eggs and duplicates do not count.',it:'Specie attualmente possedute (PC + squadra), una per numero del Pokédex nazionale, indipendentemente dalla forma. Uova e doppioni esclusi.',es:'Especies que posees actualmente (PC + equipo), una por número de la Pokédex nacional, independientemente de la forma. No cuentan huevos ni duplicados.',ja:'現在所持しているポケモン（PC＋手持ち）。姿にかかわらず全国図鑑番号ごとに1匹として数え、タマゴと重複は除外。'}[window.BB2_LANG]||'PC + party';
+
 const multi=new Set(data.filter(m=>!m.k.endsWith('-0')).map(m=>sid(m.k)));
 const KEY='bb2-fr-profile-v1';
 // RetroArch SRAM uses the raw BB2 save layout; no conversion or memory access.
@@ -541,7 +556,7 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-window.bb2Profile={getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+window.bb2Profile={getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:759,items:647,badges:16,zones:161,legend:107,forms:308,leagues:2
@@ -785,8 +800,8 @@ function renderBadges(imported){
 }
 const overall=el('section','pf-panel pf-overall');overall.append(el('h2','',BB2_T("Progression du Pokédex national")));
 const overallNumber=el('strong','pf-overall-number'),overallBar=el('progress','pf-meter');overallBar.max=bases.length;overallBar.setAttribute('aria-label',BB2_T("Progression globale"));overall.append(overallNumber,overallBar);
-const formNumber=el('strong','pf-overall-number'),formBar=el('progress','pf-meter');formBar.max=forms.length;formBar.setAttribute('aria-label',BB2_T("Progression des formes alternatives"));
-overall.append(el('h2','pf-form-heading',BB2_T("Formes alternatives")),formNumber,formBar);root.append(overall);
+const formNumber=el('strong','pf-overall-number'),formBar=el('progress','pf-meter');formBar.max=bases.length;formBar.setAttribute('aria-label',livingTitle);
+overall.append(el('h2','pf-form-heading',livingTitle),formNumber,formBar);formNumber.title=livingHint;formBar.title=livingHint;root.append(overall);
 // Keep the stats, tools and progress together; companion.js inserts tools after statGrid.
 const dashboard=el('div','pf-dashboard');statGrid.before(dashboard);dashboard.append(statGrid,overall);
 function progressRow(label,total){
@@ -936,8 +951,9 @@ function refresh(announce=false){
  const formTotal=forms.filter(m=>completed(m.k)).length;
  stats.forms.n.textContent=fmt(formTotal)+' / '+fmt(forms.length);
  stats.forms.n.parentElement.title=BB2_I18N.t("profile.form_checklist_title");
- formNumber.textContent=fmt(formTotal)+' / '+fmt(forms.length)+' · '+(formTotal/forms.length*100).toFixed(1).replace('.',',')+' %';
- formBar.value=formTotal;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
+ const livingTotal=livingCount(imported),livingMax=bases.length;
+ formNumber.textContent=livingTotal===null?'— / '+fmt(livingMax):fmt(livingTotal)+' / '+fmt(livingMax)+' · '+(livingTotal/livingMax*100).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+ formBar.value=livingTotal??0;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
  formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
  if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261213-v110-preview1'||imported.itemReadRevision!=='20261205-items1')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
@@ -954,7 +970,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261211-live6a1';
+const readerVersion='20261214-living1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){

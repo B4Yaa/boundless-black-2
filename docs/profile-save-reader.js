@@ -408,6 +408,14 @@ function readItemBag(a,v){
  return {itemBagIds:pocket(0x18400,0x18a24),tmBagIds:pocket(0x18a24,0x18bd8),itemBagRead:true};
 }
 
+// Box labels are optional display metadata, not completion evidence. Use the
+// main copy tied to the active extension and validate both name-block CRCs.
+function readBoxNames(a,v,sequence){
+ const table=0x36200;
+ const base=[0,0xc5000].find(b=>v.getUint32(b+0x362b4,true)===sequence&&crc(a,b+table,180)===v.getUint16(b+0x362c2,true)&&[[0,0x3e0,0],[0x35f00,0x290,89]].every(([off,len,idx])=>{const c=crc(a,b+off,len);return c===v.getUint16(b+off+len+2,true)&&c===v.getUint16(b+table+idx*2,true);}));
+ if(base===undefined)return null;
+ return Array.from({length:40},(_,i)=>{const off=base+(i<24?4+i*40:0x35f00+(i-24)*40);let s='';for(let j=0;j<20;j++){const c=v.getUint16(off+j*2,true);if(c===0||c===65535)break;s+=String.fromCharCode(c===0x246d?0x2642:c===0x246e?0x2640:c);}return s&&!/[\u0000-\u001f\u007f\ufffd]/.test(s)?s:null;});
+}
 function read(input,known){
  const a=input instanceof Uint8Array?input:new Uint8Array(input);
  if(a.length!==RAW&&(a.length!==RAW+122||ascii(a,a.length-16,16)!==FOOTER))
@@ -436,6 +444,7 @@ function read(input,known){
  let slot=slots[0];for(const x of slots.slice(1)){if(((x.sequence-slot.sequence)|0)>0)slot=x;}
  const result={seen:slot.seen,caught:slot.caught,sequence:slot.sequence,slot:slot.offset,trainer:null,trainerId:null,gender:null,money:null,unysBadges:null,unysBadgeMask:null,playTime:null};
  Object.assign(result,readJohto(a,v,slot),readTrainerWins(a,v,slot),readItemBag(a,v));
+ const boxNames=readBoxNames(a,v,slot.sequence);if(boxNames)result.boxNames=boxNames;
  // Vanilla player block is read only after its local CRC passes.
  const bases=[0,0x26000].filter(b=>crc(a,b+0x19400,0xb0)===u16(b+0x194b2));
  let b=bases[0];for(const x of bases.slice(1)){if(((u16(x+0x194b0)-u16(b+0x194b0))<<16>>16)>0)b=x;}
@@ -479,5 +488,5 @@ function readLiveMon(raw,party,box,slot){
  const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
  return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
 }
-root.BB2SaveReader={read,readLiveMon,advanceShadowTracker,version:'20261211-live6a1'};
+root.BB2SaveReader={read,readLiveMon,advanceShadowTracker,version:'20261214-living1'};
 })(typeof window==='undefined'?globalThis:window);
