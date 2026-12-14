@@ -30,6 +30,8 @@ for(let i=0;i<100;i++)events.get('resize')();
 assert.equal(frames.length,1);frames.shift()();assert.equal(watched.size,3);assert.equal(inner.style.width,'1400px');
 main.hidden=true;other.hidden=false;events.get('bb2:tab-active')();frames.shift()();
 assert(!watched.has(main));assert(watched.has(other));assert.equal(watched.size,2);
+other.id='wild';Object.defineProperty(other,'clientWidth',{get(){throw Error('Wild geometry must not be read');}});
+events.get('bb2:tab-active')();frames.shift()();assert.equal(watched.size,0);assert.equal(bar.hidden,true);
 console.log('OK: geometry updates coalesced; hidden sections not observed; large catalogues have bounded observers.');
 const zone=read('explore-zones.js');
 assert.match(zone,/summary=\{pct,bar,number,stats,status\};updateStorageStatus\(\);refresh\(\);/);

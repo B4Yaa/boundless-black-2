@@ -246,40 +246,22 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
 .wl-mod[data-wlayout="2"] .wl-zones { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .wl-mod[data-wlayout="3"] .wl-zones { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .wl-mod[data-wlayout="4"] .wl-zones { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-.wl-mod[data-wlayout="auto"] .wl-zones {
-  display: block !important;
-  column-width: 440px;
-  column-count: var(--wl-adaptive-count, auto);
-  column-gap: 14px;
+/* Independent vertical stacks avoid repeated multicolumn fragmentation. */
+.wl-zones[data-wl-columns] {
+  grid-template-columns: repeat(var(--wl-columns, 1), minmax(0, 1fr));
+  align-items: start;
 }
-.wl-mod[data-wlayout="auto"] .wl-zones > .route{
-  break-inside:avoid;
-  display:inline-block;
-  vertical-align:top;
-  width:100%!important;
-  margin-bottom:14px;
+.wl-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  gap: 14px;
 }
-.wl-mod[data-wlayout="auto"] .wl-zones > .route[hidden]{display:none!important;}
-.wl-mod[data-wlayout="mosaic"] .wl-zones {
-  display: block !important;
-  column-width: 340px;
-  column-gap: 14px;
-}
-.wl-mod[data-wlayout="mosaic"] .wl-zones > .route {
-  break-inside: avoid;
-  page-break-inside: avoid;
-  display: inline-block;
-  width: 100% !important;
-  margin-bottom: 14px;
-  vertical-align: top;
-  content-visibility: visible;
-}
-.wl-mod[data-wlayout="mosaic"] .wl-zones > .route[hidden] {
-  display: none !important;
-}
+.wl-zones[data-wl-columns] > .wl-empty { grid-column: 1 / -1; }
 
 /* Native .route card restyled as vertical QoL card */
-.wl-zones > .route {
+:is(.wl-zones,.wl-column) > .route {
   flex: none !important;
   width: 100% !important;
   max-width: none !important;
@@ -291,9 +273,9 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   content-visibility: auto;
   contain-intrinsic-size: auto 340px;
 }
-.wl-zones > .route[hidden] { display: none !important; }
+:is(.wl-zones,.wl-column) > .route[hidden] { display: none !important; }
 
-.wl-zones > .route > header {
+:is(.wl-zones,.wl-column) > .route > header {
   padding: 11px 15px !important;
   background: var(--wl-head);
   color: var(--wl-head-ink);
@@ -302,7 +284,7 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   gap: 8px;
   flex-wrap: wrap;
 }
-.wl-zones > .route > header h2 {
+:is(.wl-zones,.wl-column) > .route > header h2 {
   margin: 0;
   font-size: 18px !important;
   font-weight: 800;
@@ -320,7 +302,7 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   color: var(--wl-muted);
   border: 1px solid var(--wl-line);
 }
-.wl-zones > .route > header .ex-launch {
+:is(.wl-zones,.wl-column) > .route > header .ex-launch {
   width: auto !important;
   margin-top: 0 !important;
   margin-left: auto;
@@ -333,28 +315,28 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   border: 1px solid var(--wl-line);
   white-space: nowrap;
 }
-.wl-zones > .route > header .ex-launch:hover {
+:is(.wl-zones,.wl-column) > .route > header .ex-launch:hover {
   background: var(--wl-fill);
   color: #fff;
   border-color: var(--wl-fill);
 }
-.wl-zones > .route > header .ex-launch.ex-complete {
+:is(.wl-zones,.wl-column) > .route > header .ex-launch.ex-complete {
   background: var(--wl-common);
   color: var(--wl-common-ink);
   border-color: rgba(168, 230, 191, .4);
 }
 
 /* Methods Grid inside #wild */
-.wl-zones > .route > .methods {
+:is(.wl-zones,.wl-column) > .route > .methods {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 8px;
   padding: 8px;
 }
-.wl-mod[data-wlayout="2"] .wl-zones > .route > .methods,
-.wl-mod[data-wlayout="3"] .wl-zones > .route > .methods,
-.wl-mod[data-wlayout="4"] .wl-zones > .route > .methods,
-.wl-mod[data-wlayout="mosaic"] .wl-zones > .route > .methods {
+.wl-mod[data-wlayout="2"] :is(.wl-zones,.wl-column) > .route > .methods,
+.wl-mod[data-wlayout="3"] :is(.wl-zones,.wl-column) > .route > .methods,
+.wl-mod[data-wlayout="4"] :is(.wl-zones,.wl-column) > .route > .methods,
+.wl-mod[data-wlayout="mosaic"] :is(.wl-zones,.wl-column) > .route > .methods {
   grid-template-columns: 1fr;
 }
 
@@ -619,16 +601,18 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
 }
 
 @media (max-width: 820px) {
-  .wl-zones { grid-template-columns: 1fr !important; }
+  .wl-zones:not([data-wl-columns]) { grid-template-columns: 1fr !important; }
 }
 
 /* A verified historical encounter subset is not a second visible zone. */
 #wild .route[data-wl-alias]{display:none!important}
 
-/* Balanced CSS columns require real card heights, not viewport-dependent placeholders.
- * Keep containment in the fixed grid layouts, where it does not rebalance columns. */
-.wl-mod[data-wlayout="mosaic"] .wl-zones > .route,
-.wl-mod[data-wlayout="auto"] .wl-zones > .route {
-  content-visibility: visible;
+/* Each stack has its own layout, so skipping offscreen cards cannot trigger
+ * native column rebalancing. The browser remembers actual rendered heights;
+ * the row-derived estimate only serves as a reserve for unvisited cards. */
+.wl-zones[data-wl-columns] .wl-column > .route {
+  content-visibility: auto;
   contain-intrinsic-size: none;
+  contain-intrinsic-block-size: auto var(--wl-route-height, 340px);
+  contain: layout paint;
 }

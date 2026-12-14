@@ -53,7 +53,7 @@ events.get('bb2:ready')();events.get('bb2:tab-active')({detail:{id:'profile'}});
 events.get('bb2:tab-active')({detail:{id:'carte'}});assert.equal(mounts,1);
 panel.hidden=false;events.get('bb2:ready')();assert.equal(mounts,2);
 assert.match(map,/if\(mounted\)return;/);
-assert.match(map,/querySelectorAll\(':scope > \.route, #wl-zones > \.route'\)/);
+assert.match(map,/querySelectorAll\(':scope > \.route, #wl-zones \.route'\)/);
 assert.match(map,/const paintVisible=\(\)=>\{if\(!panel\.hidden\)paint\(\);\}/);
 console.log('OK: map initialization gate and hidden map refresh guard.');
 

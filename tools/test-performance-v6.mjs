@@ -43,7 +43,38 @@ mountRoute(routeB,true);assert.equal(routeMounts,2);
 assert.match(wild,/observeViewport\(routeRecords\.map\(r=>r\.el\),mountVisibleEncounters/);
 assert.match(read('css/trainers-module.css'),/align-items: start;/);
 const wildCss=read('css/wild-module.css');
-assert.match(wildCss,/\.wl-mod\[data-wlayout="mosaic"\] \.wl-zones > \.route,\s*\.wl-mod\[data-wlayout="auto"\] \.wl-zones > \.route\s*\{\s*content-visibility:\s*visible;\s*contain-intrinsic-size:\s*none;\s*\}/);
+assert.match(wildCss,/\.wl-zones\[data-wl-columns\] \.wl-column > \.route\s*\{\s*content-visibility:\s*auto;\s*contain-intrinsic-size:\s*none;\s*contain-intrinsic-block-size:\s*auto var\(--wl-route-height, 340px\);\s*contain:\s*layout paint;/);
+assert.match(wild,/setProperty\('--wl-route-height', reserve\)/);
+assert.doesNotMatch(wildCss,/column-width\s*:|break-inside\s*:/);
+const plan=new Function(wild.slice(wild.indexOf('  function planWildColumns('),wild.indexOf('  let columnWidth'))+';return planWildColumns;')();
+for(const weights of [[0,0],[100,0,500,40,0,80,900,0],Array.from({length:161},(_,i)=>i===88?0:100+(i%13)*44)]){
+ for(const limit of [1,2,3,5,12]){
+  const groups=plan(weights,limit);
+  assert.deepEqual(groups.flat(),weights.map((_,i)=>i));
+  assert.equal(groups.length,Math.max(1,Math.min(limit,weights.filter(w=>w>0).length)));
+  if(weights.some(w=>w>0))assert(groups.every(g=>g.some(i=>weights[i]>0)));
+ }
+}
+assert.match(wild,/if \(key === columnKey\) return;/);
+assert.match(wild,/width > 0 && width !== columnWidth/);
+const layoutCode=wild.slice(wild.indexOf('  function planWildColumns('),wild.indexOf('  function syncBars()'));
+const root={hidden:false},attrs=new Map(),styles=new Map(),frameQueue=[];
+let partitions=0,columns=[],widthCallback;
+const fakeZones={clientWidth:1400,style:{setProperty:(k,v)=>styles.set(k,v),removeProperty:k=>styles.delete(k)},
+ setAttribute:(k,v)=>attrs.set(k,v),removeAttribute:k=>attrs.delete(k),replaceChildren(...nodes){partitions++;columns=nodes;}};
+const fakeRoutes=Array.from({length:161},(_,i)=>({weight:i===88?0:100+(i%13)*44,el:{id:i}}));
+const fakeState={wlayout:'mosaic'},emptyMsg={id:'empty'};
+const layout=new Function('document','st','routeRecords','uiRefs','ResizeObserver','requestAnimationFrame',layoutCode+';return {syncColumns,watchColumnWidth};')(
+ {getElementById:()=>root,createElement:()=>({children:[],appendChild(n){this.children.push(n);}})},fakeState,fakeRoutes,{zones:fakeZones,emptyMsg},
+ class{constructor(cb){widthCallback=cb;}observe(){}},fn=>{frameQueue.push(fn);return frameQueue.length;});
+const ids=()=>columns.slice(0,-1).flatMap(n=>n.children?n.children.map(r=>r.id):[n.id]);
+layout.syncColumns();assert.equal(partitions,1);assert.deepEqual(ids(),fakeRoutes.map(r=>r.el.id));
+layout.syncColumns();root.hidden=true;layout.syncColumns();root.hidden=false;layout.syncColumns();assert.equal(partitions,1);
+layout.watchColumnWidth();widthCallback([{contentRect:{width:1400}}]);assert.equal(frameQueue.length,0);
+widthCallback([{contentRect:{width:700}}]);assert.equal(frameQueue.length,1);frameQueue.shift()();assert.equal(partitions,2);assert.deepEqual(ids(),fakeRoutes.map(r=>r.el.id));
+fakeState.wlayout='2';layout.syncColumns();assert.equal(partitions,3);assert.deepEqual(ids(),fakeRoutes.map(r=>r.el.id));assert(!attrs.has('data-wl-columns'));
+fakeState.wlayout='mosaic';for(const r of fakeRoutes)r.weight=0;fakeRoutes[60].weight=100;layout.syncColumns();assert.equal(partitions,4);assert.deepEqual(ids(),fakeRoutes.map(r=>r.el.id));assert.equal(styles.get('--wl-columns'),'1');
+console.log('OK: tab return and height changes never rebuild columns; resize, filters and layout changes retain every route node.');
 assert.doesNotMatch(wild,/--wl-estimated-height/);
 assert.match(read('css/trainers-module.css'),/column-width: 480px;/);
-console.log('OK: wild badges mount once per route; Explorer hydration and stable multicolumn layout rules present.');
+console.log('OK: wild badges mount once per route; independent column partition preserves route order, filters and stable layout.');

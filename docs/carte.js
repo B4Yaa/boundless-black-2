@@ -27,7 +27,7 @@ function mountMap(){
  if(mounted)return;
  const data=EN&&window.BB2_EN?.zones?.length===base.length?window.BB2_EN.zones:base;
  // The encounter module moves the same route nodes into #wl-zones.
- const routes=[...wild.querySelectorAll(':scope > .route, #wl-zones > .route')];
+ const routes=[...wild.querySelectorAll(':scope > .route, #wl-zones .route')];
 if(routes.length!==base.length)return;
  mounted=true;
 const index=new Map(base.map((d,i)=>[d.id,i]));

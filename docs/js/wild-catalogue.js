@@ -321,6 +321,89 @@
     mountedEncounterRoutes.add(route);
   }
 
+  // Divide consecutive routes into independent columns without measuring cards.
+  // Zero-weight (filtered/alias) routes retain their original DOM order.
+  function planWildColumns(weights, limit) {
+    const visible = weights.filter(w => w > 0).length;
+    const count = Math.max(1, Math.min(limit, visible));
+    const groups = Array.from({length: count}, () => []);
+    let column = 0, used = 0, usedVisible = 0, remainingVisible = visible;
+    let remainingWeight = weights.reduce((sum, w) => sum + w, 0);
+    for (let i = 0; i < weights.length; i++) {
+      const w = weights[i], left = count - column - 1;
+      const target = remainingWeight / (left + 1);
+      if (w > 0 && left > 0 && usedVisible > 0 &&
+          (remainingVisible === left || Math.abs(used - target) <= Math.abs(used + w - target))) {
+        remainingWeight -= used;
+        column++;
+        used = 0;
+        usedVisible = 0;
+      }
+      groups[column].push(i);
+      used += w;
+      if (w > 0) { usedVisible++; remainingVisible--; }
+    }
+    return groups;
+  }
+
+  let columnWidth = 0, columnKey = '', columnFrame = 0;
+  function syncColumns() {
+    if (!uiRefs || document.getElementById('wild').hidden) return;
+    const {zones, emptyMsg} = uiRefs;
+    const isStack = st.wlayout === 'mosaic' || st.wlayout === 'auto';
+    if (!isStack) {
+      if (columnKey === 'flat') return;
+      zones.replaceChildren(...routeRecords.map(r => r.el), emptyMsg);
+      zones.removeAttribute('data-wl-columns');
+      zones.style.removeProperty('--wl-columns');
+      columnKey = 'flat';
+      return;
+    }
+    const width = columnWidth || zones.clientWidth;
+    if (!width) return;
+    columnWidth = width;
+    const min = st.wlayout === 'mosaic' ? 340 : 440;
+    const limit = Math.max(1, Math.floor((width + 14) / (min + 14)));
+    const groups = planWildColumns(routeRecords.map(r => r.weight || 0), limit);
+    // Repartition only on meaningful filter/width changes, not on tab return.
+    const key = groups.map(g => g.length).join(',');
+    if (key === columnKey) return;
+    const columns = groups.map(group => {
+      const col = document.createElement('div');
+      col.className = 'wl-column';
+      for (const index of group) col.appendChild(routeRecords[index].el);
+      return col;
+    });
+    zones.style.setProperty('--wl-columns', String(columns.length));
+    zones.setAttribute('data-wl-columns', '');
+    zones.replaceChildren(...columns, emptyMsg);
+    columnKey = key;
+  }
+
+  function scheduleColumns() {
+    if (columnFrame) return;
+    columnFrame = requestAnimationFrame(() => { columnFrame = 0; syncColumns(); });
+  }
+
+  function watchColumnWidth() {
+    if (typeof ResizeObserver === 'undefined') {
+      addEventListener('resize', () => {
+        if (document.getElementById('wild').hidden) return;
+        columnWidth = 0;
+        scheduleColumns();
+      });
+      return;
+    }
+    const observer = new ResizeObserver(entries => {
+      const width = Math.round(entries[0].contentRect.width);
+      if (width > 0 && width !== columnWidth) {
+        columnWidth = width;
+        scheduleColumns();
+      }
+    });
+    observer.observe(uiRefs.zones);
+  }
+
   function syncBars() {
     if (!uiRefs) return;
     uiRefs.sticky.querySelectorAll('button[data-w-width]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wWidth === st.width)));
@@ -341,6 +424,7 @@
       root.classList.toggle('wl-w-full', st.width === 'full');
     }
     uiRefs.mod.setAttribute('data-wlayout', st.wlayout);
+    scheduleColumns();
   }
 
   function applyFilters() {
@@ -352,6 +436,7 @@
     document.querySelectorAll('#wild [data-doc-search-hidden]').forEach(x=>x.removeAttribute('data-doc-search-hidden'));
     let visibleCount = 0;
     for (const rr of routeRecords) {
+      rr.weight = 0;
       if (rr.el.dataset.wlAlias !== undefined) { setHidden(rr.el,true); continue; }
       // Region & Story filter
       const canonicalRoute = route === '88' && routeRecords[88]?.el.dataset.wlAlias === '89' ? '89' : route;
@@ -369,7 +454,7 @@
       }
 
       const zoneHit = !exact&&(!w || Number.isFinite(BB2Search.score(rr.zoneText+' '+BB2Search.node(rr.el.querySelector('h2')),w)));
-      let anyMethodVis = false;
+      let anyMethodVis = false, weight = 62;
 
       const effectiveSeason=st.season;
       rr.el.querySelectorAll('button[data-season-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seasonPick===effectiveSeason)));
@@ -389,7 +474,7 @@
           }
           const rows = rowsFor(m);
           const methodTitleHit = zoneHit || !w || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
-          let anyRowVis = false;
+          let anyRowVis = false, visibleRows = 0;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
@@ -400,18 +485,18 @@
             const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             setHidden(li,!(seasonOk && searchOk));
             li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
-            if (!li.hidden)anyRowVis=true;
+            if (!li.hidden) { anyRowVis = true; visibleRows++; }
           }
           // Handle ".same" reference methods (no ol > li)
           if (!rows.length) {
             setHidden(m,!!exact || !methodTitleHit);
-            if (!m.hidden)anyMethodVis=true;
+            if (!m.hidden) { anyMethodVis = true; weight += 58; }
           } else {
             setHidden(m,!anyRowVis);
             if (anyRowVis) {
               enhanceMethodEl(m, effectiveSeason);
               anyMethodVis = true;
-              
+              weight += 54 + 44 * visibleRows;
             }
           }
         }
@@ -419,16 +504,21 @@
         rr.methodsWrap.querySelectorAll(':scope > .season').forEach((sh) => {
           const sArr = sh.dataset.seasons ? sh.dataset.seasons.split(/\s+/).filter(Boolean) : null;
           setHidden(sh,Boolean(sArr && effectiveSeason !== 'all' && !sArr.includes(effectiveSeason)));
+          if (!sh.hidden) weight += 36;
         });
       }
 
       setHidden(rr.el,!anyMethodVis);
-      if(!rr.el.hidden)visibleCount++;
+      if(!rr.el.hidden) {
+        visibleCount++;
+        rr.weight = weight;
+        const reserve = weight + 'px';
+        if (rr.el.style.getPropertyValue('--wl-route-height') !== reserve) rr.el.style.setProperty('--wl-route-height', reserve);
+      }
     }
 
     setHidden(uiRefs.emptyMsg,visibleCount > 0);
-    const count=String(Math.max(1,visibleCount));
-    if(uiRefs.mod.style.getPropertyValue('--wl-adaptive-count')!==count)uiRefs.mod.style.setProperty('--wl-adaptive-count',count);
+    syncColumns();
     BB2Core.requestLayout();
   }
 
@@ -656,6 +746,7 @@
 
     syncBars();
     applyFilters();
+    watchColumnWidth();
     // Mount badges once near the viewport. Removing and reinserting them can
     // change wrapping and trigger another multicolumn layout on every scroll.
     BB2Core.observeViewport(routeRecords.map(r=>r.el),mountVisibleEncounters,{rootMargin:'900px 0px',batch:3});

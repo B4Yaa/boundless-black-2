@@ -194,9 +194,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tier-pick]
  function setStyle(node,key,value){if(node.style[key]!==value)node.style[key]=value;}
  function fit(){
   main=[...document.querySelectorAll('main')].find(m=>!m.hidden)||null;
-  syncObserved(main);
-  // Read geometry together, then write only changed values.
-  const width=main&&fine.matches?main.clientWidth:0;
+  // Wild uses a vertical-only layout; scrollWidth can force expensive layout.
+  const horizontal=main&&main.id!=='wild'&&fine.matches;
+  syncObserved(horizontal?main:null);
+  const width=horizontal?main.clientWidth:0;
   const scrollWidth=width?main.scrollWidth:0;
   const on=!!main&&scrollWidth>width+1;
   const left=on?main.getBoundingClientRect().left:0,x=on?main.scrollLeft:0;
