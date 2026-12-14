@@ -52,6 +52,32 @@
   return `<p class="devo-hours-legend">${e(labels.legend)} `+evoSeasons.map((season,i)=>`${season.icon} ${e(labels.seasons[i])} ${season.months}`).join(' · ')+'</p>';
  }
  const link=(k,cur)=>`<a href="#dex/${k}" data-dex="${k}"${k===cur?' aria-current="true"':''}>${e(by[k]?by[k].n:k)}</a>`;
+ const kubfuScrollNote=()=>window.BB2EvolutionScrolls?.text();
+ function kubfuEvolutionNote(m){
+  if(!['1069-0','962-0','962-1'].includes(m.k))return '';
+  const local=kubfuScrollNote();
+  return local?`<p class="dsame">${e(local.obtain)}</p>`:'';
+ }
+ function scrollEvolutionMethod(a,b,how){
+  const scrolls=window.BB2EvolutionScrolls,i=scrolls?.index(a,b)??-1;
+  if(i<0)return window.bb2EvoItems?.render(how)??e(how);
+  const name=scrolls.text().names[i];
+  return `<a class="evo-item" href="#key-items/${encodeURIComponent(name)}">${e(name)}</a>`;
+ }
+ const rotomGuides={
+  fr:{title:'Comment changer de forme',steps:'Avec Motisma dans votre équipe, rendez-vous au centre commercial de la Route 9. Au rez-de-chaussée, entrez dans la réserve à droite de l’escalier (voir la première image). Interagissez avec les cartons et choisissez un appareil électroménager. « Recall » permet de revenir à la forme normale.',devices:['Recall (forme normale)','Four à micro-ondes','Machine à laver','Réfrigérateur','Ventilateur électrique','Tondeuse'],captions:['Entrée de la réserve au rez-de-chaussée','Cartons et menu de sélection des appareils'],completion:'Une seule capture de Motisma suffit à valider ses six formes dans le suivi du Pokédex.'},
+  en:{title:'How to change forms',steps:'With Rotom in your party, go to Shopping Mall Nine on Route 9. On the ground floor, enter the storage room to the right of the stairs (see the first screenshot). Interact with the boxes and choose an appliance. Select “Recall” to return to the normal form.',devices:['Recall (normal form)','Microwave oven','Washing machine','Refrigerator','Electric fan','Lawnmower'],captions:['Storage room entrance on the ground floor','Boxes and appliance selection menu'],completion:'Catching one Rotom completes all six forms in the Pokédex tracker.'},
+  it:{title:'Come cambiare forma',steps:'Con Rotom in squadra, vai al Centro Commerciale del Percorso 9. Al piano terra, entra nel magazzino a destra delle scale (vedi la prima immagine). Interagisci con gli scatoloni e scegli un elettrodomestico. Seleziona «Recall» per tornare alla forma normale.',devices:['Recall (forma normale)','Forno a microonde','Lavatrice','Frigorifero','Ventilatore elettrico','Tosaerba'],captions:['Ingresso del magazzino al piano terra','Scatoloni e menu degli elettrodomestici'],completion:'Catturare un solo Rotom completa tutte e sei le forme nel Pokédex.'},
+  es:{title:'Cómo cambiar de forma',steps:'Con Rotom en tu equipo, ve al Centro Comercial de la Ruta 9. En la planta baja, entra en el almacén a la derecha de las escaleras (consulta la primera imagen). Interactúa con las cajas y elige un electrodoméstico. Selecciona «Recall» para volver a la forma normal.',devices:['Recall (forma normal)','Horno microondas','Lavadora','Frigorífico','Ventilador eléctrico','Cortacésped'],captions:['Entrada al almacén en la planta baja','Cajas y menú de electrodomésticos'],completion:'Capturar un solo Rotom completa sus seis formas en el seguimiento de la Pokédex.'},
+  ja:{title:'フォルムチェンジの方法',steps:'ロトムを手持ちに入れ、9番道路のショッピングモール R9へ。1階の階段右側にある倉庫に入り（1枚目の画像）、段ボール箱を調べて家電を選びます。「Recall」を選ぶと通常のフォルムに戻ります。',devices:['Recall（通常のフォルム）','電子レンジ','洗濯機','冷蔵庫','扇風機','芝刈り機'],captions:['1階の倉庫の入口','段ボール箱と家電の選択メニュー'],completion:'ロトムを1匹捕まえると、図鑑の進捗で6つのフォルムがすべて達成済みになります。'}
+ };
+ function rotomFormGuide(m){
+  if(!/^479-[0-5]$/.test(m.k))return '';
+  const lang=(window.BB2_LANG||window.BB2_I18N?.locale||'en').split('-')[0],g=rotomGuides[lang]||rotomGuides.en;
+  const list=g.devices.map((device,i)=>`<li>${link('479-'+i,m.k)} — ${e(device)}</li>`).join('');
+  const images=['entrance','appliances'].map((name,i)=>`<figure style="margin:0;max-width:360px;min-width:0"><img loading="lazy" decoding="async" src="img/form-guides/rotom-${name}.png" alt="${e(g.captions[i])}" width="${i?906:905}" height="${i?679:682}" style="display:block;width:100%;height:auto;border-radius:8px;image-rendering:auto"><figcaption style="margin-top:5px;font-size:.85em;color:var(--muted)">${e(g.captions[i])}</figcaption></figure>`).join('');
+  return `<section class="wide" data-bb2-rotom-guide><h4>${e(g.title)}</h4><p class="dsame">${e(g.steps)}</p><ul class="devo">${list}</ul><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),360px));gap:12px;margin:12px 0">${images}</div><p class="dsame">${e(g.completion)}</p></section>`;
+ }
  function details(m){
   const S=[BB2_T("PV"),BB2_T("Att."),BB2_T("Déf."),BB2_T("Att. Spé."),BB2_T("Déf. Spé."),BB2_T("Vit.")],max=Math.max(180,...m.s);
   let h=`<section><h4>${BB2_T("Statistiques de base · ")}${m.s.reduce((a,b)=>a+b,0)}</h4><div class="dbars">`+m.s.map((v,i)=>`<span>${S[i]}</span><b>${v}</b><i style="width:${v/max*100}%"></i>`).join('')+'</div></section>';
@@ -59,8 +85,9 @@
    (m.h?`<p><b>${e(ab(m.h)[0])} <small class="dtag">${BB2_T("Caché")}</small></b><span>${e(ab(m.h)[1])}</span></p>`:'')+'</section>';
   h+=window.bb2Obtention?.render(m)||'';
   h+=window.BB2WildHeld.renderDex(m.k);
+  h+=rotomFormGuide(m);
   const f=family(m.k);
-  h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${window.bb2EvoItems?.render(how)??e(how)}${evoTimeKinds[a+'>'+b]==='dayNoDusk'?e(evoTimeLang().except):''}</span>${evoTimeLine(a,b)}</li>`).join('')+'</ul>'+evoTimeLegend(f):BB2_T('<p class="dsame">N’évolue pas.</p>'))+'</section>';
+  h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${scrollEvolutionMethod(a,b,how)}${evoTimeKinds[a+'>'+b]==='dayNoDusk'?e(evoTimeLang().except):''}</span>${evoTimeLine(a,b)}</li>`).join('')+'</ul>'+evoTimeLegend(f):BB2_T('<p class="dsame">N’évolue pas.</p>'))+kubfuEvolutionNote(m)+'</section>';
   if(m.same){h+=`<section class="wide"><h4>${BB2_T("Capacités")}</h4><p class="dsame">${BB2_T("Identique à ")}${link(m.same,m.k)}.</p></section>`;return h}
   let left="",right="";
   if(m.lv&&m.lv.length)left+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;

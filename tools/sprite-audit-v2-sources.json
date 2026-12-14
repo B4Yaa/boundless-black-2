@@ -1,0 +1,1197 @@
+{
+  "schema": 1,
+  "repository": "PokeAPI/sprites",
+  "commit": "d7b009d97244ac1454f6ef44ed808ad5b9f8edab",
+  "audit": {
+    "catalogue": 1333,
+    "normal": 1333,
+    "shiny": 1314,
+    "missingShiny": 19
+  },
+  "entries": [
+    {
+      "key": "26-2",
+      "name": "Méga-Raichu X",
+      "sourceId": 10304,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/cfedad98f101c0cb.png",
+        "sourceBlob": "f0c46ad20046460b24f017e8f0babf8726217285",
+        "previousSha256": "9ce2b358a1ccbc451d169a204701d10b6179358de1accffe4251b496038d5e77"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/26-2.png",
+        "sourceBlob": "64ce24a1a121fa4c19289ee7e8e79a12e539f84a",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "26-3",
+      "name": "Méga-Raichu Y",
+      "sourceId": 10305,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/bfb10f0a2ab8767d.png",
+        "sourceBlob": "2b6bdbea64b7b896645a517b222a0383b9624120",
+        "previousSha256": "630f2bfe7d94ab5ccf179f453e514869b52efd1ed03c48601d70ed76e8799cbd"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/26-3.png",
+        "sourceBlob": "f9abcbb38c1bde1c85187fe72375f91d97309e7b",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "398-1",
+      "name": "Méga-Étouraptor",
+      "sourceId": 10308,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/7f994fbffeb84e79.png",
+        "sourceBlob": "6950a156c4bb366df6491cc5a0bb44bd2ec1806b",
+        "previousSha256": "5ad05883e2f324a7dafd8d2a13458a742bb2637fcf8d4819644fdcfd7e6767b2"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/398-1.png",
+        "sourceBlob": "842e48224e796aa3afb752585df65930f8f11b00",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "491-1",
+      "name": "Méga-Darkrai",
+      "sourceId": 10312,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/c0e417258c917bce.png",
+        "sourceBlob": "99cd524b854901b0863ec291170ced4f4c7e3705",
+        "previousSha256": "812b42b4640462a7f8b9b6bb6644cf94e6cf8db58e6b62ea59b6e4442307110b"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/491-1.png",
+        "sourceBlob": "eebe99648782a0210bcdea3832b81ddfdbdd6912",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "545-1",
+      "name": "Méga-Brutapode",
+      "sourceId": 10288,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/aeba94b8bc6c3b4e.png",
+        "sourceBlob": "812826b821fdc6bb01d91363e0a3d388752cef74",
+        "previousSha256": "58af2cb19178835943ae87c7e9cb028756770ec11a40cb307d6d3a9e9d3713a8"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/545-1.png",
+        "sourceBlob": "3e70231dd89984c64e52fa317eb60ecc831ceca7",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "560-1",
+      "name": "Méga-Baggaïd",
+      "sourceId": 10289,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/a70d6176b3037b33.png",
+        "sourceBlob": "6b4e76eb09908444b2046be191ab98b90f2ae41e",
+        "previousSha256": "22c4311064568f47ce5814077c70ca53eba55c0db5c31997b396643e7af56d59"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/560-1.png",
+        "sourceBlob": "979e68557126297cf96933f32a2cccaa0eaff6c3",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "604-1",
+      "name": "Méga-Ohmassacre",
+      "sourceId": 10290,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/c69d0f8cf095602e.png",
+        "sourceBlob": "1c68091c9574bec923040e99763920d2cd8e3cd0",
+        "previousSha256": "67dff3cee43d811ef6f241ac08f9dff568dbcf37b4624f2ccd753576ce585789"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/604-1.png",
+        "sourceBlob": "01e1fcde43e69dd42fcf44e7b11686e270d9b033",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "802-1",
+      "name": "Méga-Némélios",
+      "sourceId": 10295,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/6ed6e6cb7abf14ec.png",
+        "sourceBlob": "4e4b37bb99586b13757c71ae02c3a5b63237c74d",
+        "previousSha256": "55b46737748c3f389fde458847d0c1fa065df25d01c1340615540ad08d3b89af"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/802-1.png",
+        "sourceBlob": "1c3e9e203b5e2991aee70d85317bca5f98dc45fc",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "868-2",
+      "name": "Méga-Mistigrix Mâle",
+      "sourceId": 10314,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/9fbd50e62ad9774f.png",
+        "sourceBlob": "5b78c0641a4b72f31c4e02189915fd8ba895688a",
+        "previousSha256": "1ce28c026b0c166fe95595be42037f46c4dead5ddcd71a85e20bd4d7ebb0fc79"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/868-2.png",
+        "sourceBlob": "e34067bc9c34dddafa8fe4acc160ef1165cfb289",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "868-3",
+      "name": "Méga-Mistigrix Femelle",
+      "sourceId": 10326,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/9fbd50e62ad9774f.png",
+        "sourceBlob": "5b78c0641a4b72f31c4e02189915fd8ba895688a",
+        "previousSha256": "1ce28c026b0c166fe95595be42037f46c4dead5ddcd71a85e20bd4d7ebb0fc79"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/868-3.png",
+        "sourceBlob": "e34067bc9c34dddafa8fe4acc160ef1165cfb289",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "816-1",
+      "name": "Méga-Sepiatroce",
+      "sourceId": 10297,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/8a61fa80d5554ed6.png",
+        "sourceBlob": "2df70d82fc167a24302bf93d7e25f4414c092270",
+        "previousSha256": "9de5c033d20961848727ab66a63fd5597093ee098f99aa952ffa21f6b39b024b"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/816-1.png",
+        "sourceBlob": "d85eccc98b3fee02b7ac4f0ca5bef1b474d04184",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "948-1",
+      "name": "Méga-Golgopathe",
+      "sourceId": 10298,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/67c7344c5610fc05.png",
+        "sourceBlob": "ff7b585977524ccbb70c223f88722c7068b571b1",
+        "previousSha256": "461e2b52495acbd5e70b68afb1e788caa8f34d9f06c1ddbb062a5b73181b7245"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/948-1.png",
+        "sourceBlob": "a459b88e57b5aece553948ecf806da5234df22d1",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "738-1",
+      "name": "Méga-Kravarech",
+      "sourceId": 10299,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/6510224c2440adde.png",
+        "sourceBlob": "238401c55dc910b3c12bc1d14fe6153938c01bbc",
+        "previousSha256": "7b91e427bf8f61a40e7c073811a3af0f517d0b870bc3d9ff5e619128b997ac1f"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/738-1.png",
+        "sourceBlob": "f496818745457e5a63acbddf585b533551c2c4a4",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "1008-5",
+      "name": "Méga-Zygarde",
+      "sourceId": 10301,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/5273ce7b835206d3.png",
+        "sourceBlob": "63d83490367f5bcb39176ba474fc19e00b759b5e",
+        "previousSha256": "979e59f77d28a8c39a1f12ec9fa528983049dbf4daaeee17e736fbe2830c30dd"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1008-5.png",
+        "sourceBlob": "5e67d68299856ec4ed3acc6135e54063e80594dc",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "1013-1",
+      "name": "Méga-Magearna",
+      "sourceId": 10317,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/42fc6e206a6f9591.png",
+        "sourceBlob": "519df9368b0985cca82878fc91f7e116e0fd4d2b",
+        "previousSha256": "8c29efe92b331d1dca30d06239ba0118621885dde36d9d5bbde10ddc390abfcf"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1013-1.png",
+        "sourceBlob": "6c61e79ae1c42d917223de1572179d405c7c6dfa",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "1032-1",
+      "name": "Méga-Zeraora",
+      "sourceId": 10319,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/79745b34fdac5d5c.png",
+        "sourceBlob": "001772df36ac646dff648068749a4be41cbd6708",
+        "previousSha256": "868ce988450706267b8a81e4a5d7bb0402526d68ad3b5398f86314a1626d7ae7"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1032-1.png",
+        "sourceBlob": "1798e6e61759fa5b9d6ae47ef8f15e945f8830f4",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "864-1",
+      "name": "Méga-Hexadron",
+      "sourceId": 10303,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/19e6d43fa9b07c17.png",
+        "sourceBlob": "e689e7aed47fc7af66da7313a057916bfab5109f",
+        "previousSha256": "7715252b8f937815cdfc41dfa5168beb017e8fc013b69d356de025ef4a0b204a"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/864-1.png",
+        "sourceBlob": "f45312b1e2c86ec31a2f6d7c059815768db43376",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "941-3",
+      "name": "Méga-Nigirigon Forme Courbée",
+      "sourceId": 10322,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/7138921943ab2a28.png",
+        "sourceBlob": "4fc08f36040abaaca8dd4c5acf84e3c8ee356364",
+        "previousSha256": "809c0a595300a1ec68b45b751d8a3317864c062344e4e7ec96f476eee5854f3f"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/941-3.png",
+        "sourceBlob": "2c97505e8d57680e7d5d5de24654fefa0380df90",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "941-4",
+      "name": "Méga-Nigirigon Forme Affalée",
+      "sourceId": 10323,
+      "reason": "missing-shiny-and-pair",
+      "normal": {
+        "path": "docs/img/85664c9d07117ff1.png",
+        "sourceBlob": "d71b6b835483319f16d0d5bb4deb95046a603f59",
+        "previousSha256": "ebaa524a3eedffae9f87e229e3f6e6aaf4e7941886284e790b4275e77ad2af69"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/941-4.png",
+        "sourceBlob": "649a5c90da2608135d4808ddac08ae33448b3208",
+        "previousSha256": null
+      }
+    },
+    {
+      "key": "1065-0",
+      "name": "Hoopa",
+      "sourceId": 720,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/1856cae8a1293111.png",
+        "sourceBlob": "58148e125b87c995f86fd58da03b031d3d6b3495",
+        "previousSha256": "e44f3c9eff7b9b1a6801cc9e6d9a076cdbc08442001985c39ec40923cd2c45d0"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1065-0.png",
+        "sourceBlob": "1508e36c18990d1ec1252dab8a861067d49166ca",
+        "previousSha256": "c71b61a9871ae837c0650def5c0114a60ea85235d9bd7f6496ea0dbdcb4ef443"
+      }
+    },
+    {
+      "key": "1065-1",
+      "name": "Hoopa Déchaîné",
+      "sourceId": 10086,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/9488b8feb3a7c18b.png",
+        "sourceBlob": "77f15f3653bb30d2e46d272dd97e5da2181caf62",
+        "previousSha256": "e0f5467e3ca81f97e08afdf0afc3ef774461f204c19d7f74938ebfa16f6df147"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1065-1.png",
+        "sourceBlob": "f2a9f1c92401c992db345ae1ea0ef0a5c969867a",
+        "previousSha256": "93e810bdebbb569a32e75c7c80d4544c649aa80a452eb35c69ea828947878d58"
+      }
+    },
+    {
+      "key": "962-0",
+      "name": "Shifours",
+      "sourceId": 892,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/5bf24c634ed1a25e.png",
+        "sourceBlob": "24fd65a3fa7e0b813e82a0afcb7996c1b5814715",
+        "previousSha256": "44bdfed8758de5eb108a0ede18c30072c3a7af5c15eccf269dd65357beaa7a85"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/962-0.png",
+        "sourceBlob": "5c6161ded1ed74bbbdbf09fed058bacaaa67f52c",
+        "previousSha256": "211def0a9cec43aa015428761af01e5730c7d7f6e5b8c4687a5c1b4cf0453af9"
+      }
+    },
+    {
+      "key": "962-1",
+      "name": "Shifours Style Mille Poings",
+      "sourceId": 10191,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/8cf542d780d40940.png",
+        "sourceBlob": "dc86adfeb30ff872b961e78728c79f813ca96357",
+        "previousSha256": "0c39a924bc80260978af09894dd2847f43e3424c1ebf7f059b149962c630ed2d"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/962-1.png",
+        "sourceBlob": "7ef6cc5647e75c6e4780ae4deb437e264f807491",
+        "previousSha256": "fd276754228426a322bc63e37fc6281078c22e67953ed0afb5d5c6b8ff8c81df"
+      }
+    },
+    {
+      "key": "962-2",
+      "name": "Shifours Gigamax Style Poing Final",
+      "sourceId": 10226,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/04f8f32d96cd5498.png",
+        "sourceBlob": "e8312fe3de0ed292cba9fa4e58341897ad013ce8",
+        "previousSha256": "ac4446b4b604e921dd9668f7d98c039960cb275f5198fe87a90eefe3057c4064"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/962-2.png",
+        "sourceBlob": "2880dc74cb0652a43d9befe09e1ced6f5a21ad8f",
+        "previousSha256": "0f1d5544811f9de49971e3eb0ccfd1ff3696034f223edd385161665559bf4610"
+      }
+    },
+    {
+      "key": "962-3",
+      "name": "Shifours Gigamax Style Mille Poings",
+      "sourceId": 10227,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/44fcf261164e477d.png",
+        "sourceBlob": "0d80e87e62f1be8c0364e50088a78c1ac5661f0a",
+        "previousSha256": "4779cd251b4478d21b21dff3860d2276012c0f1472e647fa8e9373e1247b87a2"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/962-3.png",
+        "sourceBlob": "a514699e4ff6c6106f562cf09ba23a6233a1e7bb",
+        "previousSha256": "493ab13478c2f727cef4dac63c05ecac901c905efa55dd278581bf6989317290"
+      }
+    },
+    {
+      "key": "1054-0",
+      "name": "Necrozma",
+      "sourceId": 800,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/4a15966d3832e5f8.png",
+        "sourceBlob": "b53b4767c34ff5de4a7efb6b4a566b79433ab69f",
+        "previousSha256": "1883300da3aac1b0763530e0c29c2b9a30075d2761de9f2d185fa04bf67cd459"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1054-0.png",
+        "sourceBlob": "8d35c079af65790e24b9d8fda737d959177fd02e",
+        "previousSha256": "d15ceb03733b793325887c433eab5f3696fe6f68997f2c9f5c6321e00026650f"
+      }
+    },
+    {
+      "key": "1054-1",
+      "name": "Necrozma Crinière du Couchant",
+      "sourceId": 10155,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/49d04aac157dee66.png",
+        "sourceBlob": "175e02803ea99c3caa15ebbe1fab8ba06910ba67",
+        "previousSha256": "998cb7b3b70b202d14187263e9367ac65d624eeb8c654ab5a70c446f665f8d04"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1054-1.png",
+        "sourceBlob": "26f5e9265064c6e8249a78df648a0b611c17f3fe",
+        "previousSha256": "2d3f8cab51918dbce9b30851b9c946f693dfa24b939de1e40e3e4e1a1464e34a"
+      }
+    },
+    {
+      "key": "1054-2",
+      "name": "Necrozma Ailes de l'Aurore",
+      "sourceId": 10156,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/5943f46bd33b626b.png",
+        "sourceBlob": "f4034db54b602c52d2a8dbc1601a2914e31eb8cc",
+        "previousSha256": "2633cdea240cd5f5dc5dcf1520ee0bc1ded88ee05551224a7412bbafaa390664"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1054-2.png",
+        "sourceBlob": "fe5d1649c264809b2547f680993ba2d8aa95f0b1",
+        "previousSha256": "76655cdb891f216da1ac13e37cbf297beba55d20ca5aeaace23361016e499999"
+      }
+    },
+    {
+      "key": "1054-3",
+      "name": "Ultra-Necrozma",
+      "sourceId": 10157,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/5d20f6154ca6de27.png",
+        "sourceBlob": "4616c9e34061ac2589792e392653e7d6c01dfbdf",
+        "previousSha256": "2c98625ed622c0d6f1ec5828af6e97607668b3827d62703b9b5bbf79f7fc6db2"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1054-3.png",
+        "sourceBlob": "e79e8624004e6bc70ac67b27d546b244f2d0899c",
+        "previousSha256": "a6a7313646082d26c833beaccdbbc05bdb68a73d278682f57a04301247a25aa7"
+      }
+    },
+    {
+      "key": "1008-4",
+      "name": "Zygarde Forme ParfaiteForme de combat",
+      "sourceId": 10120,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/6f03ba1258524316.png",
+        "sourceBlob": "296257111a207347bc440746519e449280b7556d",
+        "previousSha256": "cd841b8d16384f8db8cdb7b87bc995e5391283f9d19874c6b58e72a510f04ce4"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1008-4.png",
+        "sourceBlob": "2dc6192cf3543a0dc42573291199898e8d5023c3",
+        "previousSha256": "333dd56d68776a19c8853312738abc6db93dc33d24de3c63479751dc749f32da"
+      }
+    },
+    {
+      "key": "1051-0",
+      "name": "Ogerpon",
+      "sourceId": 1017,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/01b0e75b18faef2a.png",
+        "sourceBlob": "b570a74ad387508526470ab3d33bdb62a3a1c144",
+        "previousSha256": "7a5f8d51410f07d92b1edb5c3d6785c3b466a34a59d6609b7e63b5f03c943025"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1051-0.png",
+        "sourceBlob": "89fc84e88b46c4f6931b6e249e97e41ef137fc28",
+        "previousSha256": "55bd8b7712e1f27bacc461769424298450741ab79f3199b861720c945e997b33"
+      }
+    },
+    {
+      "key": "1051-1",
+      "name": "Ogerpon Masque du Puits",
+      "sourceId": 10273,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/7fdb0f076a77a82e.png",
+        "sourceBlob": "9de97e054995f84dfa0b340045d6a20dbfad4028",
+        "previousSha256": "302037fc8f40ff694454919a168b61cd5d4fbe6abb047eaf4c3657182c317e0a"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1051-1.png",
+        "sourceBlob": "ef76074d2a5d66516548b96b97dbedff896139ee",
+        "previousSha256": "13401c529d2beb157314c0104680e9bf840de7e3dbb987e7b4fd859caea47549"
+      }
+    },
+    {
+      "key": "1051-2",
+      "name": "Ogerpon Masque du Fourneau",
+      "sourceId": 10274,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/544bac58e06c338f.png",
+        "sourceBlob": "b2225f3634f1898b950158054a5b283e9b286837",
+        "previousSha256": "3a1b3835fa5b4c73ae12b1fcaee765d2a754fa6c23447aa242a1be74a3ae2ba1"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1051-2.png",
+        "sourceBlob": "3316e253e08e2f784c39f79b366edd67177970db",
+        "previousSha256": "c0307453c10adba90cf615c8b6cbae7a1f7ff0f1b73ac969be81459116d9b7c3"
+      }
+    },
+    {
+      "key": "1051-3",
+      "name": "Ogerpon Masque de la Pierre",
+      "sourceId": 10275,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/b50af0f9e2dfa7ed.png",
+        "sourceBlob": "042eba8e4d779ea984f1b5dd1dbb74e66938bd43",
+        "previousSha256": "f680ccb0da71503688a2f9efe6b0b8e7e515f7de47c8052ff8bad72aeae1351b"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1051-3.png",
+        "sourceBlob": "363bd4b9d48ffe671e87f7635de99bc02ea070b3",
+        "previousSha256": "650f796c59809121dab19464095109ffae07268187dd19b425efebf9fffdb729"
+      }
+    },
+    {
+      "key": "761-0",
+      "name": "Fragroin",
+      "sourceId": 916,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/b74ae9ba94f6866f.png",
+        "sourceBlob": "5881c1debe9e875f79dee83083b35a519a2dc9f3",
+        "previousSha256": "d2676f469d0c3f9155015e2c71ec8a745844f16adf9ebf618262215ce7007319"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/761-0.png",
+        "sourceBlob": "4dd9dcf8e0b33a61e015340fc7f61bbd839a5015",
+        "previousSha256": "60e5cc50575a20c4020fe6ef23a23c34ff2746209770df4afbce1d507762f7c3"
+      }
+    },
+    {
+      "key": "761-1",
+      "name": "Fragroin Femelle",
+      "sourceId": 10254,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/90b9ba4c6cdf2015.png",
+        "sourceBlob": "4a09df60d1891763ddf8a46c120e7490de84559f",
+        "previousSha256": "a5a12a2f82ea6fc65929c972adb243e6e4562f41f9f53cfbfc48a5431340e145"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/761-1.png",
+        "sourceBlob": "1a2e28f32079316121d3cece68e7ececf91eeb3c",
+        "previousSha256": "d5d17aa2dbcb200eb44506194fd2b722d5f6b821849eba820d8dd27d85247f18"
+      }
+    },
+    {
+      "key": "938-0",
+      "name": "Superdofin",
+      "sourceId": 964,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/6526a29675b5872c.png",
+        "sourceBlob": "9ba5559521eb3afb8d8e3e7aaefedd13eac153b2",
+        "previousSha256": "c9c12ffd2d9d731dfeb0a56cd3925fb45583810171794b3065d49819b192b946"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/938-0.png",
+        "sourceBlob": "8ca1d6aefc779b76144808d05133b405348e05f6",
+        "previousSha256": "ae7676790d07124884d7b3490f4675a4054bfddf29f436f442449cfdfdc4e8a6"
+      }
+    },
+    {
+      "key": "938-1",
+      "name": "Superdofin Forme SuperForme de combat",
+      "sourceId": 10256,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/15794d903ede95b0.png",
+        "sourceBlob": "d2741b248e2a4181156c214e6488ad881d4b9e74",
+        "previousSha256": "0a6e2834fd3b836e372accfb765731471b2d9f6457fc8093054abe566b25b518"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/938-1.png",
+        "sourceBlob": "ffb711cd922cbe8c7edbf2a2e9528ce7786696d5",
+        "previousSha256": "d73c273b49d148699c9abd7b4c5e756a86fd9af833745727db4586ced1a70f98"
+      }
+    },
+    {
+      "key": "852-1",
+      "name": "Méga-Floréclat",
+      "sourceId": 10321,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/ef8ef3a4a376eabc.png",
+        "sourceBlob": "7f03c0cb825660e579ed473903e875a49dada82f",
+        "previousSha256": "08cf4fe720e952bd6b0146639bd7f0102376d47526f668aae49c97aa1d0b3b28"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/852-1.png",
+        "sourceBlob": "f220b2e0dd1e55356bd117635341d436dd9eb23d",
+        "previousSha256": "290e047c531af5f395985d7dde79b522c47d98e2e4045b1f37633ff32ec63775"
+      }
+    },
+    {
+      "key": "36-1",
+      "name": "Méga-Mélodelfe",
+      "sourceId": 10278,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/a0a3abaab184d8bf.png",
+        "sourceBlob": "cd6ba993c211ea507e1a7cded3d5549400eebff8",
+        "previousSha256": "630184f0b5c03cdc0cd00d098caa4c7b02ce978a91e1231e02d6f9b52438f642"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/36-1.png",
+        "sourceBlob": "de99f27b18bd2882df780920d032534262d2e410",
+        "previousSha256": "8c2dda14145b1a2015f07c26316f4ff78e831d127546ed1bcc96952097f39284"
+      }
+    },
+    {
+      "key": "71-1",
+      "name": "Méga-Empiflor",
+      "sourceId": 10279,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/748f8c0ec9da6153.png",
+        "sourceBlob": "7bafd03e0a9a8a303cab700955bdb0940b81a9bb",
+        "previousSha256": "f09bf5fa8bd9b18ccf9346e22881328a5c18224a93412c8d63eec9387b7f3150"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/71-1.png",
+        "sourceBlob": "9cdbe24e939aadf1cc1a7c3850260ea27473be1f",
+        "previousSha256": "e8208a3bad505d2a2b383148b81e669756ad06fbaa2dd15e5ed99d8cdf80be13"
+      }
+    },
+    {
+      "key": "121-1",
+      "name": "Méga-Staross",
+      "sourceId": 10280,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/d2c1aae13fac57f1.png",
+        "sourceBlob": "6ad113eea9c520cc0ae9d7eaf55d676a4a093ae7",
+        "previousSha256": "874bc0d9a8eee6787c2b0d49fca1ea15b0a0d3f4c7abeb150db933a728fb3dcd"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/121-1.png",
+        "sourceBlob": "4c4b0036f33b07f86e61d60fdcd8df09fab044db",
+        "previousSha256": "079da20ee72ffad5e0ee317f423f8c0d3a2d800086d3d26c57335a9ed9f91278"
+      }
+    },
+    {
+      "key": "149-1",
+      "name": "Méga-Dracolosse",
+      "sourceId": 10281,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/542ffd63a9da6d6c.png",
+        "sourceBlob": "f115ee615b4cf2b9caac6372825c8769db4c4d93",
+        "previousSha256": "7db799a82e51e4a526248c6761291521810e78bffb3027e3087301b041a0c5ea"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/149-1.png",
+        "sourceBlob": "51383d30002ffd69db416031c86703ce42d7de15",
+        "previousSha256": "85e57d480a1de966321bb5a3863ac13432cf6e43a0edd9233d8ea8c57becfe25"
+      }
+    },
+    {
+      "key": "154-1",
+      "name": "Méga-Méganium",
+      "sourceId": 10282,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/009c4a6e070389e3.png",
+        "sourceBlob": "e2856813cb10dbb2528623367c1646724b5819f1",
+        "previousSha256": "ac4359b4198eea081e005742db838c8adc3e67eacf06d9a81a06ad908a29c7e8"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/154-1.png",
+        "sourceBlob": "d55420ae643d725119d4668b3f934f459f6dfbfc",
+        "previousSha256": "0733eaaece42630f27455b6763e6efcf4a03c4c54ee04f94c16f4bd161b52555"
+      }
+    },
+    {
+      "key": "160-1",
+      "name": "Méga-Aligatueur",
+      "sourceId": 10283,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/38a7e416448132d5.png",
+        "sourceBlob": "a5d2f59854202e1d9a8dfee9ca562ab4136540bf",
+        "previousSha256": "51b23c51b5bfa1d28b5d6cbc0fc089e065c357806b83e6cd192ab7c46cf13cf5"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/160-1.png",
+        "sourceBlob": "52ba527f11d8694a97c10124c7447330fd8aa47b",
+        "previousSha256": "83cb843ed358bef6bdc5a489c949a6fe623f99c062bc587bb7d71076ef9d199e"
+      }
+    },
+    {
+      "key": "227-1",
+      "name": "Méga-Airmure",
+      "sourceId": 10284,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/3287787c7c536ea1.png",
+        "sourceBlob": "d23201b35a92ae38eb0193d3fe4b237c27da8cc7",
+        "previousSha256": "3d900b0a55482ba421c12446500e126619f225b19160492e21d37d3cd4664006"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/227-1.png",
+        "sourceBlob": "1b055d74a638d057e2daed44102df6077ba5d3ad",
+        "previousSha256": "66bf1df411a05e6ae3e44bcea1200d5aed6fdbf0ab7f61f07b593a98078d0a52"
+      }
+    },
+    {
+      "key": "478-1",
+      "name": "Méga-Momartik",
+      "sourceId": 10285,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/d4ec4cd61761ae0b.png",
+        "sourceBlob": "106df95217a3d05bc62611f81363b815f9ce16fd",
+        "previousSha256": "b0d3e91069dd08a9bcf0bf713015d3c4f81b0501b53d538b845d95abcc84865b"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/478-1.png",
+        "sourceBlob": "16eaf127a76ed744dd9009475873c3bfe182c338",
+        "previousSha256": "8629089092e06272b2dc9e5634671063d4742f93698a0cb0556fd9280796a217"
+      }
+    },
+    {
+      "key": "500-1",
+      "name": "Méga-Roitiflam",
+      "sourceId": 10286,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/965dd6904b160185.png",
+        "sourceBlob": "c7512400208662161c60f2505136de73428aeb4c",
+        "previousSha256": "db5fa84281eb5c3516376a5b61a97dd2aa29fa0c852449e0e8003ddc7226d0a9"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/500-1.png",
+        "sourceBlob": "a7ea0ceb56461ea3d560057c54dcad692262dd55",
+        "previousSha256": "4fc59673068c0b068246a7e7e668b7b6bf6b1e276ac7bb1edce67bad44057a9e"
+      }
+    },
+    {
+      "key": "530-1",
+      "name": "Méga-Minotaupe",
+      "sourceId": 10287,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/af22932e99d3375b.png",
+        "sourceBlob": "1e04eff255f875a1c42027915b80efdcaed47f9f",
+        "previousSha256": "e9bfe48f111d1d8ac114bb806156972c03da470297fb77e80943c542b9b5a9da"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/530-1.png",
+        "sourceBlob": "f8750060e6bc006afd8aa1a94449e17404b167b6",
+        "previousSha256": "8609f8f07e8d6ab8bc95bc3af3525c598258a1cdf02adbe92d5aae0fb3ceb9a3"
+      }
+    },
+    {
+      "key": "609-1",
+      "name": "Méga-Lugulabre",
+      "sourceId": 10291,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/82c65112c1147d94.png",
+        "sourceBlob": "5ea2db38b23c3a238379b3b3697a312af17e5f57",
+        "previousSha256": "06d56088b8c5fdee5304971289cdea29f122be699e8ef67b9e3e585958243719"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/609-1.png",
+        "sourceBlob": "2d7fae2b4f97e70ac12d4b29ea441a3688727224",
+        "previousSha256": "d4d3c3de0f52eb655aae26d3141431422509f508a0726a52962d6dc68d3e8efc"
+      }
+    },
+    {
+      "key": "811-1",
+      "name": "Méga-Blindépique",
+      "sourceId": 10292,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/8ae9daf8d709114a.png",
+        "sourceBlob": "fc61bdad69da7c8664b25f06d5d5e2a40a7b4e3a",
+        "previousSha256": "62c1a500e600bfc1caf3ae3507a02189a7cda6e1b54bd693549ffaf051d1e8d1"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/811-1.png",
+        "sourceBlob": "71775fedae565e40d3ecd5478bb173ab1c609ee4",
+        "previousSha256": "62ed0eb54a3310b8d1e390fcbcc475e75398f367b312c1b2347057987622880e"
+      }
+    },
+    {
+      "key": "814-1",
+      "name": "Méga-Goupelin",
+      "sourceId": 10293,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/96caa81403cf0601.png",
+        "sourceBlob": "3b43c85c6cbc7b28cb61c0d6d5622350c2f6dade",
+        "previousSha256": "dad759f3e8dd8e72f831a989e37553ad0ac5f30be8e546ee454a800e94d7a4e7"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/814-1.png",
+        "sourceBlob": "4f8991aebd8af8ea89321ffd7812fbaeb5cec1fa",
+        "previousSha256": "0a203c69d6044fe4bf04da42ee946addf3ac8ea1d9ca8b326c5014b4955db580"
+      }
+    },
+    {
+      "key": "712-1",
+      "name": "Méga-Amphinobi",
+      "sourceId": 10294,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/7b9e5f13229d9f33.png",
+        "sourceBlob": "dfe3f45aa84fc18c7e7e0b3c5f0e3077eb76a860",
+        "previousSha256": "d92d0d36e8a9984f4234e066f0135910cf20d441b4adfd808b8afc21b3c807e8"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/712-1.png",
+        "sourceBlob": "0fc957c9d0674d41d0459b24a7b557f531c74b91",
+        "previousSha256": "f40821da20805c312c5264b5074620487bb2bca11895b70e3dd28af7ad2f8023"
+      }
+    },
+    {
+      "key": "717-6",
+      "name": "Méga-Floette",
+      "sourceId": 10296,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/5566d1dda54a1dc2.png",
+        "sourceBlob": "7bf61801b58ac5a45666af8256007f64d556c189",
+        "previousSha256": "6e3d55dc33d8ed32542287e9e6a807343bd1f160f25e42c5c5706af128794166"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/717-6.png",
+        "sourceBlob": "d674f4836ae82cae62f762f997adec235b3bbeae",
+        "previousSha256": "a5a9b9bc561691e3dfcf08c54729bd016c2e2f8e15a1b3308caea2ca20fe7825"
+      }
+    },
+    {
+      "key": "922-1",
+      "name": "Méga-Brutalibré",
+      "sourceId": 10300,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/0f8b8a3be755c05f.png",
+        "sourceBlob": "54b6c09972172eb7ac44545be5f736fcdcccda12",
+        "previousSha256": "bec85b70333a98db59fe8bd6fd518b3372a9fd1e3ba5b1453ca7c9294661ac50"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/922-1.png",
+        "sourceBlob": "8f690b9c1a7bcc63c7dd7d4fdc5048dae3903a1d",
+        "previousSha256": "14868504c7067572a8a2234d7891440036ea5d031a56de0506e7b9fa1829620d"
+      }
+    },
+    {
+      "key": "946-1",
+      "name": "Méga-Draïeul",
+      "sourceId": 10302,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/239a1d6d4b79d062.png",
+        "sourceBlob": "a29cceda1a97123c4b83cc3c4a503f7a47d919e6",
+        "previousSha256": "18f6d6ac572f1ee910bb5ce79531adf55c15b6d0469a6888c8525fe25ac92d3a"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/946-1.png",
+        "sourceBlob": "017c1bc75e290f3690cac751121f48bd01069b8a",
+        "previousSha256": "a05bc330e0543fa6e418f92df6981d4e44cad50c8932b419e008de0942e21c3c"
+      }
+    },
+    {
+      "key": "358-1",
+      "name": "Méga-Éoko",
+      "sourceId": 10306,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/e50f3bd1ab5ac66c.png",
+        "sourceBlob": "9a250956686620435d32f83aafca68e5e3ad36cf",
+        "previousSha256": "2846ddfba146ed8a7ed31002a82d2938acd4726542be3b02ca7095562d6c6c42"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/358-1.png",
+        "sourceBlob": "00d9450167089bb9c56977610edcca2330c7596b",
+        "previousSha256": "2bf8829b916f7ed39401242d34e49eac610845933191c89593c12bb89116ab03"
+      }
+    },
+    {
+      "key": "359-2",
+      "name": "Méga-Absol Z",
+      "sourceId": 10307,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/2d07ae49c40a1536.png",
+        "sourceBlob": "974a67a9297ebeab982890798e823e10f417a53a",
+        "previousSha256": "7497a0f5ab3daa3c2409e4e6f2f3f0475172ffe5854c09edc32656376cfd03a5"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/359-2.png",
+        "sourceBlob": "17d09bfe179a8eeb9f6f4aba1d11486e055677d7",
+        "previousSha256": "841747d7bb6a6aca46cceecea66793fd8544f4c00b195dc5bcb3c9c927fd2d7c"
+      }
+    },
+    {
+      "key": "445-2",
+      "name": "Méga-Carchacrok Z",
+      "sourceId": 10309,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/4accbd475b4ccafa.png",
+        "sourceBlob": "80d9bceff50a572baf0fbac9867b78473f534581",
+        "previousSha256": "abe4644a7562cd9a26b0b545d264359268bbb2774e7ad10a45e054e30845871a"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/445-2.png",
+        "sourceBlob": "f4ec73c8e52ff75bf473b96815ab97059c84d029",
+        "previousSha256": "383066543fa33bae6d26a702d5df925eb4982b075139dd7c0c0c7f3fb8b617d2"
+      }
+    },
+    {
+      "key": "448-2",
+      "name": "Méga-Lucario Z",
+      "sourceId": 10310,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/b80b0f5e01561cd8.png",
+        "sourceBlob": "03cdf4bbfc936e7613c06351df31a3423756ee0d",
+        "previousSha256": "bcfbf53f43e60f58a24c4bc44fcb12b88218ca1f2ed1426564ce703f06b02e68"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/448-2.png",
+        "sourceBlob": "40774520f8d05a0e5e900c4a02ba5d484bba472e",
+        "previousSha256": "d1db6aa8401c53e48673c017ec17e0be87d58ea1af1f2b399d04b7a07efbc580"
+      }
+    },
+    {
+      "key": "485-1",
+      "name": "Méga-Heatran",
+      "sourceId": 10311,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/18dbea232b3c936b.png",
+        "sourceBlob": "ed5b0bec393f1242daf10a9e18fb40b0474e3f65",
+        "previousSha256": "51f25723cc3cbe49791c6c887773dce4f460611a0ee4b13c98a0ceff63adcd6b"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/485-1.png",
+        "sourceBlob": "3e423a8975b62e9e9d5e19f288b859417d53224a",
+        "previousSha256": "d05b710abe555de841ab3a2598db6fff419ba48e424cb1b081392a18af5e3c1e"
+      }
+    },
+    {
+      "key": "623-1",
+      "name": "Méga-Golemastoc",
+      "sourceId": 10313,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/239e581297dc660f.png",
+        "sourceBlob": "982f7fa4d42ffefc603725204df83fe94de3fb03",
+        "previousSha256": "b35f97dda1664cacdfbcf9a492d6e2f8dd0e54fcb32ee41e71990364396b2cdc"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/623-1.png",
+        "sourceBlob": "5fd5a8df96ad8568d72214bad2834407df939b70",
+        "previousSha256": "f957a399443de6c771485f17d9e2d22e729fb2f57efdb3e74bd467c8da797f2d"
+      }
+    },
+    {
+      "key": "908-1",
+      "name": "Méga-Crabominable",
+      "sourceId": 10315,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/4a134c05eb487c76.png",
+        "sourceBlob": "651be52857a0e9fad34d993411ad3e780911f9de",
+        "previousSha256": "60c19d3873872af538788938f8000f03a40259ed28ac8b0c1caf372229856047"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/908-1.png",
+        "sourceBlob": "bb61f3db41e253019d52684c3a33aa354baa6aaf",
+        "previousSha256": "ea5f36b3b946c3792024ecb3ab247a46ef2708253d0691179a0a301c5a8a980c"
+      }
+    },
+    {
+      "key": "742-1",
+      "name": "Méga-Sarmuraï",
+      "sourceId": 10316,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/484603fb6ab7d31d.png",
+        "sourceBlob": "b50daf5ef9926c14aff45b16d2703a7fa380caa5",
+        "previousSha256": "a8f363cf3e9d77d02c3b768877ac0a6b930a00bdf9591053151548aba9d3c749"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/742-1.png",
+        "sourceBlob": "90ca90a025fab2cd03a078940dd8f48aac2570dc",
+        "previousSha256": "cc1b29aafee91010a1c220988c7e8837a3f74f11082f92febc9d93362e43d4ff"
+      }
+    },
+    {
+      "key": "921-1",
+      "name": "Méga-Scovilain",
+      "sourceId": 10320,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/b72b0c23fd09e07f.png",
+        "sourceBlob": "efbef9be336c760c7b6e1b61bc4baae9535d7737",
+        "previousSha256": "2e4eee00dae117ced71c7a0f2008ff39e4d382f955d79ba239fb96074d893a82"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/921-1.png",
+        "sourceBlob": "d6a259eb2b21a62a6f7e67ba854b73dfa137ce31",
+        "previousSha256": "e6bced469c2d143478a24e3fdac46590248d4415172545f681baad583f600e13"
+      }
+    },
+    {
+      "key": "1005-1",
+      "name": "Méga-Glaivodo",
+      "sourceId": 10325,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/9e4a47e4e6fba77f.png",
+        "sourceBlob": "c0258b56dcad5480c616eebf7ea6a0714e74a9c1",
+        "previousSha256": "f33f1a2391caa13e36ac10235b22d22d604579502abd7dd462be7bdb6f2ae55c"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1005-1.png",
+        "sourceBlob": "069214bee5f4de2d79b9b2fea204e5e064a0e94f",
+        "previousSha256": "3e3fd4b2139e3410169cee23dfac9db2643fbd03b9060feb6eea8e1790feea36"
+      }
+    },
+    {
+      "key": "941-5",
+      "name": "Méga-Nigirigon Forme Raide",
+      "sourceId": 10324,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/611df8b6daf0df98.png",
+        "sourceBlob": "f25a09748b40bbd5cb98515e1b6292d03c44fcb6",
+        "previousSha256": "a719ed03351db64ca9bc0e181009e3ae994bd102199203e9b91666219cab7c29"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/941-5.png",
+        "sourceBlob": "d6b33f555146350059ce3b086dc9a150d2596914",
+        "previousSha256": "6302b046235998741043efa453029a1532a54f377ad4ca447c58f1df66d80149"
+      }
+    },
+    {
+      "key": "904-0",
+      "name": "Mordudor",
+      "sourceId": 999,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/57e1d01a7db88e5d.png",
+        "sourceBlob": "011c00ef0b379f10a6d7a47332f7ab6106dcac72",
+        "previousSha256": "3863441711d9771633251c267219db8a665617a838ef18557c4d1eb536d24698"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/904-0.png",
+        "sourceBlob": "93ef6595b6d74835bfebe0fef933006f0e8bea18",
+        "previousSha256": "2de0d1502a46ee01f81771ea2e5554c167f563e41780220c6dd8bc2786ba1e31"
+      }
+    },
+    {
+      "key": "1006-0",
+      "name": "Koraidon",
+      "sourceId": 1007,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/fcee3563916f16ec.png",
+        "sourceBlob": "1a0a6eb1fee6be2bad9bc419d78c125a7586d4f7",
+        "previousSha256": "6f5641bd1f0aa63b7ddb4c2b4da3b942175975f131ac861f644568ab3b265ea4"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1006-0.png",
+        "sourceBlob": "62aa0cb2fac51a0f1aa5f0113fedb87a47a06468",
+        "previousSha256": "e00e3dcd1281ac8626298d354c78b5882942992b8886eaf8f382918000b9e3fe"
+      }
+    },
+    {
+      "key": "1007-0",
+      "name": "Miraidon",
+      "sourceId": 1008,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/a6444e5a5e5e8cf0.png",
+        "sourceBlob": "496701fd57a0240326952a5d4a6ecb600b78321d",
+        "previousSha256": "39785d233d97193f7706e3db351bf35ac8bf8433b9f9e93208c1960ad44de803"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1007-0.png",
+        "sourceBlob": "1dd8753262ff5b0375b13c3d2b82d8662e48b345",
+        "previousSha256": "ba3ac18566521a600deb986c3574721b3bbdc910253c1aea5ae8fa849f5b7737"
+      }
+    },
+    {
+      "key": "1000-0",
+      "name": "Xerneas",
+      "sourceId": 716,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/008db9ad19bacbd0.png",
+        "sourceBlob": "10f242a8c91b49e964228af589af5f8b3b1968c9",
+        "previousSha256": "a4de0747ad133d984d222cc5e22c86641d3960e0317c9fed25ed09bbd52c32de"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1000-0.png",
+        "sourceBlob": "e4c94a6bcdd88288c6ba18eccd337907998ac103",
+        "previousSha256": "366af30bd90b61d14384aeb825d196bcabe99ebced052f2ee282ca449155c08d"
+      }
+    },
+    {
+      "key": "960-0",
+      "name": "Yveltal",
+      "sourceId": 717,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/1f9f147eaba60423.png",
+        "sourceBlob": "c5790ece510d6f703b82e9d2fe7708688a510e2a",
+        "previousSha256": "6ef38ad3d2b3232c127f67eebdbe25cd8bec4b3a27054147a886a0164a4e94f9"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/960-0.png",
+        "sourceBlob": "d35c506c59dd7d02d2aa8c94d0a80638b2ccd5a5",
+        "previousSha256": "cd0392b0da4e6c7df77b92533b30e5c5fb4d61844df42d720d05e495bb2194b7"
+      }
+    },
+    {
+      "key": "1032-0",
+      "name": "Zeraora",
+      "sourceId": 807,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/58b3080864f6e3e5.png",
+        "sourceBlob": "211fa2aaab18cbd2b085fd0b9d6c2a3168f40170",
+        "previousSha256": "751556f30aeaafde1631a1b17f7b6b003af49c35332d80fe51b0a9e59689f45f"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1032-0.png",
+        "sourceBlob": "8b63eb281318cfa802d11cf2767ec7e004bf4db8",
+        "previousSha256": "f92903ac60ec09531a5ad5b02319d799a821d14d401eb113fc9c57460c4f4d7c"
+      }
+    },
+    {
+      "key": "1066-0",
+      "name": "Type:0",
+      "sourceId": 772,
+      "reason": "visual-review",
+      "normal": {
+        "path": "docs/img/686c27943798c83e.png",
+        "sourceBlob": "09e785cc8c64cf432d25c80a242002cf9404e48c",
+        "previousSha256": "e440d5917a1b87e0ef1daaaf84d77011f2b21e7251c6d4055fad4ead5894c684"
+      },
+      "shiny": {
+        "path": "docs/img/shiny/1066-0.png",
+        "sourceBlob": "0fa52adf20a6e98ec4a9ac09284451e585c6b07f",
+        "previousSha256": "e494ffc43bedc75c2ec6b44dc16177183beea8227720a10dcc7046cc610de0d7"
+      }
+    }
+  ]
+}
