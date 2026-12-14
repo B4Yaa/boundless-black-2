@@ -13,12 +13,13 @@ function fixture(lang,start){
  const href={value:new URL(start,origin).href};
  const location={get href(){return href.value;},set href(v){href.value=new URL(v,href.value).href;},get pathname(){return new URL(href.value).pathname;},get search(){return new URL(href.value).search;},get hash(){return new URL(href.value).hash;}};
  const isDex=langs.some(l=>location.pathname===new URL(route(l),origin).pathname);
- const canonicalNode={href:isDex?canonical+route(lang):canonical};
- const alternates=[];let base=isDex?{isConnected:true,href:origin,remove(){base=null;}}:null;
+ const isGuide=langs.some(l=>location.pathname===new URL(l+'/',origin).pathname);
+ const canonicalNode={href:isDex?canonical+route(lang):isGuide?canonical+lang+'/':canonical};
+ const alternates=[];let base=isDex||isGuide?{isConnected:true,href:origin,remove(){base=null;}}:null;
  const json={textContent:JSON.stringify({name:'Guide',url:canonical})};
  const tab={dataset:{tab:'dex'},tagName:'A'};
  const about={querySelector:()=>({}),querySelectorAll:()=>[{},{}]};
- const document={title:'Guide',currentScript:{src:origin+'js/navigation.js'},documentElement:{dataset:isDex?{bb2GuideTitle:'Guide',bb2GuideDescription:'Guide description',bb2GuideUrl:canonical}:{}},
+ const document={title:'Guide',currentScript:{src:origin+'js/navigation.js'},documentElement:{dataset:isDex||isGuide?{bb2GuideTitle:'Guide',bb2GuideDescription:'Guide description',bb2GuideUrl:canonical}:{}},
  querySelector:s=>s.includes('canonical')?canonicalNode:s.startsWith('base')?base:s.includes('application/ld+json')?json:null,
  querySelectorAll:s=>s==='[data-tab]'?[tab]:s.includes('data-bb2-dex-alternate')?[...alternates]:[],
  getElementById:id=>id==='profile'?{dataset:{bb2ProfileTitle:'Profil',bb2ProfileDescription:'Profil description'}}:about,
@@ -50,6 +51,19 @@ for(const lang of langs){
  legacy.c.bb2ProfileRoute('dex',true);
  assert.equal(legacy.location.href,origin+route(lang)+'#dex/25-0');
 }
+for(const lang of langs){
+ const f=fixture(lang,lang+'/');
+ f.c.bb2ProfileRoute('wild',true);
+ assert.equal(f.location.href,origin+lang+'/');
+ assert.equal(f.canonicalNode.href,canonical+lang+'/');
+ assert.equal(f.alternates.length,6);
+ f.c.bb2ProfileRoute('dex',false);
+ assert.equal(f.location.href,origin+route(lang));
+ f.c.bb2ProfileRoute('trainers',false);
+ assert.equal(f.location.href,origin+'?lang='+lang+'#trainers');
+ f.c.bb2ProfileRoute('wild',false);
+ assert.equal(f.location.href,origin+lang+'/');
+}
 const i18n=read('bb2-i18n.js').replace('window.BB2_T=legacy;','window.testChangeLanguage=changeLanguage;window.BB2_T=legacy;');
 const languages=langs.map(id=>({id,enabled:true,locale:id,base:id==='fr'?'fr':'en',ui:{path:id}}));
 for(const lang of langs){
@@ -62,4 +76,14 @@ for(const lang of langs){
  c.window.testChangeLanguage('ja');
  assert.equal(location.href,origin+route('ja')+'#dex/493-1');
 }
-console.log('OK: five localized Pokédex routes, language path precedence, legacy links, Arceus deep links, canonical metadata, hreflang and in-place Guide/Profile transitions. Browser smoke test still required.');
+for(const lang of langs){
+ const location={href:origin+lang+'/?lang=ja'};
+ let saved='it';
+ const c={URL,Intl,location,navigator:{language:'en'},localStorage:{getItem:()=>saved,setItem:(_,v)=>{saved=v;}},window:{}};
+ vm.createContext(c);vm.runInContext(i18n,c);
+ await c.window.BB2_I18N.load({entry:e=>Promise.resolve(e.path==='registry'?{schema:1,languages,default:'en'}:{messages:{}})},{path:'registry'});
+ assert.equal(c.window.BB2_LANG,lang);
+ c.window.testChangeLanguage('es');
+ assert.equal(location.href,origin+'es/');
+}
+console.log('OK: five localized Pokédex and guide routes, language path precedence, legacy links, Arceus deep links, canonical metadata, hreflang and in-place Guide/Profile transitions. Browser smoke test still required.');
