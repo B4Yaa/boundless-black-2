@@ -74,7 +74,7 @@ function miniProfile(){
  new MutationObserver(()=>card.setAttribute('aria-current',old.getAttribute('aria-selected')==='true'?'page':'false')).observe(old,{attributes:true,attributeFilter:['aria-selected']});
  card.setAttribute('aria-current',old.getAttribute('aria-selected')==='true'?'page':'false');
  window.addEventListener('bb2-profile-progress',refresh);
- window.addEventListener('bb2-zone-progress',refresh);
+ window.addEventListener('bb2-zone-progress',()=>{if(!window.bb2Profile)refresh();});
  refresh();
 }
 
@@ -129,7 +129,7 @@ function compactTrainers(){
   const who=card.querySelector(':scope > .who');if(!who)throw Error('Trainer header missing '+ref);
   const cell=el('label','bb2-tracker-cell'),hint=el('small','bb2-tracker-hint'),input=el('input');input.type='checkbox';
   input.setAttribute('aria-label',BB2_I18N.t("extras.trainer_defeated"));
-  if(key){cell.append(hint,input);input.addEventListener('change',()=>{api.setTrainerManual(key,input.checked);refresh();});}
+  if(key){cell.append(hint,input);input.addEventListener('change',()=>{if(!api.setTrainerManual(key,input.checked))refresh();});}
   else {hint.textContent='—';hint.title=BB2_I18N.t("extras.battle_or_variant_outside_current_tracking");cell.append(hint);}
   who.append(cell);
   const entry={card,key,input,hint};entries.push(entry);
@@ -181,7 +181,7 @@ function compactTrainers(){
   const q=document.getElementById('search-q-trainers');if(q){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}
   select.value='all';setCompact(true);scrollTo(0,0);
  }};
- window.addEventListener('bb2-zone-progress',refresh);window.addEventListener('bb2-profile-progress',refresh);refresh();
+ window.addEventListener('bb2-zone-progress',()=>{if(!window.bb2Profile)refresh();});window.addEventListener('bb2-profile-progress',refresh);refresh();
 }
 function init(){
  try{miniProfile();}catch(e){console.error('BB2 UI: miniProfile',e);}

@@ -46,5 +46,48 @@
   function getDex() {
     return root.BB2_DEX || JSON.parse(document.getElementById("dexdata").textContent);
   }
-  root.BB2Core = Object.freeze({escapeHTML,lookup,createDataStore,getDex});
+  // One observer for the shared header, not one forced layout read per panel.
+  const topbarOffsets=new Map();
+  let topbarObserver=null,topbarHeight=null,topbarStarted=false,layoutFrame=0;
+  function publishTopbarHeight(height){
+    if(!Number.isFinite(height))return;
+    topbarHeight=Math.round(height);
+    for(const [target,variables] of topbarOffsets)for(const variable of variables){
+      const value=topbarHeight+'px';
+      if(target.style.getPropertyValue(variable)!==value)target.style.setProperty(variable,value);
+    }
+  }
+  function observeTopbarOffset(variable,target=document.documentElement){
+    if(!topbarOffsets.has(target))topbarOffsets.set(target,new Set());
+    topbarOffsets.get(target).add(variable);
+    if(topbarHeight!==null)publishTopbarHeight(topbarHeight);
+    if(topbarStarted)return;
+    const header=document.querySelector('header.topbar,.topbar');
+    if(!header)return;
+    topbarStarted=true;
+    if(typeof ResizeObserver!=='undefined'){
+      topbarObserver=new ResizeObserver(entries=>{
+        const entry=entries.find(e=>e.target===header);
+        if(!entry)return;
+        const box=entry.borderBoxSize;
+        const height=(box?.[0]||box)?.blockSize;
+        publishTopbarHeight(Number.isFinite(height)?height:header.getBoundingClientRect().height);
+      });
+      topbarObserver.observe(header,{box:'border-box'});
+    }else{
+      let pending=false;
+      const measure=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{
+        pending=false;publishTopbarHeight(header.getBoundingClientRect().height);
+      });};
+      root.addEventListener('resize',measure);
+      measure();
+    }
+  }
+  function requestLayout(){
+    if(layoutFrame)return;
+    layoutFrame=requestAnimationFrame(()=>{
+      layoutFrame=0;root.dispatchEvent(new Event('resize'));
+    });
+  }
+  root.BB2Core = Object.freeze({escapeHTML,lookup,createDataStore,getDex,observeTopbarOffset,requestLayout});
 })(globalThis);

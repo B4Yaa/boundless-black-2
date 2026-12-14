@@ -176,11 +176,13 @@
     return v >= 20 ? 'wl-o-hi' : v >= 10 ? 'wl-o-md' : v >= 4 ? 'wl-o-lo' : 'wl-o-vl';
   }
 
-  const enhancedMethods=new WeakMap();
+  const enhancedMethods=new WeakMap(),methodRows=new WeakMap(),oddsDecorated=new WeakSet();
+  const rowsFor=method=>{let rows=methodRows.get(method);if(!rows){rows=[...method.querySelectorAll('ol > li')];methodRows.set(method,rows);}return rows;};
+  const setHidden=(node,value)=>{if(node.hidden!==value)node.hidden=value;};
   function enhanceMethodEl(methodEl, seasonFilter = 'all') {
     const ol = methodEl.querySelector('ol');
     if (!ol) return;
-    const rows = [...ol.querySelectorAll(':scope > li')];
+    const rows = rowsFor(methodEl);
     const visRows = rows.filter((r) => !r.hidden);
     // Odds and verified levels are immutable after hydration. Repaint only if
     // the season or the actual visible row sequence changed (clones have new keys).
@@ -191,7 +193,8 @@
 
     for (const r of rows) {
       const oddsEl = r.querySelector('.odds');
-      if (oddsEl) {
+      if (oddsEl&&!oddsDecorated.has(oddsEl)) {
+        oddsDecorated.add(oddsEl);
         oddsEl.classList.remove('wl-o-hi', 'wl-o-md', 'wl-o-lo', 'wl-o-vl');
         const oc = oddsClass(oddsEl.textContent);
         if (oc) oddsEl.classList.add(oc);
@@ -342,7 +345,7 @@
     document.querySelectorAll('#wild [data-doc-search-hidden]').forEach(x=>x.removeAttribute('data-doc-search-hidden'));
     let visibleCount = 0;
     for (const rr of routeRecords) {
-      if (rr.el.dataset.wlAlias !== undefined) { rr.el.hidden = true; continue; }
+      if (rr.el.dataset.wlAlias !== undefined) { setHidden(rr.el,true); continue; }
       // Region & Story filter
       const canonicalRoute = route === '88' && routeRecords[88]?.el.dataset.wlAlias === '89' ? '89' : route;
       const regOk = exact ? (!canonicalRoute||rr.el.dataset.obtainRoute===canonicalRoute) : st.reg === 'all' || rr.region === st.reg;
@@ -354,7 +357,7 @@
       }
 
       if (!regOk || !storyOk) {
-        rr.el.hidden = true;
+        setHidden(rr.el,true);
         continue;
       }
 
@@ -365,19 +368,19 @@
       rr.el.querySelectorAll('button[data-season-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seasonPick===effectiveSeason)));
       // Filter methods & season rows
       if (rr.methodsWrap) {
-        rr.methodsWrap.hidden = false;
+        setHidden(rr.methodsWrap,false);
         for (const m of rr.methods) {
           if (m.dataset.wlMerged === '1') {
-            m.hidden = true;
+            setHidden(m,true);
             continue;
           }
           // Season visibility on method itself
           const mSeasons = m.dataset.seasons ? m.dataset.seasons.split(/\s+/).filter(Boolean) : null;
           if (mSeasons && effectiveSeason !== 'all' && !mSeasons.includes(effectiveSeason)) {
-            m.hidden = true;
+            setHidden(m,true);
             continue;
           }
-          const rows = [...m.querySelectorAll('ol > li')];
+          const rows = rowsFor(m);
           const methodTitleHit = zoneHit || !w || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
           let anyRowVis = false;
           for (const li of rows) {
@@ -388,16 +391,16 @@
             const nameHit=!w||zoneHit||Number.isFinite(BB2Search.score(
               (node?.textContent || '')+' '+BB2Search.node(node)+' '+BB2Search.aliases('pokemon',node?.dataset.obtainKey||node?.dataset.romPokedexKey).join(' ')+' '+(window.BB2WildHeld?.encounterAliases(li)||''),w));
             const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
-            li.hidden = !(seasonOk && searchOk);
+            setHidden(li,!(seasonOk && searchOk));
             li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
             if (!li.hidden) anyRowVis = true;
           }
           // Handle ".same" reference methods (no ol > li)
           if (!rows.length) {
-            m.hidden = !!exact || !methodTitleHit;
+            setHidden(m,!!exact || !methodTitleHit);
             if (!m.hidden) anyMethodVis = true;
           } else {
-            m.hidden = !anyRowVis;
+            setHidden(m,!anyRowVis);
             if (anyRowVis) {
               enhanceMethodEl(m, effectiveSeason);
               anyMethodVis = true;
@@ -407,25 +410,20 @@
         // Season headers inside .methods
         rr.methodsWrap.querySelectorAll(':scope > .season').forEach((sh) => {
           const sArr = sh.dataset.seasons ? sh.dataset.seasons.split(/\s+/).filter(Boolean) : null;
-          sh.hidden = Boolean(sArr && effectiveSeason !== 'all' && !sArr.includes(effectiveSeason));
+          setHidden(sh,Boolean(sArr && effectiveSeason !== 'all' && !sArr.includes(effectiveSeason)));
         });
       }
 
-      rr.el.hidden = !anyMethodVis;
+      setHidden(rr.el,!anyMethodVis);
       if (!rr.el.hidden) visibleCount++;
     }
 
-    uiRefs.emptyMsg.hidden = visibleCount > 0;
-    window.dispatchEvent(new Event('resize'));
+    setHidden(uiRefs.emptyMsg,visibleCount > 0);
+    BB2Core.requestLayout();
   }
 
   function setupTopbarOffset() {
-    const topEl = document.querySelector('.topbar');
-    if (!topEl) return;
-    const upd = () => {const style=document.documentElement.style,value=topEl.offsetHeight+'px';if(style.getPropertyValue('--wl-top-h')!==value)style.setProperty('--wl-top-h',value);};
-    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(upd).observe(topEl);
-    window.addEventListener('resize', upd);
-    upd();
+    BB2Core.observeTopbarOffset('--wl-top-h');
   }
 
   let headingsReady=false;

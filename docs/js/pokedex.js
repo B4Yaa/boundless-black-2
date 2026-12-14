@@ -129,8 +129,7 @@
    barClose.addEventListener('click',()=>{openF=false;syncF();});
    dexBar.prepend(dexRow);syncF();
    document.addEventListener('click',e=>{if(e.target.closest('[data-tab="dex"]')&&bar.querySelector('button[aria-pressed="true"]')){openF=true;syncF();}});
-   const syncTop=()=>{const hdr=document.querySelector('header.topbar');dex.style.setProperty('--dex-top-h',(hdr?Math.round(hdr.getBoundingClientRect().height):0)+'px');};
-   syncTop();addEventListener('resize',syncTop);
+   BB2Core.observeTopbarOffset('--dex-top-h',dex);
   }
   const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');openRow(h[1],true)}
  })}

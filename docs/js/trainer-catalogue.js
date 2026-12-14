@@ -10,7 +10,7 @@
   const must = (ok, message) => { if (!ok) throw Error('Trainer catalogue: ' + message); };
 
   // Keep per-element metadata for live stat recalculation on Mode change (no global DOM mutation leaks)
-  const POKE_META = new WeakMap();
+  const POKE_META = new WeakMap(), STAT_RENDERED = new WeakMap();
 
   // 25 Natures in official Gen III-IX index order (0..24)
   // Stat indices: 1=Atk, 2=Def, 3=SpA, 4=SpD, 5=Spe
@@ -76,35 +76,36 @@
     try { return localStorage.getItem('mode') || 'normal'; } catch { return 'normal'; }
   }
 
-  function getEffectiveLevel(poke, meta) {
+  function getEffectiveLevel(poke, meta, md=currentMode()) {
     const lvEl = poke.querySelector('.plv');
     if (lvEl && lvEl.dataset.lv) {
       const lv = Number(lvEl.dataset.lv) || 1;
       const dl = Number(lvEl.dataset.dl || 0);
-      const md = currentMode();
       return md === 'easy' ? Math.max(1, lv - dl) : md === 'challenge' ? lv + dl : lv;
     }
-    const md = currentMode();
     const lv = meta?.lv || 1;
     const dl = meta?.dl || 0;
     return md === 'easy' ? Math.max(1, lv - dl) : md === 'challenge' ? lv + dl : lv;
   }
 
-  function buildStatTable(doc, poke, meta) {
+  function buildStatTable(doc, poke, meta, mode=currentMode()) {
     const {base}=meta;
     const pick=poke.closest('.trainer')?.querySelector('.vchip[aria-pressed="true"]')?.dataset.pick;
     const variant=meta.byVariant?.[pick??'0'];
     const ivs=variant?.ivs??meta.ivs, evs=variant?.evs??meta.evs;
     const nat=Number.isInteger(variant?.natureId)?NATURES[variant.natureId]:meta.nat;
     if (!Array.isArray(base) || base.length < 6) return;
-    const lv = getEffectiveLevel(poke, meta);
+    const lv = getEffectiveLevel(poke, meta, mode);
+    const lang=doc.documentElement.lang;
+    let tbl = poke.querySelector(':scope > .tr-stbl');
+    const previous=STAT_RENDERED.get(poke);
+    if(tbl&&previous?.table===tbl&&previous.meta===meta&&previous.lv===lv&&previous.pick===pick&&previous.lang===lang)return;
     const statLabels = [
       T('trainers.stat_hp'), T('trainers.stat_atk'), T('trainers.stat_def'),
       T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe'),
     ];
     const totLabel = T('trainers.tot');
 
-    let tbl = poke.querySelector(':scope > .tr-stbl');
     if (!tbl) {
       tbl = doc.createElement('table');
       tbl.className = 'tr-stbl';
@@ -119,7 +120,6 @@
       return nat ? total : `~${total}`;
     });
 
-    const lang=doc.documentElement.lang;
     tbl.title=({ja:'—：ROMデータで未設定。~：補正なしの性格で算出した推定値。',fr:'— : valeur non disponible dans la ROM ; ~ : total estimé avec une nature neutre.',es:'—: valor no disponible en la ROM; ~: total estimado con una naturaleza neutra.',it:'—: valore non disponibile nella ROM; ~: totale stimato con natura neutra.',en:'—: value unavailable in ROM data; ~: total estimated with a neutral nature.'})[lang]||'—: unavailable; ~: neutral nature estimate.';
     tbl.innerHTML =
       `<tr><th></th>${statLabels.map((x) => `<th>${x}</th>`).join('')}</tr>` +
@@ -129,6 +129,7 @@
         const cls = nat && nat.up === i ? ' class="natp"' : nat && nat.down === i ? ' class="natm"' : '';
         return `<td${cls}>${v}</td>`;
       }).join('')}</tr>`;
+    STAT_RENDERED.set(poke,{table:tbl,meta,lv,pick,lang});
   }
 
   function buildDexLookup(dex) {
@@ -222,6 +223,7 @@
   function prepare(root,id,catalogue,fragment,translation,meta) {
     const verified=prepareVerified(root,id,catalogue,fragment,translation);
     const articles=[...root.querySelectorAll('article.trainer')];
+    const verifiedByPoke=new Map(verified.plan.map(row=>[row.poke,row]));
     const plan=[];
     for(const party of meta?.sections?.[id]?.parties||[]){
       const grid=articles[party.articleIndex]?.querySelectorAll('.party-grid')[party.gridIndex];
@@ -229,7 +231,7 @@
       if(pokes.length!==party.members.length)continue;
       for(const [i,m] of party.members.entries()){
         const poke=pokes[i];
-        const row=verified.plan.find(x=>x.poke===poke);
+        const row=verifiedByPoke.get(poke);
         if(!row||row.identity[1]!==m.speciesId||row.identity[2]!==m.form)continue;
         plan.push({poke,member:m,fieldEffects:party.fieldEffects});
       }
@@ -265,7 +267,7 @@
     const trainersMain = rootPoke ? rootPoke.closest('#trainers, #venues') : null;
     if (!trainersMain) return;
 
-    const doc = trainersMain.ownerDocument;
+    const doc = trainersMain.ownerDocument,mode=currentMode();
 
     trainersMain.querySelectorAll('.poke').forEach((poke) => {
       const m = planByPoke.get(poke) || null;
@@ -333,7 +335,7 @@
       const meta = { base: mon.s, ivs, evs, nat, lv, dl, byVariant:m.byVariant };
       POKE_META.set(poke, meta);
       poke.dataset.trStat = JSON.stringify({ b: mon.s, i: ivs, e: evs, n: nat ? NATURES.indexOf(nat) : -1, l: lv, d: dl, v:m.byVariant });
-      buildStatTable(doc, poke, meta);
+      buildStatTable(doc, poke, meta,mode);
     });
   }
 
@@ -681,7 +683,7 @@
     });
   }
 
-  function refreshStatTablesInScope(scopeEl) {
+  function refreshStatTablesInScope(scopeEl,mode=currentMode()) {
     if (!scopeEl) return;
     scopeEl.querySelectorAll('.poke').forEach((poke) => {
       let meta = POKE_META.get(poke);
@@ -692,7 +694,7 @@
           POKE_META.set(poke, meta);
         } catch {}
       }
-      if (meta) buildStatTable(poke.ownerDocument, poke, meta);
+      if (meta) buildStatTable(poke.ownerDocument, poke, meta,mode);
     });
   }
 
@@ -779,9 +781,10 @@
     const btn = card.querySelector('.tr-fold-btn');
     if (!btn) return;
     const exp = card.classList.contains('is-expanded');
-    btn.setAttribute('aria-expanded', String(exp));
-    btn.textContent = exp ? '▾' : '▸';
-    btn.title = exp ? T('trainers.collapse_trainer') : T('trainers.expand_trainer');
+    const expanded=String(exp),text=exp?'▾':'▸',title=exp?T('trainers.collapse_trainer'):T('trainers.expand_trainer');
+    if(btn.getAttribute('aria-expanded')!==expanded)btn.setAttribute('aria-expanded',expanded);
+    if(btn.textContent!==text)btn.textContent=text;
+    if(btn.title!==title)btn.title=title;
   }
 
   function enhanceExploreCard(cardWrap) {
@@ -859,7 +862,8 @@
       updateFoldButton(card);
     });
     updateTrackerSummary();
-    applyFilters();
+    // The tracker can affect filtering only when status or text search is active.
+    if(st.status!=='all'||st.q.trim())applyFilters();
   }
 
   function applyStarterAndModeToDom() {
@@ -881,7 +885,7 @@
       if (b.getAttribute('aria-pressed') !== 'true') b.click();
     });
     // Recompute all Total stat rows cleanly
-    refreshStatTablesInScope(root);
+    refreshStatTablesInScope(root,st.md);
     // Re-sync hidden input checkboxes / navigation state pills if needed
     document.querySelectorAll('[data-starter-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.starterPick === st.st)));
     document.querySelectorAll('[data-mode-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modePick === st.md)));
@@ -1040,6 +1044,7 @@
       }
 
       let visibleInZone = 0;
+      const hitZone=w&&Number.isFinite(BB2Search.score(zr.zoneText+' '+BB2Search.node(zr.h2),w));
       for (const c of zr.cards) {
         let ok = true;
         if (st.bossOnly && !c.boss) ok = false;
@@ -1048,12 +1053,10 @@
           else ok = c.phases.includes('pre');
         }
         if (ok && !cardStatusOk(c.el)) ok = false;
-        if (ok && w) {
-          const hitZone = Number.isFinite(BB2Search.score(zr.zoneText+' '+BB2Search.node(zr.h2),w));
-          const hitCard = Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass')),w));
-          if (!hitZone && !hitCard) ok = false;
+        if (ok && w && !hitZone) {
+          ok=Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass')),w));
         }
-        c.el.hidden = !ok;
+        if(c.el.hidden===ok)c.el.hidden=!ok;
         if (ok) visibleInZone++;
       }
 
@@ -1061,7 +1064,7 @@
       if (visibleInZone > 0) {
         visibleZones++;
         const smallCnt = zr.h2?.querySelector(':scope > small:not(.bb2-tracker-group-count)');
-        if (smallCnt) smallCnt.textContent = String(visibleInZone);
+        if (smallCnt&&smallCnt.textContent!==String(visibleInZone)) smallCnt.textContent=String(visibleInZone);
       }
       if (zr.capLines) {
         const showCaps = visibleInZone > 0 && !w;
@@ -1069,20 +1072,12 @@
       }
     }
 
-    uiRefs.emptyMsg.hidden = visibleZones > 0;
-    applyDisplayToElement(uiRefs.mod, uiRefs.mod);
-    window.dispatchEvent(new Event('resize'));
+    if(uiRefs.emptyMsg.hidden!==(visibleZones>0))uiRefs.emptyMsg.hidden=visibleZones>0;
+    BB2Core.requestLayout();
   }
 
   function setupTopbarOffset() {
-    const topEl = document.querySelector('.topbar');
-    if (!topEl) return;
-    const upd = () => {
-      const style=document.documentElement.style,value=topEl.offsetHeight+'px';if(style.getPropertyValue('--tr-top-h')!==value)style.setProperty('--tr-top-h',value);
-    };
-    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(upd).observe(topEl);
-    window.addEventListener('resize', upd);
-    upd();
+    BB2Core.observeTopbarOffset('--tr-top-h');
   }
 
   function mount(root) {
@@ -1436,9 +1431,8 @@
       requestAnimationFrame(syncTrackerState);
     });
 
-    window.addEventListener('bb2-profile-progress', syncTrackerState);
-    window.addEventListener('bb2-zone-progress', syncTrackerState);
-
+    // The tracker hook updates its DOM before calling syncTrackerState.
+    // Listening to both events here repeated the same full catalogue pass.
     buildChapterBar();
     applyStarterAndModeToDom();
     syncTrackerState();
@@ -2206,13 +2200,7 @@
       }, 100);
     });
 
-    const hdr = document.querySelector('header.topbar');
-    const syncTop = () => {
-      const h = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
-      root.style.setProperty('--vn-top-h', h + 'px');
-    };
-    syncTop();
-    window.addEventListener('resize', syncTop);
+    BB2Core.observeTopbarOffset('--vn-top-h',root);
 
     rebuildVenueTierBar();
     syncVenueBars();
