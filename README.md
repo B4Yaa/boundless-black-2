@@ -64,7 +64,7 @@ French and Spanish translation and adaptation: B4Ya, with assistance from ChatGP
 
 Italian translation and integration: Low Priority.
 
-Japanese translation and adaptation: [めたもん (Metamon)](https://github.com/metamongame-wq), with additional integration and review by B4Ya.
+Japanese translation and adaptation: [めたもん](https://github.com/metamongame-wq) (metamon, X: [@976wp](https://x.com/976wp)), with additional integration and review by B4Ya.
 
 Documentation contributors: Dowflamingow and Low Priority.
 

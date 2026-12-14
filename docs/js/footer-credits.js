@@ -28,14 +28,21 @@
     "。協力者：Dowflamingow、Low Priority。非公式・無料・非営利のファンプロジェクトです。"
   ]
 };
- let saved;
- try { saved=localStorage.getItem('bb2-language-v1'); } catch {}
- const explicit=new URLSearchParams(location.search).get('lang');
- const browser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
  const isGuide=!!document.getElementById('bb2-language');
  const pick=(...ids)=>ids.find(id=>Object.hasOwn(copy,id));
+ function selectedLanguage(){
+  // On the interactive wiki the resolved language wins over URL/storage/browser.
+  // Read it on each render, not once while the asynchronous loader is booting.
+  let saved;try{saved=localStorage.getItem('bb2-language-v1');}catch{}
+  const explicit=new URLSearchParams(location.search).get('lang');
+  const browser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
+  const route=location.pathname.match(/\/docs\/(?:(fr|en|it|es|ja)\/)?pokedex\/(?:index\.html)?$/);
+  return isGuide
+   ? pick(window.BB2_LANG,route&&(route[1]||'fr'),explicit,saved,browser,'en')
+   : pick(explicit,saved,browser,'fr');
+ }
  function render(){
-  const lang=pick(explicit,saved,browser,isGuide?'en':'fr');
+  const lang=selectedLanguage();
   for(const footer of document.querySelectorAll('footer[data-bb2-credits]')){
    for(const node of footer.querySelectorAll('[data-credit-part]')){
     const value=copy[lang][Number(node.dataset.creditPart)];
@@ -46,5 +53,8 @@
  }
  render();
  // The guide resolves its selected language after asynchronous catalogue loading.
- if(isGuide)new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if(isGuide){
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  window.addEventListener('bb2:ready',render);
+ }
 })();
