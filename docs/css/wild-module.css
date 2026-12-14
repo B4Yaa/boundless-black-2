@@ -270,8 +270,7 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   border-radius: 16px;
   overflow: hidden;
   min-width: 0;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
+  content-visibility: visible;
 }
 :is(.wl-zones,.wl-column) > .route[hidden] { display: none !important; }
 
@@ -607,12 +606,16 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
 /* A verified historical encounter subset is not a second visible zone. */
 #wild .route[data-wl-alias]{display:none!important}
 
-/* Each stack has its own layout, so skipping offscreen cards cannot trigger
- * native column rebalancing. The browser remembers actual rendered heights;
- * the row-derived estimate only serves as a reserve for unvisited cards. */
-.wl-zones[data-wl-columns] .wl-column > .route {
-  content-visibility: auto;
-  contain-intrinsic-size: none;
-  contain-intrinsic-block-size: auto var(--wl-route-height, 340px);
-  contain: layout paint;
+/* Explicit render window: offscreen cards retain their header and their
+ * measured (or row-derived) height, but their encounter bodies have no
+ * layout objects or paint layers. Keep the original nodes connected for
+ * catalogue search, ROM keys, progression and Explorer clones.
+ * Do not use content-visibility:auto or paint containment here: the
+ * recorded Chromium commits stalled for over 11 seconds on tab return. */
+#wl-zones .route[data-wl-parked] {
+  min-block-size: var(--wl-park-height, var(--wl-route-height, 340px));
+  overflow-anchor: none;
+}
+#wl-zones .route[data-wl-parked] > :not(header) {
+  display: none !important;
 }
