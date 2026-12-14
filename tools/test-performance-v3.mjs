@@ -69,11 +69,13 @@ teamPanel.hidden=false;render();assert.deepEqual([pages,live,names,mini],[1,2,1,
 console.log('OK: team details and name catalogue are lazy; header and OBS updates remain eager.');
 
 // The Shiny Hunt launcher remains visible; the real dialog initializer runs once.
-const shiny=read('shiny-hunt.js'),boot=shiny.slice(shiny.indexOf('function boot(){'),shiny.lastIndexOf("if(document.readyState"));
+const shiny=read('shiny-hunt.js'),titleCode=shiny.match(/^const huntTitle=.*;$/m)?.[0],boot=shiny.slice(shiny.indexOf('function boot(){'),shiny.lastIndexOf("if(document.readyState"));
+assert(titleCode,'Missing Shiny Hunt title helper');
+for(const [lang,title] of [['fr','✦ Shiny Hunt'],['ja','✦ 色違い厳選']])assert.equal(evalIn(titleCode+'\nhuntTitle()',{window:{BB2_LANG:lang}}),title);
 let inits=0,opens=0,launch;
 const heading={append(n){n.parentNode=this;}},root={querySelector:()=>heading};
-const c={document:{getElementById:id=>id==='pf-root'?root:id==='dexdata'?{}:null},MutationObserver:class{observe(){}disconnect(){}},btn:()=>launch={handlers:new Map(),addEventListener(k,f){this.handlers.set(k,f);},removeEventListener(k){this.handlers.delete(k);}},init:button=>{assert.equal(button,launch);inits++;return ()=>opens++;},console};
-evalIn(boot+'\nboot();',c);assert.equal(launch.parentNode,heading);assert.equal(inits,0);
+const c={window:{BB2_LANG:'fr'},document:{getElementById:id=>id==='pf-root'?root:id==='dexdata'?{}:null},MutationObserver:class{observe(){}disconnect(){}},btn:(title)=>{assert.equal(title,'✦ Shiny Hunt');return launch={handlers:new Map(),addEventListener(k,f){this.handlers.set(k,f);},removeEventListener(k){this.handlers.delete(k);}};},init:button=>{assert.equal(button,launch);inits++;return ()=>opens++;},console};
+evalIn(titleCode+'\n'+boot+'\nboot();',c);assert.equal(launch.parentNode,heading);assert.equal(inits,0);
 launch.handlers.get('click')();assert.equal(inits,1);assert.equal(opens,1);assert.equal(launch.handlers.has('click'),false);
 assert.match(shiny,/launch\.addEventListener\('click',openTracker\)/);
 console.log('OK: Shiny Hunt dialog is built on demand; launcher stays available.');
