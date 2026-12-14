@@ -45,7 +45,7 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
   const keys=['1008-0','1008-1','1008-2','1008-3'];
   const select=(f,shiny=false,legend=false,sourceKeys=keys)=>{filter=f;shinyFilter=shiny;legendOnly=legend;return sourceKeys.filter(k=>matches({dataset:{k}}));};
   const allKeys=data.map(m=>m.k);
-  return {checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
+  return {perfect:completed('1008-4'),route42:isLegendCaught('1008-3'),dragonDen:isLegendCaught('1008-2'),route42Status:status('1008-3',true),checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
  };
 })();`,context);
  const test=(...args)=>JSON.parse(JSON.stringify(context.test(...args)));
@@ -62,7 +62,7 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
   for(const key of forms){const one=test(save({caught:[id],present:[key],shinySpecies:[id]}));expect(one,[key]);assert.equal(one.groups.legendaire,1);}
   const two=test(save({caught:[id],confirmed:forms,present:forms,shinySpecies:[id]}));expect(two,forms);assert.equal(two.groups.legendaire,2);assert.equal(two.summary.legendary,2);assert.equal(two.summary.legendTotal,107);
   assert.equal(two.summary.overallTotal,empty.summary.overallTotal);
-  assert.equal(two.summary.overallComplete,2+1+forms.filter(k=>!k.endsWith('-0')).length);
+  assert.equal(two.summary.overallComplete,2+1+forms.filter(k=>!k.endsWith('-0')).length+(id===1008?1:0));
  }
  expect(test(save({caught:[1008],confirmed:['1008-1','1008-3']})),['1008-3']);
  expect(test(save({caught:[1008],confirmed:['1008-0','1008-2']})),['1008-2']);
@@ -83,14 +83,14 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
  assert.deepEqual(z10.checked,['1008-1','1008-3']);assert.deepEqual(z10.actual,['1008-1']);
  assert.deepEqual(z10.shinyRows,['1008-1']);assert.deepEqual(z10.shinyFilter,['1008-1']);
  assert.deepEqual(z10.capturedFilter,z10.checked);assert.deepEqual(z10.missingFilter,['1008-0','1008-2']);
- assert.equal(z10.summary.forms,2);assert.equal(z10.summary.formTotal,292);assert.equal(z10.summary.legendary,1);
+ assert.equal(z10.summary.forms,3);assert(z10.perfect);assert(z10.route42);assert(!z10.dragonDen);assert.equal(z10.route42Status,"Déjà obtenu");assert.equal(z10.summary.formTotal,292);assert.equal(z10.summary.legendary,1);
  const z50=test(save({caught:[1008],confirmed:['1008-2'],shinySpecies:[1008],shinyForms:['1008-2']}));
  assert.deepEqual(z50.checked,['1008-0','1008-2']);assert.deepEqual(z50.actual,['1008-2']);
- assert.deepEqual(z50.shinyRows,['1008-2']);assert.equal(z50.summary.forms,1);assert.equal(z50.summary.legendary,1);
+ assert.deepEqual(z50.shinyRows,['1008-2']);assert.equal(z50.summary.forms,2);assert(z50.perfect);assert(!z50.route42);assert(z50.dragonDen);assert.equal(z50.summary.legendary,1);
  const both=test(save({caught:[1008],seen:[1008],confirmed:['1008-1','1008-2'],shinySpecies:[1008],shinyForms:['1008-1','1008-2']}));
  assert.deepEqual(both.checked,zygardeKeys);assert.deepEqual(both.actual,['1008-1','1008-2']);
  assert.deepEqual(both.shinyRows,['1008-1','1008-2']);assert.deepEqual(both.shinyFilter,both.shinyRows);
- assert.deepEqual(both.legendRows.sort(),["1008-1","1008-2"]);assert.equal(both.allCaptured.length,4);assert.equal(both.allSeen.length,4);assert.equal(both.summary.forms,3);assert.equal(both.summary.legendary,2);assert.equal(both.summary.overallComplete,6);
+ assert.deepEqual(both.legendRows.sort(),["1008-1","1008-2"]);assert.equal(both.allCaptured.length,5);assert.equal(both.allSeen.length,5);assert.equal(both.summary.forms,4);assert.equal(both.summary.legendary,2);assert.equal(both.summary.overallComplete,7);assert(both.perfect&&both.route42&&both.dragonDen);assert(!empty.perfect&&!empty.route42);const unknownZ=test(save({caught:[1008]}));assert(unknownZ.perfect&&!unknownZ.route42&&!unknownZ.dragonDen);assert(!test(null,{'1008-4':true}).perfect);
  assert.equal(both.summary.overallTotal,empty.summary.overallTotal);
  assert.deepEqual(test(save({caught:[1008]})).checked,[]);
  assert.deepEqual(test(save({confirmed:['1008-4','1008-5']})).checked,[]);
@@ -120,7 +120,7 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
   const decoded=readerContext.decoded;
   const result=test(decoded);assert.equal(result.legendRows.length,result.special.length);const stats={legendary:result.special.length,total:result.total,shiny:result.shiny.length,national:result.national.length,groups:result.groups,forms:result.summary.forms,checked:result.checked,shinyRows:result.shinyRows};
   if(realResult)assert.deepEqual(stats,realResult,lang.id);else realResult=stats;
-  console.log(`OK ${lang.id}: local save ${stats.legendary}/${stats.total} special captures, ${stats.shiny} shiny species, ${stats.national} national species, ${stats.forms}/292 alternate forms; Zygarde checked: ${stats.checked.join(", ")}; shiny rows: ${stats.shinyRows.join(", ")}.`);
+  console.log(`OK ${lang.id}: local save ${stats.legendary}/${stats.total} special captures, ${stats.shiny} shiny species, ${stats.national} national species, ${stats.forms}/292 alternate forms; Zygarde checked: ${stats.checked.join(", ")}; shiny rows: ${stats.shinyRows.join(", ")}; Perfect=${result.perfect}; Route42=${result.route42}; DragonDen=${result.dragonDen}.`);
  }
  console.log(`OK ${lang.id}: 107 special objectives; regional birds, Zygarde variants, deduplication, historical/unknown forms, manual and pending hunts, group totals, linked Zygarde completion, shiny isolation, filters, acquisition labels and run summary.`);
 }

@@ -211,6 +211,29 @@
   for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Évolution"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
  }
 
+ // Super Rod: Renouet/Nuvema Town gift location confirmed in BB2 v1.1.0 by the player.
+ const superRodLocale=Object.freeze({
+  fr:['Méga Canne','Objets clés','Après la Ligue d’Unys','Renouet — parler à Spruce Keteleeria, le père de la Professeure Keteleeria, dans son laboratoire.'],
+  en:['Super Rod','Key Items','After the Unova League','Nuvema Town — speak to Cedric Juniper, Professor Juniper’s father, in her laboratory.'],
+  it:['Super Amo','Strumenti base','Dopo la Lega di Unima','Soffiolieve — parla con il padre della Professoressa Aralia nel suo laboratorio.'],
+  es:['Supercaña','Objetos clave','Después de la Liga de Teselia','Pueblo Arcilla — habla con el padre de la Profesora Encina en su laboratorio.'],
+  ja:['すごいつりざお','たいせつなもの','イッシュリーグクリア後','カノコタウン — アララギ博士の研究所で、博士の父親に話しかける。']
+ });
+ function injectSuperRod(root){
+  const sec=root.querySelector('section.keyitems[data-item-category="Objets clés"]'),grid=sec?.querySelector('.kigrid');
+  if(!grid||grid.querySelector('[data-rom-item-id="447"]'))return;
+  const doc=root.ownerDocument,local=superRodLocale[(window.BB2_LANG||window.BB2_I18N?.locale||'en').split('-')[0]]||superRodLocale.en;
+  const make=(tag,cls,value)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const art=make('article','kirow item-card');art.dataset.romItemId='447';art.dataset.itemAliases='Méga Canne Mega Canne Super Rod Super Amo Supercaña すごいつりざお';
+  const head=make('div','item-card-head'),icon=make('span','kicon'),img=make('img');
+  img.src='img/items-rom/item-0447.png';img.alt='';img.width=30;img.height=30;img.loading='lazy';img.decoding='async';icon.append(img);
+  const where=make('div','kiwhere');where.append(make('b','',local[0]),make('span','',local[1]));head.append(icon,where);
+  const sources=make('div','item-sources'),src=make('div','item-source');src.append(make('span','item-source-label',local[2]),make('span','item-source-text',local[3]));sources.append(src);
+  art.append(head,sources);grid.append(art);
+  const count=grid.querySelectorAll('.item-card').length,total=root.querySelectorAll('.item-card').length;
+  for(const [node,value] of [[sec.querySelector('.item-section-count'),count],[root.querySelector('.item-filter[data-item-filter="Objets clés"] span'),count],[root.querySelector('.item-filter[data-item-filter="Tous"] span'),total],[doc.querySelector('.tabs [data-tab="key-items"] span'),total]])if(node)node.textContent=String(value);
+ }
+
  function bindItems(root){
   must(C.fragmentHashes['key-items']===BB2_ITEMS_MANIFEST['key-items'].sha256,'item reference mismatch');
   const rows=root.querySelectorAll('.item-card');must(rows.length===C.items.length,'item row count');
@@ -224,6 +247,7 @@
   injectShardCheat(root);
   injectV110Items(root);
   injectEvolutionScrolls(root);
+  injectSuperRod(root);
  }
  // Existing evolution links and item search work against the original DOM.
  bindMachines();BB2Lazy.onMount('key-items',bindItems);

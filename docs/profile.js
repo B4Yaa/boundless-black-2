@@ -166,7 +166,7 @@ function build(){
   const k=m.k,id=sid(k);
   if(battleFormGemIds.has(k)||typeFormItems.has(k))continue; // Item ownership is not capture evidence.
   const confirmed=zoneKeys.has(k)||confirmedKeys.has(k)||dexConfirmsBase(k,importCaught)||((k==='493-0'||k==='970-0')&&[...confirmedKeys].some(v=>typeFormItems.has(v)&&typeFormBase(v)===k));
-  if((linkedCaptureForm(k)?undefined:state.manual[k])??confirmed)exactOwned.add(k);
+  if((linkedCaptureForm(k)||k==='1008-4'?undefined:state.manual[k])??confirmed)exactOwned.add(k);
  }
  speciesOwned=new Set();
  for(const m of bases){
@@ -193,14 +193,27 @@ function build(){
   for(const k of pendingShiny){shinyRows.add(k);shinyIds.add(sid(k));}
 }
 function owned(k){return exactOwned.has(k);}
-function completed(k){return typeFormItems.has(k)?typeFormCompleted(k):battleFormGemIds.has(k)?gemFormCompleted(k):owned(k)||owned(linkedCaptureForm(k))||(isRotomForm(k)&&rotomCompleted());}
+// Perfect Zygarde is a battle transformation, not an additional capture.
+function zygardePerfectCompleted(){return importCaught.has(1008)||speciesOwned.has(1008);}
+function zygardePerfectHint(){
+ const labels={fr:'Forme de combat · Zygarde obtenu',en:'Battle form · Zygarde obtained',it:'Forma di lotta · Zygarde ottenuto',es:'Forma de combate · Zygarde obtenido',ja:'戦闘時のフォルム・ジガルデ入手済み'};
+ return labels[window.BB2_LANG]||labels.en;
+}
+function isLegendCaught(k){
+ // The Route 42 catalogue uses the unobtainable 10% key (1008-3),
+ // while the actual Power Construct encounter is 1008-1.
+ if(k==='1008-3'||k==='1008-1')return owned('1008-1')||owned('1008-3');
+ if(k==='1008-0'||k==='1008-2')return owned('1008-0')||owned('1008-2');
+ return owned(k)||(isRotomForm(k)&&rotomCompleted());
+}
+function completed(k){return typeFormItems.has(k)?typeFormCompleted(k):battleFormGemIds.has(k)?gemFormCompleted(k):k==='1008-4'?zygardePerfectCompleted():owned(k)||owned(linkedCaptureForm(k))||(isRotomForm(k)&&rotomCompleted());}
 function linkedCaptureNote(k){
  const linked=linkedCaptureForm(k);
  return linked?BB2_I18N.t('profile.linked_form_completion',{name:byKey.get(linked).n}):'';
 }
-function status(k){
+function status(k,legend=false){
  if(!byKey.has(k))return '';
- if(owned(k))return BB2_T("Déjà obtenu");
+ if(owned(k)||(legend&&isLegendCaught(k)))return BB2_T("Déjà obtenu");
  if(isRotomForm(k)&&rotomCompleted())return rotomCompletionHint();
  if(speciesOwned.has(sid(k)))return BB2_T("Espèce obtenue · forme non confirmée");
  return '';
@@ -361,7 +374,7 @@ for(const r of rows){
  checks.set(k,{input,hint,r,mark,sprite,normalSrc});
  input.addEventListener('change',()=>{
   if(isRotomForm(k)){setRotomManual(input.checked);persist();refresh(true);return;}
-  if(linkedCaptureForm(k)||gemFormLocked(k)||typeFormItems.has(k))return;
+  if(linkedCaptureForm(k)||k==='1008-4'||gemFormLocked(k)||typeFormItems.has(k))return;
   state.manual[k]=input.checked;persist();refresh(true);
  });
 }
@@ -557,7 +570,7 @@ function isTrainerCompleted(key){
 }
 
 window.bb2Profile={getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
- getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
+ getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isLegendCaught,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:759,items:647,badges:16,zones:161,legend:107,forms:308,leagues:2
 });
@@ -850,7 +863,9 @@ function refreshDexChecks(){
   r.classList.toggle('pf-obtained',checked);
   let label=linkedCaptureForm(k)?BB2_I18N.t('profile.unobtainable_form'):checked?(presentKeys.has(k)?BB2_T("Possédé"):confirmedKeys.has(k)?BB2_T("Confirmé"):''):'';
   let disabled=input.disabled,title=input.title;
-  if(isRotomForm(k)){
+  if(k==='1008-4'){
+   disabled=true;label=zygardePerfectCompleted()?zygardePerfectHint():'';title=label;
+  }else if(isRotomForm(k)){
    disabled=rotomAutoCompleted();
    if(rotomCompleted()&&!label)label=rotomCompletionHint();
    title=label;

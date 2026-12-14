@@ -105,8 +105,8 @@ function setManualDone(key,value){
  for(const k of keys){if(value)progress[k]=true;else delete progress[k];}
 }
 const autoDone=k=>{
- if(k.startsWith('wild:')||k.startsWith('legend:'))
-  return !!window.bb2Profile?.isWildCaught(zoneDex.get(k));
+ if(k.startsWith('legend:'))return !!window.bb2Profile?.isLegendCaught(zoneDex.get(k));
+ if(k.startsWith('wild:'))return !!window.bb2Profile?.isWildCaught(zoneDex.get(k));
 
  if(k.startsWith('trainer:'))
   return !!window.bb2Profile?.isTrainerDefeated(k);
@@ -364,7 +364,7 @@ function refresh(){
    if(target){
     let badge=target.querySelector('.pf-zone-owned');
     if(!badge){badge=el('small','pf-zone-owned');target.append(badge);}
-    const status=(u.cat==='wild'&&done(u.key))?'':(window.bb2Profile?.zoneStatus(k)||'');
+    const status=(u.cat==='wild'&&done(u.key))?'':(window.bb2Profile?.zoneStatus(k,u.cat==='legends')||'');
     badge.textContent=status;badge.hidden=!status;
    }
   }
