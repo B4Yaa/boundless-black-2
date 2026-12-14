@@ -1,5 +1,6 @@
 // Build standalone, script-free map reference pages from the interactive map source.
 import fs from 'node:fs';
+import {renderInteractiveEntry} from './seo-interactive-entry.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -9,7 +10,7 @@ const json=p=>JSON.parse(read(p));
 const copy={"fr":["Carte d’Unys et de Johto","Carte de Pokémon Boundless Black 2 : villes, routes, grottes et autres lieux d’Unys et de Johto.","Retrouvez les lieux représentés sur les cartes du jeu. La carte interactive permet d’ouvrir les fiches des zones et de suivre votre progression.","Ouvrir la carte interactive","Documentation","Unys","Johto","Lieux hors carte","Villes","Routes","Autres lieux","Langues"],"en":["Unova and Johto maps","Pokémon Boundless Black 2 maps of Unova and Johto: cities, routes, caves and other locations.","Explore locations shown on the in-game maps. Open the interactive map to view zone details and track your progress.","Open the interactive map","Documentation","Unova","Johto","Off-map locations","Cities and towns","Routes","Other locations","Languages"],"it":["Mappe di Unima e Johto","Mappe di Pokémon Boundless Black 2: città, percorsi, grotte e altri luoghi di Unima e Johto.","Consulta i luoghi presenti sulle mappe del gioco. Apri la mappa interattiva per vedere le schede delle zone e seguire i progressi.","Apri la mappa interattiva","Documentazione","Unima","Johto","Luoghi fuori mappa","Città","Percorsi","Altri luoghi","Lingue"],"es":["Mapas de Teselia y Johto","Mapas de Pokémon Boundless Black 2: ciudades, rutas, cuevas y otros lugares de Teselia y Johto.","Consulta los lugares de los mapas del juego. Abre el mapa interactivo para ver las fichas de las zonas y seguir tu progreso.","Abrir el mapa interactivo","Documentación","Teselia","Johto","Lugares fuera del mapa","Ciudades y pueblos","Rutas","Otros lugares","Idiomas"],"ja":["イッシュ・ジョウト地方のマップ","Pokémon Boundless Black 2のイッシュ・ジョウト地方のマップ。街、道路、洞窟などの場所を掲載。","ゲーム内マップに表示される場所を確認できます。インタラクティブマップでは各エリアの詳細や進捗を確認できます。","インタラクティブマップを開く","攻略Wiki","イッシュ","ジョウト","マップ外の場所","街","道路","その他の場所","言語"]};
 const fallback={"it":{"Cherrygrove City":"Fiorpescopoli","New Bark Town":"Borgo Foglianova","Safari Zone":"Zona Safari","Battle Frontier":"Parco Lotta"},"es":{"Battle Frontier":"Frente Batalla"},"ja":{"Battle Frontier":"バトルフロンティア"}};
 const style=":root{color-scheme:dark;--bg:#17191e;--panel:#20232b;--ink:#e8ebf3;--line:#373c48;--link:#9fc6ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:16px 22px}header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-bottom:1px solid var(--line)}header strong{flex:1}a{color:var(--link)}a:focus-visible{outline:2px solid var(--link);outline-offset:3px}h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2}h2{margin-top:0}section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}.map{display:block;width:min(100%,640px);height:auto;image-rendering:pixelated;margin:auto;border:1px solid var(--line);border-radius:6px}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}ul{padding-left:22px;margin-top:0}.cta{display:inline-block;background:var(--panel);border:1px solid var(--link);border-radius:8px;padding:10px 16px;font-weight:600}nav{display:flex;flex-wrap:wrap;gap:12px}p{max-width:80ch}";
-function renderMapPages(source,registry,packs,copy,fallback,style){
+function renderMapPages(source,registry,packs,copy,fallback,style,shell){
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const readPlaces=k=>{const m=source.match(new RegExp("const "+k+"=(\\[.*\\]);"));if(!m)throw Error("Missing "+k);return JSON.parse(m[1]);};
  const unys=readPlaces("PLACES"),johto=readPlaces("PLACES_JOHTO"),all=[...unys,...johto];
@@ -25,16 +26,16 @@ function renderMapPages(source,registry,packs,copy,fallback,style){
   const interactive=`../../?lang=${id}#carte`;
   const html=`<!doctype html>\n<html lang="${id}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">\n${alts}\n<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><style>${style}</style></head><body><header><strong>Boundless Black 2</strong><a href="../">${esc(guide)}</a><nav aria-label="${esc(languages)}">${langLinks}</nav></header><main><h1>${esc(heading)} — Boundless Black 2</h1><p>${esc(intro)}</p><a class="cta" href="${interactive}">${esc(open)}</a>${region("unys",unova,unys)}${region("johto",johtoName,johto)}<section><h2>${esc(off)}</h2>${list(unys.filter(p=>p.t==="hors"))}</section><a class="cta" href="${interactive}">${esc(open)}</a></main><footer><a href="../">${esc(guide)}</a></footer></body></html>\n`;
   if((html.match(/data-map-place=/g)||[]).length!==all.length||/<script\b/i.test(html))throw Error("Map output contract "+id);
-  outputs["docs/"+id+"/map/index.html"]=html;urls.push(url);
+  outputs["docs/"+id+"/map/index.html"]=renderInteractiveEntry(shell,registry,id,"carte","map",html);urls.push(url);
  }
  return {outputs,urls,count:all.length};
 }
 function updateSitemap(s,urls){const wanted=new Set(urls);const clean=s.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g,(a,u)=>wanted.has(u)?"":a);if(!clean.includes("\n</urlset>"))throw Error("Missing sitemap end");return clean.replace("\n</urlset>","\n"+urls.map(u=>"  <url>\n    <loc>"+u+"</loc>\n  </url>").join("\n")+"\n</urlset>");}
 const registry=json('docs/i18n/languages.json');
 const packs=Object.fromEntries(registry.languages.filter(l=>l.enabled).map(l=>[l.id,json('docs/'+l.ui.path)]));
-const {outputs,urls,count}=renderMapPages(read('docs/carte.js'),registry,packs,copy,fallback,style);
+const {outputs,urls,count}=renderMapPages(read('docs/carte.js'),registry,packs,copy,fallback,style,read('docs/index.html'));
 outputs['sitemap.xml']=updateSitemap(read('sitemap.xml'),urls);
 const mode=process.argv[2]||'--check';
 assert(['--check','--write'].includes(mode));
 for(const [file,content] of Object.entries(outputs)){const dest=path.join(root,file);if(mode==='--write'){fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content,'utf8');}else assert.equal(read(file),content,'Stale generated file '+file);}
-console.log('OK: '+urls.length+' map pages, '+count+' places per language, no browser scripts.');
+console.log('OK: '+urls.length+' map pages, '+count+' places per language, original wiki runtime and indexable snapshots.');

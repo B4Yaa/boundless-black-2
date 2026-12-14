@@ -133,7 +133,7 @@ function setRegion(r){
  if(input.value)run();
 }
 region.addEventListener('change',()=>setRegion(region.value));
-wrap.append(top,search,mapbox,side);panel.append(wrap,tip);
+wrap.append(top,search,mapbox,side);panel.replaceChildren(wrap,tip);
 
 // --- Couleurs de progression ---
 function paint(){
