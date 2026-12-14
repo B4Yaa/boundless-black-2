@@ -2,11 +2,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {renderCatalogue} from './seo-catalogue-snapshot.mjs';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
 const json=p=>JSON.parse(read(p));
-function renderSections(shell,copy,registry,packs,rawCaps,baseCaps,caps,shinySource,only=null){
+function renderSections(shell,copy,registry,packs,rawCaps,baseCaps,caps,shinySource,only=null,catalogues={}){
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const decode=s=>s.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">");
  const langs=registry.languages.filter(l=>l.enabled),ids=langs.map(l=>l.id),sections=Object.keys(copy);
@@ -52,6 +53,8 @@ function renderSections(shell,copy,registry,packs,rawCaps,baseCaps,caps,shinySou
      .replace(/(<span class="lcstage">)([1-8]) badges?(<\/span>)/g,(_,a,n,b)=>a+esc(badge(Number(n)))+b);
     tabTitle=id==="fr"?"Limites de niveau":labels["68518"].text;
     if((snapshot.match(/<li>/g)||[]).length!==10)throw Error("Invalid cap count "+id);
+   }else if(catalogues[section]?.[id]){
+    const result=catalogues[section][id];snapshot=result.html;tabTitle=result.title;
    }else throw Error("Unknown section "+section);
    const alternates=ids.map(l=>`<link rel="alternate" hreflang="${l}" href="${root+route(section,l)}" data-bb2-dex-alternate>`).concat(`<link rel="alternate" hreflang="x-default" href="${root+route(section,"en")}" data-bb2-dex-alternate>`).join("\n");
    const links=langs.map(l=>`<a href="${route(section,l.id)}" lang="${l.id}" hreflang="${l.id}">${esc(l.name)}</a>`).join(" · ");
@@ -64,7 +67,7 @@ function renderSections(shell,copy,registry,packs,rawCaps,baseCaps,caps,shinySou
    html=one(html,'<main id="wild" role="tabpanel"></main>','<main id="wild" role="tabpanel" hidden></main>');
    html=one(html,new RegExp('<main hidden(?:="")? id="'+section+'" role="tabpanel"></main>'),'<main id="'+section+'" role="tabpanel">'+snapshot+'</main>');
    html=one(html,'aria-controls="wild" aria-selected="true"','aria-controls="wild" aria-selected="false"');
-   html=one(html,new RegExp('(<a href="fr/'+section+'/" aria-controls="'+section+'" aria-selected=")false("[^>]*>)[^<]+(</a>)'),(_,a,b,d)=>a+'true'+b+esc(tabTitle)+d);
+   html=one(html,new RegExp('(<a href="fr/'+section+'/" aria-controls="'+section+'" aria-selected=")false("[^>]*>)[^<]+((?:<span>\\d+</span>)?</a>)'),(_,a,b,d)=>a+'true'+b+esc(tabTitle)+d);
    for(const s of sections)html=one(html,'<a href="fr/'+s+'/" aria-controls="'+s+'"','<a href="'+route(s,id)+'" aria-controls="'+s+'"');
    html=one(html,/<a href="#dex" aria-controls="dex"/,'<a href="'+(id==="fr"?"pokedex/":id+"/pokedex/")+'" aria-controls="dex"');
    html=one(html,/(<select id="bb2-language"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+ids.map(l=>'<option value="'+l+'"'+(l===id?' selected':'')+'>'+l.toUpperCase()+'</option>').join("")+b);
@@ -76,7 +79,8 @@ function renderSections(shell,copy,registry,packs,rawCaps,baseCaps,caps,shinySou
  return {outputs,urls};
 }
 function updateSitemap(s,urls){
- const clean=s.replace(/\s*<url>\s*<loc>https:\/\/b4yaa\.github\.io\/boundless-black-2\/docs\/(?:fr|en|it|es|ja)\/(?:shiny-rates|level-caps)\/<\/loc>\s*<\/url>/g,"");
+ const wanted=new Set(urls);
+ const clean=s.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g,(all,url)=>wanted.has(url)?'':all);
  const marker=/(\n  <url>\n    <loc>https:\/\/b4yaa\.github\.io\/boundless-black-2\/docs\/fr\/<\/loc>)/;
  if(!marker.test(clean))throw Error("Missing guide sitemap marker");
  return clean.replace(marker,"\n"+urls.map(u=>"  <url>\n    <loc>"+u+"</loc>\n  </url>").join("\n")+"$1");
@@ -86,7 +90,27 @@ const registry=json('docs/i18n/languages.json');
 const langs=registry.languages.filter(l=>l.enabled);
 const packs=Object.fromEntries(langs.map(l=>[l.id,json('docs/'+l.ui.path)]));
 const caps=Object.fromEntries(langs.filter(l=>l.sections).map(l=>[l.id,json('docs/'+l.sections['level-caps'].path)]));
-const {outputs,urls}=renderSections(read('docs/index.html'),copy,registry,packs,read('docs/fragments/level-caps.html'),json('docs/i18n/en-level-caps.json'),caps,read('docs/js/shiny-rates.js'));
+const catalogueIds=['trainers','key-items','legendaries'];
+const sources=Object.fromEntries(catalogueIds.map(s=>[s,read('docs/fragments/'+s+'.html')]));
+const enRuntime=json('docs/i18n/en-runtime.json');
+const frZones=json('docs/data/explore-zones.json');
+const localizedZones={en:enRuntime.zones,es:json('docs/i18n/es/runtime.json').zones,ja:json('docs/i18n/ja/runtime.json').zones};
+const zoneNames=Object.fromEntries(langs.map(l=>{
+ const list=l.id==='fr'?frZones:l.id==='it'?enRuntime.zones.map(z=>({...z,name:packs.it.domains.locations[z.name]||z.name})):localizedZones[l.id];
+ assert(list.length===frZones.length&&list.every((z,i)=>z.id===frZones[i].id),'Catalogue zone identity mismatch '+l.id);
+ return [l.id,Object.fromEntries(frZones.map((z,i)=>[z.name,list[i].name]))];
+}));
+const dex=Object.fromEntries(langs.map(l=>[l.id,json('docs/'+(l.catalogue?.path||'i18n/'+l.id+'/dex.json'))]));
+const basePatches={trainers:json('docs/i18n/en-trainers.json'),'key-items':json('docs/i18n/en-key-items.json'),legendaries:enRuntime.patches};
+const trainerGrids=json('docs/data/trainer-presentation.json').sections.trainers.statGrids;
+const catalogues=Object.fromEntries(catalogueIds.map(section=>[section,Object.fromEntries(langs.map(l=>{
+ const entry=l.sections?.[section==='legendaries'?'core':section];
+ const overlay=entry?json('docs/'+entry.path):{};
+ return [l.id,renderCatalogue(section,l.id,copy[section][l.id],sources[section],{
+  pack:packs[l.id],enUi:enRuntime.ui,basePatches:basePatches[section],overlay,dex:dex[l.id],frDex:dex.fr,enDex:dex.en,zoneNames:zoneNames[l.id],trainerGrids
+ })];
+}))]));
+const {outputs,urls}=renderSections(read('docs/index.html'),copy,registry,packs,read('docs/fragments/level-caps.html'),json('docs/i18n/en-level-caps.json'),caps,read('docs/js/shiny-rates.js'),null,catalogues);
 outputs['sitemap.xml']=updateSitemap(read('sitemap.xml'),urls);
 const mode=process.argv[2]||'--check';
 assert(['--check','--write'].includes(mode),'Usage: node tools/build-seo-sections.mjs [--check|--write]');
@@ -95,4 +119,5 @@ for(const [file,content] of Object.entries(outputs)){
  if(mode==='--write'){fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content,'utf8');}
  else assert.equal(read(file),content,'Stale generated file '+file+'; run node tools/build-seo-sections.mjs --write');
 }
-console.log('OK: ten localized original wiki section routes, 10 shiny rows and 10 level cap stages per language, reciprocal hreflang, canonicals, sitemap.');
+console.log('OK: '+Object.keys(copy).length*langs.length+' localized original wiki section routes, reciprocal hreflang, canonicals, sitemap.');
+for(const id of catalogueIds){const result=catalogues[id].fr;console.log(id+': '+result.count+' records per language; '+result.omitted+' deliberately omitted from the SEO summary.');}

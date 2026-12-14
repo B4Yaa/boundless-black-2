@@ -57,7 +57,7 @@ function renderGuides(shell,copy,registry,fr,en,it,es,ja,wild,labels){
   html=one(html,/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>a+JSON.stringify({...JSON.parse(data),name:c.title,description:c.description,url:urls[id],inLanguage:id})+b);
   html=one(html,'<main id="wild" role="tabpanel"></main>','<main id="wild" role="tabpanel">'+content+'</main>');
   html=one(html,/<a href="#dex" aria-controls="dex"/,'<a href="'+dex+'" aria-controls="dex"');
-  for(const section of ['shiny-rates','level-caps'])html=one(html,'<a href="fr/'+section+'/" aria-controls="'+section+'"','<a href="'+id+'/'+section+'/" aria-controls="'+section+'"');
+  for(const [,section] of shell.matchAll(/<a href="fr\/([a-z-]+)\/" aria-controls="\1"/g))html=one(html,'<a href="fr/'+section+'/" aria-controls="'+section+'"','<a href="'+id+'/'+section+'/" aria-controls="'+section+'"');
   html=one(html,/(<select id="bb2-language"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+langs.map(l=>'<option value="'+l+'"'+(l===id?' selected':'')+'>'+l.toUpperCase()+'</option>').join("")+b);
   html=one(html,"</head><body>",'<noscript><style>#bb2-data-status{display:none!important}</style></noscript>\n</head><body>');
   outputs["docs/"+id+"/index.html"]=html;

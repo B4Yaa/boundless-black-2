@@ -14,7 +14,7 @@ function fixture(lang,start){
  const location={get href(){return href.value;},set href(v){href.value=new URL(v,href.value).href;},get pathname(){return new URL(href.value).pathname;},get search(){return new URL(href.value).search;},get hash(){return new URL(href.value).hash;}};
  const isDex=langs.some(l=>location.pathname===new URL(route(l),origin).pathname);
  const isGuide=langs.some(l=>location.pathname===new URL(l+'/',origin).pathname);
- const section=['shiny-rates','level-caps'].find(id=>langs.some(l=>location.pathname===new URL(l+'/'+id+'/',origin).pathname));
+ const section=['shiny-rates','level-caps','trainers','key-items','legendaries'].find(id=>langs.some(l=>location.pathname===new URL(l+'/'+id+'/',origin).pathname));
  const canonicalNode={href:isDex?canonical+route(lang):isGuide?canonical+lang+'/':section?canonical+lang+'/'+section+'/':canonical};
  const alternates=[];let base=isDex||isGuide||section?{isConnected:true,href:origin,remove(){base=null;}}:null;
  const json={textContent:JSON.stringify({name:'Guide',url:canonical})};
@@ -60,12 +60,12 @@ for(const lang of langs){
  assert.equal(f.alternates.length,6);
  f.c.bb2ProfileRoute('dex',false);
  assert.equal(f.location.href,origin+route(lang));
- f.c.bb2ProfileRoute('trainers',false);
- assert.equal(f.location.href,origin+'?lang='+lang+'#trainers');
+ f.c.bb2ProfileRoute('venues',false);
+ assert.equal(f.location.href,origin+'?lang='+lang+'#venues');
  f.c.bb2ProfileRoute('wild',false);
  assert.equal(f.location.href,origin+lang+'/');
 }
-for(const lang of langs)for(const id of ['shiny-rates','level-caps']){
+for(const lang of langs)for(const id of ['shiny-rates','level-caps','trainers','key-items','legendaries']){
  const f=fixture(lang,lang+'/'+id+'/');
  f.c.bb2ProfileRoute(id,true);
  assert.equal(f.location.href,origin+lang+'/'+id+'/');
@@ -74,8 +74,8 @@ for(const lang of langs)for(const id of ['shiny-rates','level-caps']){
  assert.equal(JSON.parse(f.json.textContent).inLanguage,lang);
  f.c.bb2ProfileRoute('profile',false);
  assert.equal(f.location.href,origin+'profile/?lang='+lang);
- f.c.bb2ProfileRoute('trainers',false);
- assert.equal(f.location.href,origin+'?lang='+lang+'#trainers');
+ f.c.bb2ProfileRoute('venues',false);
+ assert.equal(f.location.href,origin+'?lang='+lang+'#venues');
  f.c.bb2ProfileRoute('wild',false);
  assert.equal(f.location.href,origin+lang+'/');
  f.c.bb2ProfileRoute('dex',false);
@@ -85,6 +85,14 @@ for(const lang of langs)for(const id of ['shiny-rates','level-caps']){
  const legacy=fixture(lang,'?lang='+lang+'#'+id);
  legacy.c.bb2ProfileRoute(id,true);
  assert.equal(legacy.location.href,origin+lang+'/'+id+'/');
+}
+for(const lang of langs){
+ const deep=fixture(lang,'?lang='+lang+'#key-items/Pierre%20Feu');
+ deep.c.bb2ProfileRoute('key-items',true);
+ assert.equal(deep.location.href,origin+lang+'/key-items/#key-items/Pierre%20Feu');
+ assert.equal(deep.canonicalNode.href,canonical+lang+'/key-items/');
+ deep.c.bb2ProfileRoute('dex',false);
+ assert.equal(deep.location.href,origin+route(lang));
 }
 const i18n=read('bb2-i18n.js').replace('window.BB2_T=legacy;','window.testChangeLanguage=changeLanguage;window.BB2_T=legacy;');
 const languages=langs.map(id=>({id,enabled:true,locale:id,base:id==='fr'?'fr':'en',ui:{path:id}}));
@@ -108,7 +116,7 @@ for(const lang of langs){
  c.window.testChangeLanguage('es');
  assert.equal(location.href,origin+'es/');
 }
-for(const lang of langs)for(const id of ['shiny-rates','level-caps']){
+for(const lang of langs)for(const id of ['shiny-rates','level-caps','trainers','key-items','legendaries']){
  const location={href:origin+lang+'/'+id+'/?lang=ja'};
  let saved='it';
  const c={URL,Intl,location,navigator:{language:'en'},localStorage:{getItem:()=>saved,setItem:(_,v)=>{saved=v;}},window:{}};
@@ -119,4 +127,12 @@ for(const lang of langs)for(const id of ['shiny-rates','level-caps']){
  c.window.testChangeLanguage('es');
  assert.equal(location.href,origin+'es/'+id+'/');
 }
-console.log('OK: five localized Pokédex and guide routes, ten localized section routes, language path precedence, legacy links, Arceus deep links, canonical metadata, hreflang and in-place Guide/Profile transitions. Browser smoke test still required.');
+for(const lang of langs){
+ const location={href:origin+lang+'/key-items/#key-items/Pierre%20Feu'};
+ const c={URL,Intl,location,navigator:{language:'en'},localStorage:{getItem:()=>lang,setItem(){}},window:{}};
+ vm.createContext(c);vm.runInContext(i18n,c);
+ await c.window.BB2_I18N.load({entry:e=>Promise.resolve(e.path==='registry'?{schema:1,languages,default:'en'}:{messages:{}})},{path:'registry'});
+ c.window.testChangeLanguage('ja');
+ assert.equal(location.href,origin+'ja/key-items/#key-items/Pierre%20Feu');
+}
+console.log('OK: five localized Pokédex and guide routes, 25 localized section routes, language path precedence, legacy links, Arceus deep links, canonical metadata, hreflang and in-place Guide/Profile transitions. Browser smoke test still required.');

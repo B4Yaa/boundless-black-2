@@ -6,7 +6,7 @@
  const KEY='bb2-language-v1';
  const dexRoute=url=>url.pathname.match(/^(.*\/docs\/)(?:(fr|en|it|es|ja)\/)?pokedex\/(?:index\.html)?$/);
  const guideRoute=url=>url.pathname.match(/^(.*\/docs\/)(fr|en|it|es|ja)\/(?:index\.html)?$/);
- const sectionRoute=url=>url.pathname.match(/^(.*\/docs\/)(fr|en|it|es|ja)\/(shiny-rates|level-caps)\/(?:index\.html)?$/);
+ const sectionRoute=url=>url.pathname.match(/^(.*\/docs\/)(fr|en|it|es|ja)\/(shiny-rates|level-caps|trainers|key-items|legendaries)\/(?:index\.html)?$/);
  const routeLanguage=url=>{const m=dexRoute(url);return m?(m[2]||'fr'):(sectionRoute(url)?.[2]||guideRoute(url)?.[2]||null);};
  const own=(obj,key)=>obj!=null&&Object.prototype.hasOwnProperty.call(obj,key);
  const lookup=(obj,key,fallback)=>own(obj,key)&&typeof obj[key]==='string'?obj[key]:fallback;
