@@ -66,7 +66,7 @@ Italian translation and integration: Low Priority.
 
 Japanese translation and adaptation: [めたもん](https://github.com/metamongame-wq) (metamon, X: [@976wp](https://x.com/976wp)), with additional integration and review by B4Ya.
 
-Documentation contributors: Dowflamingow and Low Priority.
+Documentation contributors: B4Ya, Dowflamingow and Low Priority.
 
 Low Priority contributed ROM extraction research, catalogue comparisons and Italian translation reference data. Italian translation candidates must be reviewed before publication.
 
