@@ -68,7 +68,7 @@ function renderSections(shell,copy,registry,packs,rawCaps,baseCaps,caps,shinySou
    html=one(html,new RegExp('<main hidden(?:="")? id="'+section+'" role="tabpanel"></main>'),'<main id="'+section+'" role="tabpanel">'+snapshot+'</main>');
    html=one(html,'aria-controls="wild" aria-selected="true"','aria-controls="wild" aria-selected="false"');
    html=one(html,new RegExp('(<a href="fr/'+section+'/" aria-controls="'+section+'" aria-selected=")false("[^>]*>)[^<]+((?:<span>\\d+</span>)?</a>)'),(_,a,b,d)=>a+'true'+b+esc(tabTitle)+d);
-   for(const s of sections)html=one(html,'<a href="fr/'+s+'/" aria-controls="'+s+'"','<a href="'+route(s,id)+'" aria-controls="'+s+'"');
+   for(const [,s] of shell.matchAll(/<a href="fr\/([a-z-]+)\/" aria-controls="\1"/g))html=one(html,'<a href="fr/'+s+'/" aria-controls="'+s+'"','<a href="'+route(s,id)+'" aria-controls="'+s+'"');
    html=one(html,/<a href="#dex" aria-controls="dex"/,'<a href="'+(id==="fr"?"pokedex/":id+"/pokedex/")+'" aria-controls="dex"');
    html=one(html,/(<select id="bb2-language"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+ids.map(l=>'<option value="'+l+'"'+(l===id?' selected':'')+'>'+l.toUpperCase()+'</option>').join("")+b);
    html=html.replace(/(<[^>]+data-for="wild"[^>]*)(>)/g,(all,a,b)=>/\bhidden(?:\s|=|$)/.test(a)?all:a+" hidden"+b);

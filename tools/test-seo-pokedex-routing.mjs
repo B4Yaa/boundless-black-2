@@ -14,7 +14,7 @@ function fixture(lang,start){
  const location={get href(){return href.value;},set href(v){href.value=new URL(v,href.value).href;},get pathname(){return new URL(href.value).pathname;},get search(){return new URL(href.value).search;},get hash(){return new URL(href.value).hash;}};
  const isDex=langs.some(l=>location.pathname===new URL(route(l),origin).pathname);
  const isGuide=langs.some(l=>location.pathname===new URL(l+'/',origin).pathname);
- const section=['shiny-rates','level-caps','trainers','key-items','legendaries','map','tms'].find(id=>langs.some(l=>location.pathname===new URL(l+'/'+id+'/',origin).pathname));
+ const section=['shiny-rates','level-caps','trainers','key-items','legendaries','map','tms','secrets','story-guide'].find(id=>langs.some(l=>location.pathname===new URL(l+'/'+id+'/',origin).pathname));
  const canonicalNode={href:isDex?canonical+route(lang):isGuide?canonical+lang+'/':section?canonical+lang+'/'+section+'/':canonical};
  const alternates=[];let base=isDex||isGuide||section?{isConnected:true,href:origin,remove(){base=null;}}:null;
  const json={textContent:JSON.stringify({name:'Guide',url:canonical})};
@@ -65,7 +65,7 @@ for(const lang of langs){
  f.c.bb2ProfileRoute('wild',false);
  assert.equal(f.location.href,origin+lang+'/');
 }
-for(const lang of langs)for(const id of ['shiny-rates','level-caps','trainers','key-items','legendaries','map','tms']){
+for(const lang of langs)for(const id of ['shiny-rates','level-caps','trainers','key-items','legendaries','map','tms','secrets','story-guide']){
  const f=fixture(lang,lang+'/'+id+'/');
  f.c.bb2ProfileRoute(id==='map'?'carte':id,true);
  assert.equal(f.location.href,origin+lang+'/'+id+'/');
@@ -103,7 +103,7 @@ for(const lang of langs){
  const alternatives=[...f.alternates];
  f.c.bb2ProfileRoute('trainers',false);
  assert.deepEqual(f.alternates,alternatives,'Repeated route replaced SEO links');
- for(const id of ['profile','dex','venues','wild','key-items','level-caps','legendaries','shiny-rates','trainers','map','tms']){
+ for(const id of ['profile','dex','venues','wild','key-items','level-caps','legendaries','shiny-rates','trainers','map','tms','secrets','story-guide']){
   f.c.bb2ProfileRoute(id==='map'?'carte':id,false);
   assert.equal(f.document.querySelector('base[data-bb2-profile-base]'),base,'Asset base replaced');
   assert.equal(base.href,href,'Asset base rewritten during navigation');
@@ -133,7 +133,7 @@ for(const lang of langs){
  c.window.testChangeLanguage('es');
  assert.equal(location.href,origin+'es/');
 }
-for(const lang of langs)for(const id of ['shiny-rates','level-caps','trainers','key-items','legendaries','map','tms']){
+for(const lang of langs)for(const id of ['shiny-rates','level-caps','trainers','key-items','legendaries','map','tms','secrets','story-guide']){
  const location={href:origin+lang+'/'+id+'/?lang=ja'};
  let saved='it';
  const c={URL,Intl,location,navigator:{language:'en'},localStorage:{getItem:()=>saved,setItem:(_,v)=>{saved=v;}},window:{}};
@@ -152,4 +152,4 @@ for(const lang of langs){
  c.window.testChangeLanguage('ja');
  assert.equal(location.href,origin+'ja/key-items/#key-items/Pierre%20Feu');
 }
-console.log('OK: five localized Pokédex and guide routes, 35 localized section routes, language path precedence, legacy links, Arceus deep links, canonical metadata, hreflang and in-place Guide/Profile transitions. Browser smoke test still required.');
+console.log('OK: five localized Pokédex and guide routes, 45 localized section routes, language path precedence, legacy links, Arceus deep links, canonical metadata, hreflang and in-place Guide/Profile transitions. Browser smoke test still required.');
