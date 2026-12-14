@@ -314,6 +314,12 @@
   let uiRefs = null;
   let routeRecords = [];
   let mounted = false;
+  const mountedEncounterRoutes = new WeakSet();
+  function mountVisibleEncounters(route, near) {
+    if (!near || mountedEncounterRoutes.has(route) || !window.BB2WildHeld) return;
+    window.BB2WildHeld.mountEncounters(route);
+    mountedEncounterRoutes.add(route);
+  }
 
   function syncBars() {
     if (!uiRefs) return;
@@ -363,7 +369,7 @@
       }
 
       const zoneHit = !exact&&(!w || Number.isFinite(BB2Search.score(rr.zoneText+' '+BB2Search.node(rr.el.querySelector('h2')),w)));
-      let anyMethodVis = false,estimatedHeight=62;
+      let anyMethodVis = false;
 
       const effectiveSeason=st.season;
       rr.el.querySelectorAll('button[data-season-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seasonPick===effectiveSeason)));
@@ -383,7 +389,7 @@
           }
           const rows = rowsFor(m);
           const methodTitleHit = zoneHit || !w || Number.isFinite(BB2Search.score((m.querySelector('h3')?.textContent || '')+' '+BB2Search.node(m.querySelector('h3')),w));
-          let anyRowVis = false,visibleRows=0;
+          let anyRowVis = false;
           for (const li of rows) {
             const rSeasons = li.dataset.seasons ? li.dataset.seasons.split(/\s+/).filter(Boolean) : null;
             const seasonOk = !rSeasons || effectiveSeason === 'all' || rSeasons.includes(effectiveSeason);
@@ -394,18 +400,18 @@
             const searchOk = exact ? node?.dataset.obtainKey===exact : methodTitleHit || nameHit;
             setHidden(li,!(seasonOk && searchOk));
             li.classList.toggle('wl-mhit', Boolean(w && !zoneHit && seasonOk && nameHit));
-            if (!li.hidden){anyRowVis=true;visibleRows++;}
+            if (!li.hidden)anyRowVis=true;
           }
           // Handle ".same" reference methods (no ol > li)
           if (!rows.length) {
             setHidden(m,!!exact || !methodTitleHit);
-            if (!m.hidden){anyMethodVis=true;estimatedHeight+=58;}
+            if (!m.hidden)anyMethodVis=true;
           } else {
             setHidden(m,!anyRowVis);
             if (anyRowVis) {
               enhanceMethodEl(m, effectiveSeason);
               anyMethodVis = true;
-              estimatedHeight+=54+44*visibleRows;
+              
             }
           }
         }
@@ -413,16 +419,11 @@
         rr.methodsWrap.querySelectorAll(':scope > .season').forEach((sh) => {
           const sArr = sh.dataset.seasons ? sh.dataset.seasons.split(/\s+/).filter(Boolean) : null;
           setHidden(sh,Boolean(sArr && effectiveSeason !== 'all' && !sArr.includes(effectiveSeason)));
-          if(!sh.hidden)estimatedHeight+=36;
         });
       }
 
       setHidden(rr.el,!anyMethodVis);
-      if(!rr.el.hidden){
-        visibleCount++;
-        const estimate=estimatedHeight+'px';
-        if(rr.el.style.getPropertyValue('--wl-estimated-height')!==estimate)rr.el.style.setProperty('--wl-estimated-height',estimate);
-      }
+      if(!rr.el.hidden)visibleCount++;
     }
 
     setHidden(uiRefs.emptyMsg,visibleCount > 0);
@@ -655,10 +656,9 @@
 
     syncBars();
     applyFilters();
-    BB2Core.observeViewport(routeRecords.map(r=>r.el),(route,near)=>{
-      if(near)window.BB2WildHeld?.mountEncounters(route);
-      else window.BB2WildHeld?.unmountEncounters(route);
-    },{rootMargin:'900px 0px',batch:3});
+    // Mount badges once near the viewport. Removing and reinserting them can
+    // change wrapping and trigger another multicolumn layout on every scroll.
+    BB2Core.observeViewport(routeRecords.map(r=>r.el),mountVisibleEncounters,{rootMargin:'900px 0px',batch:3});
   }
 
   window.bb2Wild = Object.freeze({

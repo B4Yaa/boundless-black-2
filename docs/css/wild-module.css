@@ -272,7 +272,7 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
   width: 100% !important;
   margin-bottom: 14px;
   vertical-align: top;
-  content-visibility: auto;
+  content-visibility: visible;
 }
 .wl-mod[data-wlayout="mosaic"] .wl-zones > .route[hidden] {
   display: none !important;
@@ -625,6 +625,10 @@ main#wild.wl-w-full { --wl-max-w: 100%; }
 /* A verified historical encounter subset is not a second visible zone. */
 #wild .route[data-wl-alias]{display:none!important}
 
-/* Columns need a realistic reserve when the route is outside the viewport. */
+/* Balanced CSS columns require real card heights, not viewport-dependent placeholders.
+ * Keep containment in the fixed grid layouts, where it does not rebalance columns. */
 .wl-mod[data-wlayout="mosaic"] .wl-zones > .route,
-.wl-mod[data-wlayout="auto"] .wl-zones > .route {contain-intrinsic-size:auto var(--wl-estimated-height,340px);}
+.wl-mod[data-wlayout="auto"] .wl-zones > .route {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
