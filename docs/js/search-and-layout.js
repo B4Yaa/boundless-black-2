@@ -257,7 +257,7 @@ addEventListener('bb2:ready',openEvolutionItemHash);
 addEventListener('hashchange',()=>{if(openEvolutionItemHash())return;const [id,k]=location.hash.slice(1).split('/'),tab=document.querySelector(id?`[data-tab="${CSS.escape(id)}"]`:'.tabs [data-tab="wild"]');if(!tab)return;   // sans # : la page d’accueil du guide
  tab.click();   // l'onglet et son défilement horizontal mémorisé
  const r=id==='dex'&&k&&document.querySelector(`.dextable tr[data-k="${CSS.escape(k)}"]`);if(!r)return;
- if(r.getAttribute('aria-expanded')!=='true')r.click();else history.replaceState(null,'','#dex/'+k);
+ if(r.getAttribute('aria-expanded')!=='true')r.click();else history.replaceState(null,'',new URL('#dex/'+k,location.href).href);
  const top=document.querySelector('.topbar'),off=getComputedStyle(top).position==='sticky'?top.offsetHeight:0;
  scrollTo(0,r.getBoundingClientRect().top+scrollY-off-8)});
 // Noms de Pokémon (routes, Dresseurs, légendaires, Ultra-Exploration) : lien vers leur fiche.

@@ -4,6 +4,13 @@ const tabs=[...document.querySelectorAll('[data-tab]')];
 // asset base in /docs/ while the address bar uses the real /docs/profile/ URL.
 const bb2GuideURL=new URL('../',document.currentScript.src);
 const bb2ProfileURL=new URL('profile/',bb2GuideURL);
+// Shared with tools/build-seo-pokedex.mjs: canonical route and localized metadata.
+const bb2DexCopy=/* BB2_SEO_DEX_COPY */ {"fr":{"name":"Français","title":"Pokémon Boundless Black 2 — Pokédex, types et statistiques","description":"Consultez le Pokédex de Boundless Black 2 : types, statistiques, talents, capacités, évolutions, lieux de capture et suivi des Pokémon obtenus.","heading":"Pokédex de Pokémon Boundless Black 2","search":"Rechercher un nom, un type ou un talent","headers":["Nº","","Nom","Type","PV","Att.","Déf.","Att. Spé.","Déf. Spé.","Vit.","Total"],"mega":"Méga"},"en":{"name":"English","title":"Pokémon Boundless Black 2 Pokédex — Types & Base Stats","description":"Explore the Boundless Black 2 Pokédex: Pokémon types, base stats, abilities, moves, evolutions, encounter locations and capture tracking.","heading":"Pokémon Boundless Black 2 Pokédex","search":"Search name, type or ability","headers":["No.","","Name","Type","HP","Atk","Def","SpA","SpD","Spe","Total"],"mega":"Mega"},"it":{"name":"Italiano","title":"Pokémon Boundless Black 2 — Pokédex, tipi e statistiche","description":"Consulta il Pokédex di Boundless Black 2: tipi, statistiche base, abilità, mosse, evoluzioni, luoghi di cattura e progressi.","heading":"Pokédex di Pokémon Boundless Black 2","search":"Cerca nome, tipo o abilità","headers":["N°","","Nome","Tipo","PS","Att.","Dif.","Att. Sp.","Dif. Sp.","Vel.","Totale"],"mega":"Mega"},"es":{"name":"Español","title":"Pokémon Boundless Black 2 — Pokédex, tipos y estadísticas","description":"Consulta la Pokédex de Boundless Black 2: tipos, estadísticas base, habilidades, movimientos, evoluciones, ubicaciones y seguimiento de capturas.","heading":"Pokédex de Pokémon Boundless Black 2","search":"Buscar nombre, tipo o habilidad","headers":["N.º","","Nombre","Tipo","PS","At.","Def.","At. Esp.","Def. Esp.","Vel.","Total"],"mega":"Mega"},"ja":{"name":"日本語","title":"Pokémon Boundless Black 2 ポケモン図鑑・タイプ・種族値","description":"Boundless Black 2のポケモン図鑑。タイプ、種族値、特性、技、進化、出現場所、捕獲状況を確認できます。","heading":"Boundless Black 2 ポケモン図鑑","search":"ポケモン名・タイプ・特性で検索","headers":["No.","","名前","タイプ","HP","攻撃","防御","特攻","特防","素早さ","合計"],"mega":"メガ"}} /* END_BB2_SEO_DEX_COPY */;
+const bb2DexLanguages=Object.keys(bb2DexCopy);
+const bb2DexPath=lang=>lang==='fr'?'pokedex/':lang+'/pokedex/';
+const bb2DexURL=(lang,base=bb2GuideURL)=>new URL(bb2DexPath(bb2DexCopy[lang]?lang:'en'),base);
+const bb2IsDexRoute=()=>bb2DexLanguages.some(lang=>location.pathname.replace(/index\.html$/,'')===bb2DexURL(lang).pathname);
+const bb2InitialDex=bb2IsDexRoute();
 const bb2IsProfileRoute=()=>location.pathname.replace(/index\.html$/,'')===bb2ProfileURL.pathname;
 let bb2ProfileBase=document.querySelector('base[data-bb2-profile-base]');
 const bb2Canonical=document.querySelector('link[rel="canonical"]');
@@ -12,7 +19,7 @@ const bb2InitialProfile=bb2IsProfileRoute();
 const bb2GuideMeta={
  title:document.documentElement.dataset.bb2GuideTitle||document.title,
  description:document.documentElement.dataset.bb2GuideDescription||document.querySelector('meta[name="description"]')?.content||'',
- url:bb2InitialProfile?new URL('../',bb2Canonical.href).href:bb2Canonical.href
+ url:document.documentElement.dataset.bb2GuideUrl||(bb2InitialProfile?new URL('../',bb2Canonical.href).href:bb2Canonical.href)
 };
 if(window.BB2_LANG==='ja'){bb2GuideMeta.title='Pokémon Boundless Black 2 — 攻略情報・ポケモン図鑑';bb2GuideMeta.description='ポケモン図鑑、出現場所、トレーナー、道具、攻略ガイド、進捗管理をまとめた非公式攻略情報。';}
 const bb2ProfileCopy={
@@ -28,31 +35,45 @@ if(bb2ProfileText.heading){
  about.querySelector('h2').textContent=bb2ProfileText.heading;
  const paragraphs=about.querySelectorAll('p');paragraphs[0].textContent=bb2ProfileText.body;paragraphs[1].textContent=bb2ProfileText.privacy;
 }
-function bb2RouteMetadata(profile){
- const meta=profile?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:bb2GuideMeta;
+function bb2RouteMetadata(kind){
+ const lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
+ const meta=kind==='dex'?{...bb2DexCopy[lang],url:bb2DexURL(lang,bb2GuideMeta.url).href}:kind==='profile'?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:bb2GuideMeta;
  document.title=meta.title;bb2Canonical.href=meta.url;
  for(const [selector,value] of [['meta[name="description"]',meta.description],['meta[property="og:title"]',meta.title],['meta[property="og:description"]',meta.description],['meta[property="og:url"]',meta.url]]){
   const node=document.querySelector(selector);if(node)node.content=value;
  }
  const node=document.querySelector('script[type="application/ld+json"]');
- if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url});node.textContent=JSON.stringify(data);}
+ if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url,inLanguage:kind==='dex'?lang:bb2DexLanguages});node.textContent=JSON.stringify(data);}
+ for(const link of document.querySelectorAll('link[data-bb2-dex-alternate]'))link.remove();
+ if(kind==='dex')for(const [id,target] of [...bb2DexLanguages.map(id=>[id,id]),['x-default','en']]){
+  const link=document.createElement('link');link.rel='alternate';link.hreflang=id;link.href=bb2DexURL(target,bb2GuideMeta.url).href;link.setAttribute('data-bb2-dex-alternate','');document.head.append(link);
+ }
 }
-if(window.BB2_LANG==='ja')bb2RouteMetadata(bb2InitialProfile);
 function bb2ProfileRoute(id,quiet){
  const guide=new URL(bb2GuideURL.href);guide.search=location.search;
- if(id==='profile'){
+ const wasDex=bb2IsDexRoute(),lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
+ // An explicit language path must remain selected when returning to the legacy guide or Profile.
+ if(wasDex||id==='dex')guide.searchParams.set('lang',lang);
+ if(id==='profile'||id==='dex'){
   if(!bb2ProfileBase){bb2ProfileBase=document.createElement('base');bb2ProfileBase.setAttribute('data-bb2-profile-base','');}
   bb2ProfileBase.href=guide.href;
   if(!bb2ProfileBase.isConnected)document.head.prepend(bb2ProfileBase);
-  const next=new URL(bb2ProfileURL.href);next.search=location.search;
+  const next=id==='dex'?bb2DexURL(lang):new URL(bb2ProfileURL.href);
+  next.search=guide.search;
+  if(id==='dex'){
+   next.searchParams.delete('lang');
+   if(location.hash.startsWith('#dex/'))next.hash=location.hash;
+  }
   if(location.href!==next.href)history.replaceState(null,'',next.href);
-  bb2RouteMetadata(true);
- }else if(bb2IsProfileRoute()||bb2ProfileBase){
+  bb2RouteMetadata(id);
+ }else if(bb2IsProfileRoute()||wasDex||bb2ProfileBase){
   const hash=location.hash;guide.hash=quiet&&hash.slice(1).split('/')[0]===id?hash:'#'+id;
   history.replaceState(null,'',guide.href);
-  bb2ProfileBase?.remove();bb2ProfileBase=null;bb2RouteMetadata(false);
+  bb2ProfileBase?.remove();bb2ProfileBase=null;bb2RouteMetadata('guide');
  }else if(!quiet)history.replaceState(null,'','#'+id);
 }
+for(const tab of tabs)if(tab.dataset.tab==='dex'&&tab.tagName==='A')tab.href=bb2DexURL(window.BB2_LANG).href;
+if(window.BB2_LANG==='ja'&&!bb2InitialDex)bb2RouteMetadata(bb2InitialProfile?'profile':'guide');
 
 const bb2TabPositions=new Map();
 let bb2ActiveTab=null,bb2ScrollToken=0;
@@ -76,7 +97,7 @@ function show(id,quiet){
  ready.catch(()=>{});}
 tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
-const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
+const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':bb2InitialDex?'dex':'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
 function starter(k){document.querySelectorAll('[data-starter-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.starterPick===k));
  document.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==k);

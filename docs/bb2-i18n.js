@@ -4,6 +4,8 @@
 (function(){
  'use strict';
  const KEY='bb2-language-v1';
+ const dexRoute=url=>url.pathname.match(/^(.*\/docs\/)(?:(fr|en|it|es|ja)\/)?pokedex\/(?:index\.html)?$/);
+ const routeLanguage=url=>{const m=dexRoute(url);return m?(m[2]||'fr'):null;};
  const own=(obj,key)=>obj!=null&&Object.prototype.hasOwnProperty.call(obj,key);
  const lookup=(obj,key,fallback)=>own(obj,key)&&typeof obj[key]==='string'?obj[key]:fallback;
  const initialBrowser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
@@ -29,7 +31,7 @@
   registry=config;
   const url=new URL(location.href);
   let saved;try{saved=localStorage.getItem(KEY);}catch{}
-  const explicit=url.searchParams.get('lang');
+  const explicit=routeLanguage(url)||url.searchParams.get('lang');
   current=[explicit,saved,initialBrowser,config.default].map(id=>enabled.find(l=>l.id===id)).find(Boolean);
   if(explicit===current.id){try{localStorage.setItem(KEY,current.id);}catch{}}
   window.BB2_LANG=current.id;
@@ -47,7 +49,7 @@
  }
  function t(key,params={}){
   let earlyJa=current.id==='ja';
-  if(!registry){let saved;try{saved=localStorage.getItem(KEY);}catch{}const explicit=new URL(location.href).searchParams.get('lang');earlyJa=[explicit,saved,initialBrowser].find(id=>['fr','en','it','es','ja'].includes(id))==='ja';}
+  if(!registry){let saved;try{saved=localStorage.getItem(KEY);}catch{}const earlyURL=new URL(location.href),explicit=routeLanguage(earlyURL)||earlyURL.searchParams.get('lang');earlyJa=[explicit,saved,initialBrowser].find(id=>['fr','en','it','es','ja'].includes(id))==='ja';}
   const fallback=lookup(basePack.messages,key,startup[key]?.[earlyJa?2:current.base==='en'?1:0]??key);
   if(!own(pack.messages,key)&&current.id!==current.base)missing.add('messages:'+key);
   const text=lookup(pack.messages,key,fallback);
@@ -71,6 +73,12 @@
   if(!registry?.languages.some(l=>l.id===value&&l.enabled))return;
   try { localStorage.setItem(KEY,value); } catch {}
   const next=new URL(location.href);
+  const route=dexRoute(next);
+  if(route){
+   next.pathname=route[1]+(value==='fr'?'':value+'/')+'pokedex/';
+   next.searchParams.delete('lang');
+   location.href=next.href;return;
+  }
   if(next.searchParams.has('lang')){
    next.searchParams.set('lang',value);
    try { history.replaceState(null,'',next.href); location.reload(); return; } catch {}
