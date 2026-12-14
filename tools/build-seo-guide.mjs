@@ -30,6 +30,11 @@ function renderGuides(shell,copy,registry,fr,en,it,es,ja,wild,labels){
   es:["Pokémon salvajes por zona","Los Pokémon de esta lista aparecen en los encuentros salvajes de cada zona. Consulta las tablas interactivas para ver los métodos, niveles, estaciones y probabilidades de encuentro."],
   ja:["エリア別の野生ポケモン","各エリアの野生ポケモンを掲載しています。出現方法・レベル・季節・出現率は攻略Wikiの出現表で確認できます。"]
  };
+// Static-only encounter methods and reference links; never imported by the browser.
+ const methodLabels={"fr":{"grass":"Hautes herbes","darkGrass":"Herbes doubles","rustlingGrass":"Herbes mouvantes, poussière, ombres","surf":"Surf","ripplingSurf":"Surf dans les remous","fish":"Pêche","ripplingFish":"Pêche dans les remous"},"en":{"grass":"Tall grass","darkGrass":"Dark grass","rustlingGrass":"Rustling grass, dust clouds, shadows","surf":"Surfing","ripplingSurf":"Surfing in rippling water","fish":"Fishing","ripplingFish":"Fishing in rippling water"},"it":{"grass":"Erba alta","darkGrass":"Erba scura","rustlingGrass":"Erba che si muove, nuvole di polvere, ombre","surf":"Surf","ripplingSurf":"Surf nei mulinelli","fish":"Pesca","ripplingFish":"Pesca nei mulinelli"},"es":{"grass":"Hierba alta","darkGrass":"Hierba oscura","rustlingGrass":"Hierba que se agita, nubes de polvo, sombras","surf":"Surf","ripplingSurf":"Surf en remolinos","fish":"Pesca","ripplingFish":"Pesca en remolinos"},"ja":{"grass":"草むら","darkGrass":"濃い草むら","rustlingGrass":"揺れる草むら・砂煙・影","surf":"なみのり","ripplingSurf":"水面の影（なみのり）","fish":"釣り","ripplingFish":"水面の影（釣り）"}};
+ const methodPrefix={"fr":"Rencontres","en":"Encounters","it":"Incontri","es":"Encuentros","ja":"出現方法"};
+ const sectionLabels={"fr":["Dresseurs et équipes","Objets et lieux d’obtention","Pokémon légendaires","Limites de niveau","Taux de shiny"],"en":["Trainers and teams","Items and locations","Legendary Pokémon","Level caps","Shiny rates"],"it":["Allenatori e squadre","Strumenti e luoghi","Pokémon leggendari","Limiti di livello","Probabilità shiny"],"es":["Entrenadores y equipos","Objetos y ubicaciones","Pokémon legendarios","Límites de nivel","Probabilidades shiny"],"ja":["トレーナーと手持ち","道具と入手場所","伝説のポケモン","レベル上限","色違い確率"]};
+ const sections=["trainers","key-items","legendaries","level-caps","shiny-rates"];
  const outputs={};
  function one(s,needle,repl){let n=0;const out=s.replace(needle,(...args)=>{n++;return typeof repl==="function"?repl(...args):repl;});if(n!==1)throw Error("Expected one guide replacement: "+needle+" got "+n);return out;}
  function meta(s,key,value){return one(s,new RegExp('(<meta '+key+' content=")[^"]+(")'),(_,a,b)=>a+esc(value)+b);}
@@ -46,9 +51,13 @@ function renderGuides(shell,copy,registry,fr,en,it,es,ja,wild,labels){
     if(typeof name!=="string"||!name.trim())throw Error("Missing encounter name "+id+" "+k);
     return '<li><a href="'+dex+'#dex/'+k+'" data-seo-encounter="'+k+'">'+esc(name)+'</a></li>';
    }).join("");
-   return '<section data-seo-zone="'+esc(z.id)+'"><h3>'+esc(z.name)+(z.parts>1?" ("+z.part+"/"+z.parts+")":"")+'</h3><ul>'+links+'</ul></section>';
+   const kinds=[...new Set(wild.routes[i].methods.filter(m=>m.rows.length).map(m=>m.kind))];
+   if(!kinds.length||kinds.some(k=>!methodLabels[id][k]))throw Error("Missing encounter method label "+id+" "+z.id);
+   const summary=esc(methodPrefix[id]+": "+kinds.map(k=>methodLabels[id][k]).join(" · "));
+   return '<section data-seo-zone="'+esc(z.id)+'"><h3>'+esc(z.name)+(z.parts>1?" ("+z.part+"/"+z.parts+")":"")+'</h3>'+summary+'<ul>'+links+'</ul></section>';
   }).join("\n");
-  const content=`<section data-bb2-guide-snapshot><h1>${esc(c.heading)}</h1><p>${esc(c.intro)}</p><nav aria-label="${esc(c.languages)}">${languageLinks}</nav><h2>${esc(c.links)}</h2><ul><li><a href="${dex}">${esc(c.dex)}</a></li><li><a href="profile/?lang=${id}">${esc(c.profile)}</a></li><li><a href="calc/?lang=${id}">${esc(c.calc)}</a></li></ul><h2>${esc(encountersCopy[id][0])} (${zones[id].length})</h2><p>${esc(encountersCopy[id][1])}</p>${items}</section>`;
+  const sectionLinks=sections.map((s,i)=>`<li><a href="${id}/${s}/">${esc(sectionLabels[id][i])}</a></li>`).join("");
+  const content=`<section data-bb2-guide-snapshot><h1>${esc(c.heading)}</h1><p>${esc(c.intro)}</p><nav aria-label="${esc(c.languages)}">${languageLinks}</nav><h2>${esc(c.links)}</h2><ul><li><a href="${dex}">${esc(c.dex)}</a></li><li><a href="profile/?lang=${id}">${esc(c.profile)}</a></li><li><a href="calc/?lang=${id}">${esc(c.calc)}</a></li>${sectionLinks}</ul><h2>${esc(encountersCopy[id][0])} (${zones[id].length})</h2><p>${esc(encountersCopy[id][1])}</p>${items}</section>`;
   let html=one(shell,'<html lang="fr">',`<html lang="${id}" data-bb2-guide-title="${esc(title)}" data-bb2-guide-description="${esc(description)}" data-bb2-guide-url="${root}">`);
   html=one(html,'<meta charset="utf-8">','<meta charset="utf-8">\n<base href="../" data-bb2-profile-base>');
   html=one(html,/<title>[^<]+<\/title>/,"<title>"+esc(c.title)+"</title>");
