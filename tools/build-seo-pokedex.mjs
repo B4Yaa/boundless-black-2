@@ -103,7 +103,11 @@ const labels=Object.fromEntries(registry.languages.filter(l=>l.enabled).map(l=>[
 const {outputs,urls,species,count}=renderAll(read('docs/index.html'),read('docs/fragments/dex.html'),game,labels,registry,copy);
 const sitemap=read('sitemap.xml');
 const oldSitemap=sitemap.replace(/\s*<url>\s*<loc>https:\/\/b4yaa\.github\.io\/boundless-black-2\/docs\/(?:[a-z]{2}\/)?pokedex\/<\/loc>\s*<\/url>/g,'');
-const newSitemap=oldSitemap.replace(/\s*<\/urlset>\s*$/,'\n'+Object.values(urls).map(url=>'  <url>\n    <loc>'+url+'</loc>\n  </url>').join('\n')+'\n</urlset>\n');
+// Keep the Pokédex group before the later adventure, machine and map groups.
+// A fresh sitemap without those groups can still be bootstrapped at its end.
+const dexMarker=/\n  <url>\n    <loc>https:\/\/b4yaa\.github\.io\/boundless-black-2\/docs\/(?:fr|en|it|es|ja)\/(?:secrets|story-guide|tms|map)\/<\/loc>/;
+const dexEntries=Object.values(urls).map(url=>'  <url>\n    <loc>'+url+'</loc>\n  </url>').join('\n');
+const newSitemap=dexMarker.test(oldSitemap)?oldSitemap.replace(dexMarker,m=>'\n'+dexEntries+m):oldSitemap.replace(/\s*<\/urlset>\s*$/,'\n'+dexEntries+'\n</urlset>\n');
 assert(newSitemap.includes('</urlset>'),'Invalid sitemap');
 outputs['sitemap.xml']=newSitemap;
 const mode=process.argv[2]||'--check';
