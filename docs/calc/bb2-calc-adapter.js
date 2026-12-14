@@ -580,6 +580,8 @@
         else if (lang !== 'fr' && enDict && enDict[slot]?.text) txt = norm(enDict[slot].text);
       } else if (uiDomains.locations && uiDomains.locations[frText]) {
         txt = uiDomains.locations[frText];
+      } else if (uiDomains.locationsFr && uiDomains.locationsFr[frText]) {
+        txt = uiDomains.locationsFr[frText];
       }
       const enTitle = (slot && enDict && enDict[slot]?.text) ? norm(enDict[slot].text) : frText;
       return { display: txt, enTitle };

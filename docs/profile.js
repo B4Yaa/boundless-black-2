@@ -671,7 +671,7 @@ const uploadActions=el('div','pf-upload-actions');uploadActions.append(pick,clea
 upload.append(file,uploadActions,result,shadowInfo,error);
 root.append(upload);
 const statGrid=el('section','pf-stats'),stats={};
-for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges','Badges','badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers'],['trainers',BB2_I18N.t("profile.trainer_progress"),'check'],['items',BB2_I18N.t("profile.items_collected"),'check']]){
+for(const [id,label,ic] of [['caught',BB2_T("Pokémon capturés"),'check'],['seen',BB2_T("Pokémon vus"),'eye'],['shiny',BB2_T("Pokémon shiny"),'sparkles'],['badges',BB2_I18N.t("companion.badges"),'badge'],['time',BB2_T("Temps de jeu"),'clock'],['zones',BB2_T("Zones complétées"),'compass'],['legend',BB2_T("Légendaires capturés"),'star'],['forms',BB2_T("Formes alternatives"),'layers'],['trainers',BB2_I18N.t("profile.trainer_progress"),'check'],['items',BB2_I18N.t("profile.items_collected"),'check']]){
  const card=el('div','pf-stat'),n=el('strong'),sub=el('small','pf-muted');card.append(icon(ic),el('span','pf-muted',label),n,sub);
  if(id==='shiny'){
   card.classList.add('pf-shiny-stat');
@@ -705,7 +705,7 @@ const badgeDefs={
   [BB2_T("Élytre"),BB2_T("Artie")],
   [BB2_T("Volt"),BB2_T("Inezia")],
   [BB2_T("Sismique"),BB2_T("Bardane")],
-  ['Jet',BB2_T("Carolina")],
+  [BB2_T("Jet"),BB2_T("Carolina")],
   [BB2_T("Mythe"),BB2_T("Watson")],
   [BB2_T("Vague"),BB2_T("Amana")]
  ],
@@ -714,9 +714,9 @@ const badgeDefs={
   [BB2_T("Essaim"),BB2_T("Hector")],
   [BB2_T("Plaine"),BB2_T("Blanche")],
   [BB2_T("Brume"),BB2_T("Mortimer")],
-  [BB2_T("Choc"),'Chuck'],
-  [BB2_T("Minéral"),'Jasmine'],
-  ['Glacier',BB2_T("Frédo")],
+  [BB2_T("Choc"),BB2_T("Chuck")],
+  [BB2_T("Minéral"),BB2_T("Jasmine")],
+  [BB2_T("Glacier"),BB2_T("Frédo")],
   [BB2_T("Lever"),BB2_T("Sandra")]
  ]
 };
@@ -734,7 +734,7 @@ function badgeAuto(id,imported){
 }
 const badgePanel=el('section','pf-panel pf-badge-panel');badgePanel.append(el('h2','',BB2_T("Badges des arènes")));
 const badgeRows=new Map(),badgeSummary=el('p','pf-muted');
-for(const [region,regionName] of [['u',BB2_T("Unys")],['j','Johto']]){
+for(const [region,regionName] of [['u',BB2_T("Unys")],['j',BB2_I18N.t("trainers.region_johto")]]){
  const group=el('div','pf-badge-region'),head=el('div','pf-badge-head'),total=el('span','pf-muted');
  head.append(el('h3','',regionName),total);group.append(head);
  const grid=el('div','pf-badge-grid');
