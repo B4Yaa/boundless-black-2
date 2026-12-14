@@ -11,7 +11,7 @@
  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();if(w)prepareSearch();
   tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!Number.isFinite(BB2Search.score(r.dataset.q,w)))||!(window.bb2Profile?.matches(r)??true))});
  function moves(list,head,cell){
-  return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>${BB2_T("Capacité")}</th><th>Type</th><th>Cat.</th><th class="n">${BB2_T("Puis.")}</th><th class="n">${BB2_T("Préc.")}</th><th class="n">PP</th></tr>`+
+  return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>${BB2_T("Capacité")}</th><th>${BB2_T("Type")}</th><th>Cat.</th><th class="n">${BB2_T("Puis.")}</th><th class="n">${BB2_T("Préc.")}</th><th class="n">PP</th></tr>`+
    list.map(([x,id])=>{const v=D.moves[id];if(!v)return'';return `<tr><td>${cell(x)}</td><td>${e(v[0])}</td><td>${chip(v[1])}</td><td>${D.cats[v[2]]||''}</td>`+
    `<td class="n">${v[3]||'—'}</td><td class="n">${v[4]&&v[4]<=100?v[4]:'—'}</td><td class="n">${v[5]}</td></tr>`}).join('')+'</table></div>'}
  function family(k){   /* the entries joined to k by evolutions (Megas included) */
