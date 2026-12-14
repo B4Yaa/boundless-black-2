@@ -82,6 +82,7 @@ function renderAll(shell,fragment,game,labels,registry,copy){
   html=one(html,'aria-controls="dex" aria-selected="false"','aria-controls="dex" aria-selected="true"');
   html=one(html,/(<a href="#dex" aria-controls="dex"[^>]*>Pokédex<span>)\d+(<\/span>)/,(_,a,b)=>a+expanded.length+b);
   html=one(html,/<a href="#dex" aria-controls="dex"/,'<a href="'+route(id)+'" aria-controls="dex"');
+  for(const section of ['shiny-rates','level-caps'])html=one(html,'<a href="fr/'+section+'/" aria-controls="'+section+'"','<a href="'+id+'/'+section+'/" aria-controls="'+section+'"');
   html=one(html,/(<select id="bb2-language"[^>]*>)[\s\S]*?(<\/select>)/,(_,a,b)=>a+langs.map(l=>'<option value="'+l+'"'+(l===id?' selected':'')+'>'+l.toUpperCase()+'</option>').join("")+b);
   // Without JS, show the original table rather than the normal boot overlay. With JS, the existing loader and styling are unchanged.
   const languageLinks=langs.map(l=>'<a href="'+route(l)+'" lang="'+l+'" hreflang="'+l+'">'+esc(copy[l].name)+'</a>').join(" · ");

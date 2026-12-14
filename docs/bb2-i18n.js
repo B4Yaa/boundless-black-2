@@ -6,7 +6,8 @@
  const KEY='bb2-language-v1';
  const dexRoute=url=>url.pathname.match(/^(.*\/docs\/)(?:(fr|en|it|es|ja)\/)?pokedex\/(?:index\.html)?$/);
  const guideRoute=url=>url.pathname.match(/^(.*\/docs\/)(fr|en|it|es|ja)\/(?:index\.html)?$/);
- const routeLanguage=url=>{const m=dexRoute(url);return m?(m[2]||'fr'):(guideRoute(url)?.[2]||null);};
+ const sectionRoute=url=>url.pathname.match(/^(.*\/docs\/)(fr|en|it|es|ja)\/(shiny-rates|level-caps)\/(?:index\.html)?$/);
+ const routeLanguage=url=>{const m=dexRoute(url);return m?(m[2]||'fr'):(sectionRoute(url)?.[2]||guideRoute(url)?.[2]||null);};
  const own=(obj,key)=>obj!=null&&Object.prototype.hasOwnProperty.call(obj,key);
  const lookup=(obj,key,fallback)=>own(obj,key)&&typeof obj[key]==='string'?obj[key]:fallback;
  const initialBrowser=(navigator.language||navigator.languages?.[0]||'en').split('-')[0].toLowerCase();
@@ -77,6 +78,12 @@
   const route=dexRoute(next);
   if(route){
    next.pathname=route[1]+(value==='fr'?'':value+'/')+'pokedex/';
+   next.searchParams.delete('lang');
+   location.href=next.href;return;
+  }
+  const section=sectionRoute(next);
+  if(section){
+   next.pathname=section[1]+value+'/'+section[3]+'/';
    next.searchParams.delete('lang');
    location.href=next.href;return;
   }

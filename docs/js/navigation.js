@@ -15,6 +15,11 @@ const bb2DexPath=lang=>lang==='fr'?'pokedex/':lang+'/pokedex/';
 const bb2DexURL=(lang,base=bb2GuideURL)=>new URL(bb2DexPath(bb2DexCopy[lang]?lang:'en'),base);
 const bb2IsDexRoute=()=>bb2DexLanguages.some(lang=>location.pathname.replace(/index\.html$/,'')===bb2DexURL(lang).pathname);
 const bb2InitialDex=bb2IsDexRoute();
+// Shared with tools/build-seo-sections.mjs.
+const bb2SectionCopy=/* BB2_SEO_SECTION_COPY */ {"shiny-rates":{"fr":{"title":"Pokémon Boundless Black 2 — Taux de shiny — DexNav et Charme Chroma","description":"Boundless Black 2: Taux de shiny selon le niveau de recherche, les chaînes DexNav et le Charme Chroma."},"en":{"title":"Pokémon Boundless Black 2 — Shiny Rates — DexNav & Shiny Charm","description":"Boundless Black 2: Shiny encounter odds by DexNav search level and chain, with and without the Shiny Charm."},"it":{"title":"Pokémon Boundless Black 2 — Probabilità shiny — DexNav e Cromamuleto","description":"Boundless Black 2: Probabilità dei Pokémon cromatici per livello di ricerca e catena DexNav, con o senza Cromamuleto."},"es":{"title":"Pokémon Boundless Black 2 — Probabilidades shiny — DexNav y Amuleto Iris","description":"Boundless Black 2: Probabilidades de Pokémon variocolor según el nivel de búsqueda y la cadena DexNav, con o sin Amuleto Iris."},"ja":{"title":"Pokémon Boundless Black 2 — 色違い確率・ずかんナビ・ひかるおまもり","description":"Boundless Black 2: ずかんナビのサーチレベル・連鎖数とひかるおまもりの有無別に色違い出現率を確認。"}},"level-caps":{"fr":{"title":"Pokémon Boundless Black 2 — Limites de niveau — Badges et Ligue","description":"Boundless Black 2: Consultez les limites de niveau avant chaque Champion d’Arène et la Ligue."},"en":{"title":"Pokémon Boundless Black 2 — Level Caps — Badges & Pokémon League","description":"Boundless Black 2: Find the level cap before each Gym Leader and the Pokémon League."},"it":{"title":"Pokémon Boundless Black 2 — Limiti di livello — Medaglie e Lega","description":"Boundless Black 2: Consulta i limiti di livello prima di ogni Capopalestra e della Lega Pokémon."},"es":{"title":"Pokémon Boundless Black 2 — Límites de nivel — Medallas y Liga","description":"Boundless Black 2: Consulta los límites de nivel antes de cada líder de gimnasio y de la Liga Pokémon."},"ja":{"title":"Pokémon Boundless Black 2 — レベル上限・ジムバッジ・ポケモンリーグ","description":"Boundless Black 2: 各ジムリーダーとポケモンリーグまでのレベル上限を確認。"}}} /* END_BB2_SEO_SECTION_COPY */;
+const bb2SectionURL=(id,lang,base=bb2GuideURL)=>new URL((bb2DexCopy[lang]?lang:'en')+'/'+id+'/',base);
+const bb2SectionRoute=()=>Object.keys(bb2SectionCopy).find(id=>bb2DexLanguages.some(l=>location.pathname.replace(/index\.html$/,'')===bb2SectionURL(id,l).pathname));
+const bb2InitialSection=bb2SectionRoute();
 const bb2IsProfileRoute=()=>location.pathname.replace(/index\.html$/,'')===bb2ProfileURL.pathname;
 let bb2ProfileBase=document.querySelector('base[data-bb2-profile-base]');
 const bb2Canonical=document.querySelector('link[rel="canonical"]');
@@ -41,45 +46,48 @@ if(bb2ProfileText.heading){
 }
 function bb2RouteMetadata(kind){
  const lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
- const meta=kind==='dex'?{...bb2DexCopy[lang],url:bb2DexURL(lang,bb2GuideMeta.url).href}:kind==='profile'?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:kind==='localized-guide'?{...bb2GuideCopy[lang],url:bb2LocalizedGuideURL(lang,bb2GuideMeta.url).href}:bb2GuideMeta;
+ const meta=kind==='dex'?{...bb2DexCopy[lang],url:bb2DexURL(lang,bb2GuideMeta.url).href}:Object.hasOwn(bb2SectionCopy,kind)?{...bb2SectionCopy[kind][lang],url:bb2SectionURL(kind,lang,bb2GuideMeta.url).href}:kind==='profile'?{...bb2ProfileText,url:new URL('profile/',bb2GuideMeta.url).href}:kind==='localized-guide'?{...bb2GuideCopy[lang],url:bb2LocalizedGuideURL(lang,bb2GuideMeta.url).href}:bb2GuideMeta;
  document.title=meta.title;bb2Canonical.href=meta.url;
  for(const [selector,value] of [['meta[name="description"]',meta.description],['meta[property="og:title"]',meta.title],['meta[property="og:description"]',meta.description],['meta[property="og:url"]',meta.url]]){
   const node=document.querySelector(selector);if(node)node.content=value;
  }
  const node=document.querySelector('script[type="application/ld+json"]');
- if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url,inLanguage:kind==='dex'||kind==='localized-guide'?lang:bb2DexLanguages});node.textContent=JSON.stringify(data);}
+ if(node){const data=JSON.parse(node.textContent);Object.assign(data,{name:meta.title,description:meta.description,url:meta.url,inLanguage:kind==='dex'||kind==='localized-guide'||Object.hasOwn(bb2SectionCopy,kind)?lang:bb2DexLanguages});node.textContent=JSON.stringify(data);}
  for(const link of document.querySelectorAll('link[data-bb2-dex-alternate]'))link.remove();
- if(kind==='dex'||kind==='localized-guide')for(const [id,target] of [...bb2DexLanguages.map(id=>[id,id]),['x-default','en']]){
-  const link=document.createElement('link');link.rel='alternate';link.hreflang=id;link.href=(kind==='dex'?bb2DexURL:bb2LocalizedGuideURL)(target,bb2GuideMeta.url).href;link.setAttribute('data-bb2-dex-alternate','');document.head.append(link);
+ if(kind==='dex'||kind==='localized-guide'||Object.hasOwn(bb2SectionCopy,kind))for(const [id,target] of [...bb2DexLanguages.map(id=>[id,id]),['x-default','en']]){
+  const link=document.createElement('link');link.rel='alternate';link.hreflang=id;link.href=(Object.hasOwn(bb2SectionCopy,kind)?bb2SectionURL(kind,target,bb2GuideMeta.url):(kind==='dex'?bb2DexURL:bb2LocalizedGuideURL)(target,bb2GuideMeta.url)).href;link.setAttribute('data-bb2-dex-alternate','');document.head.append(link);
  }
 }
 function bb2ProfileRoute(id,quiet){
  const guide=new URL(bb2GuideURL.href);guide.search=location.search;
- const wasDex=bb2IsDexRoute(),wasGuide=bb2IsLocalizedGuideRoute(),lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
- const localizedWild=id==='wild'&&bb2InitialLocalizedGuide;
+ const wasDex=bb2IsDexRoute(),wasGuide=bb2IsLocalizedGuideRoute(),wasSection=bb2SectionRoute(),section=Object.hasOwn(bb2SectionCopy,id),lang=bb2DexCopy[window.BB2_LANG]?window.BB2_LANG:'en';
+ const localizedWild=id==='wild'&&(bb2InitialLocalizedGuide||bb2InitialSection);
  // An explicit language path must remain selected when returning to the legacy guide or Profile.
- if(wasDex||wasGuide||id==='dex'||localizedWild)guide.searchParams.set('lang',lang);
- if(id==='profile'||id==='dex'||localizedWild){
+ if(wasDex||wasGuide||wasSection||section||id==='dex'||localizedWild)guide.searchParams.set('lang',lang);
+ if(id==='profile'||id==='dex'||section||localizedWild){
   if(!bb2ProfileBase){bb2ProfileBase=document.createElement('base');bb2ProfileBase.setAttribute('data-bb2-profile-base','');}
   bb2ProfileBase.href=guide.href;
   if(!bb2ProfileBase.isConnected)document.head.prepend(bb2ProfileBase);
-  const next=id==='dex'?bb2DexURL(lang):localizedWild?bb2LocalizedGuideURL(lang):new URL(bb2ProfileURL.href);
+  const next=id==='dex'?bb2DexURL(lang):section?bb2SectionURL(id,lang):localizedWild?bb2LocalizedGuideURL(lang):new URL(bb2ProfileURL.href);
   next.search=guide.search;
-  if(localizedWild)next.searchParams.delete('lang');
+  if(localizedWild||section)next.searchParams.delete('lang');
   if(id==='dex'){
    next.searchParams.delete('lang');
    if(location.hash.startsWith('#dex/'))next.hash=location.hash;
   }
   if(location.href!==next.href)history.replaceState(null,'',next.href);
   bb2RouteMetadata(localizedWild?'localized-guide':id);
- }else if(bb2IsProfileRoute()||wasDex||wasGuide||bb2ProfileBase){
+ }else if(bb2IsProfileRoute()||wasDex||wasGuide||wasSection||bb2ProfileBase){
   const hash=location.hash;guide.hash=quiet&&hash.slice(1).split('/')[0]===id?hash:'#'+id;
   history.replaceState(null,'',guide.href);
   bb2ProfileBase?.remove();bb2ProfileBase=null;bb2RouteMetadata('guide');
  }else if(!quiet)history.replaceState(null,'','#'+id);
 }
-for(const tab of tabs)if(tab.dataset.tab==='dex'&&tab.tagName==='A')tab.href=bb2DexURL(window.BB2_LANG).href;
-if(window.BB2_LANG==='ja'&&!bb2InitialDex&&!bb2InitialLocalizedGuide)bb2RouteMetadata(bb2InitialProfile?'profile':'guide');
+for(const tab of tabs)if(tab.tagName==='A'){
+ if(tab.dataset.tab==='dex')tab.href=bb2DexURL(window.BB2_LANG).href;
+ if(Object.hasOwn(bb2SectionCopy,tab.dataset.tab))tab.href=bb2SectionURL(tab.dataset.tab,window.BB2_LANG).href;
+}
+if(window.BB2_LANG==='ja'&&!bb2InitialDex&&!bb2InitialLocalizedGuide&&!bb2InitialSection)bb2RouteMetadata(bb2InitialProfile?'profile':'guide');
 
 const bb2TabPositions=new Map();
 let bb2ActiveTab=null,bb2ScrollToken=0;
@@ -103,7 +111,7 @@ function show(id,quiet){
  ready.catch(()=>{});}
 tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();show(b.dataset.tab);const m=document.getElementById(b.dataset.tab);
  try{const x=+localStorage.getItem('scroll:'+m.id);if(x)m.scrollLeft=x}catch(e){}}));
-const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':bb2InitialDex?'dex':'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
+const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':bb2InitialDex?'dex':bb2InitialSection||'');if(tabs.some(b=>b.dataset.tab===wanted))show(wanted,true);
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
 function starter(k){document.querySelectorAll('[data-starter-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.starterPick===k));
  document.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==k);
