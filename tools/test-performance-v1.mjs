@@ -8,9 +8,14 @@ const read=p=>fs.readFileSync(new URL('../docs/'+p,import.meta.url),'utf8');
 const c={};c.window=c;vm.createContext(c);
 for(const p of ['js/companion-aliases.js','js/companion-search.js'])vm.runInContext(read(p),c);
 const aliases=c.BB2SearchAliases;
-const counts={pokemon:1317,moves:653,abilities:326,items:2870,locations:0,slots:5876,labels:6411};
+const counts={pokemon:1317,moves:653,abilities:326,items:2870,locations:16,slots:5876,labels:6411};
 for(const [k,n] of Object.entries(counts))assert.equal(Object.keys(aliases[k]).length,n);
-assert.equal(createHash('sha256').update(JSON.stringify(aliases)).digest('hex'),'848cc1229651ba2ba77f32134e380a722eac5c55f4de2b7db70fc1555439387a','Alias mappings changed relative to the audited V1 input; review and update this fingerprint if translations intentionally change.');
+assert.equal(createHash('sha256').update(JSON.stringify(aliases)).digest('hex'),'64784a07e74fa01536b70fd49c478a76f61b25f0fa20bf36933393e2a14745ae','Alias mappings changed relative to the audited V1 input; review and update this fingerprint if translations intentionally change.');
+// The four translated sea routes deliberately share their search aliases.
+for(const number of [17,21,40,41]){
+  const expected=[`Chenal ${number}`,`Route ${number}`,`Percorso ${number}`,`Ruta ${number}`];
+  for(const name of expected)assert.deepEqual(Array.from(aliases.locations[name]),expected);
+}
 // Reference algorithm from the pre-optimization implementation.
 const norm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function distance(a,b){if(a===b)return 0;let prev=Array.from({length:b.length+1},(_,i)=>i),older;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){let v=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,older[j-2]+1);row.push(v);}older=prev;prev=row;}return prev[b.length];}
