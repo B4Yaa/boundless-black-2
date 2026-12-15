@@ -11,6 +11,7 @@
   const next=new URL(url);
   next.pathname=calc.pathname;
   next.searchParams.delete('bb2-embedded');
+  if(new URL(location.href).searchParams.get('pwa')==='1')next.searchParams.set('pwa','1');
   if(!next.searchParams.has('lang'))next.searchParams.set('lang',window.BB2_LANG||'en');
   return next;
  }

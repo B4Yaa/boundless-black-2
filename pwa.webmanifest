@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "BB2 Docs — Boundless Black 2",
+  "short_name": "BB2 Docs",
+  "description": "Offline community documentation for Boundless Black 2.",
+  "start_url": "./docs/?pwa=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15171c",
+  "theme_color": "#15171c",
+  "icons": [
+    {
+      "src": "android/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
