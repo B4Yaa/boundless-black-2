@@ -1,0 +1,35 @@
+(() => {
+ 'use strict';
+ const T = {
+ en:['Platform','iOS preview in development.','The offline companion for iOS is being prepared.','Download IPA — not yet available','Download IPA','Unlike APK files, IPA files require compatible Apple signing before installation.','Source code','File integrity (SHA-256)','Installation on iOS','Download the IPA when available.','Sign and install it using a trusted sideloading tool and your own Apple account.','Free personal signing usually requires renewal every seven days.','Keep the same signing identity and bundle ID when updating to retain local data.','Privacy','The iOS edition is designed to work offline without analytics. Local storage and file export must be validated on an Apple device before release.','Download the unsigned IPA and sign it before installing.','Offline documentation for iPhone and iPad; no in-app analytics.'],
+ fr:['Plateforme','Version iOS en préparation.','Le compagnon hors ligne pour iOS est en cours de préparation.','Télécharger l’IPA — bientôt disponible','Télécharger l’IPA','Contrairement aux APK, les IPA nécessitent une signature Apple compatible avant installation.','Code source','Intégrité du fichier (SHA-256)','Installation sur iOS','Téléchargez l’IPA dès sa disponibilité.','Signez et installez-le avec un outil de sideloading fiable et votre propre compte Apple.','Une signature personnelle gratuite doit généralement être renouvelée tous les sept jours.','Conservez la même identité de signature et le même identifiant d’application pour préserver les données lors des mises à jour.','Confidentialité','La version iOS est conçue pour fonctionner hors ligne sans statistiques. Le stockage local et l’export doivent être validés sur un appareil Apple avant publication.','Téléchargez l’IPA non signé et signez-le avant installation.','Documentation hors ligne pour iPhone et iPad, sans statistiques dans l’application.'],
+ it:['Piattaforma','Versione iOS in preparazione.','L’app offline per iOS è in preparazione.','Scarica IPA — non ancora disponibile','Scarica IPA','A differenza degli APK, i file IPA richiedono una firma Apple compatibile prima dell’installazione.','Codice sorgente','Integrità del file (SHA-256)','Installazione su iOS','Scarica l’IPA quando disponibile.','Firmalo e installalo con uno strumento di sideloading affidabile e il tuo account Apple.','La firma personale gratuita va generalmente rinnovata ogni sette giorni.','Mantieni la stessa identità di firma e lo stesso identificativo dell’app durante gli aggiornamenti per conservare i dati.','Privacy','La versione iOS è progettata per funzionare offline senza statistiche. Archiviazione ed esportazione devono essere verificate su un dispositivo Apple prima della pubblicazione.','Scarica l’IPA non firmato e firmalo prima dell’installazione.','Documentazione offline per iPhone e iPad, senza statistiche nell’app.'],
+ es:['Plataforma','Versión iOS en preparación.','La aplicación sin conexión para iOS está en preparación.','Descargar IPA — aún no disponible','Descargar IPA','A diferencia de los APK, los archivos IPA requieren una firma de Apple compatible antes de instalarse.','Código fuente','Integridad del archivo (SHA-256)','Instalación en iOS','Descarga el IPA cuando esté disponible.','Fírmalo e instálalo con una herramienta de sideloading de confianza y tu propia cuenta de Apple.','La firma personal gratuita suele requerir renovación cada siete días.','Conserva la misma identidad de firma y el mismo identificador de la app al actualizar para mantener los datos.','Privacidad','La versión iOS está diseñada para funcionar sin conexión y sin estadísticas. El almacenamiento y la exportación deben comprobarse en un dispositivo Apple antes de publicar.','Descarga el IPA sin firmar y fírmalo antes de instalarlo.','Documentación sin conexión para iPhone y iPad, sin estadísticas dentro de la app.'],
+ ja:['プラットフォーム','iOS版を準備中。','iOS向けオフラインアプリを準備しています。','IPAをダウンロード（準備中）','IPAをダウンロード','APKとは異なり、IPAのインストールには対応するAppleの署名が必要です。','ソースコード','ファイルの整合性（SHA-256）','iOSへのインストール','公開後にIPAをダウンロードします。','信頼できるサイドローディングツールとご自身のAppleアカウントで署名してインストールします。','無料の個人用署名は通常7日ごとに更新が必要です。','データを維持するには、更新時も同じ署名IDとアプリIDを使用してください。','プライバシー','iOS版は統計情報を収集せずオフラインで動作する設計です。公開前にApple端末で保存と書き出しを検証する必要があります。','未署名のIPAをダウンロードし、インストール前に署名してください。','iPhone・iPad向けオフライン攻略情報。アプリ内の統計収集はありません。']
+ };
+ const $=id=>document.getElementById(id);
+ const page=new URL(location.href);
+ let platform=page.searchParams.get('platform');
+ if(!['android','ios'].includes(platform)) platform=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'android';
+ let release=null;
+ function render(){
+  const lang=document.documentElement.lang.slice(0,2);const t=T[lang]||T.en;
+  $('platforms').setAttribute('aria-label',t[0]);
+  for(const p of ['android','ios']){$('choose-'+p).setAttribute('aria-pressed',String(platform===p));$(''+p+'-panel').hidden=platform!==p;}
+  $('ios-version').textContent=release?'V'+release.version+' · iOS '+release.minimumIOS+'+ · '+new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(release.size/1048576)+' MiB':t[1];
+  $('ios-description').textContent=release?t[16]:t[2];
+  $('ios-download').textContent=release?t[4]:t[3];
+  $('ios-note').textContent=t[5];$('ios-source').textContent=t[6];$('ios-integrity-label').textContent=t[7];$('ios-install-title').textContent=t[8];$('ios-step1').textContent=release?t[15]:t[9];$('ios-step2').textContent=t[10];$('ios-step3').textContent=t[11];$('ios-update').textContent=t[12];$('ios-privacy-title').textContent=t[13];$('ios-privacy').textContent=release?t[16]:t[14];
+ }
+ for(const p of ['android','ios']) $('choose-'+p).addEventListener('click',()=>{platform=p;const url=new URL(location.href);url.searchParams.set('platform',p);history.replaceState(null,'',url);render();});
+ $('lang').addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('platform',platform);history.replaceState(null,'',url);render();});
+ $('ios-download').addEventListener('click',()=>{if(release)try{window.bb2Stat?.('mobile/ios/download-ipa');}catch{}});
+ render();
+ fetch('ios-release.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('release');return r.json();}).then(r=>{
+  if(r.status!=='available')return;
+  if(r.signing!=='unsigned'||!/^ios-v\d+(?:\.\d+)+$/.test(r.tag)||!/^BB2-Docs-iOS-Mobile-V\d+(?:\.\d+)+-UNSIGNED\.ipa$/.test(r.asset)||!/^\d+(?:\.\d+)+$/.test(r.version)||!Number.isSafeInteger(r.size)||r.size<1||!Number.isInteger(r.minimumIOS)||!(/^[a-f0-9]{64}$/).test(r.sha256))throw Error('invalid release');
+  release=r;const base='https://github.com/B4Yaa/boundless-black-2/';
+  $('ios-download').href=base+'releases/download/'+r.tag+'/'+r.asset;$('ios-download').target='_blank';$('ios-download').rel='noopener';$('ios-download').removeAttribute('aria-disabled');$('ios-download').removeAttribute('tabindex');
+  $('ios-source').href=base+'tree/'+r.tag+'/tools/ios';$('ios-release').href=base+'releases/tag/'+r.tag;$('ios-release').hidden=false;$('ios-sha').textContent=r.sha256;$('ios-integrity').hidden=false;render();
+ }).catch(()=>{});
+})();
