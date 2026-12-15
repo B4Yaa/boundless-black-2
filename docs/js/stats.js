@@ -7,7 +7,25 @@
  // The standalone edition does not send analytics.
  let offlineApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
  try{offlineApp=offlineApp||new URL(location.href).searchParams.get('pwa')==='1'||sessionStorage.getItem('bb2-pwa-preview')==='1';}catch{}
- if(offlineApp){window.bb2Stat=()=>{};return;}
+ if(offlineApp){
+  window.bb2Stat=()=>{};
+  // Carry the offline-app marker across same-site page navigations, never external URLs.
+  try{
+   sessionStorage.setItem('bb2-pwa-preview','1');
+   const u=new URL(location.href);if(u.searchParams.get('pwa')!=='1'){u.searchParams.set('pwa','1');history.replaceState(history.state,'',u.href);}
+  }catch{}
+  const script=document.currentScript;
+  const site=script?new URL('../../',script.src):null;
+  if(site)document.addEventListener('click',e=>{
+   const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download'))return;
+   const raw=a.getAttribute('href');if(!raw||raw.startsWith('#'))return;
+   try{const u=new URL(a.href);if(u.origin!==site.origin||!u.pathname.startsWith(site.pathname))return;
+    if(!u.pathname.endsWith('/')&&!/\.html$/.test(u.pathname))return;
+    u.searchParams.set('pwa','1');a.href=u.href;
+   }catch{}
+  },true);
+  return;
+ }
 const gc=document.createElement('script');
 gc.async=true;
 gc.dataset.goatcounter='https://boundless-black-2.goatcounter.com/count';
