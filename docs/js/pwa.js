@@ -5,6 +5,7 @@ const root=new URL('../../',script.src);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let preview=false;try{preview=new URL(location.href).searchParams.get('pwa')==='1'||sessionStorage.getItem('bb2-pwa-preview')==='1';if(preview)sessionStorage.setItem('bb2-pwa-preview','1');}catch{}
 if(!standalone&&!preview)return;
+try{const u=new URL(location.href);if(u.searchParams.get('pwa')!=='1'){u.searchParams.set('pwa','1');history.replaceState(history.state,'',u.href);}}catch{}
 const prefix='bb2-pwa-v1:'+root.pathname+':pack:',metaName='bb2-pwa-v1:'+root.pathname+':meta';
 const pointer=new URL('__bb2_pwa_active__',root).href;
 const urlFor=p=>new URL(p.split('/').map(encodeURIComponent).join('/'),root).href;
