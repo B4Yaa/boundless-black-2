@@ -7,6 +7,9 @@
  for(const [rel,asset] of [['manifest','pwa.webmanifest'],['apple-touch-icon','android/icon.png']]){
   if(!document.querySelector('link[rel="'+rel+'"]')){const link=document.createElement('link');link.rel=rel;link.href=new URL(asset,base).href;document.head.append(link);}
  }
+ for(const [name,content] of [['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-title','BB2 Docs'],['theme-color','#15171c']]){
+  if(!document.querySelector('meta[name="'+name+'"]')){const meta=document.createElement('meta');meta.name=name;meta.content=content;document.head.append(meta);}
+ }
  const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
  let preview=false;try{preview=new URL(location.href).searchParams.get('pwa')==='1'||sessionStorage.getItem('bb2-pwa-preview')==='1';}catch{}
  if(standalone||preview){const p=document.createElement('script');p.src=new URL('docs/js/pwa.js?v=1',base).href;document.head.append(p);}
@@ -15,7 +18,7 @@
  const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('docs/css/web-mobile.css?v=1',base).href;document.head.append(style);
  const mobile=matchMedia('(max-width: 899px), (pointer:coarse) and (max-width:1100px)');
  let mobileLoaded=false;
- const loadMobile=()=>{if(!mobile.matches||mobileLoaded)return;mobileLoaded=true;const element=document.createElement('script');element.src=new URL('docs/js/web-mobile.js?v=1',base).href;element.onerror=()=>{mobileLoaded=false;element.remove();};document.head.append(element);};
+ const loadMobile=()=>{if(!mobile.matches||mobileLoaded)return;mobileLoaded=true;const element=document.createElement('script');element.src=new URL('docs/js/web-mobile.js?v=2',base).href;element.onerror=()=>{mobileLoaded=false;element.remove();};document.head.append(element);};
  loadMobile();mobile.addEventListener('change',loadMobile);
  const labels={fr:"Installer l’application mobile",en:'Install mobile app',it:'Installa l’app mobile',es:'Instalar la app móvil',ja:'モバイルアプリをインストール'};
  const setup=()=>{
