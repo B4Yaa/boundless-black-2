@@ -1,0 +1,6 @@
+{
+  "status": "preview",
+  "version": "1.0",
+  "minimumIOS": 16,
+  "signing": "unsigned"
+}
