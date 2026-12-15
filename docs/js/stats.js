@@ -4,6 +4,10 @@
    Chargé par toutes les pages publiques sauf overlay.html (OBS : rechargements continus, données d'équipe dans l'adresse). */
 (()=>{
 'use strict';
+ // The standalone edition does not send analytics.
+ let offlineApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ try{offlineApp=offlineApp||new URL(location.href).searchParams.get('pwa')==='1'||sessionStorage.getItem('bb2-pwa-preview')==='1';}catch{}
+ if(offlineApp){window.bb2Stat=()=>{};return;}
 const gc=document.createElement('script');
 gc.async=true;
 gc.dataset.goatcounter='https://boundless-black-2.goatcounter.com/count';
