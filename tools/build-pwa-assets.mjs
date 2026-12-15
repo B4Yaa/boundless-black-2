@@ -19,11 +19,15 @@ for(const line of tracked){
  if(p.split('/').some(s=>s.startsWith('.'))||!extensions.has(path.extname(p).toLowerCase()))continue;
  if(/\.(sav|dsv|srm|nds|apk|ipa|zip|rar|p12|pem|key)$/i.test(p))throw Error('Private/binary input '+p);
  if(!['100644','100755'].includes(mode))throw Error('Nonregular input '+p);
+ if(/[\\\\?#\0]/.test(p))throw Error('Unsupported asset path: '+p);
  selected.push({p,oid});
 }
 selected.sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:0);
 const entries=[];
-for(let i=0;i<selected.length;i+=64){
+if(process.argv.includes('--preview')){
+ // Local HTTP serves working-tree bytes, which may have CRLF on Windows.
+ for(const {p} of selected){const b=fs.readFileSync(path.join(root,p));entries.push({path:p,bytes:b.length,sha256:hash(b)});}
+}else for(let i=0;i<selected.length;i+=64){
  const group=selected.slice(i,i+64),input=group.map(x=>x.oid+'\n').join('');
  const out=execFileSync('git',['cat-file','--batch'],{cwd:root,input,maxBuffer:256*1024*1024});
  let offset=0;
