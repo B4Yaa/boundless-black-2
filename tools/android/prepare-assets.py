@@ -11,8 +11,11 @@ with tempfile.TemporaryDirectory(prefix='bb2-android-') as tmp:
   shutil.copytree(repo/name,site/name,ignore=shutil.ignore_patterns('*.sav','*.dsv','*.srm','*.nds','*.apk','__pycache__','.git'))
  for name in ['index.html','preview.png']:shutil.copy2(repo/name,site/name)
  # If the shared game code changed incompatibly, fail explicitly instead of overwriting it.
- subprocess.run(['git','apply','--check',str(P/'mobile-core.patch')],cwd=site,check=True)
- subprocess.run(['git','apply',str(P/'mobile-core.patch')],cwd=site,check=True)
+ # The mobile core patch may already be integrated into the public web build.
+ patch=str(P/'mobile-core.patch')
+ if subprocess.run(['git','apply','--reverse','--check',patch],cwd=site,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode != 0:
+  subprocess.run(['git','apply','--check',patch],cwd=site,check=True)
+  subprocess.run(['git','apply',patch],cwd=site,check=True)
  for src in (P/'overlay').rglob('*'):
   if src.is_file():
    dest=site/src.relative_to(P/'overlay');dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dest)
