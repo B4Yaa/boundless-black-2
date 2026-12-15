@@ -71,6 +71,8 @@ async function prepare(){
   try{await navigator.storage?.persist?.();}catch{}
   const cache=await caches.open(cacheName),keys=new Set((await cache.keys()).map(k=>k.url));
   let next=0,done=0,bytes=0;
+  const previous=current&&current.version!==pack.version?await caches.open(prefix+current.version):null;
+  const previousFiles=new Map((current?.files||[]).map(f=>[f.path,f]));
   const pending=pack.files.filter(f=>{if(keys.has(urlFor(f.path))){done++;bytes+=f.bytes;return false;}return true;});
   let last=0;
   function paint(force=false){const now=Date.now();if(force||now-last>180){last=now;setStatus(6,Math.floor(done/pack.files.length*100)+'% · '+(bytes/1048576).toFixed(1)+' / '+(pack.totalBytes/1048576).toFixed(1)+' MiB');}}
@@ -79,6 +81,11 @@ async function prepare(){
    while(!stop&&next<pending.length){
     const f=pending[next++],url=urlFor(f.path);
     try{
+     const prior=previousFiles.get(f.path);
+     if(previous&&prior?.sha256===f.sha256&&prior.bytes===f.bytes){
+      const old=await previous.match(url);
+      if(old){await cache.put(url,old);done++;bytes+=f.bytes;paint();continue;}
+     }
      const r=await fetch(url,{cache:'no-store',credentials:'omit',headers:{'X-BB2-PWA-Download':'1'}});
      if(!r.ok||r.redirected)throw Error('asset '+f.path);
      const data=await r.clone().arrayBuffer();
@@ -121,6 +128,8 @@ async function init(){
  try{
   registration=await navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.pathname,updateViaCache:'none'});
   await navigator.serviceWorker.ready;
+  const identify=()=>{(navigator.serviceWorker.controller||registration.active)?.postMessage({type:'BB2_APP_CLIENT'});};
+  identify();navigator.serviceWorker.addEventListener('controllerchange',identify);window.addEventListener('pageshow',identify);
   await refresh();
   if(complete&&(!remote||remote.version===current.version))details.open=false;
  }catch(e){console.warn('BB2 PWA:',e);setStatus(8);}
