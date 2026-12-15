@@ -5,6 +5,13 @@ const META='bb2-pwa-v1:'+ROOT.pathname+':meta';
 const PREFIX='bb2-pwa-v1:'+ROOT.pathname+':pack:';
 const POINTER=new URL('__bb2_pwa_active__',ROOT).href;
 let activePromise=null;
+const appClients=new Set();
+const marked=u=>{try{return new URL(u).searchParams.get('pwa')==='1';}catch{return false;}};
+async function isApp(e,u){
+ if(marked(u.href)||appClients.has(e.clientId))return true;
+ if(e.clientId){const c=await self.clients.get(e.clientId);if(c&&marked(c.url)){appClients.add(e.clientId);return true;}}
+ return false;
+}
 const urlFor=p=>new URL(p.split('/').map(encodeURIComponent).join('/'),ROOT).href;
 async function active(){
  if(!activePromise)activePromise=(async()=>{
@@ -19,6 +26,7 @@ async function active(){
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{
+ if(e.data?.type==='BB2_APP_CLIENT'){if(e.source?.id)appClients.add(e.source.id);return;}
  if(e.data?.type==='BB2_PACK_CHANGED'){
   activePromise=null;
   e.waitUntil(active().then(()=>e.ports[0]?.postMessage({ok:true})));
@@ -30,6 +38,8 @@ self.addEventListener('fetch',e=>{
  const relative=u.pathname.slice(ROOT.pathname.length);
  if(['sw.js','pwa-assets.json','__bb2_pwa_active__'].includes(relative))return;
  e.respondWith((async()=>{
+  if(!await isApp(e,u))return fetch(req);
+  if(e.resultingClientId)appClients.add(e.resultingClientId);
   const a=await active();
   if(!a)return fetch(req);
   let p=u.pathname, f=a.files.get(p);
