@@ -1,0 +1,1762 @@
+[
+  {
+    "width": 320,
+    "section": "wild",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "wild",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "dex",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "dex",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "carte",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "carte",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "profile",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "profile",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "trainers",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "trainers",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "venues",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "venues",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "key-items",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "key-items",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "tms",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "tms",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "legendaries",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "legendaries",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "level-caps",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "level-caps",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "secrets",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "secrets",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "warp-ride",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "warp-ride",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "natures",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "natures",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "story-guide",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "story-guide",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "team",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "team",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 320,
+    "section": "shiny-rates",
+    "w": 320,
+    "sw": 320,
+    "inner": 320,
+    "visible": "shiny-rates",
+    "main": 296,
+    "mainWidth": 296
+  },
+  {
+    "width": 360,
+    "section": "wild",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "wild",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "dex",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "dex",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "carte",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "carte",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "profile",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "profile",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "trainers",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "trainers",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "venues",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "venues",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "key-items",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "key-items",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "tms",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "tms",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "legendaries",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "legendaries",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "level-caps",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "level-caps",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "secrets",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "secrets",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "warp-ride",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "warp-ride",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "natures",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "natures",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "story-guide",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "story-guide",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "team",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "team",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 360,
+    "section": "shiny-rates",
+    "w": 360,
+    "sw": 360,
+    "inner": 360,
+    "visible": "shiny-rates",
+    "main": 333,
+    "mainWidth": 333
+  },
+  {
+    "width": 375,
+    "section": "wild",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "wild",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "dex",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "dex",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "carte",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "carte",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "profile",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "profile",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "trainers",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "trainers",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "venues",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "venues",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "key-items",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "key-items",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "tms",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "tms",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "legendaries",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "legendaries",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "level-caps",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "level-caps",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "secrets",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "secrets",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "warp-ride",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "warp-ride",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "natures",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "natures",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "story-guide",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "story-guide",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "team",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "team",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 375,
+    "section": "shiny-rates",
+    "w": 375,
+    "sw": 375,
+    "inner": 375,
+    "visible": "shiny-rates",
+    "main": 347,
+    "mainWidth": 347
+  },
+  {
+    "width": 390,
+    "section": "wild",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "wild",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "dex",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "dex",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "carte",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "carte",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "profile",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "profile",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "trainers",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "trainers",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "venues",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "venues",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "key-items",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "key-items",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "tms",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "tms",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "legendaries",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "legendaries",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "level-caps",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "level-caps",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "secrets",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "secrets",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "warp-ride",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "warp-ride",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "natures",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "natures",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "story-guide",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "story-guide",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "team",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "team",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 390,
+    "section": "shiny-rates",
+    "w": 390,
+    "sw": 390,
+    "inner": 390,
+    "visible": "shiny-rates",
+    "main": 360,
+    "mainWidth": 360
+  },
+  {
+    "width": 412,
+    "section": "wild",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "wild",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "dex",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "dex",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "carte",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "carte",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "profile",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "profile",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "trainers",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "trainers",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "venues",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "venues",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "key-items",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "key-items",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "tms",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "tms",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "legendaries",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "legendaries",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "level-caps",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "level-caps",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "secrets",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "secrets",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "warp-ride",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "warp-ride",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "natures",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "natures",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "story-guide",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "story-guide",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "team",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "team",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 412,
+    "section": "shiny-rates",
+    "w": 412,
+    "sw": 412,
+    "inner": 412,
+    "visible": "shiny-rates",
+    "main": 381,
+    "mainWidth": 381
+  },
+  {
+    "width": 430,
+    "section": "wild",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "wild",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "dex",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "dex",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "carte",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "carte",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "profile",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "profile",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "trainers",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "trainers",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "venues",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "venues",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "key-items",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "key-items",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "tms",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "tms",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "legendaries",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "legendaries",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "level-caps",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "level-caps",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "secrets",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "secrets",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "warp-ride",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "warp-ride",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "natures",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "natures",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "story-guide",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "story-guide",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "team",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "team",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 430,
+    "section": "shiny-rates",
+    "w": 430,
+    "sw": 430,
+    "inner": 430,
+    "visible": "shiny-rates",
+    "main": 397,
+    "mainWidth": 397
+  },
+  {
+    "width": 480,
+    "section": "wild",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "wild",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "dex",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "dex",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "carte",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "carte",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "profile",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "profile",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "trainers",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "trainers",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "venues",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "venues",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "key-items",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "key-items",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "tms",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "tms",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "legendaries",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "legendaries",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "level-caps",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "level-caps",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "secrets",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "secrets",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "warp-ride",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "warp-ride",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "natures",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "natures",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "story-guide",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "story-guide",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "team",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "team",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 480,
+    "section": "shiny-rates",
+    "w": 480,
+    "sw": 480,
+    "inner": 480,
+    "visible": "shiny-rates",
+    "main": 444,
+    "mainWidth": 444
+  },
+  {
+    "width": 600,
+    "section": "wild",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "wild",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "dex",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "dex",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "carte",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "carte",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "profile",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "profile",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "trainers",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "trainers",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "venues",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "venues",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "key-items",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "key-items",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "tms",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "tms",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "legendaries",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "legendaries",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "level-caps",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "level-caps",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "secrets",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "secrets",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "warp-ride",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "warp-ride",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "natures",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "natures",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "story-guide",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "story-guide",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "team",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "team",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 600,
+    "section": "shiny-rates",
+    "w": 600,
+    "sw": 600,
+    "inner": 600,
+    "visible": "shiny-rates",
+    "main": 556,
+    "mainWidth": 556
+  },
+  {
+    "width": 768,
+    "section": "wild",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "wild",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "dex",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "dex",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "carte",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "carte",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "profile",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "profile",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "trainers",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "trainers",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "venues",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "venues",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "key-items",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "key-items",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "tms",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "tms",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "legendaries",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "legendaries",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "level-caps",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "level-caps",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "secrets",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "secrets",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "warp-ride",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "warp-ride",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "natures",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "natures",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "story-guide",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "story-guide",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "team",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "team",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 768,
+    "section": "shiny-rates",
+    "w": 768,
+    "sw": 768,
+    "inner": 768,
+    "visible": "shiny-rates",
+    "main": 724,
+    "mainWidth": 724
+  },
+  {
+    "width": 1024,
+    "section": "wild",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "wild",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "dex",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "dex",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "carte",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "carte",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "profile",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "profile",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "trainers",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "trainers",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "venues",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "venues",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "key-items",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "key-items",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "tms",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "tms",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "legendaries",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "legendaries",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "level-caps",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "level-caps",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "secrets",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "secrets",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "warp-ride",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "warp-ride",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "natures",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "natures",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "story-guide",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "story-guide",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "team",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "team",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1024,
+    "section": "shiny-rates",
+    "w": 1024,
+    "sw": 1024,
+    "inner": 1024,
+    "visible": "shiny-rates",
+    "main": 980,
+    "mainWidth": 980
+  },
+  {
+    "width": 1280,
+    "section": "wild",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "wild",
+    "main": 1220,
+    "mainWidth": 1220
+  },
+  {
+    "width": 1280,
+    "section": "dex",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "dex",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "carte",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "carte",
+    "main": 1248,
+    "mainWidth": 1248
+  },
+  {
+    "width": 1280,
+    "section": "profile",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "profile",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "trainers",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "trainers",
+    "main": 1220,
+    "mainWidth": 1220
+  },
+  {
+    "width": 1280,
+    "section": "venues",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "venues",
+    "main": 1220,
+    "mainWidth": 1220
+  },
+  {
+    "width": 1280,
+    "section": "key-items",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "key-items",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "tms",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "tms",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "legendaries",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "legendaries",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "level-caps",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "level-caps",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "secrets",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "secrets",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "warp-ride",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "warp-ride",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "natures",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "natures",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "story-guide",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "story-guide",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "team",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "team",
+    "main": 1256,
+    "mainWidth": 1256
+  },
+  {
+    "width": 1280,
+    "section": "shiny-rates",
+    "w": 1280,
+    "sw": 1280,
+    "inner": 1280,
+    "visible": "shiny-rates",
+    "main": 1256,
+    "mainWidth": 1256
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "version": "1.4",
+  "tag": "android-v1.4",
+  "asset": "BB2-Docs-Android-Mobile-V1.4.apk",
+  "size": 58282000,
+  "sha256": "515e642b14f7d41f6e20a4e1db6dd66ab7f8f8f2c67379a96ceb8fc65a9f9793",
+  "minimumAndroid": 10,
+  "sourceRevision": "bb4c54115e46e70c10126670a7e08d1de454ecdd"
+}

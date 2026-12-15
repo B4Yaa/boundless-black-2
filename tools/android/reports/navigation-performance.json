@@ -1,0 +1,102 @@
+{
+  "first_feedback": {
+    "immediate": {
+      "pending": true,
+      "oldVisible": true,
+      "calls": 0,
+      "ms": 0.6999999992549419
+    },
+    "firstFrame": {
+      "pending": true,
+      "calls": 0,
+      "ms": 3.5
+    }
+  },
+  "layout_benchmark": {
+    "results": {
+      "normal": [
+        {
+          "layout": 1769.800000000745,
+          "frames": 2158.5999999996275,
+          "height": 103681.9375,
+          "first": 71.796875,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        },
+        {
+          "layout": 2392.7000000011176,
+          "frames": 2704.7000000011176,
+          "height": 103681.9375,
+          "first": 71.796875,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        },
+        {
+          "layout": 2406.300000000745,
+          "frames": 2694,
+          "height": 103681.9375,
+          "first": 71.796875,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        },
+        {
+          "layout": 3736.2000000011176,
+          "frames": 4089.300000000745,
+          "height": 103681.9375,
+          "first": 71.796875,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        }
+      ],
+      "deferred": [
+        {
+          "layout": 167.7000000011176,
+          "frames": 447.2000000011176,
+          "height": 104079.796875,
+          "first": 79,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        },
+        {
+          "layout": 218.5,
+          "frames": 514.7999999988824,
+          "height": 104079.796875,
+          "first": 79,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        },
+        {
+          "layout": 427.80000000074506,
+          "frames": 701.4000000003725,
+          "height": 104079.796875,
+          "first": 79,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        },
+        {
+          "layout": 272.59999999962747,
+          "frames": 570,
+          "height": 104079.796875,
+          "first": 79,
+          "firstSettled": 71.796875,
+          "firstTop": 359.03125
+        }
+      ]
+    },
+    "count": 1317,
+    "support": true,
+    "css": "auto 60px"
+  },
+  "checks": [
+    "immediate pending state",
+    "first frame before heavy work",
+    "one activation",
+    "same-tab no-op",
+    "latest request wins",
+    "cancel pending",
+    "full real fragment rows",
+    "filter hidden",
+    "checkbox preserved",
+    "no horizontal overflow"
+  ]
+}
