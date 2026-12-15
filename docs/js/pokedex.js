@@ -10,10 +10,22 @@
  tbody.querySelectorAll('tr[data-k]').forEach(r=>{const m=by[r.dataset.k];r.dataset.q+=' '+[...m.a,m.h||0].filter(Boolean).flatMap(a=>[ab(a)[0],...BB2Search.aliases('abilities',a)]).join(' ')+' '+m.d+' '+BB2Search.aliases('pokemon',m.k).join(' ')+' '+window.BB2WildHeld.aliases(m.k)});}
  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");closeRows();if(w)prepareSearch();
   tbody.querySelectorAll('tr[data-k]').forEach(r=>r.hidden=(!!w&&!Number.isFinite(BB2Search.score(r.dataset.q,w)))||!(window.bb2Profile?.matches(r)??true))});
+ // Use a single semantic table for both presentations; mobile CSS reflows rows.
+ const learnsetMobile=matchMedia('(max-width: 899px), (pointer:coarse) and (max-width:1100px)');
+ const learnsetLabels=()=>({move:BB2_T("Capacité"),type:BB2_T("Type"),cat:'Cat.',power:BB2_T("Puis."),acc:BB2_T("Préc."),pp:'PP'});
  function moves(list,head,cell){
-  return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>${BB2_T("Capacité")}</th><th>${BB2_T("Type")}</th><th>Cat.</th><th class="n">${BB2_T("Puis.")}</th><th class="n">${BB2_T("Préc.")}</th><th class="n">PP</th></tr>`+
-   list.map(([x,id])=>{const v=D.moves[id];if(!v)return'';return `<tr><td>${cell(x)}</td><td>${e(v[0])}</td><td>${chip(v[1])}</td><td>${D.cats[v[2]]||''}</td>`+
-   `<td class="n">${v[3]||'—'}</td><td class="n">${v[4]&&v[4]<=100?v[4]:'—'}</td><td class="n">${v[5]}</td></tr>`}).join('')+'</table></div>'}
+  const L=learnsetLabels();
+  const cols=[['source',head],['name',L.move],['type',L.type],['category',L.cat],['power',L.power],['accuracy',L.acc],['pp',L.pp]];
+  const field=(role,label,value)=>`<td role="cell" class="move-${role}${['power','accuracy','pp'].includes(role)?' n':''}" data-label="${e(label)}">${value}</td>`;
+  return `<div class="dscroll"><table class="dmoves${head?'':' move-no-source'}" role="table"><thead role="rowgroup"><tr role="row">${cols.map(([r,l])=>`<th role="columnheader" scope="col" class="move-${r}${['power','accuracy','pp'].includes(r)?' n':''}">${l}</th>`).join('')}</tr></thead><tbody role="rowgroup">`+
+   list.map(([x,id])=>{const v=D.moves[id];if(!v)return '';return `<tr role="row">${field('source',head,cell(x))}${field('name',L.move,e(v[0]))}${field('type',L.type,chip(v[1]))}${field('category',L.cat,e(D.cats[v[2]]||''))}${field('power',L.power,v[3]||'—')}${field('accuracy',L.acc,v[4]&&v[4]<=100?v[4]:'—')}${field('pp',L.pp,v[5])}</tr>`}).join('')+'</tbody></table></div>';
+ }
+ function moveGroup(title,list,head,cell){
+  const valid=list.filter(([,id])=>D.moves[id]);if(!valid.length)return '';
+  return `<section class="wide dex-learnset"><h4 class="dex-learnset-heading">${title}</h4><details class="dex-learnset-details"${learnsetMobile.matches?'':' open'}><summary><span class="dex-learnset-title">${title}</span><span class="dex-learnset-count">${valid.length}</span><span class="dex-learnset-arrow" aria-hidden="true"></span></summary>${moves(valid,head,cell)}</details></section>`;
+ }
+ // Switch to the full desktop layout when crossing the mobile breakpoint.
+ learnsetMobile.addEventListener('change',()=>tbody.querySelectorAll('.dex-learnset-details').forEach(d=>{d.open=!learnsetMobile.matches;}));
  function family(k){   /* the entries joined to k by evolutions (Megas included) */
   const seen=new Set([k]),todo=[k];
   while(todo.length){const x=todo.pop();D.edges.forEach(([a,b])=>{const y=a===x?b:b===x?a:null;if(y&&!seen.has(y)){seen.add(y);todo.push(y)}})}
@@ -90,11 +102,11 @@
   h+=`<section><h4>${BB2_T("Évolution")}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${scrollEvolutionMethod(a,b,how)}${evoTimeKinds[a+'>'+b]==='dayNoDusk'?e(evoTimeLang().except):''}</span>${evoTimeLine(a,b)}</li>`).join('')+'</ul>'+evoTimeLegend(f):BB2_T('<p class="dsame">N’évolue pas.</p>'))+kubfuEvolutionNote(m)+'</section>';
   if(m.same){h+=`<section class="wide"><h4>${BB2_T("Capacités")}</h4><p class="dsame">${BB2_T("Identique à ")}${link(m.same,m.k)}.</p></section>`;return h}
   let left="",right="";
-  if(m.lv&&m.lv.length)left+=`<section class="wide"><h4>${BB2_T("Capacités par niveau")}</h4>${moves(m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."))}</section>`;
-  if(m.tm&&m.tm.length)right+=`<section class="wide"><h4>${BB2_T("CT et CS")}</h4>${moves(m.tm,BB2_T("CT/CS"),x=>x)}</section>`;
+  if(m.lv&&m.lv.length)left+=moveGroup(BB2_T("Capacités par niveau"),m.lv,BB2_T("Niv."),x=>x||BB2_T("Évo."));
+  if(m.tm&&m.tm.length)right+=moveGroup(BB2_T("CT et CS"),m.tm,BB2_T("CT/CS"),x=>e(x));
   const tutor=window.BB2ItemCatalogue?.tutorsFor(m.k)||[];
-  if(tutor.length)left+=`<section class="wide"><h4>${e(BB2_I18N.t('tutors.title'))}</h4>${moves(tutor,e(BB2_I18N.t('tutors.cost_or_location')),x=>e(x))}</section>`;
-  if(m.egg&&m.egg.length)left+=`<section class="wide"><h4>${BB2_T("Capacités Œuf")}</h4>${moves(m.egg.map(id=>['',id]),'',x=>x)}</section>`;
+  if(tutor.length)left+=moveGroup(e(BB2_I18N.t('tutors.title')),tutor,BB2_I18N.t('tutors.cost_or_location'),x=>e(x));
+  if(m.egg&&m.egg.length)left+=moveGroup(BB2_T("Capacités Œuf"),m.egg.map(id=>['',id]),'',x=>x);
   if(left||right)h+=`<div class="dex-move-columns${left&&right?'':' dex-move-single'}">${[left,right].filter(Boolean).map(column=>`<div class="dex-move-column">${column}</div>`).join('')}</div>`;
   return h}
  function closeRows(){tbody.querySelectorAll('.dexd').forEach(x=>x.remove());tbody.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
@@ -128,7 +140,7 @@
    dexFtog.addEventListener('click',()=>{openF=!openF;syncF();});
    barClose.addEventListener('click',()=>{openF=false;syncF();});
    dexBar.prepend(dexRow);syncF();
-   document.addEventListener('click',e=>{if(e.target.closest('[data-tab="dex"]')&&bar.querySelector('button[aria-pressed="true"]')){openF=true;syncF();}});
+   document.addEventListener('click',e=>{if(!document.documentElement.classList.contains('bb2-mobile')&&e.target.closest('[data-tab="dex"]')&&bar.querySelector('button[aria-pressed="true"]')){openF=true;syncF();}});
    BB2Core.observeTopbarOffset('--dex-top-h',dex);
   }
   const h=location.hash.match(/^#dex\/(.+)$/);if(h){show('dex');openRow(h[1],true)}

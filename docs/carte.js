@@ -202,6 +202,10 @@ function activate(p,a,keyboard){
  if(keyboard)tip.querySelector('button')?.focus();
 }
 function bind(a,p){
+ // Mobile map gestures use the original preview/activation logic without
+ // simulating a click (which could open a route while the finger is sliding).
+ a.addEventListener('bb2:touch-preview',()=>openTip(p,a,true));
+ a.addEventListener('bb2:touch-tap',()=>{if(cur===p&&pinned)activate(p,a,false);else openTip(p,a,true);});
  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&!pinned)openTip(p,a,false);});
  a.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')later();});
  a.addEventListener('focus',()=>{if(a.matches(':focus-visible')&&!pinned)openTip(p,a,false);});
@@ -213,6 +217,7 @@ function bind(a,p){
  });
  a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(p,a,true);}});
 }
+map.addEventListener('bb2:touch-empty',hide);
 document.addEventListener('click',e=>{if(!tip.hidden&&!tip.contains(e.target))hide();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden){const a=anchor;hide();a?.focus({preventScroll:true});}});
 addEventListener('resize',()=>{if(!tip.hidden)position();});
