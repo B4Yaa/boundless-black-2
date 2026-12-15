@@ -3,6 +3,13 @@
  const script=document.currentScript;
  if(!script||location.hostname==='appassets.androidplatform.net')return;
  const base=new URL('../../',script.src);
+ // Use one existing entry point on all localized pages, including Calc.
+ // The stylesheet includes a desktop fallback for learnset headings.
+ const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('docs/css/web-mobile.css?v=1',base).href;document.head.append(style);
+ const mobile=matchMedia('(max-width: 899px), (pointer:coarse) and (max-width:1100px)');
+ let mobileLoaded=false;
+ const loadMobile=()=>{if(!mobile.matches||mobileLoaded)return;mobileLoaded=true;const element=document.createElement('script');element.src=new URL('docs/js/web-mobile.js?v=1',base).href;element.onerror=()=>{mobileLoaded=false;element.remove();};document.head.append(element);};
+ loadMobile();mobile.addEventListener('change',loadMobile);
  const labels={fr:"Installer l’application mobile",en:'Install mobile app',it:'Installa l’app mobile',es:'Instalar la app móvil',ja:'モバイルアプリをインストール'};
  const setup=()=>{
   const links=[...document.querySelectorAll('a.bb2-android-release')]; if(!links.length)return;
