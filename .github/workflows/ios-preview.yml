@@ -1,0 +1,28 @@
+name: iOS preview build
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ios-mobile-v1
+    paths:
+      - 'tools/ios/**'
+      - '.github/workflows/ios-preview.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+      - name: Build unsigned device IPA
+        run: bash tools/ios/build-macos.sh
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BB2-Docs-iOS-Mobile-V1.0-UNSIGNED
+          path: tools/ios/build/BB2-Docs-iOS-Mobile-V1.0-UNSIGNED.ipa
+          if-no-files-found: error
+          retention-days: 14
