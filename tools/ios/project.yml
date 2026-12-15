@@ -1,0 +1,43 @@
+name: BB2Docs
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  BB2Docs:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: assets/site
+        type: folder
+        buildPhase: resources
+      - path: Assets.xcassets
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.bb2.docs.ios
+        PRODUCT_NAME: BB2Docs
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated-Info.plist
+      properties:
+        CFBundleDisplayName: BB2 Docs
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+schemes:
+  BB2Docs:
+    build:
+      targets:
+        BB2Docs: all
