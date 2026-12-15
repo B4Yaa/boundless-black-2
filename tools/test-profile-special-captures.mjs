@@ -1,5 +1,5 @@
 // Exercise the real Profile state builder against the shipped catalogue in all
-// four languages. Optionally pass a local .sav/.dsv to verify its counters.
+// five languages. Optionally pass a local .sav/.dsv to verify its counters.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
@@ -29,15 +29,24 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
  const dex=catalogue.create(game,lang.base==='fr'?fr:en,fr,lang.catalogue?json(lang.catalogue.path):null);
  const patches=lang.sections?.core?json(lang.sections.core.path):{};
  const messages=json(lang.ui.path).messages;
- const context={BB2Core:{getDex:()=>dex},q:{value:''},dex:{scrollTop:0},buttons:new Map(['owned','seen','all'].map(k=>[k,{focus:()=>{}}])),applyFilter:()=>{},BB2_T:s=>s,BB2_I18N:{t:(k,params={})=>messages[k].replace(/\{(\w+)\}/g,(_,p)=>params[p]??p)},localStorage:{getItem:()=>null},window:{scrollTo:()=>{}},document:{querySelector:()=>({click:()=>{}}),getElementById:()=>({textContent:JSON.stringify(dex)}),querySelectorAll:()=>cards.map(({kind,name,slot})=>({dataset:{legendKind:kind},querySelector:()=>({dataset:{bb2Fr:name},textContent:lang.base==='fr'?name:(patches[slot]?.text??basePatches[slot]?.text??name)})}))}};
+ const context={BB2Core:{getDex:()=>dex},q:{value:''},dex:{scrollTop:0},buttons:new Map(['owned','seen','all','missing'].map(k=>[k,{focus:()=>{}}])),applyFilter:()=>{},BB2_T:s=>s,BB2_I18N:{t:(k,params={})=>messages[k].replace(/\{(\w+)\}/g,(_,p)=>params[p]??p)},localStorage:{getItem:()=>null},window:{scrollTo:()=>{}},document:{querySelector:()=>({click:()=>{}}),getElementById:()=>({textContent:JSON.stringify(dex)}),querySelectorAll:()=>cards.map(({kind,name,slot})=>({dataset:{legendKind:kind},querySelector:()=>({dataset:{bb2Fr:name},textContent:lang.base==='fr'?name:(patches[slot]?.text??basePatches[slot]?.text??name)})}))}};
  vm.createContext(context);
  vm.runInContext(source.slice(0,source.indexOf(boundary))+source.slice(source.indexOf(filterStart),source.indexOf(filterEnd))+'\nconst badgeValue=()=>false;\n'+source.slice(source.indexOf(summaryStart),source.indexOf(summaryEnd))+`
+ const genSelect={options:[{value:'all'},{value:'1'},{value:'2'}]},formSelect={options:[{value:'all'},{value:'base'}]};
  globalThis.testNavigation=()=>{
   state={...empty(),imported:{caught:[1,144],seen:[1,144,4]}};build();refreshProfileRows();
   const snapshot=()=>({filter,legendOnly,keys:data.filter(m=>matches({dataset:{k:m.k}})).map(m=>m.k)});
-  openProfileDex('legend');const legend=snapshot();selectDexFilter('owned');const reset=snapshot();
+  selectDexFilter('all');legendOnly=false;toggleLegendFilter();const direct=snapshot();
+  generation='1';const genOne=snapshot();generation='all';
+  openProfileDex('legend');const legend=snapshot();selectDexFilter('all');const allLegend=snapshot();
+  selectDexFilter('missing');const missingLegend=snapshot();selectDexFilter('owned');const ownedLegend=snapshot();
+  toggleLegendFilter();const reset=snapshot();
   openProfileDex('seen');const seen=snapshot();openProfileDex('caught');const caught=snapshot();
-  return {legend,reset,seen,caught};
+  selectDexFilter('missing');toggleLegendFilter();
+  let saved=null;localStorage.setItem=(k,v)=>{saved=v;};localStorage.getItem=()=>saved;
+  rememberDexFilters();filter='all';legendOnly=false;restoreDexFilters();const restored=snapshot();
+  localStorage.getItem=()=>null;localStorage.setItem=()=>{};
+  return {direct,genOne,legend,allLegend,missingLegend,ownedLegend,reset,seen,caught,restored};
  };
  globalThis.test=(imported,manual={},huntClaims={})=>{
   state={...empty(),imported,manual,huntClaims};build();refreshProfileRows();
@@ -45,15 +54,32 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
   const keys=['1008-0','1008-1','1008-2','1008-3'];
   const select=(f,shiny=false,legend=false,sourceKeys=keys)=>{filter=f;shinyFilter=shiny;legendOnly=legend;return sourceKeys.filter(k=>matches({dataset:{k}}));};
   const allKeys=data.map(m=>m.k);
-  return {perfect:completed('1008-4'),route42:isLegendCaught('1008-3'),dragonDen:isLegendCaught('1008-2'),route42Status:status('1008-3',true),checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
+  return {perfect:completed('1008-4'),route42:isLegendCaught('1008-3'),dragonDen:isLegendCaught('1008-2'),route42Status:status('1008-3',true),checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allLegend:select('all',false,true,allKeys),missingLegend:select('missing',false,true,allKeys),scopeObjectives:[...allSpecials].map(String).sort(),scopeRowObjectives:[...legendScopeRows].map(k=>String(specialObjective(k))).sort(),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
  };
 })();`,context);
- const test=(...args)=>JSON.parse(JSON.stringify(context.test(...args)));
- const nav=JSON.parse(JSON.stringify(context.testNavigation()));assert.equal(nav.legend.filter,'owned');assert(nav.legend.legendOnly);assert.deepEqual(nav.legend.keys,['144-0']);assert.equal(nav.reset.filter,'owned');assert(!nav.reset.legendOnly);assert(nav.reset.keys.includes('1-0'));assert.equal(nav.seen.filter,'seen');assert(!nav.seen.legendOnly);assert(nav.seen.keys.includes('4-0'));assert.equal(nav.caught.filter,'owned');assert(!nav.caught.legendOnly);assert.deepEqual(nav.caught.keys,nav.reset.keys);
+ const legendLabel=messages['wild.legendaries'];assert(legendLabel,lang.id);
+ const buttonCode=source.slice(source.indexOf('const legendButton=button('),source.indexOf('const shinyButton=button('));
+ const syncCode=source.slice(source.indexOf('function applyFilter(){'),source.indexOf('const trainerMap='));
+ const uiContext={BB2_I18N:context.BB2_I18N,BB2_T:context.BB2_T,fmt:String,allSpecials:new Set(Array.from({length:107},(_,i)=>i)),legendOnly:false,filter:'all',generation:'all',formFilter:'all',shinyFilter:false,buttons:new Map(),shinyButton:{setAttribute(){}},genSelect:{},formSelect:{},dex:{hidden:true},rememberDexFilters(){},dexFilterPending:false,button(text,cls){return {text,cls,attrs:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,f){this[k]=f;}};},filters:{append(b){this.b=b;}},toggleLegendFilter(){uiContext.legendOnly=!uiContext.legendOnly;vm.runInContext('applyFilter()',uiContext);}};
+ vm.createContext(uiContext);vm.runInContext(buttonCode+'\n'+syncCode,uiContext);
+ assert.equal(uiContext.filters.b.text,legendLabel+' (107)');assert.equal(uiContext.filters.b.attrs['aria-pressed'],'false');
+ uiContext.filters.b.click();assert.equal(uiContext.filters.b.attrs['aria-pressed'],'true');uiContext.filters.b.click();assert.equal(uiContext.filters.b.attrs['aria-pressed'],'false');
+ const test=(...args)=>{
+  const result=JSON.parse(JSON.stringify(context.test(...args)));
+  assert.equal(result.allLegend.length,107,lang.id+' scope size');
+  assert.equal(new Set(result.allLegend).size,107,lang.id+' scope unique rows');
+  assert.deepEqual(result.scopeRowObjectives,result.scopeObjectives,lang.id+' scope objective identities');
+  assert.equal(result.legendRows.length,result.special.length,lang.id+' caught scope matches Profile');
+  assert.equal(result.missingLegend.length,107-result.special.length,lang.id+' missing scope matches Profile');
+  assert(!result.missingLegend.some(k=>result.legendRows.includes(k)),lang.id+' disjoint capture filters');
+  assert.deepEqual([...result.legendRows,...result.missingLegend].sort(),[...result.allLegend].sort(),lang.id+' partition');
+  return result;
+ };
+ const nav=JSON.parse(JSON.stringify(context.testNavigation()));assert.equal(nav.legend.filter,'owned');assert(nav.legend.legendOnly);assert.deepEqual(nav.legend.keys,['144-0']);assert.deepEqual(nav.direct.keys,nav.allLegend.keys);assert(nav.direct.legendOnly);assert(nav.genOne.keys.includes('144-0'));assert(!nav.genOne.keys.includes('249-0'));assert.deepEqual(nav.restored.keys,nav.missingLegend.keys);assert(nav.restored.legendOnly);assert.equal(nav.restored.filter,'missing');assert.equal(nav.allLegend.filter,'all');assert(nav.allLegend.legendOnly);assert.equal(nav.allLegend.keys.length,107);assert.equal(nav.missingLegend.filter,'missing');assert(nav.missingLegend.legendOnly);assert.equal(nav.missingLegend.keys.length,106);assert.deepEqual(nav.ownedLegend.keys,nav.legend.keys);assert.equal(nav.reset.filter,'owned');assert(!nav.reset.legendOnly);assert(nav.reset.keys.includes('1-0'));assert.equal(nav.seen.filter,'seen');assert(!nav.seen.legendOnly);assert(nav.seen.keys.includes('4-0'));assert.equal(nav.caught.filter,'owned');assert(!nav.caught.legendOnly);assert.deepEqual(nav.caught.keys,nav.reset.keys);
  const expect=(result,keys)=>assert.deepEqual(result.special.map(String).sort(),keys.map(String).sort(),lang.id);
- const empty=test(save());assert.deepEqual(empty.legendRows,[]);assert.deepEqual(empty.allCaptured,[]);assert.deepEqual(empty.allSeen,[]);assert.equal(empty.total,107,lang.id);assert.equal(empty.summary.legendTotal,107);
+ const empty=test(save());assert.deepEqual(empty.legendRows,[]);assert.deepEqual(empty.allCaptured,[]);assert.deepEqual(empty.allSeen,[]);assert.equal(empty.total,107,lang.id);assert.equal(empty.allLegend.length,107);assert.equal(empty.missingLegend.length,107);assert(!empty.allLegend.includes('1-0'));assert(empty.allLegend.includes('144-0'));assert(empty.allLegend.includes('144-1'));assert(empty.allLegend.includes('1008-1'));assert(empty.allLegend.includes('1008-2'));assert(!empty.allLegend.includes('1008-4'));assert(!empty.allLegend.includes('1008-5'));assert.equal(empty.summary.legendTotal,107);
  const scoped=test(save({caught:[1,144],seen:[1,144,4]}));assert.deepEqual(scoped.legendRows,["144-0"]);assert(scoped.allCaptured.includes("1-0"));assert(scoped.allSeen.includes("4-0"));assert(!scoped.allCaptured.includes("4-0"));
- const complete=test(save({present:dex.mons.map(m=>m.k)}));assert.equal(complete.special.length,107,lang.id);assert.equal(complete.summary.legendary,107);
+ const complete=test(save({present:dex.mons.map(m=>m.k)}));assert.equal(complete.special.length,107,lang.id);assert.equal(complete.missingLegend.length,0);assert.equal(complete.summary.legendary,107);
  expect(test(save({caught:[144],shinySpecies:[150]})),[144,150]);
  assert.deepEqual(test(save({caught:[144],shinySpecies:[150]})).national,[144]);
  for(const id of ids){

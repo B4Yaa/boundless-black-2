@@ -284,32 +284,44 @@ const checks=new Map();
 const normalSprites=window.BB2_DEX_SPRITES||new Map(rows.map(r=>[r.dataset.k,r.querySelector('.dic img')?.getAttribute('src')||'']));
 let dexChecksMounted=false,dexChecksDirty=true;
 let filter='all',generation='all',formFilter='all',shinyFilter=false,legendOnly=false;
-let legendRows=new Set();
+let legendRows=new Set(),legendScopeRows=new Set();
 const dexFilterKey='bb2-dex-filters-v1';
 function rememberDexFilters(){try{localStorage.setItem(dexFilterKey,JSON.stringify({filter,generation,formFilter,shinyFilter,legendOnly,query:q.value}));}catch{}}
-function restoreDexFilters(){try{const x=JSON.parse(localStorage.getItem(dexFilterKey)||'null');if(!x)return;if(buttons.has(x.filter))filter=x.filter;if([...genSelect.options].some(o=>o.value===x.generation))generation=x.generation;if([...formSelect.options].some(o=>o.value===x.formFilter))formFilter=x.formFilter;shinyFilter=x.shinyFilter===true;legendOnly=x.legendOnly===true&&filter==='owned';q.value=typeof x.query==='string'?x.query.slice(0,200):'';applyFilter();}catch{}}
+function restoreDexFilters(){try{const x=JSON.parse(localStorage.getItem(dexFilterKey)||'null');if(!x)return;if(buttons.has(x.filter))filter=x.filter;if([...genSelect.options].some(o=>o.value===x.generation))generation=x.generation;if([...formSelect.options].some(o=>o.value===x.formFilter))formFilter=x.formFilter;shinyFilter=x.shinyFilter===true;legendOnly=x.legendOnly===true;q.value=typeof x.query==='string'?x.query.slice(0,200):'';applyFilter();}catch{}}
 
 function specialDexKeys(){
  const reps=new Map();for(const m of data){if(!confirmedKeys.has(m.k)&&!owned(m.k))continue;const id=sid(m.k),rank=(confirmedKeys.has(m.k)?4:0)+(!linkedCaptureForm(m.k)&&!['mega','gigamax'].includes(formKind(m))?2:0)+(m.k.endsWith('-0')?1:0);if(!reps.has(id)||reps.get(id).rank<rank)reps.set(id,{k:m.k,rank});}
  const representative=id=>reps.get(id)?.k||id+'-0';
  return new Set([...getSpecialCaught()].map(o=>{
-  if(typeof o==='number')return representative(o);
+  if(typeof o==='number'){
+   const k=representative(o);
+   // A species-only Zygarde capture must not create an extra Complete/Mega objective.
+   return allSpecials.has(specialObjective(k))?k:o+'-0';
+  }
   if(o==='1008-3'&&(owned('1008-1')||confirmedKeys.has('1008-1')))return '1008-1';
   if(o==='1008-2'&&(owned('1008-0')||confirmedKeys.has('1008-0'))&&!owned(o)&&!confirmedKeys.has(o))return '1008-0';
   return o;
  }));
 }
-function refreshProfileRows(){legendRows=specialDexKeys();}
-function selectDexFilter(kind){filter=kind;legendOnly=false;applyFilter();}
+// Exactly one row per capture objective, independent of the current save.
+// Preserve the captured representative used by the Profile shortcut when known.
+function specialScopeKeys(){
+ const representatives=new Map();
+ for(const k of legendRows){const objective=specialObjective(k);if(allSpecials.has(objective))representatives.set(objective,k);}
+ return new Set([...allSpecials].map(o=>representatives.get(o)??(typeof o==='number'?o+'-0':o==='1008-3'?'1008-1':o)));
+}
+function refreshProfileRows(){legendRows=specialDexKeys();legendScopeRows=specialScopeKeys();}
+function selectDexFilter(kind){filter=kind;applyFilter();}
+function toggleLegendFilter(){legendOnly=!legendOnly;applyFilter();}
 
 // Classify every form by the national number of its species, as in the Profile.
 function matches(r){
  const k=r.dataset.k,m=byKey.get(k);
  if(shinyFilter&&!shinyRows.has(k))return false;
- // The hidden legendary scope uses the same capture evidence as the Profile,
- // including species-only evidence when the exact form is not known.
- if(legendOnly&&!legendRows.has(k))return false;
- const captured=completed(k)||(shinyFilter&&shinyRows.has(k))||(legendOnly&&legendRows.has(k));
+ // Legendary scope follows the Profile objectives, not all alternate forms.
+ // Its capture status deliberately uses the same evidence as the Profile.
+ if(legendOnly&&!legendScopeRows.has(k))return false;
+ const captured=legendOnly?legendRows.has(k):completed(k)||(shinyFilter&&shinyRows.has(k));
  return (generation==='all'||(m&&String(gen(m.d))===generation))&& (formFilter==='all'||(m&&(formFilter==='alternatives'?formKind(m)!=='base':formKind(m)===formFilter)))&&
  (filter==='all'||(filter==='owned'&&captured)||(filter==='missing'&&!captured)||(filter==='seen'&&speciesSeen.has(sid(k))&&(!multi.has(sid(k))||completed(k)||confirmedKeys.has(k)||zoneKeys.has(k))));
 }
@@ -321,6 +333,12 @@ const buttons=new Map();
 for(const [k,l] of [['all',BB2_T("Tous")],['owned',BB2_T("Capturés")],['missing',BB2_T("Non capturés")],['seen',BB2_T("Espèces vues")]]){
  const b=button(l);b.addEventListener('click',()=>selectDexFilter(k));buttons.set(k,b);filters.append(b);
 }
+const legendButton=button(BB2_I18N.t('wild.legendaries')+' ('+fmt(allSpecials.size)+')','pf-btn pf-legend-filter');
+legendButton.id='pf-dex-legend';
+legendButton.title=BB2_T("Légendaires, fabuleux, paradoxes et Ultra-Chimères, sans doublons");
+legendButton.setAttribute('aria-pressed','false');
+legendButton.addEventListener('click',toggleLegendFilter);
+filters.append(legendButton);
 const shinyButton=button(window.BB2_LANG==='ja'?'★ 色違い':'★ Shiny','pf-btn pf-shiny-filter');
 shinyButton.setAttribute('aria-pressed','false');
 shinyButton.addEventListener('click',()=>{shinyFilter=!shinyFilter;applyFilter();});
@@ -402,6 +420,7 @@ let dexFilterPending=false;
 function applyFilter(){
  rememberDexFilters();
  for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
+ legendButton.setAttribute('aria-pressed',String(legendOnly));
  shinyButton.setAttribute('aria-pressed',String(shinyFilter));
  genSelect.value=generation;formSelect.value=formFilter;
  // Restored filters and save updates need not touch a hidden table.
@@ -978,7 +997,7 @@ function refresh(announce=false){
  dexChecksDirty=true;
  if(dexChecksMounted&&!dex.hidden)refreshDexChecks();
  // Only reapply search when an active capture filter could change the visible rows.
- if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter)applyFilter();else for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
+ if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly)applyFilter();else for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(filter===k));
  storage.hidden=storageOK;storage.textContent=storageOK?'':BB2_T("Stockage local indisponible : la progression ne durera que cette visite.");
  if(announce)window.dispatchEvent(new Event('bb2-profile-progress'));
 }
