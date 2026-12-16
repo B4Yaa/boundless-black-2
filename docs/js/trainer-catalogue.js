@@ -89,10 +89,62 @@
     return md === 'easy' ? Math.max(1, lv - dl) : md === 'challenge' ? lv + dl : lv;
   }
 
+  function selectedVariant(poke) {
+    const card = poke.closest('.trainer');
+    if (card?.hasAttribute('data-by-starter')) {
+      return card.querySelector('[data-v]:not([hidden])')?.dataset.v ?? '0';
+    }
+    return card?.querySelector('.vchip[aria-pressed="true"]')?.dataset.pick ?? '0';
+  }
+
+  function renderFacts(poke, member, dex, mon) {
+    const doc = poke.ownerDocument;
+    const facts = poke.querySelector('.facts');
+    if (member.trainerId != null) poke.dataset.romTrainerId = String(member.trainerId);
+    else delete poke.dataset.romTrainerId;
+    if (!facts) return;
+    facts.replaceChildren();
+    function append(text, cls='fact') {
+      const node = doc.createElement('span');
+      node.className = cls;
+      node.textContent = text;
+      facts.append(node);
+      return node;
+    }
+    const ids = member.candidates?.map(row => row[2])
+      ?? (member.abilityId ? [member.abilityId] : mon.a || []);
+    const abilities = [...new Set(ids.map(id => dex.abilities[id]?.[0]).filter(Boolean))];
+    if (abilities.length) {
+      const ab = append(abilities.join(' / '));
+      if (member.abilityId && member.abilityId === mon.h) {
+        ab.classList.add('tr-fact-ha');
+        const badge = doc.createElement('span');
+        badge.className = 'tr-habadge';
+        badge.title = T('trainers.hidden_ability');
+        badge.textContent = T('trainers.ha_short');
+        ab.appendChild(badge);
+      }
+    }
+    if (Number.isInteger(member.natureId)) {
+      append(T(NATURES[member.natureId].key), 'fact tr-nat');
+    } else if (member.candidates) {
+      append(member.candidates.map(([,id]) => T(NATURES[id].key)).join(' / '), 'fact tr-candidates');
+    }
+    const item = member.nativeFacts?.item;
+    if (item) {
+      const held = doc.createElement('span');
+      held.className = 'held';
+      const index = ['fr','en','it','es'].indexOf(window.BB2_LANG);
+      held.textContent = window.BB2_LANG === 'ja'
+        ? BB2_I18N.domain('items', item[1], item[0]) : item[index] || item[1];
+      append('').appendChild(held);
+    }
+  }
+
   function buildStatTable(doc, poke, meta, mode=currentMode()) {
     const {base}=meta;
-    const pick=poke.closest('.trainer')?.querySelector('.vchip[aria-pressed="true"]')?.dataset.pick;
-    const variant=meta.byVariant?.[pick??'0'];
+    const pick=meta.byVariant ? selectedVariant(poke) : undefined;
+    const variant=meta.byVariant?.[pick ?? '0'];
     const ivs=variant?.ivs??meta.ivs, evs=variant?.evs??meta.evs;
     const nat=Number.isInteger(variant?.natureId)?NATURES[variant.natureId]:meta.nat;
     if (!Array.isArray(base) || base.length < 6) return;
@@ -101,6 +153,7 @@
     let tbl = poke.querySelector(':scope > .tr-stbl');
     const previous=STAT_RENDERED.get(poke);
     if(tbl&&previous?.table===tbl&&previous.meta===meta&&previous.lv===lv&&previous.pick===pick&&previous.lang===lang)return;
+    if (variant && meta.updateFacts) meta.updateFacts(variant);
     const statLabels = [
       T('trainers.stat_hp'), T('trainers.stat_atk'), T('trainers.stat_def'),
       T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe'),
@@ -297,49 +350,10 @@
       }
       if (!m || !mon || !Array.isArray(mon.s) || mon.s.length < 6) return;
 
-      // Detect Nature either from member.natureId or already rendered in .facts
-      let nat = (m && Number.isInteger(m.natureId) && NATURES[m.natureId]) ? NATURES[m.natureId] : null;
-      const factsEl = poke.querySelector('.facts');
-      if(factsEl&&m.nativeFacts){
-        const f=m.nativeFacts,li=['fr','en','it','es'].indexOf(window.BB2_LANG),append=(txt,cls='fact')=>{if(!txt)return;const n=doc.createElement('span');n.className=cls;n.textContent=txt;factsEl.append(n);};
-        if(f.facility){for(const node of [...factsEl.querySelectorAll('.fact')])if(node.querySelector('.held')||findNature(node.textContent))node.remove();}
-        else if(f.ability){factsEl.replaceChildren();append(dex.abilities[f.ability]?.[0]);}
-        else {for(const node of [...factsEl.querySelectorAll('.fact')])if(node.querySelector('.held')||findNature(node.textContent))node.remove();}
-        if(nat)append(T(nat.key),'fact tr-nat');
-        if(f.item){const n=doc.createElement('span');n.className='fact';const held=doc.createElement('span');held.className='held';held.textContent=window.BB2_LANG==='ja'?BB2_I18N.domain('items',f.item[1],f.item[0]):(f.item[li<0?1:li]||f.item[1]);n.append(held);factsEl.append(n);}
-      }
-      let hasNatFact = false;
-      if (factsEl) {
-        for (const f of factsEl.querySelectorAll('.fact')) {
-          if (f.querySelector('.held')) continue;
-          const hit = findNature(f.textContent);
-          if (hit) {
-            if (!nat) nat = hit;
-            f.classList.add('tr-nat');
-            hasNatFact = true;
-          } else if (m && m.abilityId && mon.h && m.abilityId === mon.h) {
-            const abPair = dex.abilities?.[m.abilityId];
-            if (abPair && norm(f.textContent).toLowerCase().includes(norm(abPair[0]).toLowerCase())) {
-              if (!f.querySelector('.tr-habadge')) {
-                f.classList.add('tr-fact-ha');
-                const ha = doc.createElement('span');
-                ha.className = 'tr-habadge';
-                ha.title = T('trainers.hidden_ability');
-                ha.textContent = T('trainers.ha_short');
-                f.appendChild(ha);
-              }
-            }
-          }
-        }
-        if (nat && !hasNatFact) {
-          const natSpan = doc.createElement('span');
-          natSpan.className = 'fact tr-nat';
-          natSpan.textContent = T(nat.key);
-          const heldSpan = factsEl.querySelector('.held')?.closest('.fact');
-          if (heldSpan) factsEl.insertBefore(natSpan, heldSpan);
-          else factsEl.appendChild(natSpan);
-        }
-      }
+      // Only the active ROM record supplies facts. Translated fragment text can be stale.
+      const nat = NATURES[m.natureId] || null;
+      const updateFacts = record => renderFacts(poke, record, dex, mon);
+      updateFacts(m.byVariant?.[selectedVariant(poke)] ?? m);
 
       const ivs = m.ivs ?? Array(6).fill(null);
       const evs = m.evs ?? Array(6).fill(null);
@@ -347,7 +361,7 @@
       const lv = m?.rawLevel || Number(lvEl?.dataset.lv) || 1;
       const dl = Number(m?.guideDifficultyDelta ?? lvEl?.dataset.dl ?? 0) || 0;
 
-      const meta = { base: mon.s, ivs, evs, nat, lv, dl, byVariant:m.byVariant };
+      const meta = { base: mon.s, ivs, evs, nat, lv, dl, byVariant:m.byVariant, updateFacts:m.byVariant ? updateFacts : null };
       POKE_META.set(poke, meta);
       poke.dataset.trStat = JSON.stringify({ b: mon.s, i: ivs, e: evs, n: nat ? NATURES.indexOf(nat) : -1, l: lv, d: dl, v:m.byVariant });
       // Keep audited stat metadata without allocating every table at startup.
@@ -356,7 +370,10 @@
     });
   }
 
-  window.BB2TrainerCatalogue = Object.freeze({ prepare, render });
+  function refreshVariants(root) {
+    root.querySelectorAll('.trainer[data-by-starter]').forEach(card => refreshStatTablesInScope(card));
+  }
+  window.BB2TrainerCatalogue = Object.freeze({ prepare, render, refreshVariants });
 
   // ================= V6 Trainers QoL & Graphic Port Controller =================
   const STORAGE_KEY = 'bb2_tr_state_v2';
@@ -872,7 +889,7 @@
         const pick = vchip.dataset.pick;
         trainerEl.querySelectorAll('.vchip').forEach((x) => x.setAttribute('aria-pressed', String(x === vchip)));
         trainerEl.querySelectorAll('[data-v]').forEach((x) => { x.hidden = x.dataset.v !== pick; });
-        requestAnimationFrame(() => refreshStatTablesInScope(trainerEl));
+        refreshStatTablesInScope(trainerEl);
       }
     });
   }
@@ -942,6 +959,7 @@
       x.hidden = x.dataset.v !== st.st;
     });
     // Mode level scaling
+    refreshVariants(root);
     root.querySelectorAll('.plv[data-dl]').forEach((x) => {
       const lv = Number(x.dataset.lv || 1), d = Number(x.dataset.dl || 0);
       const eff = st.md === 'easy' ? Math.max(1, lv - d) : st.md === 'challenge' ? lv + d : lv;
@@ -1588,68 +1606,7 @@
 
   let vnMounted = false;
 
-  const EV_STAT_INDEX = new Map([
-    ['hp', 0], ['pv', 0], ['ps', 0],
-    ['atk', 1], ['att', 1], ['att.', 1],
-    ['def', 2], ['déf', 2], ['déf.', 2], ['dif', 2], ['dif.', 2],
-    ['spa', 3], ['att. spé.', 3], ['att. spé', 3], ['att. sp.', 3], ['att. sp', 3], ['atts', 3],
-    ['spd', 4], ['déf. spé.', 4], ['déf. spé', 4], ['dif. sp.', 4], ['dif. sp', 4], ['difs', 4],
-    ['攻撃',1],['防御',2],['特攻',3],['特防',4],['素早さ',5],['すばやさ',5],
-    ['spe', 5], ['vit', 5], ['vit.', 5], ['vel', 5], ['vel.', 5],
-  ]);
 
-  function parsePoolEvs(evText) {
-    const evs = [0, 0, 0, 0, 0, 0];
-    if (!evText) return evs;
-    const cleaned = evText.replace(/^(?:EVs?|努力値)\s*/i, '').trim();
-    const idxs = [];
-    for (const part of cleaned.split(/[\/・]/)) {
-      const k = norm(part).toLowerCase();
-      const idx = EV_STAT_INDEX.get(k);
-      if (idx !== undefined && !idxs.includes(idx)) idxs.push(idx);
-    }
-    if (!idxs.length) return evs;
-    const val = idxs.length === 2 ? 252 : idxs.length === 3 ? 170 : idxs.length === 1 ? 252 : Math.floor(510 / idxs.length);
-    for (const i of idxs) evs[i] = val;
-    return evs;
-  }
-
-  function parsePoolMeta(tnamesText) {
-    let iv = 31;
-    let lv = 50;
-    const s = norm(tnamesText || '');
-    const ivM = s.match(/(?:IVs?|個体値)\s*(\d+)/i);
-    if (ivM) iv = Math.min(31, Math.max(0, Number(ivM[1])));
-    const lvM = s.match(/(?:Lv\.?|Niv\.?|Liv\.?)\s*(\d+)(?:\s*[-–〜～]\s*(\d+))?/i);
-    if (lvM) lv = Number(lvM[2] || lvM[1]) || 50;
-    return { iv, lv };
-  }
-
-  function parseSsetEntry(spanEl) {
-    const title = spanEl.getAttribute('title') || '';
-    const img = spanEl.querySelector('img');
-    const nameSpan = spanEl.querySelector('span');
-    const separator = window.BB2_LANG==='ja'&&title.includes('：')?'：':': ';
-    const colonIdx = title.indexOf(separator);
-    const displayName = norm((nameSpan ? nameSpan.textContent : '') || (colonIdx >= 0 ? title.slice(0, colonIdx) : title));
-    const after = colonIdx >= 0 ? title.slice(colonIdx + separator.length) : '';
-    const parts = after.split(' · ').map((x) => norm(x));
-    const item = window.BB2_LANG==='ja'?BB2_I18N.domain('items',parts[0]||'',parts[0]||''):(parts[0]||'');
-    const natName = window.BB2_LANG==='ja'?(findNature(parts[1])?T(findNature(parts[1]).key):BB2_I18N.domain('natures',parts[1]||'')):(parts[1]||'');
-    const evText = parts[2] || '';
-    const moves = (parts[3] || '').split(' / ').map((x) => norm(x)).filter(Boolean).map(x=>window.BB2_LANG==='ja'?BB2_I18N.domain('moves',x):x);
-    return {
-      name: window.BB2_LANG==='ja'?BB2_I18N.domain('pokemon',displayName):displayName,
-      imgSrc: img ? img.getAttribute('src') : '',
-      imgW: img ? img.getAttribute('width') : '',
-      imgH: img ? img.getAttribute('height') : '',
-      item,
-      natName,
-      evs: parsePoolEvs(evText),
-      moves,
-      searchText: `${displayName} ${title}`.toLowerCase(),
-    };
-  }
 
   function mountVenues(root,nativeFacilities,nativeGroups) {
     if (!root || vnMounted) return;
@@ -1686,7 +1643,8 @@
       info.built = true;
       const doc = det.ownerDocument;
       const frag = doc.createDocumentFragment();
-      const ivs = [info.iv, info.iv, info.iv, info.iv, info.iv, info.iv];
+      // Group hints describe a range, not the IVs of an individual draw.
+      const ivs = Array(6).fill(null);
 
       for (const entry of info.sets) {
         const mon = dexLookup ? (dexLookup.byKey.get(entry.key)||dexLookup.findByName(entry.name)) : null;
@@ -1810,11 +1768,12 @@
         const capEl = whoEl?.querySelector('.cap');
         const tnamesEl = whoEl?.querySelector('.tnames');
 
-        const { iv, lv } = parsePoolMeta(tnamesEl?.textContent || '');
-        const native=nativeGroups?.[card.dataset.calcArt];
-        const projected=native?.setIds.map(id=>nativeSets[native.bank]?.get(id)).filter(Boolean).map(nativeEntry).filter(Boolean);
-        const certified=projected?.length===native?.setIds.length&&projected?.length>0;
-        const sets=certified?projected:ssetSpans.map(parseSsetEntry);
+        const lv = nativeGroups?.[card.dataset.calcArt]?.level;
+        const iv = null;
+        const native = nativeGroups?.[card.dataset.calcArt];
+        const sets = native?.setIds.map(id => nativeEntry(nativeSets[native.bank].get(id)));
+        const certified = sets?.length > 0 && sets.every(Boolean);
+        must(certified, 'missing native facility group '+card.dataset.calcArt);
 
         const det = document.createElement('details');
         det.className = 'trainer vn-pool';
@@ -1853,7 +1812,7 @@
 
         det.appendChild(summary);
         if (snamesEl) det.appendChild(snamesEl);
-        if(!certified){const warn=document.createElement('p');warn.className='tutor-note';warn.textContent=T('venues.v110_unverified_pool');det.append(warn);}
+
 
         const grid = document.createElement('div');
         grid.className = 'party-grid vn-pool-grid';

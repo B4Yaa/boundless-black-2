@@ -20,7 +20,8 @@
   }
   for(const [id,a] of Object.entries(labels.abilities)){
    must(game.abilities.includes(Number(id))&&Array.isArray(a)&&a.length===2,'unknown ability '+id);
-   const patch=overlay?.abilities?.[id];
+   const entry=overlay?.abilities?.[id];
+   const patch=Array.isArray(entry)?{name:entry[0],description:entry[1]}:entry;
    abilities[id]=[text(patch,'name',a[0]),text(patch,'description',a[1])];
   }
   const keys=new Set();

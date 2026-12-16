@@ -42,15 +42,6 @@
   const NATURES = NATURES_INFO.map((n) => n.en);
   const NATURE_I18N_KEYS = NATURES.map((n) => 'trainers.nat_' + n.toLowerCase());
 
-  const EV_STAT_INDEX = new Map([
-    ['hp', 0], ['pv', 0], ['ps', 0],
-    ['atk', 1], ['att', 1], ['att.', 1],
-    ['def', 2], ['déf', 2], ['déf.', 2], ['dif', 2], ['dif.', 2],
-    ['spa', 3], ['att. spé.', 3], ['att. spé', 3], ['att. sp.', 3], ['att. sp', 3], ['atts', 3],
-    ['spd', 4], ['déf. spé.', 4], ['déf. spé', 4], ['dif. sp.', 4], ['dif. sp', 4], ['difs', 4],
-    ['spe', 5], ['vit', 5], ['vit.', 5], ['vel', 5], ['vel.', 5],
-  ]);
-
   const TYPES_EN = [
     'Normal', 'Fighting', 'Flying', 'Poison', 'Ground', 'Rock',
     'Bug', 'Ghost', 'Steel', 'Fire', 'Water', 'Grass',
@@ -229,7 +220,6 @@
     // 2. Build species lookup & dynamically patch BB2CalcEngine species (base stats + types from ROM!)
     const monByKey = new Map();
     const keyBySmogonName = new Map();
-    const keyByLowerName = new Map();
     const speciesList = [];
 
     for (const m of dexGame.mons) {
@@ -278,11 +268,15 @@
       };
       monByKey.set(m.k, rec);
       keyBySmogonName.set(calcName.toLowerCase(), m.k);
-      keyByLowerName.set(norm(enName).toLowerCase(), m.k);
-      keyByLowerName.set(norm(locName).toLowerCase(), m.k);
       speciesList.push(rec);
     }
 
+    // These two cosmetic forms share personal data. Retain the encounter key
+    // without duplicating entries in the searchable species list.
+    for (const key of ['586-2', '423-1']) {
+      const base = monByKey.get(key.split('-')[0] + '-0');
+      if (base && !monByKey.has(key)) monByKey.set(key, { ...base, k: key });
+    }
     // 2b. Build Mega / Primal / Ultra / Gigantamax Evolution mappings (all Mega-like forms in BB2!)
     const megasByBase = new Map();
     const baseKeyByMega = new Map();
@@ -517,7 +511,6 @@
 
     // Abilities lookup
     const abilById = new Map();
-    const abilByLower = new Map();
     const abilList = [];
     for (const [idStr, pair] of Object.entries(dexEn.abilities || {})) {
       const id = Number(idStr);
@@ -525,27 +518,14 @@
       const locPair = localDex.abilities && localDex.abilities[idStr];
       const locName = locPair ? (Array.isArray(locPair) ? locPair[0] : typeof locPair==='object' ? (locPair.name||enName) : String(locPair)) : enName;
       abilById.set(id, { id, enName, locName });
-      abilByLower.set(norm(enName).toLowerCase(), enName);
-      abilByLower.set(norm(locName).toLowerCase(), enName);
       abilList.push({ id, enName, locName });
     }
     abilList.sort((a, b) => a.locName.localeCompare(b.locName));
 
-    // Natures lookup (EN + FR + IT + current ui.json trainers.nat_*)
-    const natureByLower = new Map();
-    for (const info of NATURES_INFO) {
-      natureByLower.set(norm(info.en).toLowerCase(), info.en);
-      natureByLower.set(norm(info.fr).toLowerCase(), info.en);
-      natureByLower.set(norm(info.it).toLowerCase(), info.en);
-      const uiKey = 'trainers.nat_' + info.en.toLowerCase();
-      if (uiMsgs[uiKey]) natureByLower.set(norm(uiMsgs[uiKey]).toLowerCase(), info.en);
-    }
-
     // Items list (all calc items + ROM held items)
     const itemNameSet = new Set([...(engine.ITEMS[8] || []), ...Object.values(HELD_ITEMS)]);
     const itemList = [...itemNameSet].sort((a, b) => a.localeCompare(b));
-    const itemByLower = new Map();
-    for (const it of itemList) itemByLower.set(norm(it).toLowerCase(), it);
+
 
     // 4. Lazy-loaded Trainers (Unova + Johto) & Venues datasets
     const venuesLabel = (uiMsgs['calc.region_venues'] && uiMsgs['calc.region_venues'] !== 'calc.region_venues')
@@ -610,112 +590,38 @@
       return hints;
     }
 
-    function resolveMoveNameForParser(rawMv) {
-      const s = norm(rawMv);
-      if (!s) return '';
-      const id = moveIdByLower.get(s.toLowerCase()) || moveIdByToId.get(toID(s));
-      return id ? moveById.get(id).enName : s;
+    function trainerMember(rm, dl = 0) {
+      const key = rm.pokedexKey;
+      if (!monByKey.has(key)) throw Error('Missing trainer species ' + key);
+      const ability = id => abilById.get(id)?.enName || '';
+      const moves = rm.moveIds.map(id => {
+        const name = moveById.get(id)?.enName;
+        if (!name) throw Error('Unknown trainer move ' + id);
+        return name;
+      });
+      const candidates = rm.candidates?.map(([id, n, a]) => ({
+        id, nature: NATURES[n], ability: ability(a)
+      }));
+      const ivs = rm.ivs?.slice() ?? Array(6).fill(null);
+      const evs = rm.evs.slice();
+      const nature = NATURES[rm.natureId] || '';
+      const abilityName = ability(rm.abilityId);
+      const item = rm.nativeFacts?.item;
+      if (item) registerItemLabel(item);
+      return {
+        key, level: rm.rawLevel, dl, trainerId: rm.trainerId ?? null,
+        nature, ability: abilityName, item: item?.[1] || '', moves,
+        ivs, evs, candidates, ivHint: rm.ivHint, setId: rm.setId, bank: rm.bank,
+        assumedStats: { ivs: ivs.map(x => x == null), evs: evs.map(x => x == null),
+          nature: !nature, ability: !abilityName },
+        status: '', boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, curHpPct: 100,
+      };
     }
 
-    function parsePokeElement(pe, rm, enDict) {
-      const pnameEl = pe.querySelector('.pname');
-      const lvEl = pe.querySelector('.plv');
-      const pCopy = pnameEl ? pnameEl.cloneNode(true) : null;
-      pCopy?.querySelector('.plv')?.remove();
-      const pSlot = pnameEl?.getAttribute('data-bb2-i18n');
-      const enPokeName = pnameEl
-        ? norm((pSlot && enDict && enDict[pSlot]?.text) || pCopy?.textContent || '')
-        : '';
-      const rawKey = rm?.pokedexKey;
-      const key = (rawKey && (monByKey.has(rawKey)?rawKey:rawKey.split('-')[0]+'-0')) || keyByLowerName.get(enPokeName.toLowerCase()) || '1-0';
-      const monRec = monByKey.get(key) || speciesList[0];
-
-      const lv = (rm && rm.rawLevel) || Number(lvEl?.getAttribute('data-lv')) || Number((lvEl?.textContent || '').match(/\d+/)?.[0]) || 50;
-      const dl = Number(lvEl?.getAttribute('data-dl') || 0);
-      // Calculator needs numeric inputs. For unknown facility IVs or other gaps,
-      // use editable assumptions, clearly flagged in the UI (never label them ROM data).
-      const ivs = Array.from({length:6},(_,i)=>Number.isInteger(rm?.ivs?.[i])?rm.ivs[i]:31);
-      const evs = Array.from({length:6},(_,i)=>Number.isInteger(rm?.evs?.[i])?rm.evs[i]:0);
-      const assumedStats = {ivs:Array.from({length:6},(_,i)=>!Number.isInteger(rm?.ivs?.[i])),evs:Array.from({length:6},(_,i)=>!Number.isInteger(rm?.evs?.[i])),nature:false};
-
-      const nonHeldFacts = [...pe.querySelectorAll('.facts .fact')].filter((f) => !f.querySelector('.held'));
-
-      // Nature: ROM id first, then check every non-held .fact against EN/FR/IT nature names
-      let nature = (rm && Number.isInteger(rm.natureId) && NATURES[rm.natureId]) ? NATURES[rm.natureId] : '';
-      let matchedNatureFact = null;
-      for (const fact of nonHeldFacts) {
-        const fSlot = fact.getAttribute('data-bb2-i18n');
-        const candEn = (fSlot && enDict && enDict[fSlot]?.text) ? norm(enDict[fSlot].text) : '';
-        const candRaw = norm(fact.textContent || '');
-        const resolvedNat = (candEn && natureByLower.get(candEn.toLowerCase()))
-          || (candRaw && natureByLower.get(candRaw.toLowerCase()))
-          || '';
-        if (resolvedNat) {
-          if (!nature) nature = resolvedNat;
-          matchedNatureFact = fact;
-          break;
-        }
-      }
-      if (!nature) { nature = 'Hardy'; assumedStats.nature=true; }
-
-      // Ability: ROM id first, then first non-held .fact that is not a nature
-      let abilityEn = '';
-      if (rm && rm.abilityId && abilById.has(rm.abilityId)) {
-        abilityEn = abilById.get(rm.abilityId).enName;
-      } else {
-        const abilFact = nonHeldFacts.find((f) => f !== matchedNatureFact) || null;
-        if (abilFact) {
-          const fSlot = abilFact.getAttribute('data-bb2-i18n');
-          const rawFact = norm((fSlot && enDict && enDict[fSlot]?.text) || abilFact.textContent || '');
-          const firstOpt = rawFact.split('/')[0].trim();
-          abilityEn = abilByLower.get(firstOpt.toLowerCase()) || firstOpt;
-        }
-        if (!abilityEn && monRec.abilities[0]) {
-          abilityEn = abilById.get(monRec.abilities[0])?.enName || '';
-        }
-      }
-
-      // Held item: ROM itemId first, then .facts .held
-      let itemEn = '';
-      if (rm && rm.itemId && HELD_ITEMS[rm.itemId]) {
-        itemEn = HELD_ITEMS[rm.itemId];
-      } else {
-        const heldEl = pe.querySelector('.facts .held');
-        if (heldEl) {
-          const hSlot = heldEl.getAttribute('data-bb2-i18n');
-          const rawItem = norm((hSlot && enDict && enDict[hSlot]?.text) || heldEl.textContent || '');
-          itemEn = itemByLower.get(rawItem.toLowerCase()) || rawItem;
-        }
-      }
-
-      // Moves: prefer explicit ROM moveIds from trainers-game.json, else DOM .pmoves li
-      let movesEn = [];
-      if (rm && Array.isArray(rm.moveIds) && rm.moveIds.length) {
-        movesEn = rm.moveIds.map((id) => moveById.get(id)?.enName).filter(Boolean);
-      } else {
-        movesEn = [...pe.querySelectorAll('.pmoves li')].map((li) => {
-          const dot = li.querySelector('.dot');
-          const dSlot = dot?.getAttribute('data-bb2-i18n');
-          const rawMv = norm((dSlot && enDict && enDict[dSlot]?.tail) || li.textContent || '');
-          return resolveMoveNameForParser(rawMv);
-        }).filter(Boolean);
-      }
-
-      return {
-        key: monRec.k,
-        level: lv,
-        dl,
-        nature,
-        ability: abilityEn,
-        item: itemEn,
-        ivs,
-        evs,
-        assumedStats,
-        moves: movesEn.slice(0, 4),
-        status: '',
-        boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-        curHpPct: 100,
-      };
+    // Unknown rolls remain unset until the player supplies simulation inputs.
+    function needsTrainerInput(m) {
+      return !!m?.assumedStats && (!m.nature || !m.ability ||
+        m.ivs.some(x => !Number.isInteger(x)) || m.evs.some(x => !Number.isInteger(x)));
     }
 
     function collectGridVariantPokes(grid, vAttr) {
@@ -747,7 +653,7 @@
           const [, ,level,,,,,moveIds,,identity]=row;
           const stats=statGrids[artIdx+':'+gIdx]?.[index];
           if(!stats||stats.speciesId!==identity[1]||stats.form!==identity[2])throw Error('Missing audited stats '+section+':'+artIdx+':'+gIdx+':'+index);
-          return {...meta,...stats,...stats.byVariant?.[variant],pokedexKey:identity[1]+'-'+identity[2],rawLevel:level,moveIds};
+          return trainerMember({...meta,...stats,...stats.byVariant?.[variant],pokedexKey:identity[1]+'-'+identity[2],rawLevel:level,moveIds}, Number(pe.querySelector('.plv')?.dataset.dl || 0));
         };
         const vcards = [...grid.querySelectorAll(':scope > .vcard[data-v]')];
         if (vcards.length > 0) {
@@ -767,10 +673,10 @@
             const vLabel = chipBtn ? translateSlot(chipBtn, norm(chipBtn.textContent), enDict, itDict) : starterFallback;
             const chipEn = chipBtn ? norm((chipBtn.getAttribute('data-bb2-i18n') && enDict[chipBtn.getAttribute('data-bb2-i18n')]?.text) || chipBtn.textContent) : '';
             const pokeEls = collectGridVariantPokes(grid, vAttr);
-            const party = pokeEls.map((pe) => parsePokeElement(pe, resolvedMember(pe,null,vAttr), enDict));
+            const party = pokeEls.map(pe => resolvedMember(pe, null, vAttr));
             variants.push({
               gridIndex: gIdx,
-              trainerId: null,
+              trainerId: party[0]?.trainerId ?? null,
               mode: modeAttr,
               label: vLabel,
               fieldEffects: zoneWeather.slice(),
@@ -792,7 +698,7 @@
           const pokeEls = [...grid.querySelectorAll('.poke')];
           const party = pokeEls.map((pe, slotIdx) => {
             const rm = romParty && romParty.members ? romParty.members[slotIdx] : null;
-            return parsePokeElement(pe, resolvedMember(pe,rm,vAttr), enDict);
+            return resolvedMember(pe, rm, vAttr);
           });
           const fieldEffects = (romParty && Array.isArray(romParty.fieldEffects) && romParty.fieldEffects.length)
             ? romParty.fieldEffects.slice()
@@ -800,7 +706,7 @@
 
           variants.push({
             gridIndex: gIdx,
-            trainerId: romParty ? romParty.trainerId : null,
+            trainerId: party[0]?.trainerId ?? null,
             mode: modeAttr,
             label: vLabel,
             fieldEffects,
@@ -813,79 +719,6 @@
       return variants;
     }
 
-    function parsePoolMeta(tnamesText) {
-      let iv = 31;
-      let lv = 50;
-      const s = norm(tnamesText || '');
-      const ivM = s.match(/\bIVs?\b[^0-9]*(\d+)(?:\s*[-–]\s*(\d+))?/i);
-      if (ivM) iv = Math.min(31, Math.max(0, Number(ivM[2] || ivM[1])));
-      const lvM = s.match(/\b(?:Lv|Niv|Liv)\.?\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
-      if (lvM) lv = Number(lvM[2] || lvM[1]) || 50;
-      return { iv, lv };
-    }
-
-    function parsePoolEvs(evText) {
-      const evs = [0, 0, 0, 0, 0, 0];
-      if (!evText) return evs;
-      const cleaned = evText.replace(/^EVs?\s+/i, '').trim();
-      const idxs = [];
-      let hasExplicit = false;
-      for (const part of cleaned.split('/')) {
-        const p = norm(part);
-        const numM = p.match(/^(\d+)\s+(.+)$/);
-        if (numM) {
-          const idx = EV_STAT_INDEX.get(numM[2].trim().toLowerCase());
-          if (idx !== undefined) {
-            evs[idx] = Math.min(252, Math.max(0, Number(numM[1])));
-            hasExplicit = true;
-          }
-          continue;
-        }
-        const idx = EV_STAT_INDEX.get(p.toLowerCase());
-        if (idx !== undefined && !idxs.includes(idx)) idxs.push(idx);
-      }
-      if (!hasExplicit && idxs.length) {
-        const val = idxs.length === 2 ? 252 : idxs.length === 3 ? 170 : idxs.length === 1 ? 252 : Math.floor(510 / idxs.length);
-        for (const i of idxs) evs[i] = val;
-      }
-      return evs;
-    }
-
-    function parseSsetEntry(spanEl, enDict, iv, lv) {
-      const slot = spanEl.getAttribute('data-bb2-i18n');
-      const title = norm((slot && enDict && (enDict[slot]?.title || enDict[slot]?.text)) || spanEl.getAttribute('title') || '');
-      const nameSpan = spanEl.querySelector('span');
-      const colonIdx = title.indexOf(': ');
-      const displayName = norm((colonIdx >= 0 ? title.slice(0, colonIdx) : title) || (nameSpan ? nameSpan.textContent : ''));
-      const after = colonIdx >= 0 ? title.slice(colonIdx + 2) : '';
-      const parts = after.split(' · ').map((x) => norm(x));
-      const rawItem = parts[0] || '';
-      const rawNat = parts[1] || '';
-      const evText = parts[2] || '';
-      const rawMoves = (parts[3] || '').split(' / ').map((x) => norm(x)).filter(Boolean);
-
-      const key = keyByLowerName.get(displayName.toLowerCase()) || '1-0';
-      const monRec = monByKey.get(key) || speciesList[0];
-      const nature = natureByLower.get(rawNat.toLowerCase()) || 'Hardy';
-      const ability = monRec.abilities[0] ? (abilById.get(monRec.abilities[0])?.enName || '') : '';
-      const item = rawItem ? (itemByLower.get(rawItem.toLowerCase()) || rawItem) : '';
-      const moves = rawMoves.map((mv) => resolveMoveNameForParser(mv)).filter(Boolean).slice(0, 4);
-
-      return {
-        key: monRec.k,
-        level: lv,
-        dl: 0,
-        nature,
-        ability,
-        item,
-        ivs: [iv, iv, iv, iv, iv, iv],
-        evs: parsePoolEvs(evText),
-        moves,
-        status: '',
-        boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-        curHpPct: 100,
-      };
-    }
 
     let trainersGamePromise = null;
     const getTrainersGame = () => (trainersGamePromise ||= fetchJson(datasetUrl(manifest.data.trainerPresentation)).then(data => {
@@ -977,12 +810,31 @@
 
     async function loadVenuesDataset() {
       if (regionsMap.venues.loaded) return;
-      const [trainersGame, venuesHtml, enVenues, itVenues] = await Promise.all([
+      const [trainersGame, venuesHtml, enVenues, itVenues, facilities, groups] = await Promise.all([
         getTrainersGame(),
         fetchText(datasetUrl(manifest.sections.venues)),
         fetchJson(datasetUrl(manifest.englishSections.venues)),
         ['it','es','ja'].includes(lang) ? fetchJson('../i18n/'+lang+(lang==='ja'?'/sections':'')+'/venues.json') : Promise.resolve(null),
+        fetchJson(datasetUrl(manifest.data.facilitiesV110)),
+        fetchJson(datasetUrl(manifest.data.facilityGroupsV110)),
       ]);
+      const setsByBank = new Map();
+      function readPool(article) {
+        const group = groups[article];
+        if (!group) throw Error('Missing facility group ' + article);
+        const { bank, setIds, ivHint, level } = group;
+        if (!setsByBank.has(bank)) {
+          setsByBank.set(bank, new Map(facilities[bank].map(set => [set.id, set])));
+        }
+        return setIds.map(setId => {
+          const set = setsByBank.get(bank).get(setId);
+          if (!set) throw Error('Missing facility set ' + bank + '/' + setId);
+          return trainerMember({
+            bank, setId, pokedexKey: set.key, moveIds: set.moves, rawLevel: level,
+            natureId: set.nature, evs: set.evs, ivHint, nativeFacts: { item: set.item }
+          });
+        });
+      }
 
       const partyByArtGrid = new Map();
       for (const p of (trainersGame.sections?.venues?.parties || [])) {
@@ -1044,14 +896,7 @@
 
           if (ssetsBox) {
             isPool = true;
-            const tnamesEl = who?.querySelector('.tnames');
-            const tnamesSlot = tnamesEl?.getAttribute('data-bb2-i18n');
-            const tnamesText = norm(
-              (tnamesSlot && enVenues[tnamesSlot]?.text)
-              || translateSlot(tnamesEl, norm(tnamesEl?.textContent || ''), enVenues, itVenues)
-            );
-            const { iv, lv } = parsePoolMeta(tnamesText);
-            const parsedSets = [...ssetsBox.querySelectorAll('.sset')].map((sp) => parseSsetEntry(sp, enVenues, iv, lv));
+            const parsedSets = readPool(artIdx);
             variants = [{
               gridIndex: 0,
               trainerId: null,
@@ -1314,6 +1159,7 @@
     }
 
     function buildCalcPokemon(state) {
+      if (needsTrainerInput(state)) return null;
       const monRec = monByKey.get(state.key) || speciesList[0];
       const effTypes = getEffectiveTypes(state);
       const ivs = state.ivs || [31, 31, 31, 31, 31, 31];
@@ -1770,6 +1616,13 @@
       }
     }
     const itemEnByLower = new Map(itemList.map((it) => [norm(it).toLowerCase(), it]));
+    function registerItemLabel(labels) {
+      const en = labels[1];
+      const label = labels[['fr','en','it','es'].indexOf(lang)];
+      if (!label) return;
+      itemLocalByEnLower.set(norm(en).toLowerCase(), label);
+      itemEnByLocalLower.set(norm(label).toLowerCase(), en);
+    }
 
     function localizeItemName(enName) {
       const s = norm(enName);
@@ -1941,6 +1794,7 @@
       getMoveChoicesForMon,
       loadSavedBoxAndTeam,
       buildCalcPokemon,
+      needsTrainerInput,
       buildCalcMove,
       buildCalcField,
       syncFormForItem,

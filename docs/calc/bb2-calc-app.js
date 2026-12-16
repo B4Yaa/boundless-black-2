@@ -549,7 +549,8 @@
       let initTr = (hasArtParam && Number.isFinite(urlArt)) ? adapter.findTrainerByArticle(urlSrc, urlArt) : null;
       if (!initTr) initTr = getCurrentTrainer();
       if (initTr) {
-        const initVar = hasVarParam ? urlVar : resolveVariantForDiff(initTr, 0, state.oppDiff);
+        // A difficulty pair is authoritative even for stale copied URLs.
+        const initVar = resolveVariantForDiff(initTr, hasVarParam ? urlVar : 0, state.oppDiff);
         loadTrainerIntoOpponent(initTr, initVar);
       }
     }
@@ -594,12 +595,31 @@
       renderAll();
     }
 
+    const pendingLabel = ({
+      fr: 'Calcul en attente. Choisissez un dresseur ou renseignez les IV et le talent pour la simulation.',
+      en: 'Calculation pending. Select a trainer or enter IVs and an ability for the simulation.',
+      it: 'Calcolo in attesa. Seleziona un Allenatore o inserisci IV e abilità per la simulazione.',
+      es: 'Cálculo pendiente. Elige un Entrenador o indica los IV y la habilidad para la simulación.',
+      ja: '計算するにはトレーナーを選択するか、シミュレーション用の個体値と特性を入力してください。'
+    })[adapter.lang];
+
+    function unrankedTeam() {
+      return state.oppTeam.map((monState, slot) => ({
+        slot, monState, pending: true, active: slot === state.oppActiveIdx,
+        fainted: state.oppFainted.has(slot),
+      }));
+    }
+
     function computeAllCalcs() {
       syncActiveMonToTeam('p1');
       syncActiveMonToTeam('p2');
 
       const p1Calc = adapter.buildCalcPokemon(state.p1);
       const p2Calc = adapter.buildCalcPokemon(state.p2);
+      if (!p2Calc) {
+        return { p1Calc, p2Calc, p1Spe: '—', p2Spe: '—', r1: [], r2: [],
+          aiRows: unrankedTeam(), oppMoveHints: {} };
+      }
       const f1 = adapter.buildCalcField(state.field, false);
       const f2 = adapter.buildCalcField(state.field, true);
 
@@ -661,7 +681,7 @@
       let aiRows = [];
       let hasBench = false;
       if (state.oppMode === 'trainer' && state.oppTeam.length) {
-        aiRows = window.BB2Gen5AI.rankGen5SwitchIn({
+        aiRows = state.oppTeam.some(adapter.needsTrainerInput) ? unrankedTeam() : window.BB2Gen5AI.rankGen5SwitchIn({
           engine: adapter.engine,
           gen: adapter.gen,
           playerState: state.p1,
@@ -720,7 +740,7 @@
         }).join('');
       }
 
-      const natOpts = adapter.NATURES.map((n) =>
+      const natOpts = (monState.nature ? '' : '<option value="" selected disabled>—</option>') + adapter.NATURES.map((n) =>
         `<option value="${n}"${monState.nature === n ? ' selected' : ''}>${esc(adapter.localizeNature(n))}</option>`
       ).join('');
       const statusLabels = {
@@ -738,10 +758,28 @@
       const statNames = [T('trainers.stat_hp'), T('trainers.stat_atk'), T('trainers.stat_def'), T('trainers.stat_spa'), T('trainers.stat_spd'), T('trainers.stat_spe')];
 
       const assumed=monState.assumedStats;
-      const assumptions=assumed&&(assumed.nature||assumed.ivs?.some(Boolean)||assumed.evs?.some(Boolean));
-      const assumptionNote=({fr:'Valeurs non fixées ou inconnues : les IV/EV et la nature supposés sont modifiables. Les dégâts sont une estimation.',en:'Unfixed or unavailable stats: assumed IVs/EVs and nature are editable. Damage is an estimate.',es:'Valores no fijados o desconocidos: los IV/EV y la naturaleza supuestos se pueden modificar. El daño es una estimación.',it:'Valori non fissati o non disponibili: IV/EV e natura presunti sono modificabili. Il danno è una stima.',ja:'未確定・不明な個体値、努力値、性格は変更できます。ダメージは推定値です。'})[adapter.lang];
+      const assumptions = assumed && (assumed.ability || assumed.nature || assumed.ivs.some(Boolean) || assumed.evs.some(Boolean));
+      const assumptionNote = !calcPoke ? pendingLabel : ({
+        fr: 'Simulation avec les valeurs choisies. Le tirage en jeu peut différer.',
+        en: 'Simulation using your choices. The in-game roll may differ.',
+        it: 'Simulazione con i valori scelti. Il risultato in gioco può variare.',
+        es: 'Simulación con los valores elegidos. El resultado en el juego puede variar.',
+        ja: '指定した値でのシミュレーションです。ゲーム内の結果とは異なる場合があります。'
+      })[adapter.lang];
+      const options = monState.candidates?.map(c =>
+        '<option value="' + c.id + '"' + (c.id === monState.trainerId ? ' selected' : '') + '>#' +
+        c.id + ' · ' + esc(adapter.localizeNature(c.nature)) + ' · ' +
+        esc(adapter.localizeAbilityName(c.ability)) + '</option>').join('');
+      const candidatePicker = options && state.oppMode === 'trainer'
+        ? '<label>' + esc(T('calc.trainers_mode')) + '<select class="c-select" data-ed="p2" data-candidate="1"><option value="">—</option>' + options + '</select></label>' : '';
+      const range = monState.ivHint ? ' (' + [...new Set(monState.ivHint)].join('–') + ')' : '';
+      const uniform = assumed?.ivs?.some(Boolean)
+        ? '<label>' + esc(T('trainers.ivs')) + ' × 6' + range + '<select data-ed="' + side +
+          '" class="c-select" data-uniform="1"><option value="">—</option>' +
+          Array.from({length:32}, (_,i) => '<option value="' + i + '"' +
+            (monState.ivs.every(v => v === i) ? ' selected' : '') + '>' + i + '</option>').join('') + '</select></label>' : '';
       const statRows = STAT_KEYS.map((sk, i) => {
-        const tot = calcPoke.rawStats ? calcPoke.rawStats[sk] : calcPoke.stats[sk];
+        const tot = calcPoke?.rawStats?.[sk] ?? calcPoke?.stats?.[sk] ?? '—';
         const boostHtml = i === 0
           ? '<td>—</td>'
           : `<td><select data-ed="${side}" data-boost="${sk}">${[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6].map((b) =>
@@ -751,7 +789,7 @@
           `<tr>` +
             `<td>${esc(statNames[i])}</td>` +
             `<td>${rec.bs[i]}</td>` +
-            `<td><input type="number" min="0" max="31" value="${monState.ivs[i]}" data-ed="${side}" data-iv="${i}"></td>` +
+            `<td><input type="number" min="0" max="31" value="${monState.ivs[i] ?? ''}" data-ed="${side}" data-iv="${i}"></td>` +
             `<td><input type="number" min="0" max="252" step="4" value="${monState.evs[i]}" data-ed="${side}" data-ev="${i}"></td>` +
             boostHtml +
             `<td class="tot">${tot}</td>` +
@@ -875,13 +913,14 @@
             <select class="c-select" data-ed="${side}" data-prop="status">${statusOpts}</select>
           </div>
           <div class="c-field">
-            <label>${esc(view.hpDisplay === 'flat' ? T('calc.hp_flat') : T('calc.hp_pct'))} (${calcPoke.originalCurHP}/${calcPoke.maxHP()})</label>
-            ${view.hpDisplay === 'flat'
+            <label>${esc(view.hpDisplay === 'flat' ? T('calc.hp_flat') : T('calc.hp_pct'))} ${calcPoke ? '(' + calcPoke.originalCurHP + '/' + calcPoke.maxHP() + ')' : '—'}</label>
+            ${view.hpDisplay === 'flat' && calcPoke
               ? `<input class="c-input" type="number" min="1" max="${calcPoke.maxHP()}" value="${calcPoke.originalCurHP}" data-ed="${side}" data-prop="curHpFlat">`
               : `<input class="c-input" type="number" min="1" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">`}
           </div>
         </div>
         ${assumptions ? `<p class="c-stat-assumption" style="font-size:11px;color:var(--muted);margin:8px 0 2px">${esc(assumptionNote)}</p>` : ''}
+        ${candidatePicker}${uniform}
         <table class="c-stats-tbl">
           <thead><tr><th>${esc(T('calc.stat_col'))}</th><th>${esc(T('calc.base_col'))}</th><th>IV</th><th>EV</th><th>±</th><th>${esc(T('calc.tot_col'))}</th></tr></thead>
           <tbody>${statRows}</tbody>
@@ -984,6 +1023,7 @@
       const p1Calc = adapter.buildCalcPokemon(state.p1);
       const p2Calc = adapter.buildCalcPokemon(state.p2);
       const p1Max = p1Calc.maxHP() || 294;
+      if (!p2Calc) return null;
       const p2Max = p2Calc.maxHP() || 180;
       const p1Demo = {
         species: romIdOfKey(state.p1.key),
@@ -1466,6 +1506,7 @@
     }
 
     function addBreakdownTurn(groupId) {
+      if (adapter.needsTrainerInput(state.p2)) return;
       const bd = state.breakdown;
       const prevTurn = getLastBreakdownTurn();
       const carriedEffects = [];
@@ -1786,6 +1827,12 @@
 
         const oppSlotsHtml = aiRows.map((row) => {
           const rec = adapter.monByKey.get(row.monState.key) || adapter.speciesList[0];
+          if (row.pending) {
+            return '<div class="c-slot-card' + (row.active ? ' active' : '') + (row.fainted ? ' fainted' : '') +
+              '" data-opp-slot="' + row.slot + '">' +
+              (rec.sprite ? '<img src="' + esc(rec.sprite) + '" alt="">' : '') +
+              '<span class="c-slot-name">' + esc(rec.locName) + '</span><button type="button" class="c-ko-btn" data-toggle-ko="' + row.slot + '">KO</button></div>';
+          }
           const rankTxt = row.fainted ? 'KO' : row.active ? 'ON' : ('#' + row.orderRank);
           const rankCls = row.orderRank === 1 ? 'next1' : row.orderRank === 2 ? 'next2' : '';
           if (teamCls === 'vert') {
@@ -1952,7 +1999,7 @@
         </section>
 
         <section class="c-detail-bar">
-          <div class="c-detail-main">${esc(activeDetail?.headline || '—')}</div>
+          <div class="c-detail-main">${esc(p2Calc ? activeDetail?.headline || '—' : pendingLabel)}</div>
           <div class="c-detail-grid">
             ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.normal_hit'), activeDetail.normal, false) : ''}
             ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.crit_hit'), activeDetail.crit, true) : ''}
@@ -2648,7 +2695,26 @@
       const side = el.dataset.ed;
       if (!side) return;
       const mon = side === 'p1' ? state.p1 : state.p2;
-
+      if (el.dataset.candidate && side === 'p2') {
+        const id = Number(el.value);
+        for (const member of state.oppTeam) {
+          if (!member.candidates) continue;
+          const selected = member.candidates.find(c => c.id === id);
+          member.trainerId = selected?.id ?? null;
+          member.nature = selected?.nature || '';
+          member.ability = selected?.ability ||
+            (member.assumedStats.ability ? '' : member.candidates[0].ability);
+        }
+        state.p2 = cloneMon(state.oppTeam[state.oppActiveIdx]);
+        renderAll();
+        return;
+      }
+      if (el.dataset.uniform) {
+        mon.ivs.fill(el.value === '' ? null : Number(el.value));
+        syncActiveMonToTeam(side);
+        renderAll();
+        return;
+      }
       if (el.dataset.species) {
         const found = findSpeciesByInput(el.value);
         if (found) {
@@ -2681,6 +2747,7 @@
         const p = el.dataset.prop;
         if (p === 'curHpFlat') {
           const calcPoke = adapter.buildCalcPokemon(mon);
+          if (!calcPoke) return;
           const maxHp = Math.max(1, calcPoke.maxHP());
           const val = Math.max(1, Math.min(maxHp, Math.round(Number(el.value) || 1)));
           mon.curHpFlat = val;
@@ -2697,7 +2764,7 @@
         return;
       }
       if (el.dataset.iv !== undefined) {
-        mon.ivs[Number(el.dataset.iv)] = Math.max(0, Math.min(31, Number(el.value) || 0));
+        mon.ivs[Number(el.dataset.iv)] = el.value === '' && mon.assumedStats?.ivs?.[Number(el.dataset.iv)] ? null : Math.max(0, Math.min(31, Number(el.value) || 0));
         syncActiveMonToTeam(side);
         renderAll();
         return;

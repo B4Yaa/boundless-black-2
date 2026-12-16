@@ -142,6 +142,7 @@ const wanted=location.hash.slice(1).split('/')[0]||(bb2InitialProfile?'profile':
 else if(tabs.length)show(document.querySelector('.tabs [data-tab]').dataset.tab,true);   /* the first tab's bars (the Story switch) without a #tab link */
 function starter(k){document.querySelectorAll('[data-starter-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.starterPick===k));
  document.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==k);
+  window.BB2TrainerCatalogue?.refreshVariants?.(document);
  try{localStorage.setItem('starter',k)}catch(e){}}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-starter-pick]');if(s)return starter(s.dataset.starterPick);
  const c=e.target.closest('[data-pick]');if(!c)return;const a=c.closest('.trainer');
@@ -225,6 +226,7 @@ for(const id of ['trainers','venues','key-items','level-caps','natures']){
   const selected=(type,fallback)=>document.querySelector('[data-'+type+'-pick][aria-pressed="true"]')?.dataset[type+'Pick']||fallback;
   const st=selected('starter','0'), ph=selected('phase','pre'), mo=selected('mode','normal'), se=selected('season','0');
   root.querySelectorAll('.trainer[data-by-starter] [data-v]').forEach(x=>x.hidden=x.dataset.v!==st);
+  window.BB2TrainerCatalogue?.refreshVariants?.(root);
   root.querySelectorAll('[data-phase]').forEach(x=>x.hidden=ph!=='all'&&!x.dataset.phase.split(' ').includes(ph));
   if(ph!=='all')root.querySelectorAll('.trainer[data-phase="pre post"]').forEach(a=>{
    const b=a.querySelector(ph==='post'?'[data-pick][data-late]':'[data-pick]:not([data-late])');if(b)b.click();
