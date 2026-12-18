@@ -83,7 +83,7 @@ console.log('OK: wild badges mount once per route; independent column partition 
 
 // Real render-window functions: bounded active bodies, stable node identity,
 // cached sizes, filter hiding, tab return, and focus retention.
-const windowCode=wild.slice(wild.indexOf('  const RENDER_ENTER'),wild.indexOf('  function applyFilters()'));
+const windowCode=wild.slice(wild.indexOf('  const RENDER_ENTER'),wild.indexOf('  let revealedIndex'));
 const viewportFrames=[],windowRoot={hidden:false},windowDoc={visibilityState:'visible',activeElement:null,getElementById:()=>windowRoot};
 let clock=0,badges=0;
 const routes=Array.from({length:161},(_,i)=>{
@@ -114,6 +114,27 @@ focusRoute.hidden=true;windowAPI.syncRenderWindow();flushWindow();assert(focusRo
 assert.equal(windowAPI.routeRenderAction(true,false,2000,3000,900,false),0);
 assert.equal(windowAPI.routeRenderAction(false,false,2000,3000,900,false),0);
 assert.equal(windowAPI.routeRenderAction(false,false,2500,3500,900,false),-1);
-assert.match(wild,/bb2-zone-close', scheduleRenderWindow/);
+assert.match(wild,/bb2-zone-close', scheduleColumns/);
+assert.match(layoutCode,/syncColumns\(\); scheduleRenderWindow\(\)/);
 assert.match(wild,/renderStats,/);
 console.log('OK: 161 original route nodes retained; explicit viewport window bounds active bodies, preserves focus, filters and measured heights.');
+
+// Completion changes only affect visibility. Preserve the weights from other filters.
+const visibilityCode=wild.slice(wild.indexOf('  let revealedIndex'),wild.indexOf('  function applyFilters('));
+const completed=new Set([0]);
+const records=[120,90,0].map((weight,idx)=>({
+ idx,weight,el:{},launcher:{classList:{contains:key=>key==='ex-complete'&&completed.has(idx)}}
+}));
+const state={hideCompleted:false},message={};
+const syncVisibility=new Function('routeRecords','st','uiRefs','setHidden','syncColumns','scheduleRenderWindow','BB2Core',
+ visibilityCode+';return index=>{if(index!==undefined)revealedIndex=index;syncRouteVisibility();};')(
+ records,state,{emptyMsg:message},(el,value)=>{el.hidden=value;},()=>{},()=>{},{requestLayout(){}});
+const visibleIds=()=>records.filter(r=>!r.el.hidden).map(r=>r.idx);
+syncVisibility();assert.deepEqual(visibleIds(),[0,1]);
+state.hideCompleted=true;syncVisibility();assert.deepEqual(visibleIds(),[1]);
+completed.add(1);syncVisibility();assert.deepEqual(visibleIds(),[]);assert.equal(message.hidden,false);
+syncVisibility(0);assert.deepEqual(visibleIds(),[0]);assert.equal(message.hidden,true);
+completed.delete(0);syncVisibility();completed.add(0);syncVisibility();assert.deepEqual(visibleIds(),[]);
+state.hideCompleted=false;syncVisibility();assert.deepEqual(visibleIds(),[0,1]);
+assert.deepEqual(records.map(r=>r.weight),[120,90,0]);
+console.log('OK: completed zones, progress updates, location links and empty results preserve other wild filters.');

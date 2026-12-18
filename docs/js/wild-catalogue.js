@@ -277,6 +277,7 @@
     reg: 'all',
     story: 'all',
     season: 'all',
+    hideCompleted: false,
     q: '',
     filtersOpen: false,
     vizOpen: false,
@@ -291,6 +292,7 @@
       if (sv.reg) st.reg = sv.reg;
       if (sv.story) st.story = sv.story;
       if (sv.season) st.season = sv.season;
+      st.hideCompleted = sv.hideCompleted === true;
       if (typeof sv.filtersOpen === 'boolean') st.filtersOpen = sv.filtersOpen;
       if (sv.width) st.width = sv.width;
       if (sv.wlayout) st.wlayout = sv.wlayout;
@@ -304,6 +306,7 @@
         reg: st.reg,
         story: st.story,
         season: st.season,
+        hideCompleted: st.hideCompleted,
         filtersOpen: st.filtersOpen,
         width: st.width,
         wlayout: st.wlayout,
@@ -364,7 +367,7 @@
     columnWidth = width;
     const min = st.wlayout === 'mosaic' ? 340 : 440;
     const limit = Math.max(1, Math.floor((width + 14) / (min + 14)));
-    const groups = planWildColumns(routeRecords.map(r => r.weight || 0), limit);
+    const groups = planWildColumns(routeRecords.map(r => r.el.hidden ? 0 : r.weight), limit);
     // Repartition only on meaningful filter/width changes, not on tab return.
     const key = groups.map(g => g.length).join(',');
     if (key === columnKey) return;
@@ -413,9 +416,10 @@
     uiRefs.sticky.querySelectorAll('button[data-w-reg]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wReg === st.reg)));
     uiRefs.sticky.querySelectorAll('button[data-w-story]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wStory === st.story)));
     uiRefs.sticky.querySelectorAll('button[data-w-season]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wSeason === st.season)));
+    uiRefs.hideCompleted.setAttribute('aria-pressed', String(st.hideCompleted));
     uiRefs.fdrawer.hidden = !st.filtersOpen;
     uiRefs.ftog.setAttribute('aria-pressed', String(st.filtersOpen));
-    uiRefs.ftog.textContent = T('trainers.filters') + ' ' + (st.filtersOpen ? '▾' : '▸');
+    uiRefs.ftog.textContent = T('trainers.filters') + (st.hideCompleted ? ' • ' : ' ') + (st.filtersOpen ? '▾' : '▸');
     uiRefs.vdrawer.hidden = !st.vizOpen;
     uiRefs.vtog.setAttribute('aria-pressed', String(st.vizOpen));
     uiRefs.vtog.textContent = '⚙ ' + T('ui.visualization') + ' ' + (st.vizOpen ? '▾' : '▸');
@@ -496,17 +500,33 @@
       lastRenderMs:Math.round(lastRenderMs*100)/100};
   }
 
-  function applyFilters() {
+  // An explicit location link may reveal one finished zone until the next filter change.
+  let revealedIndex = null;
+  function syncRouteVisibility() {
+    let visibleCount = 0;
+    for (const rr of routeRecords) {
+      const completed = rr.launcher?.classList.contains('ex-complete');
+      if (rr.idx === revealedIndex && !completed) revealedIndex = null;
+      setHidden(rr.el, !rr.weight || (st.hideCompleted && rr.idx !== revealedIndex && !!completed));
+      if (!rr.el.hidden) visibleCount++;
+    }
+    setHidden(uiRefs.emptyMsg, visibleCount > 0);
+    syncColumns();
+    scheduleRenderWindow();
+    BB2Core.requestLayout();
+  }
+
+  function applyFilters(revealIndex = null) {
     if (!uiRefs) return;
+    revealedIndex = revealIndex;
     const w = st.q.trim().toLowerCase();
 
     const legacy=document.getElementById('search-q-wild');
     const exact=legacy?.dataset.obtainKey,route=legacy?.dataset.obtainRoute;
     document.querySelectorAll('#wild [data-doc-search-hidden]').forEach(x=>x.removeAttribute('data-doc-search-hidden'));
-    let visibleCount = 0;
     for (const rr of routeRecords) {
       rr.weight = 0;
-      if (rr.el.dataset.wlAlias !== undefined) { setHidden(rr.el,true); continue; }
+      if (rr.el.dataset.wlAlias !== undefined) continue;
       // Region & Story filter
       const canonicalRoute = route === '88' && routeRecords[88]?.el.dataset.wlAlias === '89' ? '89' : route;
       const regOk = exact ? (!canonicalRoute||rr.el.dataset.obtainRoute===canonicalRoute) : st.reg === 'all' || rr.region === st.reg;
@@ -517,10 +537,7 @@
         storyOk = st.story === 'post';
       }
 
-      if (!regOk || !storyOk) {
-        setHidden(rr.el,true);
-        continue;
-      }
+      if (!regOk || !storyOk) continue;
 
       const zoneHit = !exact&&(!w || Number.isFinite(BB2Search.score(rr.zoneText+' '+BB2Search.node(rr.el.querySelector('h2')),w)));
       let anyMethodVis = false, weight = 62;
@@ -577,9 +594,7 @@
         });
       }
 
-      setHidden(rr.el,!anyMethodVis);
-      if(!rr.el.hidden) {
-        visibleCount++;
+      if (anyMethodVis) {
         rr.weight = weight;
         const reserve = weight + 'px';
         if (rr.el.style.getPropertyValue('--wl-route-height') !== reserve) {
@@ -589,10 +604,7 @@
       }
     }
 
-    setHidden(uiRefs.emptyMsg,visibleCount > 0);
-    syncColumns();
-    scheduleRenderWindow();
-    BB2Core.requestLayout();
+    syncRouteVisibility();
   }
 
   function setupTopbarOffset() {
@@ -677,6 +689,12 @@
               <button type="button" class="wl-chip" data-w-season="3" aria-label="${esc(T('wild.winter'))}" title="${esc(T('wild.winter'))}">${seasonIcon(3, T('wild.winter'))}</button>
             </div>
           </div>
+          <div class="wl-row">
+            <span class="wl-row-lbl">${esc(T('wild.progress'))}</span>
+            <div class="wl-row-chips">
+              <button type="button" class="wl-chip" id="wl-hide-completed" aria-pressed="false">${esc(T('wild.hide_completed'))}</button>
+            </div>
+          </div>
         </div>
         <div class="wl-vdrawer" id="wl-vdrawer" hidden>
           <div class="wl-drawer-head">
@@ -719,6 +737,7 @@
       zonesBox.appendChild(routeEl);
       return {
         el: routeEl,
+        launcher: routeEl.querySelector('header .ex-launch'),
         idx,
         region,
         phases: ph,
@@ -740,6 +759,7 @@
       mod,
       sticky: mod.querySelector('#wl-sticky'),
       ftog: mod.querySelector('#wl-ftog'),
+      hideCompleted: mod.querySelector('#wl-hide-completed'),
       vtog: mod.querySelector('#wl-vtog'),
       fdrawer: mod.querySelector('#wl-fdrawer'),
       vdrawer: mod.querySelector('#wl-vdrawer'),
@@ -750,6 +770,22 @@
 
     uiRefs.q.value=st.q;
     setupTopbarOffset();
+
+    // Observe only the completion badges. A sync can update many at once.
+    const badges = new MutationObserver(() => {
+      if (st.hideCompleted) syncRouteVisibility();
+    });
+    for (const {launcher} of routeRecords) {
+      if (launcher) badges.observe(launcher, {attributeFilter: ['class']});
+    }
+    uiRefs.hideCompleted.addEventListener('click', () => {
+      st.hideCompleted = !st.hideCompleted;
+      revealedIndex = null;
+      saveState();
+      syncBars();
+      syncRouteVisibility();
+      scrollTo(0, 0);
+    });
 
     uiRefs.ftog.addEventListener('click', () => {
       st.filtersOpen = !st.filtersOpen;
@@ -814,7 +850,9 @@
         st.q = val;
         uiRefs.q.value = val;saveState();
         syncBars();
-        applyFilters();
+        const route = legacySearch.dataset.obtainRoute;
+        const target = route && routeRecords[Number(route)];
+        applyFilters(target ? Number(target.el.dataset.wlAlias ?? route) : null);
       });
     }
 
@@ -825,7 +863,7 @@
     syncRenderWindow();
     window.addEventListener('scroll', scheduleRenderWindow, {passive:true});
     window.addEventListener('resize', scheduleRenderWindow, {passive:true});
-    window.addEventListener('bb2-zone-close', scheduleRenderWindow);
+    window.addEventListener('bb2-zone-close', scheduleColumns);
     document.addEventListener('visibilitychange', scheduleRenderWindow);
     zonesBox.addEventListener('focusin', e => {
       const route = e.target.closest('.route[data-wl-parked]');
@@ -837,7 +875,26 @@
     mount,
     enhanceExploreWild,
     renderStats,
-    revealZone(index){if(!uiRefs)return;st.reg='all';st.story='all';st.season='all';st.q='';uiRefs.q.value='';const legacy=document.getElementById('search-q-wild');if(legacy){legacy.value='';delete legacy.dataset.obtainKey;delete legacy.dataset.obtainRoute;delete legacy.dataset.obtainQuery;}saveState();syncBars();applyFilters();const target=routeRecords[index]?.el;if(target&&!target.hidden)setRouteParked(target,false);scheduleRenderWindow();return target;},
+    revealZone(index) {
+      if (!uiRefs) return;
+      st.reg = st.story = st.season = 'all';
+      st.q = uiRefs.q.value = '';
+      const legacy = document.getElementById('search-q-wild');
+      if (legacy) {
+        legacy.value = '';
+        delete legacy.dataset.obtainKey;
+        delete legacy.dataset.obtainRoute;
+        delete legacy.dataset.obtainQuery;
+      }
+      const targetIndex = Number(routeRecords[index]?.el.dataset.wlAlias ?? index);
+      saveState();
+      syncBars();
+      applyFilters(targetIndex);
+      const target = routeRecords[targetIndex]?.el;
+      if (target && !target.hidden) setRouteParked(target, false);
+      scheduleRenderWindow();
+      return target;
+    },
   });
 
   // The raw encounter DOM remains available to maps, progression and the location index.
@@ -845,6 +902,6 @@
   window.addEventListener('bb2:ready', () => {
     prepareHeadings();
     if (!document.getElementById('wild').hidden) mount();
-    window.addEventListener('bb2:tab-active', e => { if(e.detail.id==='wild') { mount(); scheduleRenderWindow(); } });
+    window.addEventListener('bb2:tab-active', e => { if(e.detail.id==='wild') { mount(); scheduleColumns(); } });
   });
 })();
