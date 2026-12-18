@@ -528,11 +528,6 @@ const rules=Object.freeze({
    442
   ]
  },
- "item:offrisphere:flag:2848": {
-  "f": [
-   2848
-  ]
- },
  "item:super-repousse:flag:1168": {
   "f": [
    1168
@@ -551,11 +546,6 @@ const rules=Object.freeze({
  "item:petit-champi:flag:3003": {
   "f": [
    3003
-  ]
- },
- "item:offrisphere:flag:2859": {
-  "f": [
-   2859
   ]
  },
  "item:lockpinite:guide:04263abe2f46": {
@@ -640,11 +630,6 @@ const rules=Object.freeze({
  "item:ecaillecoeur:flag:1177": {
   "f": [
    1177
-  ]
- },
- "item:offrisphere:flag:2849": {
-  "f": [
-   2849
   ]
  },
  "item:floreclatite:guide:1069af6d64c0": {
@@ -820,11 +805,6 @@ const rules=Object.freeze({
  "item:petit-champi:flag:2976": {
   "f": [
    2976
-  ]
- },
- "item:offrisphere:flag:2850": {
-  "f": [
-   2850
   ]
  },
  "item:gallamite:guide:0ad0cdb162e0": {
@@ -1135,16 +1115,6 @@ const rules=Object.freeze({
    3022
   ]
  },
- "item:offrisphere:flag:2835": {
-  "f": [
-   2835
-  ]
- },
- "item:offrisphere:flag:2845": {
-  "f": [
-   2845
-  ]
- },
  "item:laggronite:guide:ffc40b908501": {
   "f": [
    12735
@@ -1193,11 +1163,6 @@ const rules=Object.freeze({
  "item:ecaillecoeur:flag:1230": {
   "f": [
    1230
-  ]
- },
- "item:offrisphere:flag:2856": {
-  "f": [
-   2856
   ]
  },
  "item:guerison:flag:1265": {
@@ -1290,11 +1255,6 @@ const rules=Object.freeze({
    1233
   ]
  },
- "item:offrisphere:flag:2855": {
-  "f": [
-   2855
-  ]
- },
  "item:tesson-rouge:flag:1234": {
   "f": [
    1234
@@ -1328,11 +1288,6 @@ const rules=Object.freeze({
  "item:max-repousse:flag:2988": {
   "f": [
    2988
-  ]
- },
- "item:offrisphere:flag:2854": {
-  "f": [
-   2854
   ]
  },
  "item:golgopathite:guide:8ecd0997ca95": {
@@ -1400,11 +1355,6 @@ const rules=Object.freeze({
    2985
   ]
  },
- "item:offrisphere:flag:2853": {
-  "f": [
-   2853
-  ]
- },
  "item:joyau-tenebres:flag:2984": {
   "f": [
    2984
@@ -1433,11 +1383,6 @@ const rules=Object.freeze({
  "item:pepite:flag:1261": {
   "f": [
    1261
-  ]
- },
- "item:offrisphere:flag:2852": {
-  "f": [
-   2852
   ]
  },
  "item:brasegalite:guide:10a309b98aa2": {
@@ -1905,16 +1850,6 @@ const rules=Object.freeze({
  "item:pv-plus:flag:3002": {
   "f": [
    3002
-  ]
- },
- "item:offrisphere:flag:2857": {
-  "f": [
-   2857
-  ]
- },
- "item:offrisphere:flag:2858": {
-  "f": [
-   2858
   ]
  },
  "item:zeraorite:guide:f0ebeb439de3": {
@@ -2451,16 +2386,6 @@ const rules=Object.freeze({
    1323
   ]
  },
- "item:offrisphere:flag:2832": {
-  "f": [
-   2832
-  ]
- },
- "item:offrisphere:flag:2841": {
-  "f": [
-   2841
-  ]
- },
  "item:faiblo-ball:flag:1322": {
   "f": [
    1322
@@ -2479,11 +2404,6 @@ const rules=Object.freeze({
  "item:max-repousse:flag:2979": {
   "f": [
    2979
-  ]
- },
- "item:offrisphere:flag:2851": {
-  "f": [
-   2851
   ]
  },
  "item:total-soin:flag:1328": {
