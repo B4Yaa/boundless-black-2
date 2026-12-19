@@ -147,6 +147,29 @@ function readJohto(a,v,slot){
  return {johtoBadgeMask:null,johtoBadges:null,schoolBattlesComplete:null};
 }
 
+// Scripts 272 and 280/282/284/286 reset the four rooms on entry and
+// set each room flag BEFORE battle. Only credit a live win after leaving
+// that room. Map 144 is Iris, 145 is the Unova Hall of Fame (script 290).
+// The first title is recorded separately (script 1242). Johto shares the
+// Hall counter, so its second entry alone cannot establish an Iris rematch.
+function unovaRematch(firstClear,flags,map,hallCount,unovaOnly=flags[0x352b]===false){
+ const names=['rematchAnis','rematchPieris','rematchKunz','rematchPercila'];
+ const rooms=names.map((_,i)=>flags[0x967+i]===true);
+ const all=rooms.every(Boolean),live=hallCount===undefined;
+ const inLeague=Number.isInteger(map)&&map>=137&&map<=145;
+ const cleared=firstClear===true;
+ const complete=cleared&&(
+  (live&&map===145&&all)||
+  (hallCount>=2&&unovaOnly)||
+  (hallCount>=3&&flags[0x352b]===true&&all&&Number.isInteger(map)&&map!==136&&!inLeague)
+ );
+ const result={rematchIris:complete};
+ names.forEach((name,i)=>{
+  result[name]=complete||(cleared&&inLeague&&rooms[i]&&(!live||map!==140+i));
+ });
+ return result;
+}
+
 /* Trainer victories — BB2 FR 1.09.
    Read-only, independent from manually tracked progression. */
 function readTrainerWins(a,v,slot){
@@ -288,29 +311,8 @@ function readTrainerWins(a,v,slot){
   map=u16(o+0x19504);
  }
  if(storyEvents){
-  const flags=trainerEventFlags;
-  const peter=flags[0x352b]===true;
-  const rooms=[0x967,0x968,0x969,0x96a];
-  const allFour=rooms.every(id=>flags[id]===true);
-  const insideUnova=map!==null&&map>=0x88&&map<=0x91;
-  const firstClear=storyEvents.firstLeague===true;
-  // Before any Johto clear, two Hall of Fame records prove an Unova rematch.
-  // Once Peter has been defeated, the shared counter alone is ambiguous.
-  // Require the four Unova room flags and an out-of-League save as
-  // additional evidence; repeated Johto-only clears remain a limitation.
-  const unovaOnly=flags[0x352b]===false||rg<0;
-  const rematchComplete=firstClear&&hallCount!==null&&(
-   (unovaOnly&&hallCount>=2)||
-   (peter&&hallCount>=3&&allFour&&map!==null&&!insideUnova)
-  );
-  const inRematch=firstClear&&insideUnova&&hallCount!==null&&hallCount>=1;
-  storyEvents.rematchAnis=rematchComplete||(inRematch&&flags[0x967]===true);
-  storyEvents.rematchPieris=rematchComplete||(inRematch&&flags[0x968]===true);
-  storyEvents.rematchKunz=rematchComplete||(inRematch&&flags[0x969]===true);
-  storyEvents.rematchPercila=rematchComplete||(inRematch&&flags[0x96a]===true);
-  storyEvents.rematchIris=rematchComplete;
-  // The seasonal reward selector is already set after the FIRST battle.
-  // Never use it as standalone proof of all three victories.
+  Object.assign(storyEvents,unovaRematch(storyEvents.firstLeague,trainerEventFlags,map,hallCount,
+   trainerEventFlags[0x352b]===false||rg<0));
  }
  // Zone-item evidence, read from the same validated event blocks.
  // Only the catalog's actual pickup/reward flags are exposed.
@@ -488,5 +490,5 @@ function readLiveMon(raw,party,box,slot){
  const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
  return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
 }
-root.BB2SaveReader={read,readLiveMon,advanceShadowTracker,version:'20261214-living1'};
+root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,version:'20261219-rematch1'};
 })(typeof window==='undefined'?globalThis:window);

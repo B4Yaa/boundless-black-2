@@ -1026,7 +1026,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261214-living1';
+const readerVersion='20261219-rematch1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
@@ -1054,15 +1054,49 @@ function sameTrainerIdentity(a,b){
  if(a.shadowIdentity&&b.shadowIdentity)return a.shadowIdentity===b.shadowIdentity;
  return a.trainer===b.trainer&&(a.trainerId==null||b.trainerId==null||a.trainerId===b.trainerId);
 }
+// Carry only confirmed League milestones, never an entire live snapshot.
+// Save files are authoritative on explicit re-import or sequence rollback.
+const rematchKeys=['rematchAnis','rematchPieris','rematchKunz','rematchPercila','rematchIris'];
+function playSeconds(p){return p&&p.hours*3600+p.minutes*60+p.seconds;}
+function retainRematch(target,source){
+ if(!target?.shadowIdentity||target.shadowIdentity!==source?.shadowIdentity||
+    !target.storyEvents?.firstLeague||!source.storyEvents?.firstLeague)return;
+ // Do not turn a later file into evidence for an earlier save state.
+ if(target.playTime&&source.playTime&&playSeconds(target.playTime)<playSeconds(source.playTime))return;
+ for(const key of rematchKeys)if(source.storyEvents[key]===true)target.storyEvents[key]=true;
+}
 function differentTrainer(decoded){return !!(state.imported?.trainer&&decoded.trainer&&!sameTrainerIdentity(state.imported,decoded));}
 function confirmTrainer(decoded){
  return !differentTrainer(decoded)||confirm(BB2_T("Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?"));
 }
-// A real file read must be from the same trainer and at least as recent as the
-// last observed live state. Old files, even if newly linked, cannot clear it.
+// The emulator can update bytes without advancing the filesystem timestamp.
+// Compare with the last disk sequence seen WHILE live, never with a later poll.
 function diskConfirmsLive(session,saved){
- return !!(session?.snapshot&&saved&&sameTrainerIdentity(session.decoded,saved.decoded)&&
-  Number.isFinite(saved.file?.lastModified)&&saved.file.lastModified>=session.observedAt&&saved.readAt>=session.observedAt);
+ if(!session?.snapshot||!saved||saved.readAt<session.observedAt||
+    !sameTrainerIdentity(session.decoded,saved.decoded))return false;
+ const live=session.decoded,disk=saved.decoded;
+ const liveTime=playSeconds(live.playTime),fileTime=playSeconds(disk.playTime);
+ const timed=Number.isFinite(liveTime)&&Number.isFinite(fileTime);
+ if(timed&&fileTime<liveTime)return false;
+ const baseline=session.diskSequence;
+ const comparable=Number.isInteger(baseline)&&Number.isInteger(disk.sequence);
+ const delta=comparable?(disk.sequence-baseline)|0:0;
+ if(delta<0)return false;
+ if(Number.isFinite(saved.file?.lastModified)&&saved.file.lastModified>=session.observedAt)return true;
+ // With an old mtime, require the full identity and independent in-game evidence.
+ // A newly attached older file or a rollback must not replace unsaved live wins.
+ return !!live.shadowIdentity&&disk.shadowIdentity===live.shadowIdentity&&timed&&
+  (comparable?delta>0:fileTime>liveTime);
+}
+// Keep the pairing alive during an emulator pause, but let a validated
+// newer file take over the UI and guide until the next live snapshot.
+function useWaitingSave(){
+ if(!liveSession?.active||!liveSession.waiting||!diskConfirmsLive(liveSession,latestSave))return;
+ if(!sameTrainerIdentity(liveSession.disk,latestSave.decoded)||
+    liveSession.disk.sequence!==latestSave.decoded.sequence)return;
+ liveSession.snapshot=null;
+ liveSession.decoded=null;
+ state.imported=liveSession.disk;
 }
 function applySave(f,decoded,bytes,explicit=false){
   latestSave={file:f,bytes,decoded,readAt:Date.now()};
@@ -1078,10 +1112,14 @@ function applySave(f,decoded,bytes,explicit=false){
   const shinyFormsConfirmed=validKeys([...oldShinyForms,...validKeys(decoded.shinyForms)]);
   const shadowTracker=window.BB2SaveReader.advanceShadowTracker(decoded,same?old.shadowTracker:null);
   const disk={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};
+  if(!explicit&&same&&Number.isInteger(disk.sequence)&&Number.isInteger(old.sequence)&&
+     ((disk.sequence-old.sequence)|0)>0&&Number.isInteger(disk.hallCount)&&disk.hallCount>=old.hallCount)retainRematch(disk,old);
   rememberBreederWins(decoded);
   if(liveSession){
    liveSession.disk=disk;
+   retainRematch(liveSession.decoded,liveSession.disk);
    if(!liveSession.active&&(explicit||diskConfirmsLive(liveSession,latestSave)))liveSession=null;
+   else useWaitingSave();
   }
   state.imported=liveSession?.snapshot?liveSession.decoded:disk;
   reconcileHuntShinies(f,decoded);persist();refresh(true);window.dispatchEvent(new CustomEvent('bb2-save-applied',{detail:{file:f,bytes,decoded}}));
@@ -1221,7 +1259,7 @@ async function pollSave(){
   // instead of rejecting an otherwise valid snapshot or inventing badge values.
   const switching=differentTrainer(decoded);
   if(switching){
-   if(liveSession?.active&&liveSession.snapshot){pauseSync(BB2_I18N.t("profile.live_other_trainer"));return;}
+   if(liveSession?.active&&(liveSession.snapshot||liveSession.pairIdentity)){pauseSync(BB2_I18N.t("profile.live_other_trainer"));return;}
    // Never silently switch profiles in the background. Only an explicit link
    // selection/reconnection may permit a trainer switch, with confirmation.
    if(!firstConsent||document.hidden){
@@ -1233,7 +1271,7 @@ async function pollSave(){
   const first=firstConsent;
   firstConsent=false;
   stage=BB2_T("Actualisation du profil");
-  applySave(f,decoded,bytes,switching&&first);
+  applySave(f,decoded,bytes,first&&!liveSession?.active);
   applied=snapshot;candidate=null;
   error.hidden=true;
   syncUI('active',activeMessage());
@@ -1349,10 +1387,13 @@ window.bb2Profile.applyLive=(snapshot)=>{
  liveSession.pairIdentity=decoded;
  if(handle&&applied&&liveSession.disk&&!sameTrainerIdentity(liveSession.disk,decoded))pauseSync(BB2_I18N.t('profile.live_other_trainer'));
  rememberBreederWins(decoded);
+ if(liveSession.snapshot?.session===snapshot.session)retainRematch(decoded,liveSession.decoded);
+ liveSession.diskSequence=sameTrainerIdentity(liveSession.disk,decoded)?liveSession.disk.sequence:null;
  liveSession.snapshot=snapshot;liveSession.decoded=decoded;liveSession.observedAt=Date.now();liveSession.waiting=false;
+ retainRematch(liveSession.decoded,liveSession.disk);
  state.imported=decoded;refresh(true);return true;
 };
-window.bb2Profile.waitLive=()=>{if(liveSession?.active&&!liveSession.waiting){liveSession.waiting=true;refresh(true);}};
+window.bb2Profile.waitLive=()=>{if(liveSession?.active&&!liveSession.waiting){liveSession.waiting=true;useWaitingSave();refresh(true);}};
 window.bb2Profile.endLive=()=>{
  if(!liveSession?.active)return;
  liveSession.active=false;liveSession.waiting=false;
