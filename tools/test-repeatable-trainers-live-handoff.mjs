@@ -33,3 +33,50 @@ assert(await t.api.beginLive());now=5000;assert(t.api.applyLive({decoded:make(12
 // Explicit manual import is authoritative and can intentionally discard pending data.
 t.applySave(file,file.decoded,Uint8Array.of(6),true);assert.equal(t.session(),null);assert.equal(t.display().shadowIdentity,make(456).shadowIdentity);for(const k of keys)assert(!t.isTrainerDefeated(k));
 console.log('PASS: save while live, different trainer pause, explicit manual override, no cross-profile breeder credit.');
+
+// A newer, verified save must update the visible trainer checklist even if
+// the bridge is still paired and waiting for an emulator. An older save must not.
+const league=(sequence,wins,iris=false)=>({...make(456),sequence,trainerWinsJohto:wins,hallCount:iris?3:2,
+ playTime:{hours:100,minutes:sequence,seconds:0},
+ storyEvents:{firstLeague:true,rematchAnis:true,rematchKunz:true,rematchPieris:true,rematchPercila:true,rematchIris:iris}});
+const swimmers=[1028,1029,1030,1031,1047,1048,1049,1050,1051,1052,1053,1054];
+const missingKey='trainer:route-41:nageur-helmut:1';
+const swimmer='trainer:route-41:nageuse-wendy:1';
+now=6000;assert(await t.api.beginLive());
+assert(t.api.applyLive({session:'a',decoded:league(1,[1047,1053])}));
+t.api.waitLive();
+now=6100;t.applySave({lastModified:5999},league(0,swimmers),Uint8Array.of(7));
+assert(!t.isTrainerDefeated(swimmer));assert(t.session().snapshot);
+now=6200;t.applySave({lastModified:6150},league(3,swimmers,true),Uint8Array.of(8));
+assert(t.session().active&&t.session().waiting);assert.equal(t.session().snapshot,null);
+assert(t.isTrainerDefeated(swimmer));assert(!t.isTrainerDefeated(missingKey));
+assert(t.display().storyEvents.rematchIris);
+const fresh=league(4,swimmers);fresh.storyEvents={firstLeague:true};
+assert(t.api.applyLive({session:'a',decoded:fresh}));
+assert(t.display().storyEvents.rematchIris);
+assert(!t.api.applyLive({session:'a',decoded:make(789)}));
+const rollback=league(0,[]);rollback.storyEvents={firstLeague:true};
+assert(t.api.applyLive({session:'a',decoded:rollback}));
+assert(!t.display().storyEvents.rematchIris);
+assert(!t.isTrainerDefeated(swimmer));
+console.log('PASS: waiting bridge accepts newer save, resumes without losing Iris and respects earlier playtime.');
+
+// Live stopped before the last two battles. A fresh save can have the
+// exact same modification time as the file linked before pairing.
+t.api.endLive();
+now=7000;t.applySave({lastModified:6400},league(6,swimmers,true),Uint8Array.of(9),true);
+assert(await t.api.beginLive());now=7100;
+assert(t.api.applyLive({session:'b',decoded:league(6,swimmers,true)}));
+t.api.endLive();
+assert(!t.session().active);assert(!t.isTrainerDefeated(missingKey));
+now=7200;t.applySave({lastModified:6400},league(6,swimmers,true),Uint8Array.of(10));
+assert(t.session(),'unchanged sequence');
+now=7300;t.applySave({lastModified:6400},league(5,swimmers,true),Uint8Array.of(11));
+assert(t.session(),'older save');
+now=7400;t.applySave({lastModified:6400},league(7,[...swimmers,1045,1046],true),Uint8Array.of(12));
+assert.equal(t.session(),null);
+const waterKeys=JSON.parse(mapLine.split('Object.entries(')[1].split('))')[0]);
+const routes=Object.keys(waterKeys).filter(key=>/^trainer:route-4[01]:/.test(key));
+assert.equal(routes.length,14);
+assert(routes.every(t.isTrainerDefeated));
+console.log('PASS: Live off, older/unchanged files ignored, newer save with stale mtime takes both routes to 100%.');

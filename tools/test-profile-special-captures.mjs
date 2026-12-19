@@ -31,7 +31,7 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
  const messages=json(lang.ui.path).messages;
  const context={BB2Core:{getDex:()=>dex},q:{value:''},dex:{scrollTop:0},buttons:new Map(['owned','seen','all','missing'].map(k=>[k,{focus:()=>{}}])),applyFilter:()=>{},BB2_T:s=>s,BB2_I18N:{t:(k,params={})=>messages[k].replace(/\{(\w+)\}/g,(_,p)=>params[p]??p)},localStorage:{getItem:()=>null},window:{scrollTo:()=>{}},document:{querySelector:()=>({click:()=>{}}),getElementById:()=>({textContent:JSON.stringify(dex)}),querySelectorAll:()=>cards.map(({kind,name,slot})=>({dataset:{legendKind:kind},querySelector:()=>({dataset:{bb2Fr:name},textContent:lang.base==='fr'?name:(patches[slot]?.text??basePatches[slot]?.text??name)})}))}};
  vm.createContext(context);
- vm.runInContext(source.slice(0,source.indexOf(boundary))+source.slice(source.indexOf(filterStart),source.indexOf(filterEnd))+'\nconst badgeValue=()=>false;\n'+source.slice(source.indexOf(summaryStart),source.indexOf(summaryEnd))+`
+ vm.runInContext(source.slice(0,source.indexOf(boundary))+source.slice(source.indexOf(filterStart),source.indexOf(filterEnd))+'\nconst badgeValue=()=>false,badgeDefs={u:Array(8).fill([]),j:Array(8).fill([])};\n'+source.slice(source.indexOf('function getMissingProfile()'),source.indexOf('window.bb2Profile={'))+source.slice(source.indexOf(summaryStart),source.indexOf(summaryEnd))+`
  const genSelect={options:[{value:'all'},{value:'1'},{value:'2'}]},formSelect={options:[{value:'all'},{value:'base'}]};
  globalThis.testNavigation=()=>{
   state={...empty(),imported:{caught:[1,144],seen:[1,144,4]}};build();refreshProfileRows();
@@ -54,7 +54,7 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
   const keys=['1008-0','1008-1','1008-2','1008-3'];
   const select=(f,shiny=false,legend=false,sourceKeys=keys)=>{filter=f;shinyFilter=shiny;legendOnly=legend;return sourceKeys.filter(k=>matches({dataset:{k}}));};
   const allKeys=data.map(m=>m.k);
-  return {perfect:completed('1008-4'),route42:isLegendCaught('1008-3'),dragonDen:isLegendCaught('1008-2'),route42Status:status('1008-3',true),checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allLegend:select('all',false,true,allKeys),missingLegend:select('missing',false,true,allKeys),scopeObjectives:[...allSpecials].map(String).sort(),scopeRowObjectives:[...legendScopeRows].map(k=>String(specialObjective(k))).sort(),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
+  return {remaining:getMissingProfile(),perfect:completed('1008-4'),route42:isLegendCaught('1008-3'),dragonDen:isLegendCaught('1008-2'),route42Status:status('1008-3',true),checked:keys.filter(completed),actual:keys.filter(owned),shinyRows:keys.filter(k=>shinyRows.has(k)),notes:keys.map(linkedCaptureNote),capturedFilter:select('owned'),missingFilter:select('missing'),shinyFilter:select('owned',true),special:[...caught],shiny:[...shinyIds],national:[...(imported?importCaught:speciesOwned)],total:allSpecials.size,groups:Object.fromEntries(Object.entries(specials).map(([k,ids])=>[k,countSpecialCaught(ids,caught)])),summary:getRunSummary(),legendRows:select('owned',false,true,allKeys),allLegend:select('all',false,true,allKeys),missingLegend:select('missing',false,true,allKeys),scopeObjectives:[...allSpecials].map(String).sort(),scopeRowObjectives:[...legendScopeRows].map(k=>String(specialObjective(k))).sort(),allCaptured:select('owned',false,false,allKeys),allSeen:select('seen',false,false,allKeys)};
  };
 })();`,context);
  const legendLabel=messages['wild.legendaries'];assert(legendLabel,lang.id);
@@ -66,6 +66,12 @@ for(const lang of registry.languages.filter(l=>l.enabled)){
  uiContext.filters.b.click();assert.equal(uiContext.filters.b.attrs['aria-pressed'],'true');uiContext.filters.b.click();assert.equal(uiContext.filters.b.attrs['aria-pressed'],'false');
  const test=(...args)=>{
   const result=JSON.parse(JSON.stringify(context.test(...args)));
+  const left=result.remaining,s=left.summary;
+  assert.equal(left.caught.length,s.caughtTotal-s.caught);
+  assert.equal(left.forms.length,s.formTotal-s.forms);
+  assert.equal(left.legendary.length,s.legendTotal-s.legendary);
+  assert.equal(left.badges.length,16-s.badges);
+  assert(left.legendary.every(r=>dex.mons.some(m=>m.k===r.key)));
   assert.equal(result.allLegend.length,107,lang.id+' scope size');
   assert.equal(new Set(result.allLegend).size,107,lang.id+' scope unique rows');
   assert.deepEqual(result.scopeRowObjectives,result.scopeObjectives,lang.id+' scope objective identities');
