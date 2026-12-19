@@ -467,31 +467,7 @@ function rememberBreederWins(decoded){
   if(Array.isArray(ids)&&ids.includes(e.id)&&!wins.has(k)){wins.add(k);changed=true;}}
  if(changed)try{localStorage.setItem(breederPrefix+id,JSON.stringify([...wins]));}catch{}
 }
-const towerBosses=new Map([
- ['trainer:black-tower:1',['black',1]],
- ['trainer:black-tower:2',['black',2]],
- ['trainer:black-tower:3',['black',3]],
- ['trainer:black-tower:4',['black',4]],
- ['trainer:black-tower:5',['black',5]],
- ['trainer:black-tower:6',['black',6]],
- ['trainer:black-tower:7',['black',7]],
- ['trainer:black-tower:8',['black',8]],
- ['trainer:black-tower:9',['black',9]],
- ['trainer:black-tower:10',['black',10]],
- ['trainer:doc:ailleurs:dresseur-boss-marilou:1',['white',1]],
- ['trainer:doc:ailleurs:dresseur-boss-mac:1',['white',2]],
- ['trainer:doc:ailleurs:dresseur-boss-saria:1',['white',3]],
- ['trainer:doc:ailleurs:dresseur-boss-dimitar:1',['white',4]],
- ['trainer:doc:ailleurs:dresseur-boss-nadia:1',['white',5]],
- ['trainer:doc:ailleurs:dresseur-boss-miloje:1',['white',6]],
- ['trainer:doc:ailleurs:dresseur-boss-marianne:1',['white',7]],
- ['trainer:doc:ailleurs:dresseur-boss-yamato:1',['white',8]],
- ['trainer:doc:ailleurs:dresseur-boss-lyra:1',['white',9]],
- ['trainer:doc:ailleurs:dresseur-boss-harry:1',['white',10]],
-]);
 function isTrainerDefeated(key){
- const boss=towerBosses.get(key);
- if(boss)return state.imported?.tower?.[boss[0]]>=boss[1];
  // Celestial Tower (scripts 676/678/680/682): the quest advances only after each scripted win.
  // Stage 1 is acceptance; stages 2..5 prove successive wins; 6/7 retain all four.
  const celestialStage=state.imported?.trainerEventVars?.[16622];
@@ -612,37 +588,10 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-// Use the very same evidence as getRunSummary, including the distinction
-// between an imported species and a manually marked form.
-function getMissingProfile(){
- const caught=state.imported?importCaught:speciesOwned;
- const special=getSpecialCaught(),legendary=[],badges=[];
- for(const [id,objectives] of specialObjectivesBySpecies){
-  // If only the species is known, do not guess which encounter remains.
-  if(special.has(id)&&!objectives.has(id)){
-   for(let n=1;n<objectives.size;n++)legendary.push({key:id+'-0',unresolved:true});
-   continue;
-  }
-  for(const o of objectives)if(!special.has(o))legendary.push({key:typeof o==='number'?o+'-0':o});
- }
- for(const [region,defs] of Object.entries(badgeDefs))defs.forEach(([name,leader],i)=>{
-  if(!badgeValue(region+i,state.imported))badges.push({region,i,name,leader});
- });
- return {
-  caught:bases.filter(m=>!caught.has(sid(m.k))).map(m=>m.k),
-  forms:forms.filter(m=>!completed(m.k)).map(m=>m.k),
-  legendary,badges,summary:getRunSummary()
- };
-}
-window.bb2Profile={
- readBackup:async blob=>{await ensureSaveReader();return window.BB2SaveReader.read(new Uint8Array(await blob.arrayBuffer()),known);},
- getTowerProgress:()=>state.imported?.tower,
- syncIdentity:()=>state.imported?.shadowIdentity,
- syncCaught:()=>state.imported?.caught||[],
- getMissingProfile,getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'&&'tower' in state.imported?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+window.bb2Profile={getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isLegendCaught,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
- caught:1025,trainers:769,items:644,badges:16,zones:160,legend:107,forms:292,leagues:2
+ caught:1025,trainers:759,items:645,badges:16,zones:161,legend:107,forms:308,leagues:2
 });
 function runBadgeCount(imported=state.imported){
  let count=0;
@@ -1014,15 +963,15 @@ function refresh(announce=false){
   stats.shiny.n.parentElement.title=BB2_I18N.t("profile.distinct_shiny_species_including_provisional_hunt_declarations_on");
  stats.time.n.textContent=imported?.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—';
  stats.time.sub.textContent='';
- const z=window.bb2ExploreProgress?.getStats()||{complete:0,total:overallRunFallbackTotals.zones};
+ const z=window.bb2ExploreProgress?.getStats()||{complete:0,total:161};
  stats.zones.n.textContent=z.complete+' / '+z.total;stats.zones.sub.textContent='';
 
  const tr=window.bb2ExploreProgress?.getTrainerStats();
  stats.trainers.n.textContent=tr
   ?fmt(tr.complete)+' / '+fmt(tr.total)
-  :'— / 769';
+  :'— / 759';
 
- stats.trainers.sub.textContent=imported&&window.bb2Profile.trainerDataStatus()==='stale'?(BB2_I18N.t("profile.reimport_the_save")):'';
+ stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261213-v110-preview1'?(BB2_I18N.t("profile.reimport_the_save")):'';
  stats.trainers.n.parentElement.title=BB2_I18N.t("profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe");
  const it=window.bb2ExploreProgress?.getItemStats();
  stats.items.n.textContent=it?fmt(it.complete)+' / '+fmt(it.total):'—';
@@ -1040,7 +989,7 @@ function refresh(announce=false){
  formNumber.textContent=livingTotal===null?'— / '+fmt(livingMax):fmt(livingTotal)+' / '+fmt(livingMax)+' · '+(livingTotal/livingMax*100).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
  formBar.value=livingTotal??0;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
  formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||window.bb2Profile.trainerDataStatus()==='stale'||imported.itemReadRevision!=='20261205-items1')){
+ if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261213-v110-preview1'||imported.itemReadRevision!=='20261205-items1')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
@@ -1055,7 +1004,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261219-tower1';
+const readerVersion='20261214-living1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
@@ -1083,59 +1032,17 @@ function sameTrainerIdentity(a,b){
  if(a.shadowIdentity&&b.shadowIdentity)return a.shadowIdentity===b.shadowIdentity;
  return a.trainer===b.trainer&&(a.trainerId==null||b.trainerId==null||a.trainerId===b.trainerId);
 }
-// Carry only confirmed League milestones, never an entire live snapshot.
-// Save files are authoritative on explicit re-import or sequence rollback.
-const rematchKeys=['rematchAnis','rematchPieris','rematchKunz','rematchPercila','rematchIris'];
-function playSeconds(p){return p&&p.hours*3600+p.minutes*60+p.seconds;}
-// Older bridges omit the facility block. Only use a matching player's
-// last saved challenge until a bridge with live facility data is connected.
-function towerFromDisk(session){
- const live=session.decoded,disk=session.disk;
- if(!live||session.snapshot?.tower)return;
- live.tower=live.shadowIdentity&&live.shadowIdentity===disk?.shadowIdentity&&
-  live.playTime&&disk.playTime&&playSeconds(live.playTime)>=playSeconds(disk.playTime)?disk.tower:null;
-}
-function retainRematch(target,source){
- if(!target?.shadowIdentity||target.shadowIdentity!==source?.shadowIdentity||
-    !target.storyEvents?.firstLeague||!source.storyEvents?.firstLeague)return;
- // Do not turn a later file into evidence for an earlier save state.
- if(target.playTime&&source.playTime&&playSeconds(target.playTime)<playSeconds(source.playTime))return;
- for(const key of rematchKeys)if(source.storyEvents[key]===true)target.storyEvents[key]=true;
-}
 function differentTrainer(decoded){return !!(state.imported?.trainer&&decoded.trainer&&!sameTrainerIdentity(state.imported,decoded));}
 function confirmTrainer(decoded){
  return !differentTrainer(decoded)||confirm(BB2_T("Cette sauvegarde semble appartenir à un autre dresseur. Remplacer les données importées tout en conservant la progression manuelle et les zones ?"));
 }
-// The emulator can update bytes without advancing the filesystem timestamp.
-// Compare with the last disk sequence seen WHILE live, never with a later poll.
+// A real file read must be from the same trainer and at least as recent as the
+// last observed live state. Old files, even if newly linked, cannot clear it.
 function diskConfirmsLive(session,saved){
- if(!session?.snapshot||!saved||saved.readAt<session.observedAt||
-    !sameTrainerIdentity(session.decoded,saved.decoded))return false;
- const live=session.decoded,disk=saved.decoded;
- const liveTime=playSeconds(live.playTime),fileTime=playSeconds(disk.playTime);
- const timed=Number.isFinite(liveTime)&&Number.isFinite(fileTime);
- if(timed&&fileTime<liveTime)return false;
- const baseline=session.diskSequence;
- const comparable=Number.isInteger(baseline)&&Number.isInteger(disk.sequence);
- const delta=comparable?(disk.sequence-baseline)|0:0;
- if(delta<0)return false;
- if(Number.isFinite(saved.file?.lastModified)&&saved.file.lastModified>=session.observedAt)return true;
- // With an old mtime, require the full identity and independent in-game evidence.
- // A newly attached older file or a rollback must not replace unsaved live wins.
- return !!live.shadowIdentity&&disk.shadowIdentity===live.shadowIdentity&&timed&&
-  (comparable?delta>0:fileTime>liveTime);
+ return !!(session?.snapshot&&saved&&sameTrainerIdentity(session.decoded,saved.decoded)&&
+  Number.isFinite(saved.file?.lastModified)&&saved.file.lastModified>=session.observedAt&&saved.readAt>=session.observedAt);
 }
-// Keep the pairing alive during an emulator pause, but let a validated
-// newer file take over the UI and guide until the next live snapshot.
-function useWaitingSave(){
- if(!liveSession?.active||!liveSession.waiting||!diskConfirmsLive(liveSession,latestSave))return;
- if(!sameTrainerIdentity(liveSession.disk,latestSave.decoded)||
-    liveSession.disk.sequence!==latestSave.decoded.sequence)return;
- liveSession.snapshot=null;
- liveSession.decoded=null;
- state.imported=liveSession.disk;
-}
-function applySave(f,decoded,bytes,explicit=false,source='auto'){
+function applySave(f,decoded,bytes,explicit=false){
   latestSave={file:f,bytes,decoded,readAt:Date.now()};
   const old=liveSession?liveSession.disk:state.imported;
   // Retain exact confirmations from earlier disk imports of this trainer, not unsaved live data.
@@ -1149,17 +1056,13 @@ function applySave(f,decoded,bytes,explicit=false,source='auto'){
   const shinyFormsConfirmed=validKeys([...oldShinyForms,...validKeys(decoded.shinyForms)]);
   const shadowTracker=window.BB2SaveReader.advanceShadowTracker(decoded,same?old.shadowTracker:null);
   const disk={...decoded,shadowTracker,present,confirmed:validKeys([...previous,...present]),shinyConfirmed,shinyFormsConfirmed,file:f.name,fileModifiedAt:f.lastModified};
-  if(!explicit&&same&&Number.isInteger(disk.sequence)&&Number.isInteger(old.sequence)&&
-     ((disk.sequence-old.sequence)|0)>0&&Number.isInteger(disk.hallCount)&&disk.hallCount>=old.hallCount)retainRematch(disk,old);
   rememberBreederWins(decoded);
   if(liveSession){
    liveSession.disk=disk;
-   towerFromDisk(liveSession);retainRematch(liveSession.decoded,liveSession.disk);
    if(!liveSession.active&&(explicit||diskConfirmsLive(liveSession,latestSave)))liveSession=null;
-   else useWaitingSave();
   }
   state.imported=liveSession?.snapshot?liveSession.decoded:disk;
-  reconcileHuntShinies(f,decoded);persist();refresh(true);window.dispatchEvent(new CustomEvent('bb2-save-applied',{detail:{file:f,bytes,decoded,source}}));
+  reconcileHuntShinies(f,decoded);persist();refresh(true);window.dispatchEvent(new CustomEvent('bb2-save-applied',{detail:{file:f,bytes,decoded}}));
   try{localStorage.setItem('bb2_calc_save_v1',JSON.stringify({trainer:decoded.trainer,partyMons:decoded.partyMons,boxMons:decoded.boxMons,unysBadges:decoded.unysBadges,johtoBadges:decoded.johtoBadges,timestamp:Date.now()}));}catch{}
 }
 // Read-only file handle, stored separately from profile data.
@@ -1296,7 +1199,7 @@ async function pollSave(){
   // instead of rejecting an otherwise valid snapshot or inventing badge values.
   const switching=differentTrainer(decoded);
   if(switching){
-   if(liveSession?.active&&(liveSession.snapshot||liveSession.pairIdentity)){pauseSync(BB2_I18N.t("profile.live_other_trainer"));return;}
+   if(liveSession?.active&&liveSession.snapshot){pauseSync(BB2_I18N.t("profile.live_other_trainer"));return;}
    // Never silently switch profiles in the background. Only an explicit link
    // selection/reconnection may permit a trainer switch, with confirmation.
    if(!firstConsent||document.hidden){
@@ -1308,7 +1211,7 @@ async function pollSave(){
   const first=firstConsent;
   firstConsent=false;
   stage=BB2_T("Actualisation du profil");
-  applySave(f,decoded,bytes,first&&!liveSession?.active);
+  applySave(f,decoded,bytes,switching&&first);
   applied=snapshot;candidate=null;
   error.hidden=true;
   syncUI('active',activeMessage());
@@ -1400,7 +1303,7 @@ async function importManualSave(f){
   if(!confirmTrainer(decoded))return false;
   // An explicit manual import ends the previous automatic connection.
   disconnectSync();
-  applySave(f,decoded,bytes,true,'manual');return true;
+  applySave(f,decoded,bytes,true);return true;
  }catch(e){error.textContent=BB2_T(e.message)||BB2_T("Impossible de lire la sauvegarde.");error.hidden=false;throw e;}
  finally{manualBusy=false;updateButtons();pick.textContent=state.imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");}
 }
@@ -1424,14 +1327,10 @@ window.bb2Profile.applyLive=(snapshot)=>{
  liveSession.pairIdentity=decoded;
  if(handle&&applied&&liveSession.disk&&!sameTrainerIdentity(liveSession.disk,decoded))pauseSync(BB2_I18N.t('profile.live_other_trainer'));
  rememberBreederWins(decoded);
- if(liveSession.snapshot?.session===snapshot.session)retainRematch(decoded,liveSession.decoded);
- liveSession.diskSequence=sameTrainerIdentity(liveSession.disk,decoded)?liveSession.disk.sequence:null;
  liveSession.snapshot=snapshot;liveSession.decoded=decoded;liveSession.observedAt=Date.now();liveSession.waiting=false;
- towerFromDisk(liveSession);retainRematch(liveSession.decoded,liveSession.disk);
- state.imported=decoded;refresh(true);
- window.dispatchEvent(new CustomEvent('bb2-live-applied',{detail:{}}));return true;
+ state.imported=decoded;refresh(true);return true;
 };
-window.bb2Profile.waitLive=()=>{if(liveSession?.active&&!liveSession.waiting){liveSession.waiting=true;useWaitingSave();refresh(true);}};
+window.bb2Profile.waitLive=()=>{if(liveSession?.active&&!liveSession.waiting){liveSession.waiting=true;refresh(true);}};
 window.bb2Profile.endLive=()=>{
  if(!liveSession?.active)return;
  liveSession.active=false;liveSession.waiting=false;

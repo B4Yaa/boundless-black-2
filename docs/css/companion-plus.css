@@ -21,15 +21,3 @@
 .plus-living-preview-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}.plus-living-grid{margin:0}.plus-living-grid .plus-slot{cursor:default;min-height:96px}.plus-living-grid .plus-slot:hover{border-color:var(--line);background:var(--card)}.plus-living-grid .plus-slot.plus-living-overflow{border-color:#b68b40;background:rgba(182,139,64,.10)}.plus-living-overflow-label{font-weight:650;color:var(--ink)}
 
 .plus-living-file-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;padding:9px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px}.plus-living-file-row input[hidden]{display:none!important}.plus-living-file-button{color:var(--accent);font-weight:650;flex:0 0 auto;max-width:100%;white-space:normal}.plus-living-file-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.plus-living-file-name{min-width:0;flex:1 1 120px;color:var(--ink);font-size:13px;overflow-wrap:anywhere}.plus-living-grid .plus-slot-number{position:static;align-self:flex-start;text-align:left;overflow-wrap:anywhere;line-height:1.25}
-.plus-copy-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.plus-copy-controls select{flex:1 1 190px;max-width:100%;min-width:0}
-.plus-backup-row small,.plus-log-row small{display:block;color:var(--muted);line-height:1.55;margin-top:5px}
-.plus-backup-row button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
-.plus-backup-error{flex-basis:100%;border-left:3px solid #d97706;background:rgba(217,119,6,.1);padding:10px;overflow-wrap:anywhere}
-.plus-log{display:grid;gap:8px;margin:12px 0}
-.plus-log-row{border:1px solid var(--line);background:var(--card);padding:12px;border-radius:10px;overflow-wrap:anywhere}
-@media(max-width:680px){
- .plus-backup-row>div,.plus-copy-controls>*{flex-basis:100%;max-width:100%}
- .plus-backup-row .cp-btn,.plus-copy-controls .cp-btn{flex:1 1 auto;min-height:44px;white-space:normal;overflow-wrap:anywhere}
- .plus-copy-controls select{font-size:16px;min-height:44px}
-}

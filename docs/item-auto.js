@@ -4,8 +4,7 @@
    i: special item in bag or held by a Pokémon
    t: permanent TM/HM ownership
    Existing checklist keys only. No ordinary consumable bag inference.
-   Shop TMs require ownership. Slowpoke Well flag 0x3834 survives upgrades
-   and may belong to CT18 or CT171, so both also require ownership. */
+   Two shop objectives intentionally remain manual. */
 (function(root){
 'use strict';
 const revision='20261205-items1';
@@ -2889,7 +2888,14 @@ const rules=Object.freeze({
    14585
   ]
  },
- "tm:CT18": {"t":[345]},
+ "tm:CT18": {
+  "t": [
+   345
+  ],
+  "f": [
+   14388
+  ]
+ },
  "tm:CT103": {
   "t": [
    1031
@@ -3000,30 +3006,13 @@ const rules=Object.freeze({
 "tm:CT192":{"t": [1120]},
 "tm:CT193":{"t": [1121]},
 "tm:CT194":{"t": [1122]},
-"tm:CT04":{"t":[331]},
-"tm:CT08":{"t":[335]},
 "tm:CT15":{"t":[342]},
 "tm:CT21":{"t":[348]},
 "tm:CT68":{"t":[395]}
 });
-// v1.1.0 only. Live events can arrive before machine ownership.
-// Each gift flag is set immediately after the give-item call, not on
-// entering the map or winning a battle. Never infer shop purchases.
-const liveMachineFlags=Object.freeze({
- // Standard rewards (scripts 1066/1078 and 824).
- "tm:CT54":0x01d5, "tm:CS06":0x019e,
- // Johto NPC rewards (scripts 1457, 1435, 1755, 1505, 1627, 1421).
- "tm:CT97":0x34ba, "tm:CT101":0x34c2, "tm:CT104":0x3537,
- "tm:CT107":0x3473, "tm:CT110":0x34da, "tm:CT119":0x34ab,
- // Unambiguous field pickups.
- "tm:CT153":12789, "tm:CT161":12788, "tm:CT170":12790, "tm:CT172":12791,
- "tm:CT173":12792, "tm:CT174":12793, "tm:CT175":12794, "tm:CT176":12795,
- "tm:CT177":12796, "tm:CT178":12797, "tm:CT179":12798, "tm:CT180":12799,
- "tm:CT181":12686, "tm:CT182":12689, "tm:CT183":12690, "tm:CT185":12692,
- "tm:CT186":12470, "tm:CT187":12471, "tm:CT188":12472, "tm:CT189":12473,
- "tm:CT190":12474, "tm:CT191":12475, "tm:CT192":12476, "tm:CT193":12477,
- "tm:CT194":12478
-});
+// BB2 v1.1.0: field pickup flags precede serialized TM ownership.
+// Do not infer purchases, casino rewards or CT171 from these flags.
+const liveFieldTmFlags=Object.freeze({"tm:CT153":12789,"tm:CT161":12788,"tm:CT170":12790,"tm:CT172":12791,"tm:CT173":12792,"tm:CT174":12793,"tm:CT175":12794,"tm:CT176":12795,"tm:CT177":12796,"tm:CT178":12797,"tm:CT179":12798,"tm:CT180":12799,"tm:CT181":12686,"tm:CT182":12689,"tm:CT183":12690,"tm:CT185":12692,"tm:CT186":12470,"tm:CT187":12471,"tm:CT188":12472,"tm:CT189":12473,"tm:CT190":12474,"tm:CT191":12475,"tm:CT192":12476,"tm:CT193":12477,"tm:CT194":12478});
 const cache=new WeakMap();
 function evidence(decoded){
  let e=cache.get(decoded);
@@ -3041,7 +3030,7 @@ function evidence(decoded){
 function isCollected(decoded,key){
  if(!decoded||decoded.itemReadRevision!==revision||!Object.prototype.hasOwnProperty.call(rules,key))return false;
  const r=rules[key],e=evidence(decoded);
- return !!((decoded.live===true&&decoded.liveLayout==='bb2-110-layout-v1'&&Object.prototype.hasOwnProperty.call(liveMachineFlags,key)&&e.flags.has(liveMachineFlags[key]))||
+ return !!((decoded.live===true&&decoded.liveLayout==='bb2-110-layout-v1'&&Object.prototype.hasOwnProperty.call(liveFieldTmFlags,key)&&e.flags.has(liveFieldTmFlags[key]))||
   r.f?.some(id=>e.flags.has(id))||
   (r.v&&e.vars[r.v[0]]===r.v[1])||
   r.i?.some(id=>e.items.has(id))||

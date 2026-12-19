@@ -57,36 +57,22 @@
     const task=booted.then(async()=>{
       showState(id,false);
       const usesTrainerCatalogue=id==='trainers'||id==='venues';
-      const [html,patches,trainerCatalogue,trainerMeta,,nativeFacilities,nativeGroups,venueHTML,venuePatches]=await Promise.all([
+      const [html,patches,trainerCatalogue,trainerMeta,,nativeFacilities,nativeGroups]=await Promise.all([
         store.entry(manifest.sections[id],'text'),
         en ? store.entry(manifest.englishSections[id]).then(p=>BB2_I18N.sectionPatches(store,id,p)) : null,
         usesTrainerCatalogue ? store.entry(manifest.data.trainersVerified) : null,
         usesTrainerCatalogue ? store.entry(manifest.data.trainerPresentation) : null,
         usesTrainerCatalogue ? ensureTrainerScript() : null,
-        usesTrainerCatalogue ? store.entry(manifest.data.facilitiesV110) : null,
-        usesTrainerCatalogue ? store.entry(manifest.data.facilityGroupsV110) : null,
-        id==='trainers' ? store.entry(manifest.sections.venues,'text') : null,
-        id==='trainers'&&en ? store.entry(manifest.englishSections.venues).then(p=>BB2_I18N.sectionPatches(store,'venues',p)) : null
+        id==='venues' ? store.entry(manifest.data.facilitiesV110) : null,
+        id==='venues' ? store.entry(manifest.data.facilityGroupsV110) : null
       ]);
       const target=document.getElementById(id);
       mounting=true;
       if(patches)Object.assign(window.BB2_EN.patches,patches);
-      if(venuePatches)Object.assign(window.BB2_EN.patches,venuePatches);
       target.innerHTML=spriteHTML(html);
       const trainerPlan=trainerCatalogue?BB2TrainerCatalogue.prepare(target,id,trainerCatalogue,manifest.sections[id],manifest.englishSections[id],trainerMeta):null;
       window.BB2_translateScope(target);
       if(trainerPlan)BB2TrainerCatalogue.render(trainerPlan,BB2Core.getDex());
-      // Preserve source indices for the calculator and translations. Hydrate only
-      // Black City here, without mounting or modifying the independent Venues tab.
-      if(id==='trainers'){
-        const marker=venueHTML.indexOf('data-bb2-i18n="62586"');
-        const start=venueHTML.lastIndexOf('<section',marker),end=venueHTML.indexOf('</section>',marker);
-        if(marker<0||start<0||end<0)throw Error('Missing Black City section');
-        const holder=document.createElement('div');
-        holder.innerHTML=spriteHTML(venueHTML.slice(start,end+10));
-        BB2TrainerCatalogue.appendTower(target,holder,trainerCatalogue,manifest.sections.venues,manifest.englishSections.venues,trainerMeta,nativeFacilities,nativeGroups);
-        store.release(manifest.sections.venues);
-      }
       for(const fn of hooks.get(id)||[]) await fn(target);
       if(id==='trainers')window.bb2Trainers?.mount?.(target);
       if(id==='venues')window.bb2Venues?.mount?.(target,nativeFacilities,nativeGroups);

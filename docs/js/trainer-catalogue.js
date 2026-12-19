@@ -209,19 +209,18 @@
     return { byKey, findByName };
   }
 
- function prepareVerified(root,id,catalogue,fragment,translation,offset){
+ function prepareVerified(root,id,catalogue,fragment,translation){
   const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim();
   const section=catalogue?.sections?.[id];
   must(catalogue?.schema===2&&section,'unsupported section '+id);
   must(section.fragmentSha256===fragment.sha256&&section.translationSha256===translation.sha256,'source revision mismatch');
   const articles=[...root.querySelectorAll('article.trainer')];
-  must(articles.length===(offset===null?section.articleCount:36),'article count mismatch');
+  must(articles.length===section.articleCount,'article count mismatch');
   const plan=[],seen=new Set();
   for(const entry of section.grids){
-   if(offset!==null&&(entry.article<offset||entry.article>=offset+articles.length))continue;
    const key=entry.article+':'+entry.grid;
    must(!seen.has(key),'duplicate grid '+key);seen.add(key);
-   const grid=articles[entry.article-(offset??0)]?.querySelectorAll('.party-grid')[entry.grid];
+   const grid=articles[entry.article]?.querySelectorAll('.party-grid')[entry.grid];
    must(grid,'unexpected grid '+key);
    const pokes=[...grid.querySelectorAll('.poke')];
    must(pokes.length===entry.members.length,'party size mismatch '+key);
@@ -289,13 +288,13 @@
    }
   }
  }
-  function prepare(root,id,catalogue,fragment,translation,meta,offset=null) {
-    const verified=prepareVerified(root,id,catalogue,fragment,translation,offset);
+  function prepare(root,id,catalogue,fragment,translation,meta) {
+    const verified=prepareVerified(root,id,catalogue,fragment,translation);
     const articles=[...root.querySelectorAll('article.trainer')];
     const verifiedByPoke=new Map(verified.plan.map(row=>[row.poke,row]));
     const plan=[];
     for(const party of meta?.sections?.[id]?.parties||[]){
-      const grid=articles[party.articleIndex-(offset??0)]?.querySelectorAll('.party-grid')[party.gridIndex];
+      const grid=articles[party.articleIndex]?.querySelectorAll('.party-grid')[party.gridIndex];
       const pokes=[...(grid?.querySelectorAll('.poke')||[])];
       if(pokes.length!==party.members.length)continue;
       for(const [i,m] of party.members.entries()){
@@ -374,7 +373,7 @@
   function refreshVariants(root) {
     root.querySelectorAll('.trainer[data-by-starter]').forEach(card => refreshStatTablesInScope(card));
   }
-  window.BB2TrainerCatalogue = Object.freeze({ prepare, render, refreshVariants, appendTower });
+  window.BB2TrainerCatalogue = Object.freeze({ prepare, render, refreshVariants });
 
   // ================= V6 Trainers QoL & Graphic Port Controller =================
   const STORAGE_KEY = 'bb2_tr_state_v2';
@@ -597,7 +596,6 @@
         chapter,
         capInfo,
         cards,
-        pools: place.classList.contains('tr-tower')?[...place.querySelectorAll('.tr-tower-pools > details[data-zones]')]:[],
       });
     }
     return records;
@@ -1132,16 +1130,6 @@
       }
 
       let visibleInZone = 0;
-      // A rotating trainer belongs to a zone pool, never to a permanent
-      // win slot. Keep matching groups discoverable through trainer search.
-      const poolZones=new Set();
-      for(const pool of zr.pools){
-        const match=w&&!st.bossOnly&&[...pool.querySelectorAll('.vn-pool')].some(card=>Number.isFinite(BB2Search.score(card.dataset.vnSearch,w)));
-        if(match){
-          if(!pool.open){pool.open=true;pool.dataset.searchOpened='1';}
-          for(const zone of pool.dataset.zones.split(','))poolZones.add(zone);
-        }else if(pool.dataset.searchOpened){pool.open=false;delete pool.dataset.searchOpened;}
-      }
       const hitZone=w&&Number.isFinite(BB2Search.score(zr.zoneText+' '+BB2Search.node(zr.h2),w));
       for (const c of zr.cards) {
         let ok = true;
@@ -1151,7 +1139,7 @@
           else ok = c.phases.includes('pre');
         }
         if (ok && !cardStatusOk(c.el)) ok = false;
-        if (ok && w && !hitZone && !poolZones.has(c.el.dataset.towerZone)) {
+        if (ok && w && !hitZone) {
           ok=Number.isFinite(BB2Search.score((c.el.textContent || '')+' '+BB2Search.node(c.el.querySelector('.tname'))+' '+BB2Search.node(c.el.querySelector('.tclass'))+' '+statSearchText(c.el,st.md),w));
         }
         if(c.el.hidden===ok)c.el.hidden=!ok;
@@ -1358,8 +1346,7 @@
             if (tr && tr !== orig) tname.textContent = tr;
           }
         }
-        attachCalcButton(c.el, c.el.dataset.calcSrc||'trainers', c.el.dataset.calcArt??globalArtIdx);
-        globalArtIdx++;
+        attachCalcButton(c.el, 'trainers', globalArtIdx++);
         attachFoldControls(c.el);
         tgrid.appendChild(c.el);
       }
@@ -1621,88 +1608,12 @@
 
 
 
-  // Source venue cards 369..394 are rotating pools. Only the ten fixed
-  // opponents 395..404 receive persistent trainer references 789..798.
-  function appendTower(target,holder,catalogue,fragment,translation,meta,facilities,groups){
-    const sec=holder.querySelector('section.place.venue');
-    const prepared=prepare(holder,'venues',catalogue,fragment,translation,meta,369);
-    window.BB2_translateScope(holder);
-    render(prepared,window.BB2Core.getDex());
-    mountVenues(holder,facilities,groups,true);
-    const tier=i=>sec.querySelector('[data-tier-only="'+i+'"]');
-    const label=i=>sec.querySelector('[data-tier-pick="'+i+'"]').textContent.trim();
-    const bosses=[...tier(8).querySelectorAll('article.trainer')];
-    must(bosses.length===10&&target.querySelectorAll('.trainer').length===789,'tower references');
-    const place=document.createElement('section');
-    place.className='place tr-tower';
-    place.dataset.phase='post';
-    const title=document.createElement('h2');
-    title.textContent=label(0)+' · '+sec.querySelector('h2').textContent.trim();
-    const status=document.createElement('div');
-    status.className='tr-tower-run';
-    place.append(title,status);
-    const words=({
-      fr:['Dernier défi enregistré · Gratte-Ciel Noir / Arbre Creux Blanc','Zone','Étage','Victoires hors boss','Les numéros indiquent les emplacements battus. Ils changent à chaque tentative.'],
-      en:['Last recorded challenge · Black Tower / White Treehollow','Area','Floor','Non-boss wins','Numbers mark defeated slots. Assignments change each run.'],
-      it:['Ultima sfida registrata · Grattacielo Nero / Antro Bianco','Area','Piano','Vittorie senza boss','I numeri indicano le posizioni sconfitte. Cambiano a ogni tentativo.'],
-      es:['Último reto registrado · Rascacielos Negro / Cavernogal Blanco','Área','Planta','Victorias sin jefe','Los números indican las posiciones derrotadas. Cambian en cada intento.'],
-      ja:['直近の挑戦記録 · 黒の摩天楼 / 白の樹洞','エリア','フロア','ボス以外の勝利数','数字は倒した相手の配置番号です。挑戦ごとに変わります。']
-    })[window.BB2_LANG||'fr'];
-    let last='';
-    function update(){
-      const run=window.bb2Profile?.getTowerProgress?.()?.run;
-      const stamp=JSON.stringify(run||null);
-      if(stamp===last)return;
-      last=stamp;
-      status.hidden=!run;
-      status.replaceChildren();
-      if(!run)return;
-      const heading=document.createElement('strong');
-      heading.textContent=words[0]+' · '+words[1]+' '+run.zone;
-      status.append(heading);
-      run.floors.forEach((slots,i)=>{
-        const row=document.createElement('div');
-        row.textContent=words[2]+' '+(i+1)+' · '+words[3]+'   '+slots.length;
-        for(const n of slots){
-          const chip=document.createElement('span');
-          chip.textContent='✓ '+n;
-          row.append(chip);
-        }
-        status.append(row);
-      });
-      const note=document.createElement('small');
-      note.textContent=words[4];
-      status.append(note);
-    }
-    update();
-    window.addEventListener('bb2-profile-progress',update);
-    const pools=document.createElement('div');
-    pools.className='tr-tower-pools';
-    for(let i=0;i<8;i++){
-      const group=document.createElement('details'),head=document.createElement('summary');
-      if(i)group.dataset.zones=['','1','2','3,4','5,6','7,8','9,10','1,2,3,4,5,6,7,8,9,10'][i];
-      head.textContent=label(i);
-      if(i===0)head.textContent=[...tier(0).querySelectorAll('th')].slice(1).map(x=>x.textContent).join(' · ');
-      group.append(head,...tier(i).children);
-      pools.append(group);
-    }
-    place.append(pools);
-    for(const [i,card] of bosses.entries()){
-      card.dataset.phase='post';
-      card.dataset.towerZone=String(i+1);
-      place.append(card);
-    }
-    target.append(place);
-  }
-
-  function mountVenues(root,nativeFacilities,nativeGroups,towerOnly=false) {
-    if (!root || (!towerOnly && vnMounted)) return;
+  function mountVenues(root,nativeFacilities,nativeGroups) {
+    if (!root || vnMounted) return;
     const sections = [...root.querySelectorAll(':scope > section.place.venue')];
     if (!sections.length) return;
-    if(!towerOnly){
-      vnMounted = true;
-      if (vst.vi >= sections.length) vst.vi = 0;
-    }
+    vnMounted = true;
+    if (vst.vi >= sections.length) vst.vi = 0;
 
     const dex = (window.BB2Core && window.BB2Core.getDex) ? window.BB2Core.getDex() : window.BB2_DEX;
     const dexLookup = dex ? buildDexLookup(dex) : null;
@@ -1839,19 +1750,8 @@
     // Record each venue article.trainer's original sequential index BEFORE pool cards are converted to <details>
     [...root.querySelectorAll('article.trainer')].forEach((card, idx) => {
       card.dataset.calcSrc = 'venues';
-      card.dataset.calcArt = String(idx+(towerOnly?369:0));
+      card.dataset.calcArt = String(idx);
     });
-
-    if(!towerOnly){
-      const city=root.querySelector('h2[data-bb2-i18n="62586"]')?.closest('section');
-      if(city){
-        const market=city.querySelector('[data-tier-only="9"]');
-        const title=document.createElement('h3');
-        title.className='sport';
-        title.textContent=city.querySelector('[data-tier-pick="9"]').textContent.trim();
-        city.replaceChildren(city.querySelector('h2'),title,...market.children);
-      }
-    }
 
     // Upgrade pool trainer cards (.ssets) into collapsible <details class="trainer vn-pool"> accordions
     sections.forEach((sec) => {
@@ -1876,7 +1776,7 @@
         must(certified, 'missing native facility group '+card.dataset.calcArt);
 
         const det = document.createElement('details');
-        det.className = towerOnly?'vn-pool':'trainer vn-pool';
+        det.className = 'trainer vn-pool';
         for (const attr of card.attributes) {
           if (attr.name !== 'class') det.setAttribute(attr.name, attr.value);
         }
@@ -1928,7 +1828,7 @@
         det.addEventListener('toggle', () => {
           if (det.open) {
             buildPoolGrid(det);
-            if(!towerOnly)filterPoolCards(det, vst.q.trim().toLowerCase());
+            filterPoolCards(det, vst.q.trim().toLowerCase());
           }
         });
 
@@ -1936,7 +1836,6 @@
       });
     });
 
-    if(towerOnly)return;
     root.querySelectorAll('.trainer').forEach((card) => {
       if (window.BB2_I18N?.domain) {
         const tname = card.querySelector(':scope > .who .tname');
