@@ -467,7 +467,31 @@ function rememberBreederWins(decoded){
   if(Array.isArray(ids)&&ids.includes(e.id)&&!wins.has(k)){wins.add(k);changed=true;}}
  if(changed)try{localStorage.setItem(breederPrefix+id,JSON.stringify([...wins]));}catch{}
 }
+const towerBosses=new Map([
+ ['trainer:black-tower:1',['black',1]],
+ ['trainer:black-tower:2',['black',2]],
+ ['trainer:black-tower:3',['black',3]],
+ ['trainer:black-tower:4',['black',4]],
+ ['trainer:black-tower:5',['black',5]],
+ ['trainer:black-tower:6',['black',6]],
+ ['trainer:black-tower:7',['black',7]],
+ ['trainer:black-tower:8',['black',8]],
+ ['trainer:black-tower:9',['black',9]],
+ ['trainer:black-tower:10',['black',10]],
+ ['trainer:doc:ailleurs:dresseur-boss-marilou:1',['white',1]],
+ ['trainer:doc:ailleurs:dresseur-boss-mac:1',['white',2]],
+ ['trainer:doc:ailleurs:dresseur-boss-saria:1',['white',3]],
+ ['trainer:doc:ailleurs:dresseur-boss-dimitar:1',['white',4]],
+ ['trainer:doc:ailleurs:dresseur-boss-nadia:1',['white',5]],
+ ['trainer:doc:ailleurs:dresseur-boss-miloje:1',['white',6]],
+ ['trainer:doc:ailleurs:dresseur-boss-marianne:1',['white',7]],
+ ['trainer:doc:ailleurs:dresseur-boss-yamato:1',['white',8]],
+ ['trainer:doc:ailleurs:dresseur-boss-lyra:1',['white',9]],
+ ['trainer:doc:ailleurs:dresseur-boss-harry:1',['white',10]],
+]);
 function isTrainerDefeated(key){
+ const boss=towerBosses.get(key);
+ if(boss)return state.imported?.tower?.[boss[0]]>=boss[1];
  // Celestial Tower (scripts 676/678/680/682): the quest advances only after each scripted win.
  // Stage 1 is acceptance; stages 2..5 prove successive wins; 6/7 retain all four.
  const celestialStage=state.imported?.trainerEventVars?.[16622];
@@ -612,12 +636,13 @@ function getMissingProfile(){
 }
 window.bb2Profile={
  readBackup:async blob=>{await ensureSaveReader();return window.BB2SaveReader.read(new Uint8Array(await blob.arrayBuffer()),known);},
+ getTowerProgress:()=>state.imported?.tower,
  syncIdentity:()=>state.imported?.shadowIdentity,
  syncCaught:()=>state.imported?.caught||[],
- getMissingProfile,getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+ getMissingProfile,getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'&&'tower' in state.imported?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isLegendCaught,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
- caught:1025,trainers:759,items:644,badges:16,zones:160,legend:107,forms:292,leagues:2
+ caught:1025,trainers:769,items:644,badges:16,zones:160,legend:107,forms:292,leagues:2
 });
 function runBadgeCount(imported=state.imported){
  let count=0;
@@ -995,9 +1020,9 @@ function refresh(announce=false){
  const tr=window.bb2ExploreProgress?.getTrainerStats();
  stats.trainers.n.textContent=tr
   ?fmt(tr.complete)+' / '+fmt(tr.total)
-  :'— / 759';
+  :'— / 769';
 
- stats.trainers.sub.textContent=imported&&imported.trainerReadRevision!=='20261213-v110-preview1'?(BB2_I18N.t("profile.reimport_the_save")):'';
+ stats.trainers.sub.textContent=imported&&window.bb2Profile.trainerDataStatus()==='stale'?(BB2_I18N.t("profile.reimport_the_save")):'';
  stats.trainers.n.parentElement.title=BB2_I18N.t("profile.trainer_objectives_completed_manually_or_confirmed_by_the_importe");
  const it=window.bb2ExploreProgress?.getItemStats();
  stats.items.n.textContent=it?fmt(it.complete)+' / '+fmt(it.total):'—';
@@ -1015,7 +1040,7 @@ function refresh(announce=false){
  formNumber.textContent=livingTotal===null?'— / '+fmt(livingMax):fmt(livingTotal)+' / '+fmt(livingMax)+' · '+(livingTotal/livingMax*100).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
  formBar.value=livingTotal??0;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
  formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||imported.trainerReadRevision!=='20261213-v110-preview1'||imported.itemReadRevision!=='20261205-items1')){
+ if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||window.bb2Profile.trainerDataStatus()==='stale'||imported.itemReadRevision!=='20261205-items1')){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
@@ -1030,7 +1055,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261219-rematch1';
+const readerVersion='20261219-tower1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){
@@ -1062,6 +1087,14 @@ function sameTrainerIdentity(a,b){
 // Save files are authoritative on explicit re-import or sequence rollback.
 const rematchKeys=['rematchAnis','rematchPieris','rematchKunz','rematchPercila','rematchIris'];
 function playSeconds(p){return p&&p.hours*3600+p.minutes*60+p.seconds;}
+// Older bridges omit the facility block. Only use a matching player's
+// last saved challenge until a bridge with live facility data is connected.
+function towerFromDisk(session){
+ const live=session.decoded,disk=session.disk;
+ if(!live||session.snapshot?.tower)return;
+ live.tower=live.shadowIdentity&&live.shadowIdentity===disk?.shadowIdentity&&
+  live.playTime&&disk.playTime&&playSeconds(live.playTime)>=playSeconds(disk.playTime)?disk.tower:null;
+}
 function retainRematch(target,source){
  if(!target?.shadowIdentity||target.shadowIdentity!==source?.shadowIdentity||
     !target.storyEvents?.firstLeague||!source.storyEvents?.firstLeague)return;
@@ -1121,7 +1154,7 @@ function applySave(f,decoded,bytes,explicit=false,source='auto'){
   rememberBreederWins(decoded);
   if(liveSession){
    liveSession.disk=disk;
-   retainRematch(liveSession.decoded,liveSession.disk);
+   towerFromDisk(liveSession);retainRematch(liveSession.decoded,liveSession.disk);
    if(!liveSession.active&&(explicit||diskConfirmsLive(liveSession,latestSave)))liveSession=null;
    else useWaitingSave();
   }
@@ -1394,7 +1427,7 @@ window.bb2Profile.applyLive=(snapshot)=>{
  if(liveSession.snapshot?.session===snapshot.session)retainRematch(decoded,liveSession.decoded);
  liveSession.diskSequence=sameTrainerIdentity(liveSession.disk,decoded)?liveSession.disk.sequence:null;
  liveSession.snapshot=snapshot;liveSession.decoded=decoded;liveSession.observedAt=Date.now();liveSession.waiting=false;
- retainRematch(liveSession.decoded,liveSession.disk);
+ towerFromDisk(liveSession);retainRematch(liveSession.decoded,liveSession.disk);
  state.imported=decoded;refresh(true);
  window.dispatchEvent(new CustomEvent('bb2-live-applied',{detail:{}}));return true;
 };

@@ -23,13 +23,14 @@ function replay(b,d){
  const ev=b.indexOf('EVNT',d.slot),rg=b.indexOf('RGNF',d.slot),rw=b.indexOf('RGNV',d.slot);
  assert(ev>d.slot&&rw>rg&&rg>ev&&rw<d.slot+0x20000);
  return {layout:'bb2-110-layout-v1',status:'live',session:'test',seq:1,
+  tower:hex(0x25804,20)+hex(0x2581d,1)+hex(0x2581f,2),
   standard:hex(0x1ff00,0x4de),regional:hex(rg+8,0x180),regionalWork:hex(rw+8,0x240),
   flags:hex(ev+8,0x80),extendedWork:hex(ev+0x88,0x100),misc:hex(0x21100,0xf0),
   highWork:hex(rw+0x250,0x80),position:hex(0x19500,0xa8),identity:hex(0x19404,20),gender:d.gender,
   dex:zeros(0x9a),vanillaDex:Array(5).fill(zeros(82)),seenDex:Array(4).fill(zeros(0x9a)),
   party:[],boxes:[],eggs:[],boxesRead:40,partyComplete:true};
 }
-assert.equal(tracked.length,759);
+assert.equal(tracked.length,769);
 const grids=JSON.parse(read('data/trainers-verified.json')).sections.trainers.grids;
 const refs=new Map(zones.flatMap(z=>z.trainers.map(t=>[t.key,t.ref])));
 for(const [ref,key] of Object.entries(extra))refs.set(key,Number(ref));
@@ -111,3 +112,56 @@ for(const path of process.argv.slice(2)){
  console.log('PASS: all',tracked.length,'objectives agree. Completed:',auto.length,
   'League rematch:',n(':revanche-de-la-ligue-pokemon:'),'40:',n(':route-40:'),'41:',n(':route-41:'));
 }
+
+// Block 69 is separate from the trainer flags. Build fixtures in memory only.
+const towerSave=Buffer.from(raw);
+function writeTower(offset,sequence,black,white,floor,slots){
+ const block=towerSave.subarray(offset,offset+100);
+ block.fill(0);
+ block[29]=floor;block[31]=white;block[32]=black;
+ slots.forEach((value,i)=>block.writeUInt32LE(value,4+4*i));
+ let crc=0xffff;
+ for(const byte of block.subarray(0,96)){
+  crc^=byte<<8;
+  for(let n=0;n<8;n++)crc=((crc<<1)^((crc&0x8000)?0x1021:0))&65535;
+ }
+ block.writeUInt16LE(sequence,96);block.writeUInt16LE(crc,98);
+}
+const first=0x25800,second=first+0x26000,levels=[1,1,1,1,1,2,3,2,3,4];
+const game=readWins(raw),basePayload=replay(raw,{...game,gender:0});
+assert.equal(decode({...basePayload,tower:undefined}).tower,null);
+assert.equal(decode({...basePayload,tower:'xx'}).tower,null);
+assert.equal(decode({...basePayload,tower:'ff'.repeat(23)}).tower,null);
+for(let zone=1;zone<=10;zone++){
+ const start=levels.slice(0,zone-1).reduce((a,b)=>a+b,0);
+ const length=levels[zone-1];
+ for(let floor=0;floor<length;floor++){
+  const slots=Array.from({length:floor+1},(_,i)=>1<<(i+1));
+  writeTower(first,10,zone,10-zone,start+floor,slots);
+  const d=readWins(towerSave),l=decode(replay(towerSave,{...d,gender:0}));
+  assert.deepEqual(l.tower,d.tower);
+  assert.equal(d.tower.run.zone,zone);
+  assert.equal(d.tower.run.floors.length,length);
+  for(const [i,row] of d.tower.run.floors.entries())assert.deepEqual([...row],i<=floor?[i+2]:[]);
+  for(const sample of [d,l]){
+   const wins=results(sample);
+   for(let i=1;i<=10;i++){
+    assert.equal(wins.includes(extra[788+i]),i<=zone);
+    assert.equal(wins.includes(extra[759+i]),i<=10-zone);
+   }
+  }
+ }
+}
+writeTower(first,65535,0,0,0,[]);
+writeTower(second,0,1,0,0,[0x3f]);
+const towerAfter=readWins(towerSave);
+assert.deepEqual([...towerAfter.tower.run.floors[0]],[1,2,3,4,5,6]);
+assert.deepEqual(results(towerAfter).filter(k=>k.startsWith('trainer:black-tower:')),[extra[789]]);
+writeTower(second,1,1,0,1,[4]);
+assert.deepEqual([...readWins(towerSave).tower.run.floors[0]],[3]);
+towerSave[second+32]^=1;
+assert.equal(readWins(towerSave).tower.black,0);
+assert.equal(readWins(towerSave).tower.run,null);
+towerSave[first+32]^=1;
+assert.equal(readWins(towerSave).tower,null);
+console.log('PASS: independent tower records, 19 floors, slot reset, CRC fallback and sequence rollover.');

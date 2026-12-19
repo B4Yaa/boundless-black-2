@@ -172,6 +172,33 @@ function unovaRematch(firstClear,flags,map,hallCount,unovaOnly=flags[0x352b]===f
 
 /* Trainer victories — BB2 FR 1.09.
    Read-only, independent from manually tracked progression. */
+// Block 69 is independent of EventWork. The two records are cumulative,
+// while object slots 176..207 are regenerated for every challenge (script 1281).
+function towerProgress(masks,floor,white,black){
+ if(masks.length!==20||white>10||black>10)return null;
+ const result={black,white,run:null};
+ const levels=[1,1,1,1,1,2,3,2,3,4];
+ let area=0;
+ while(area<levels.length&&floor>=levels[area])floor-=levels[area++];
+ if(area===levels.length||!masks.some(Boolean)||masks.subarray(levels[area]*4).some(Boolean))return result;
+ const floors=Array.from({length:levels[area]},(_,i)=>{
+  const slots=[];
+  for(let j=0;j<32;j++)if(masks[4*i+(j>>3)]&(1<<(j&7)))slots.push(j+1);
+  return slots;
+ });
+ result.run={zone:area+1,floors};
+ return result;
+}
+function readTower(a,v){
+ const seq=o=>v.getUint16(o+0x60,true);
+ let active;
+ for(const o of [0x25800,0x4b800]){
+  if(crc(a,o,0x60)!==v.getUint16(o+0x62,true))continue;
+  if(active===undefined||((seq(o)-seq(active))<<16>>16)>0)active=o;
+ }
+ if(active===undefined)return null;
+ return towerProgress(a.subarray(active+4,active+24),a[active+29],a[active+31],a[active+32]);
+}
 function readTrainerWins(a,v,slot){
  const u16=o=>v.getUint16(o,true);
  const wins=(offset,length,delta)=>{
@@ -333,7 +360,7 @@ function readTrainerWins(a,v,slot){
  const tm=ev>=0?ev+0x188:-1;
  if(match(tm,'TMHM',0x40))for(let id=1024;id<=1122;id++)
   if(eventBit(tm+8,id-1024))extraTmIds.push(id);
- return {trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261213-v110-preview1',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
+ return {tower:readTower(a,v),trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261213-v110-preview1',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261205-items1'};
 }
 
 // Experimental Shadow Triad tracking, verified on five BB2 FR 1.09 saves.
@@ -490,5 +517,5 @@ function readLiveMon(raw,party,box,slot){
  const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
  return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
 }
-root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,version:'20261219-rematch1'};
+root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,towerProgress,version:'20261219-tower1'};
 })(typeof window==='undefined'?globalThis:window);
