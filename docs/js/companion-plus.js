@@ -71,8 +71,8 @@ function livingDex(){
  if(available&&!profile.getLiveState?.())snapshot={name:available.file.name,modified:available.file.lastModified,bytes:available.bytes,imported:available};else if(profile.getLiveState?.())status.textContent=t('livingLive');
  showSource();analyze.disabled=true;
 }
-// Backups are opt-in. All accepted snapshots are retained in memory only until another import.
-const backupKey='bb2-backups-enabled-v1';let auto=read(backupKey,false)===true,backupStatus='',queue=Promise.resolve();
+// Default to local backups of validated files. Preserve explicit opt-outs.
+const backupKey='bb2-backups-enabled-v1';let auto=read(backupKey,true)===true,backupStatus='',queue=Promise.resolve();
 function backup(snapshot){const task=queue.then(()=>BB2Storage.add(snapshot));queue=task.catch(()=>{});return task;}
 async function automatic(snapshot){if(!auto||!snapshot)return;try{const ok=await backup(snapshot);backupStatus=t(ok?'backupOk':'duplicate');}catch{backupStatus=t('backupError');}dispatchEvent(new Event('bb2-backups-updated'));}
 addEventListener('bb2-save-applied',()=>automatic(profile.getLatestSave()));if(auto&&profile.getLatestSave())automatic(profile.getLatestSave());

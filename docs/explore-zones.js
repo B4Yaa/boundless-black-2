@@ -143,7 +143,38 @@ const trackedItemKeys=new Set(data.flatMap(d=>[
  ...d.items.filter(x=>!x.optional).map(x=>x.key),
  ...d.tms.map(x=>x.key)
 ]));
+// Keep the index lightweight. Trainer cards stay lazy until the trainer list opens.
+const missingTrainerCache=new WeakMap();
+function getMissingExplore(includeCards=false){
+ const zones=[],items=new Map(),refs=new Map();
+ for(const i of uniqueZoneIndices){
+  const d=data[i],route=routes[i],keys=keySets[i],remaining=keys.filter(k=>!done(k));
+  const name=BB2_I18N.domain('locations',d.name,d.name)+(d.parts>1?' · '+(route.dataset.wlPart||d.part)+'/'+(route.dataset.wlParts||d.parts):'');
+  const phase=phases[route.dataset.phase]||'';
+  if(remaining.length||!keys.length)zones.push({i,name,phase,total:keys.length,left:remaining.length});
+  for(const r of [...d.items,...d.tms]){
+   if(!trackedItemKeys.has(r.key)||r.optional||done(r.key))continue;
+   if(!items.has(r.key))items.set(r.key,{key:r.key,name:r.localizedTm?r.title:BB2_I18N.domain('items',r.title,r.title),icon:r.icon,places:[]});
+   items.get(r.key).places.push({i,name});
+  }
+ }
+ for(const d of data)for(const r of d.trainers)refs.set(r.key,r.ref);
+ for(const [ref,key] of Object.entries(extraTrainerRefs))refs.set(key,Number(ref));
+ const pending=[];
+ for(const key of trackedTrainerKeys)if(!done(key)){
+  const ref=refs.get(key),card=includeCards&&trainers[ref];
+  if(!card){pending.push({ref});continue;}
+  if(missingTrainerCache.has(card)){pending.push(missingTrainerCache.get(card));continue;}
+  const name=['.tclass','.tname'].map(s=>card?.querySelector(s)?.textContent.trim()).filter(Boolean).join(' · ');
+  const place=card?.closest('.place')?.querySelector('h2')?.textContent.trim();
+  const entry={ref,name,place,card};
+  missingTrainerCache.set(card,entry);
+  pending.push(entry);
+ }
+ return {zones,items:[...items.values()],trainers:pending.sort((a,b)=>a.ref-b.ref)};
+}
 window.bb2ExploreProgress={
+ getMissingExplore,
  getExtraTrainerRefs:()=>extraTrainerRefs,
  getAllyTrainerRefs:()=>[...allyTrainerRefs],
  getTrainerState:key=>trackedTrainerKeys.has(key)?{done:done(key),automatic:autoDone(key),manual:manualDone(key)}:null,
@@ -170,7 +201,7 @@ window.bb2ExploreProgress={
  // FR : utilisés par l'onglet Carte (carte.js).
  zone:i=>({done:keySets[i].filter(done).length,total:keySets[i].length}),
  isDone:k=>done(k),
- open:i=>open(i,launchers[i])
+ open:(i,key)=>open(i,launchers[i],key)
 };
 const launchers=[];
 function refreshLaunchers(){
@@ -403,7 +434,7 @@ function refresh(){
 }
 function rememberExploreFilters(){try{localStorage.setItem('bb2-explore-filters-v1',JSON.stringify({all:onlyMissing,wild:onlyWildMissing}));}catch{}}
 let openingZone=false;
-async function open(i,button){
+async function open(i,button,key){
  if(active!==null||openingZone)return false;
  if(canonicalIndex(i)!==i){i=canonicalIndex(i);button=launchers[i];}
  if(data[i].trainers.length&&!window.BB2Lazy.isLoaded('trainers')){
@@ -445,7 +476,14 @@ async function open(i,button){
  }
  const status=el('p','ex-save');main.append(status);
  summary={pct,bar,number,stats,status};updateStorageStatus();refresh();
- window.scrollTo(0,0);back.focus({preventScroll:true});return true;
+ const target=key&&units.find(u=>u.key===key&&!u.unit.hidden);
+ if(target){
+  panels[target.cat].box.open=true;
+  target.unit.tabIndex=-1;
+  target.unit.focus({preventScroll:true});
+  target.unit.scrollIntoView({block:'center'});
+ }else{window.scrollTo(0,0);back.focus({preventScroll:true});}
+ return true;
 }
 function close(restore){
  if(active===null)return;

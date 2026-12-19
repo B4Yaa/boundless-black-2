@@ -61,3 +61,13 @@ const extra=bytes.slice();extra[13]=20;assert.equal(await bc.BB2Storage.add({...
 retained=await bc.BB2Storage.list();assert.equal(retained.length,20);assert(!retained.some(r=>r.id===oldest));assert.deepEqual(new Uint8Array(await retained[0].blob.arrayBuffer()),extra);
 assert.equal(await bc.BB2Storage.add({...snapshot,bytes:extra}),false);assert.equal((await bc.BB2Storage.list()).length,20);
 console.log('OK: 20 snapshots for one trainer, global oldest eviction on 21st, no duplicate eviction.');
+
+// Run the actual preference reader with fresh and existing browser settings.
+const plus=read('js/companion-plus.js');
+for(const [stored,expected] of [[null,true],['false',false],['true',true]]){
+ const ctx={localStorage:{getItem:key=>{assert.equal(key,'bb2-backups-enabled-v1');return stored;}}};
+ const pref=plus.slice(plus.indexOf('const read='),plus.indexOf('const write='))
+  +plus.slice(plus.indexOf('const backupKey='),plus.indexOf('function backup('));
+ assert.equal(vm.runInNewContext(pref+'\nauto',ctx),expected);
+}
+console.log('OK: local save backups default on and respect explicit preferences.');

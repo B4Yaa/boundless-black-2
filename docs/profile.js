@@ -588,7 +588,29 @@ function isTrainerCompleted(key){
  return imported.trainerEventVars?.[group.variable]===group.value;
 }
 
-window.bb2Profile={getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+// Use the very same evidence as getRunSummary, including the distinction
+// between an imported species and a manually marked form.
+function getMissingProfile(){
+ const caught=state.imported?importCaught:speciesOwned;
+ const special=getSpecialCaught(),legendary=[],badges=[];
+ for(const [id,objectives] of specialObjectivesBySpecies){
+  // If only the species is known, do not guess which encounter remains.
+  if(special.has(id)&&!objectives.has(id)){
+   for(let n=1;n<objectives.size;n++)legendary.push({key:id+'-0',unresolved:true});
+   continue;
+  }
+  for(const o of objectives)if(!special.has(o))legendary.push({key:typeof o==='number'?o+'-0':o});
+ }
+ for(const [region,defs] of Object.entries(badgeDefs))defs.forEach(([name,leader],i)=>{
+  if(!badgeValue(region+i,state.imported))badges.push({region,i,name,leader});
+ });
+ return {
+  caught:bases.filter(m=>!caught.has(sid(m.k))).map(m=>m.k),
+  forms:forms.filter(m=>!completed(m.k)).map(m=>m.k),
+  legendary,badges,summary:getRunSummary()
+ };
+}
+window.bb2Profile={getMissingProfile,getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isLegendCaught,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
  caught:1025,trainers:759,items:645,badges:16,zones:161,legend:107,forms:308,leagues:2

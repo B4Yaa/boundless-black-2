@@ -1,0 +1,33 @@
+#missing:not([hidden]){display:block;max-width:1280px;margin:0 auto;overflow:visible;color:var(--ink)}
+#missing .ms-head,#missing .ms-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#missing .ms-head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+#missing h1,#missing h2{color:var(--head-ink);margin:0;font-size:21px;line-height:1.3}
+#missing h2{font-size:16px}
+#missing p{color:var(--muted);font-size:13px;margin:6px 0 0}
+#missing .ms-meter{flex:1 1 350px;max-width:520px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px}
+#missing .ms-meter span{color:var(--muted);font-variant-numeric:tabular-nums}
+#missing progress{width:100%;height:9px;accent-color:var(--fill)}
+#missing .ms-filters,#missing .ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:8px;margin:12px 0 18px}
+#missing .ms-choice,#missing .ms-entry,#missing input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;text-align:left;min-width:0}
+#missing button{cursor:pointer;overflow-wrap:anywhere}
+#missing button:hover,#missing button:focus-visible,#missing input:focus{border-color:var(--accent)}
+#missing .ms-choice{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:13px;font-weight:600}
+#missing .ms-choice strong{font-size:20px;line-height:1.15;color:var(--accent)}
+#missing .ms-choice[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+#missing .ms-choice[aria-pressed=true] strong{color:inherit}
+#missing input{font-size:14px;width:min(100%,360px)}
+#missing .ms-grid{grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr))}
+#missing .ms-entry{display:flex;align-items:center;gap:10px;line-height:1.35;font-size:14px}
+#missing .ms-entry small{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+#missing .ms-entry img{width:36px;height:36px;flex:none;object-fit:contain;image-rendering:pixelated}
+#missing .ms-entry::after{content:'›';margin-left:auto;color:var(--accent);font-size:20px}
+#missing .ms-more:not([hidden]){display:block;margin:auto}
+#missing .ms-message{text-align:center;padding:20px}
+@media(max-width:680px){
+ #missing .ms-head{padding:12px}
+ #missing .ms-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #missing .ms-choice{padding:8px;font-size:12px;gap:3px}
+ #missing .ms-choice strong{font-size:17px}
+ #missing input{width:100%;font-size:16px}
+}
+#explore-zone .ex-objective[tabindex="-1"]:focus{outline:2px solid var(--accent);outline-offset:-2px}
