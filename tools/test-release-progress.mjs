@@ -1,10 +1,27 @@
 // Run with Node from any directory. No personal saves or emulator required.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 const file=p=>new URL('../'+p,import.meta.url);
-const read=p=>fs.readFileSync(file(p),'utf8');
+// The published inventory uses Git bytes. A Windows checkout can have
+// CRLF even when the indexed text uses LF. Only undo that exact conversion
+// for text files. Keep checking working-tree edits, hashes and byte counts.
+let converted;
+function releaseBytes(p){
+ const raw=fs.readFileSync(file(p));
+ if(!/\.(?:html|css|js|json)$/.test(p)||!raw.includes('\r\n'))return raw;
+ if(!converted){
+  const files=execFileSync('git',['ls-files','--eol','-z','--','docs'],{
+   cwd:file('.'),encoding:'utf8',maxBuffer:16*1024*1024
+  });
+  converted=new Set(files.split('\0').filter(line=>/^i\/lf\s+w\/crlf\s/.test(line))
+   .map(line=>line.slice(line.indexOf('\t')+1)));
+ }
+ return converted.has(p)?Buffer.from(raw.toString('utf8').replace(/\r\n/g,'\n')):raw;
+}
+const read=p=>releaseBytes(p).toString('utf8');
 const json=p=>JSON.parse(read(p));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const manifest=json('pwa-assets.json'),entries=new Map(manifest.files.map(e=>[e.path,e]));
@@ -24,7 +41,7 @@ const data=json('docs/data/manifest.json'),languages=json('docs/i18n/languages.j
 for(const entry of [data.sections.tms,...Object.values(data.data),...languages.languages.map(l=>l.runtime)].filter(Boolean)){
  const p='docs/'+entry.path;
  if(!fs.existsSync(file(p)))continue;
- assert.equal(sha(fs.readFileSync(file(p))),entry.sha256,p);
+ assert.equal(sha(releaseBytes(p)),entry.sha256,p);
  if(entries.has(p))paths.add(p);
 }
 paths.add('docs/data/manifest.json');
@@ -69,7 +86,7 @@ const worker=vm.createContext({URL,Response,Map,Set,
  caches:{open:async name=>({match:async url=>{
   if(name.endsWith(':meta'))return {json:async()=>manifest};
   const p=new URL(url).pathname.slice('/guide/'.length);
-  if(paths.has(p))return new Response(fs.readFileSync(file(p)));
+  if(paths.has(p))return new Response(releaseBytes(p));
  }})}});
 vm.runInContext(read('sw.js'),worker);
 for(const p of paths){
