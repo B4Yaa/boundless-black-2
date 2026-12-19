@@ -52,11 +52,45 @@ addEventListener('bb2:ready',()=>{
  const message=el('p','ms-message');
  root.append(header,filters,actions,list,message,more);
  let category='zones',limit=48,rows=[],dex,frame=0,waiting=false,failed=false,lastRender='';
+ const prefKey='bb2-missing-filters-v1';
+ let prefs;
+ try{prefs=JSON.parse(localStorage.getItem(prefKey));}catch{}
+ if(!prefs||typeof prefs!=='object')prefs={};
+ if(Object.prototype.hasOwnProperty.call(labels,prefs.category))category=prefs.category;
+ search.value=typeof prefs.query==='string'?prefs.query:'';
+ const toolbar=el('div','ms-options');
+ function select(values,saved){
+  const n=el('select');n.setAttribute('aria-label',values[0][1]);
+  for(const [id,title] of values){const o=el('option','',title);o.value=id;n.append(o);}
+  n.value=values.some(([id])=>id===saved)?saved:values[0][0];return n;
+ }
+ const region=select([['all',t('regions')],['u',regions.u],['j',regions.j]],prefs.region);
+ const stage=select([['all',t('stages')],['pre',t('before')],['post',t('after')]],prefs.stage);
+ const order=select([['all',t('routeOrder')],['less',t('less')],['most',t('most')]],prefs.order);
+ const single=el('input');single.type='checkbox';single.checked=prefs.single===true;
+ const singleLabel=el('label','',t('onlyOne'));singleLabel.prepend(single);
+ const reset=button('cp-btn',t('clearFilters'),()=>{
+  region.value=stage.value=order.value='all';search.value='';single.checked=false;changeFilter();
+ });
+ toolbar.append(region,stage,order,singleLabel,reset);actions.after(toolbar);
+ function remember(){
+  try{localStorage.setItem(prefKey,JSON.stringify({category,query:search.value,region:region.value,stage:stage.value,order:order.value,single:single.checked}));}catch{}
+ }
+ function changeFilter(){
+  limit=48;remember();
+  if(category!=='trainers'||BB2Lazy.isLoaded('trainers'))paint();
+ }
+ for(const n of [region,stage,order,single])n.addEventListener('change',changeFilter);
+ function matchesPhase(phase){
+  return (phase||'').split(' ').some(p=>
+   (region.value==='all'||region.value===(p==='johto'?'j':'u'))&&
+   (stage.value==='all'||stage.value===(p==='johto'?'post':p)));
+ }
  const choices={};
  for(const [id,label] of Object.entries(labels)){
   const b=button('ms-choice',label,()=>{
    if(category!==id){category=id;search.value='';limit=48;}
-   update();
+   remember();update();
   });
   counts[id]=el('strong');b.append(counts[id]);filters.append(b);choices[id]=b;
  }
@@ -72,6 +106,9 @@ addEventListener('bb2:ready',()=>{
  }
  function update(){
   if(root.hidden)return;
+  const geographic=['zones','items','tms','trainers'].includes(category);
+  region.hidden=stage.hidden=!geographic;
+  order.hidden=singleLabel.hidden=category!=='zones';
   const p=profile.getMissingProfile(),s=p.summary,z=explore.getMissingExplore(category==='trainers');
   const data={...p,...z,items:z.items.filter(r=>!r.key.startsWith('tm:')),tms:z.items.filter(r=>r.key.startsWith('tm:')),
    leagues:Object.keys(s.leagues).filter(k=>!s.leagues[k])};
@@ -93,9 +130,9 @@ addEventListener('bb2:ready',()=>{
   if(['caught','forms','legendary'].includes(category)&&!dex)dex=new Map(BB2Core.getDex().mons.map(m=>[m.k,m]));
   rows=data[category].map(r=>{
    switch(category){
-    case 'zones':return {id:r.i,name:r.name,detail:r.phase+' · '+(r.total-r.left)+' / '+r.total,open:()=>links.zoneOpen(r.i,true)};
-    case 'items':case 'tms':return {id:r.key,name:r.name,detail:r.places.map(p=>p.name).join(' · '),icon:r.icon,open:()=>links.zoneOpen(r.places[0].i,true,r.key)};
-    case 'trainers':return {id:r.ref,name:r.name||'#'+(r.ref+1),detail:r.place,open:()=>links.trainerOpen(r.card)};
+    case 'zones':return {id:r.i,phase:r.phaseId,left:r.left,name:r.name,detail:r.phase+' · '+(r.total-r.left)+' / '+r.total,open:()=>links.zoneOpen(r.i,true)};
+    case 'items':case 'tms':return {id:r.key,name:r.name,places:r.places,icon:r.icon};
+    case 'trainers':return {id:r.ref,phase:r.card?.dataset.phase,name:r.name||'#'+(r.ref+1),detail:r.place,open:()=>links.trainerOpen(r.card)};
     case 'badges':return {name:r.name,detail:regions[r.region]+' · '+r.leader,icon:window.BB2_BADGE_IMAGES?.[r.region]?.[r.i],open:()=>{
      go('profile');document.querySelector('.pf-badge-panel')?.scrollIntoView({block:'center'});
     }};
@@ -107,14 +144,27 @@ addEventListener('bb2:ready',()=>{
   paint();
  }
  function paint(){
-  const q=norm(search.value.trim()),matches=q?rows.filter(r=>r.query.includes(q)):rows;
+  const q=norm(search.value.trim()),matches=[];
+  for(let row of rows){
+   if(row.phase&&!matchesPhase(row.phase))continue;
+   if(category==='zones'&&single.checked&&row.left!==1)continue;
+   if(row.places){
+    const places=row.places.filter(p=>matchesPhase(p.phase));
+    if(!places.length)continue;
+    const detail=places.map(p=>p.name).join(' · ');
+    const target=places.find(p=>q&&norm(p.name).includes(q))||places[0];
+    row={...row,detail,target:target.i,query:norm(row.name+' '+detail),open:()=>links.zoneOpen(target.i,true,row.id)};
+   }
+   if(!q||row.query.includes(q))matches.push(row);
+  }
+  if(category==='zones'&&order.value!=='all')matches.sort((a,b)=>(a.left-b.left)*(order.value==='less'?1:-1));
   result.textContent=labels[category]+' · '+fmt(matches.length);
   message.hidden=matches.length>0;
-  message.textContent=rows.length?t('empty'):t('done');
+  message.textContent=rows.length?t('noMatches'):t('done');
   more.hidden=matches.length<=limit;
   // Unrelated Live Sync ticks must not reset focus or reload the visible sprites.
   const visible=matches.slice(0,limit);
-  const stamp=JSON.stringify([category,...visible.map(r=>[r.id,r.name,r.detail])]);
+  const stamp=JSON.stringify([category,...visible.map(r=>[r.id,r.name,r.detail,r.target])]);
   if(stamp===lastRender)return;
   lastRender=stamp;
   const frag=document.createDocumentFragment();
@@ -129,10 +179,7 @@ addEventListener('bb2:ready',()=>{
  function schedule(){
   if(!root.hidden&&!frame)frame=requestAnimationFrame(()=>{frame=0;update();});
  }
- search.addEventListener('input',()=>{
-  limit=48;
-  if(category!=='trainers'||BB2Lazy.isLoaded('trainers'))paint();
- });
+ search.addEventListener('input',changeFilter);
  addEventListener('bb2:tab-active',e=>{if(e.detail.id==='missing')update();});
  addEventListener('bb2-profile-progress',schedule);
  update();

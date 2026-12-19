@@ -13,7 +13,8 @@ const tracked=new Set(JSON.parse(read('data/explore-zones.json')).flatMap(zone=>
 const additions=read('explore-zones.js').split('const zoneTmAdditions=[')[1].split('];')[0];
 for(const m of additions.matchAll(/\['(CT\d+)'/g))tracked.add('tm:'+m[1]);
 assert.equal(machines.length,201);
-assert.equal(tracked.size,134);
+assert.equal(tracked.size,133);
+assert(!tracked.has('tm:CT18')&&tracked.has('tm:CT171'));
 assert.equal(rules.length,142);
 for(const k of tracked)assert(rules.includes(k),k);
 const zero=n=>'00'.repeat(n);
@@ -49,7 +50,7 @@ for(const {code,itemId:id} of machines){
   expectOnly({extraTmIds:[id]},expected);
  }else expectOnly({tmBagIds:[id]},expected);
 }
-console.log('PASS: 201 catalogue IDs, 142 machine rules, 134 distinct zone objectives.');
+console.log('PASS: 201 catalogue IDs, 142 machine rules, 133 distinct zone objectives.');
 const gifts={CT54:0x1d5,CS06:0x19e,CT97:0x34ba,CT101:0x34c2,CT104:0x3537,
  CT107:0x3473,CT110:0x34da,CT119:0x34ab};
 function flag(id){

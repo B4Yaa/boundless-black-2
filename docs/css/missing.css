@@ -31,3 +31,12 @@
  #missing input{width:100%;font-size:16px}
 }
 #explore-zone .ex-objective[tabindex="-1"]:focus{outline:2px solid var(--accent);outline-offset:-2px}
+#missing .ms-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+#missing .ms-options select,#missing .ms-options label{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:13px;padding:9px;min-width:0}
+#missing .ms-options label:not([hidden]){display:flex;align-items:center;gap:7px;cursor:pointer}
+#missing .ms-options input{width:auto;margin:0;accent-color:var(--accent)}
+#missing .ms-options [hidden]{display:none}
+@media(max-width:680px){
+ #missing .ms-options>*{flex:1 1 43%;min-height:44px;box-sizing:border-box}
+ #missing .ms-options select{font-size:16px;max-width:100%}
+}

@@ -151,11 +151,11 @@ function getMissingExplore(includeCards=false){
   const d=data[i],route=routes[i],keys=keySets[i],remaining=keys.filter(k=>!done(k));
   const name=BB2_I18N.domain('locations',d.name,d.name)+(d.parts>1?' · '+(route.dataset.wlPart||d.part)+'/'+(route.dataset.wlParts||d.parts):'');
   const phase=phases[route.dataset.phase]||'';
-  if(remaining.length||!keys.length)zones.push({i,name,phase,total:keys.length,left:remaining.length});
+  if(remaining.length||!keys.length)zones.push({i,name,phase,phaseId:route.dataset.phase,total:keys.length,left:remaining.length});
   for(const r of [...d.items,...d.tms]){
    if(!trackedItemKeys.has(r.key)||r.optional||done(r.key))continue;
    if(!items.has(r.key))items.set(r.key,{key:r.key,name:r.localizedTm?r.title:BB2_I18N.domain('items',r.title,r.title),icon:r.icon,places:[]});
-   items.get(r.key).places.push({i,name});
+   items.get(r.key).places.push({i,name,phase:route.dataset.phase});
   }
  }
  for(const d of data)for(const r of d.trainers)refs.set(r.key,r.ref);
@@ -173,7 +173,32 @@ function getMissingExplore(includeCards=false){
  }
  return {zones,items:[...items.values()],trainers:pending.sort((a,b)=>a.ref-b.ref)};
 }
+// Keep history language-neutral. Resolve card titles only when the log opens.
+const syncEntries=new Map();
+for(const d of data)for(const r of [...d.trainers,...d.items,...d.tms])syncEntries.set(r.key,r);
+for(const [ref,key] of Object.entries(extraTrainerRefs))syncEntries.set(key,{ref:Number(ref)});
+function syncName(key){
+ if(key.startsWith('zone:')){
+  const i=data.findIndex(d=>d.id===key.slice(5)),d=data[i];
+  return d?BB2_I18N.domain('locations',d.name,d.name)+(d.parts>1?' · '+d.part+'/'+d.parts:''):key;
+ }
+ const r=syncEntries.get(key);
+ if(!r)return key;
+ if(key.startsWith('trainer:')){
+  const card=trainers[r.ref];
+  return card?.querySelector('.tname')?.textContent.trim()||r.title||'#'+(r.ref+1);
+ }
+ return r.localizedTm?r.title:BB2_I18N.domain('items',r.title,r.title);
+}
+function syncKeys(){
+ const keys=new Set();
+ for(const k of trackedTrainerKeys)if(autoDone(k))keys.add(k);
+ for(const k of trackedItemKeys)if(autoDone(k))keys.add(k);
+ for(const i of uniqueZoneIndices)if(keySets[i].length&&keySets[i].every(done))keys.add('zone:'+data[i].id);
+ return keys;
+}
 window.bb2ExploreProgress={
+ syncName,syncKeys,
  getMissingExplore,
  getExtraTrainerRefs:()=>extraTrainerRefs,
  getAllyTrainerRefs:()=>[...allyTrainerRefs],
