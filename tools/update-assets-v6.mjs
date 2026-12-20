@@ -17,6 +17,8 @@ function versionScript(file,transform){
  if(process.argv[2]!=='--write')throw Error('Stale dependencies in '+file+'. Run node tools/update-assets-v6.mjs --write');
  fs.writeFileSync(target,next);
 }
+versionScript('js/missing.js',s=>s.replace(/dex-plan(?:-data|-view)?\.js\?v=[a-f0-9]+/g,
+ ref=>ref.split('?')[0]+'?v='+hash('js/'+ref.split('?')[0])));
 versionScript('js/living-dex-worker.js',s=>s
  .replace(/profile-save-reader\.js\?v=[a-f0-9]+/g,'profile-save-reader.js?v='+hash('profile-save-reader.js'))
  .replace(/living-dex\.js\?v=[a-f0-9]+/g,'living-dex.js?v='+hash('js/living-dex.js')));

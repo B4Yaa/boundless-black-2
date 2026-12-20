@@ -123,6 +123,30 @@ assert.deepEqual(kimono(decode({...snapshot,bag:{474:1,482:0}})),[]);
 assert.deepEqual(kimono(decode({...snapshot,bag:{474:1,482:1}})),dancers);
 for(const data of readTheater())assert.deepEqual(kimono(data),[]);
 console.log('PASS: five Kimono Girls, active slot, individual victories, reward pair and rollback.');
+// Script 1731:8, battle 1259. A full party postpones the gift, not victory.
+const fei='trainer:mont-creuset:karateka-fei:1';
+assert.equal(trainerMap.get(fei).id,1259);
+assert.equal(refs.get(fei),688);
+const mortar=Buffer.from(raw);
+mortar.fill(0,at,at+64);
+const mark=slot=>mortar.indexOf('RGNF',starts[slot])+8+(0x10d>>3);
+mortar[mark(0)]|=0x30; // Old slot must not leak progress.
+const baseline=results(readWins(mortar));
+assert(!baseline.includes(fei));
+assert(!results({caught:[236],present:['236-0'],boxMons:[{id:236}],partyMons:[{id:236}]}).includes(fei));
+assert(results({trainerWinsJohto:[1259]}).includes(fei));
+for(const mask of [0,0x08,0x20,0x30,0x10,0x40,0]){
+ mortar[mark(1)]=mask;
+ const saved=readWins(mortar),live=decode(replay(mortar,{...saved,gender:0}));
+ for(const d of [saved,live]){
+  assert.equal(d.trainerEventFlags[0x350d],!!(mask&0x20));
+  assert.equal(d.trainerEventFlags[0x350c],!!(mask&0x10));
+  const keys=results(d);
+  assert.equal(keys.includes(fei),!!(mask&0x30));
+  assert.deepEqual(keys.filter(k=>k!==fei),baseline);
+ }
+}
+console.log('PASS: Mt. Mortar victory before gift, ordinary win, unrelated Tyrogue, inactive slot, neighbors and rollback.');
 const start=profile.indexOf('const rematchKeys=');
 vm.runInContext(profile.slice(start,profile.indexOf('function differentTrainer(',start))+'\nglobalThis.retain=retainRematch;',ctx);
 for(const path of process.argv.slice(2)){
@@ -140,9 +164,11 @@ for(const path of process.argv.slice(2)){
  ctx.retain(l,d);
  const auto=results(d),live=results({...l,caught:d.caught,present:d.present});
  assert.deepEqual(live,auto);
+ for(const flag of [0x350c,0x350d])assert.equal(l.trainerEventFlags[flag],d.trainerEventFlags[flag]);
+ assert.equal(auto.includes(fei),d.trainerWinsJohto.includes(1259)||d.trainerEventFlags[0x350d]===true||d.trainerEventFlags[0x350c]===true);
  const n=key=>auto.filter(k=>k.includes(key)).length;
  console.log('PASS: all',tracked.length,'objectives agree. Completed:',auto.length,
-  'Kimono:',n(':danseuse-en-kimono-'),'League rematch:',n(':revanche-de-la-ligue-pokemon:'),'40:',n(':route-40:'),'41:',n(':route-41:'));
+  'Mt Mortar:',auto.includes(fei),'Kimono:',n(':danseuse-en-kimono-'),'League rematch:',n(':revanche-de-la-ligue-pokemon:'),'40:',n(':route-40:'),'41:',n(':route-41:'));
 }
 
 // Block 69 is separate from the trainer flags. Build fixtures in memory only.

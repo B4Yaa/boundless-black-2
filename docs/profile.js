@@ -503,6 +503,12 @@ function isTrainerDefeated(key){
  ].indexOf(key);
  if(celestialIndex>=0&&state.imported?.storyEvents?.firstLeague===true&&
     Number.isInteger(celestialStage)&&celestialStage>=celestialIndex+2&&celestialStage<=7)return true;
+ // Mt. Mortar 1731:8 sets 0x350d on victory before checking party space.
+ // 0x350c belongs to this gift alone. Owning a Tyrogue proves neither event.
+ if(key==='trainer:mont-creuset:karateka-fei:1'){
+  const flags=state.imported?.trainerEventFlags;
+  if(flags?.[0x350d]===true||flags?.[0x350c]===true)return true;
+ }
  // Li/Jehan uses a scripted reward flag even when the regular victory bit is absent.
  if(key==='trainer:tour-chetiflor:ancien-jehan:1'&&state.imported?.trainerEventFlags?.[0x3476]===true)return true;
  const workerFlag=workerQuestFlags.get(key);
@@ -644,6 +650,13 @@ function getMissingProfile(){
  };
 }
 window.bb2Profile={
+ getPlanInventory(){
+  const d=state.imported;
+  return d?{eggs:d.planEggs||[],complete:d.boxesRead===40&&d.partyRead===true&&!d.unrecognized,
+   bag:d.itemBagRead?[...new Set([...(d.itemBagIds||[]),...(d.liveBagIds||[])])]:null,
+   league:d.storyEvents?.firstLeague===true,johto:!!d.johtoBadgeMask,
+   surf:d.tmBagIds?.includes(422),rod:d.itemBagIds?.includes(447),fresh:Array.isArray(d.planEggs)}:null;
+ },
  readBackup:async blob=>{await ensureSaveReader();return window.BB2SaveReader.read(new Uint8Array(await blob.arrayBuffer()),known);},
  getTowerProgress:()=>state.imported?.tower,
  syncIdentity:()=>state.imported?.shadowIdentity,
@@ -1064,7 +1077,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261220-fusn1';
+const readerVersion='20261220-plan-fei1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){

@@ -13,8 +13,15 @@ const regional=D.mons.filter(m=>!m.k.endsWith('-0')&&m.k!=='555-3'&&!/Casquette/
 assert.equal(regional.length,57);assert.equal(ids.size,1025);assert.notEqual(ids.get(650),650);
 const map=[...bases,...regional].map(m=>({key:m.k,dex:m.d})).sort((a,b)=>a.dex-b.dex||+a.key.split('-')[1]-+b.key.split('-')[1]),limit=map.length,capacity=1200-limit;
 assert.equal(limit,1082);assert.equal(capacity,118);const ix=(dex,form=0)=>map.findIndex(m=>m.key===`${ids.get(dex)}-${form}`);
-const names=Array.from({length:40},(_,i)=>map[i*30]?`${map[i*30].dex}-${map[Math.min(i*30+29,limit-1)].dex}`:`Extra ${i-Math.ceil(limit/30)+1}`);
-assert.equal(names[0],'1-27');assert.equal(names[1],'27-51');assert.equal(names[36],'1024-1025');assert.equal(names[39],'Extra 3');
+const names=Array.from({length:40},(_,i)=>{
+ const entries=map.slice(i*30,i*30+30);
+ const label=entries.length?`${entries[0].dex}-${entries.at(-1).dex}`:`Extra ${i-36}`;
+ return `${i+1} | ${label}`;
+});
+assert.equal(names[0],'1 | 1-27');assert.equal(names[1],'2 | 27-51');
+assert.equal(names[3],'4 | 75-96');
+assert.deepEqual(names.slice(36),['37 | 1024-1025','38 | Extra 1','39 | Extra 2','40 | Extra 3']);
+assert(names.every(n=>n.length<20),'Leave space for the name terminator');
 // Execute the actual profile catalogue and counting code in isolation with real source data.
 const src=fs.readFileSync(new URL('../docs/profile.js',import.meta.url),'utf8'),code=src.slice(src.indexOf('const livingRegional='),src.indexOf('const livingTitle='));
 const profileCount=new Function('data','sid',code+';return {livingCatalogue,livingCount};')(D.mons,k=>Number(k.split('-')[0]));
@@ -83,7 +90,7 @@ await assert.rejects(E.prepare(Buffer.alloc(524288),map),/format/);await assert.
 console.log('OK: corrupt CRC, binding, self hash, unknown species, corrupt PK5, wrong format and incomplete mapping rejected.');
 // Optional real saves: use the existing independent profile reader and compare all
 // non-position evidence, team stats, exact Pokémon records and every box name.
-for(const f of process.argv.slice(2)){const a=fs.readFileSync(f),start=performance.now(),before=R.read(a,known),out=await test(a),after=R.read(out.bytes,known);assert.equal(before.boxesRead,40);assert.equal(after.boxesRead,40);assertExtraPriority(out);assert.equal(before.unrecognized,0);assert.equal(after.unrecognized,0);assert.equal(before.boxMons.length+before.boxEggs.length,out.summary.total);assert.equal(after.boxMons.length+after.boxEggs.length,out.summary.total);assert.deepEqual(after.boxNames,Array.from({length:40},(_,i)=>names[i]));const skip=new Set(['boxNames','boxMons','boxEggs']);for(const key of Object.keys(before)){if(skip.has(key))continue;if(['heldItemIds','present','shinyForms'].includes(key))assert.deepEqual([...before[key]].sort(),[...after[key]].sort(),key);else assert.deepEqual(before[key],after[key],key);}const normalized=a=>a.map(({box,slot,...m})=>JSON.stringify(m)).sort();assert.deepEqual(normalized(before.boxMons),normalized(after.boxMons));for(const m of after.boxMons){const i=m.box*30+m.slot;assert.equal(out.layout[i].key,m.key);assert.equal(out.layout[i].shiny,m.shiny);}
+for(const f of process.argv.slice(2)){const a=fs.readFileSync(f),start=performance.now(),before=R.read(a,known),out=await test(a),after=R.read(out.bytes,known);assert.equal(before.boxesRead,40);assert.equal(after.boxesRead,40);assertExtraPriority(out);assert.equal(before.unrecognized,0);assert.equal(after.unrecognized,0);assert.equal(before.boxMons.length+before.boxEggs.length,out.summary.total);assert.equal(after.boxMons.length+after.boxEggs.length,out.summary.total);assert.deepEqual(after.boxNames,Array.from({length:40},(_,i)=>names[i]));const skip=new Set(['boxNames','boxMons','boxEggs','planEggs']);for(const key of Object.keys(before)){if(skip.has(key))continue;if(['heldItemIds','present','shinyForms'].includes(key))assert.deepEqual([...before[key]].sort(),[...after[key]].sort(),key);else assert.deepEqual(before[key],after[key],key);}const normalized=a=>a.map(({box,slot,...m})=>JSON.stringify(m)).sort();assert.deepEqual(normalized(before.boxMons),normalized(after.boxMons));assert.deepEqual(normalized(before.planEggs),normalized(after.planEggs));for(const m of after.boxMons){const i=m.box*30+m.slot;assert.equal(out.layout[i].key,m.key);assert.equal(out.layout[i].shiny,m.shiny);}
  const uniqueNational=new Set([...before.boxMons,...before.partyMons].map(m=>D.mons.find(x=>x.k===`${m.id}-0`)?.d)).size;assert.equal(profileCount.livingCount(before),uniqueNational);assert.equal(profileCount.livingCount(after),uniqueNational);
  console.log('OK real',f,'national owned='+uniqueNational,JSON.stringify(out.summary),`${Math.round(performance.now()-start)} ms including independent validation and readback`);}
 console.log('PASS Living Dex V2.4');

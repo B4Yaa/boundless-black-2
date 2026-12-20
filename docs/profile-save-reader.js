@@ -61,7 +61,7 @@ function pokemon(v,o,isParty,allowEgg=false){
   }
   level=braw[4];battle=br;
  }
- return {id,form,key:id+'-'+form,shiny:shinyXor<8,heldItem:d.getUint16(2,true),level,exp,nature,ability,ivs,evs,moves,plain,battle};
+ return {id,form,event:!!(plain[0x38]&1),key:id+'-'+form,shiny:shinyXor<8,heldItem:d.getUint16(2,true),level,exp,nature,ability,ivs,evs,moves,plain,battle};
 }
 // Party Pokémon for the Team page: Low Priority's fields plus what the page shows.
 // Offsets are PK5 offsets minus the 8-byte header; party battle data: level 4, HP 6, max HP 8, Atk 10, Def 12, Spe 14, SpA 16, SpD 18.
@@ -78,18 +78,22 @@ function partyMember({plain:p,battle:b,...mon},slot){
 }
 function readForms(a,v,b,known){
  const present=new Set(),shinySpecies=new Set(),shinyForms=new Set(),heldItems=new Set();
- const partyMons=[],boxMons=[],boxEggs=[];
+ const partyMons=[],boxMons=[],boxEggs=[],planEggs=[];
  let boxes=0,party=false,unrecognized=0;
  const add=(o,isParty,boxIdx,slotIdx)=>{
-  const mon=pokemon(v,o,isParty,!isParty);
+  const mon=pokemon(v,o,isParty,true);
   if(!mon)return;
-  if(!isParty&&(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000)){boxEggs.push({box:boxIdx,slot:slotIdx});return;}
+  if(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000){
+   if(!isParty)boxEggs.push({box:boxIdx,slot:slotIdx});
+   if(known.has(mon.id))planEggs.push({key:mon.key,box:boxIdx,slot:slotIdx});
+   return;
+  }
   if(!known.has(mon.id)){unrecognized++;return;}
   if(mon.heldItem>0&&mon.heldItem<1536)heldItems.add(mon.heldItem);
   present.add(mon.key);
   if(mon.shiny){shinySpecies.add(mon.id);shinyForms.add(mon.key);}
   if(isParty)partyMons.push(partyMember(mon,slotIdx));
-  else {const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}boxMons.push({...decoded,box:boxIdx,slot:slotIdx,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0});}
+  else {const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}boxMons.push({...decoded,friendship:plain[0x0c],box:boxIdx,slot:slotIdx,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0});}
  };
  const u16=o=>v.getUint16(o,true);
  if(crc(a,b+0x18e00,0x534)===u16(b+0x19336)&&a[b+0x18e04]<=6){
@@ -106,7 +110,7 @@ function readForms(a,v,b,known){
  // Their location and per-block CRC were verified on the supplied 1.09 save.
  if(ascii(a,0xc0000,8)==='B2DEXNAV'&&u16(0xc0008)===2)
   for(let i=0;i<16;i++)box(0xeaf00+i*0x1000,24+i);
- return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxEggs,boxesRead:boxes,partyRead:party,unrecognized};
+ return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxEggs,planEggs,boxesRead:boxes,partyRead:party,unrecognized};
 }
 
 // The profile, worker and standalone story guide must agree on the active slot.
@@ -268,7 +272,8 @@ function readTrainerWins(a,v,slot,layout=eventLayout(a,slot)){
  const trainerEventFlags={},trainerEventVars={};
  const eventBit=(offset,index)=>!!(a[offset+(index>>>3)]&(1<<(index&7)));
  // Sprout Tower Li (Jehan), script 1501: reward completion flag 0x3476.
- for(const id of [0x3476,210, 307, 308, 309, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12468, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310, 16335]){
+ // Mt. Mortar, script 1731: Kiyo's win and his separate Tyrogue gift.
+ for(const id of [0x350d,0x350c,0x3476,210, 307, 308, 309, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12468, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310, 16335]){
   if(id<0xc00&&active!==undefined)trainerEventFlags[id]=eventBit(active+0x2025e,id);
   else if(id>=0x3000&&id<0x3400&&ev>=0)trainerEventFlags[id]=eventBit(ev+8,id-0x3000);
   else if(id>=0x3400&&id<0x4000&&rg>=0)trainerEventFlags[id]=eventBit(rg+8,id-0x3400);
@@ -485,10 +490,10 @@ function readLiveMon(raw,party,box,slot){
  if(typeof raw!=='string'||raw.length!==(party?440:272)||!/^[0-9a-f]+$/i.test(raw))throw Error('Invalid live PK5');
  const a=Uint8Array.from(raw.match(/../g),h=>parseInt(h,16));const mon=pokemon(new DataView(a.buffer),0,party,true);
  if(!mon)throw Error('Invalid live PK5 checksum');
- if(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000)return {box,slot,egg:true,id:mon.id};
+ if(new DataView(mon.plain.buffer).getUint32(0x30,true)&0x40000000)return {box,slot,egg:true,id:mon.id,key:mon.key};
  if(party)return partyMember(mon,slot);
  const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
- return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
+ return {...decoded,friendship:plain[0x0c],box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
 }
-root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,towerProgress,version:'20261220-fusn1'};
+root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,towerProgress,version:'20261220-plan-fei1'};
 })(typeof window==='undefined'?globalThis:window);

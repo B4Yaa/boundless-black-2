@@ -27,7 +27,11 @@ function catalogue(entries){
  return {targets,m,keys};
 }
 function identity(r,keys){if(r.egg)return null;const k=r.key||`${r.id}-${r.form||0}`;return k==='555-3'?'555-2':keys.has(k)?k:`${r.id}-0`;}
-function boxName(i,targets){const first=targets[i*30],last=targets[Math.min(i*30+29,targets.length-1)];return first?`${first.dex}-${last.dex}`:`Extra ${i-Math.ceil(targets.length/30)+1}`;}
+function boxName(i,targets){
+ const first=targets[i*30],last=targets[Math.min(i*30+29,targets.length-1)];
+ const label=first?`${first.dex}-${last.dex}`:`Extra ${i-Math.ceil(targets.length/30)+1}`;
+ return `${i+1} | ${label}`;
+}
 function putName(a,base,i,targets){const s=boxName(i,targets),o=base+nameOffset(i),v=view(a);for(let j=0;j<20;j++)v.setUint16(o+j*2,j<s.length?s.charCodeAt(j):65535,true);}
 async function mainHash(a,base){const p=[new TextEncoder().encode('B2DEX-native-v2\0')];blocks.forEach(([o,n],i)=>{const h=new Uint8Array(8),v=view(h);v.setUint32(0,i,true);v.setUint32(4,n,true);p.push(h,a.subarray(base+o,base+o+n));});p.push(a.subarray(base+TABLE,base+TABLE+0xc4));return hash(join(p));}
 async function selfHash(a,s,n){const h=a.slice(s,s+128);h.fill(0,0x54,0x74);return hash(join([h,a.subarray(s+128,s+128+n)]));}

@@ -1,6 +1,7 @@
 // Register before navigation takes its snapshot. Build lists only while this tab is open.
 (()=>{
 'use strict';
+const moduleURL=document.currentScript?.src||new URL('js/missing.js',document.baseURI);
 const lang=['fr','en','it','es','ja'].indexOf(window.BB2_LANG);
 const copy={
  title:['Ce qu’il me manque','What I’m missing','Cosa mi manca','Lo que me falta','未達成の項目'],
@@ -51,6 +52,46 @@ addEventListener('bb2:ready',()=>{
  const list=el('div','ms-grid'),more=button('cp-btn ms-more',t('more'),()=>{limit+=48;paint();});
  const message=el('p','ms-message');
  root.append(header,filters,actions,list,message,more);
+ const caption=['Optimiser mon Pokédex','Optimize my Pokédex','Ottimizza il Pokédex','Optimizar mi Pokédex','図鑑を効率よく埋める'][lang<0?1:lang];
+ const host=el('section','dp');
+ host.hidden=true;
+ let refreshPlan,scheduled;
+ const launch=button('cp-btn dp-launch','✦ '+caption,async()=>{
+  host.hidden=!host.hidden;
+  root.classList.toggle('dp-mode',!host.hidden);
+  launch.setAttribute('aria-expanded',String(!host.hidden));
+  launch.textContent=host.hidden?'✦ '+caption:'← '+t('title');
+  if(host.hidden)return;
+  launch.disabled=true;
+  try{
+   if(!refreshPlan){
+    host.textContent='…';
+    for(const [name,path] of [['BB2PlanData','dex-plan-data.js?v=633d977192b8e2e9'],['BB2DexPlan','dex-plan.js?v=3880a84d6adfc3c6'],['BB2PlanView','dex-plan-view.js?v=03f9ac63c3fae642']]){
+     if(window[name])continue;
+     await new Promise((ok,fail)=>{
+      const s=el('script');s.src=new URL(path,moduleURL);
+      s.onload=()=>window[name]?ok():fail(Error(name));s.onerror=()=>fail(Error(path));
+      document.head.append(s);
+     });
+    }
+    host.replaceChildren();
+    refreshPlan=window.BB2PlanView(host,{el,button,go,profile,links,explore,norm,lang,t,caption});
+   }
+   refreshPlan();
+  }catch(err){
+   console.warn('Pokédex',err);refreshPlan=null;
+   host.replaceChildren(button('cp-btn',t('retry'),()=>{host.hidden=true;launch.click();}));
+  }finally{launch.disabled=false;}
+ });
+ launch.setAttribute('aria-expanded','false');
+ header.after(launch,host);
+ function queuePlan(){
+  if(!root.hidden&&!host.hidden&&refreshPlan&&!scheduled)scheduled=setTimeout(()=>{
+   scheduled=null;if(!root.hidden&&!host.hidden)refreshPlan?.();
+  },180);
+ }
+ addEventListener('bb2-profile-progress',queuePlan);
+ addEventListener('bb2:tab-active',e=>{if(e.detail.id==='missing')queuePlan();});
  let category='zones',limit=48,rows=[],dex,frame=0,waiting=false,failed=false,lastRender='';
  const prefKey='bb2-missing-filters-v1';
  let prefs;
