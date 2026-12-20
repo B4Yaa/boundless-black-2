@@ -109,42 +109,49 @@ function readForms(a,v,b,known){
  return {heldItemIds:[...heldItems],present:[...present],shinyForms:[...shinyForms],shinySpecies:[...shinySpecies].sort((a,b)=>a-b),partyMons,boxMons,boxEggs,boxesRead:boxes,partyRead:party,unrecognized};
 }
 
-// BB2 FR: gym victory scripts (NARC a/0/5/6) set flags 0x3F62..0x3F69.
-// RGNF v1 is a 0x180-byte regional bitmap for 0x3400..0x3FFF.
-// It follows EVNT v1 + TMHM v1 and precedes RGNV v1 + HVAR v1.
-// In early saves the regional section is not serialized yet.
-function readJohto(a,v,slot){
+// The profile, worker and standalone story guide must agree on the active slot.
+// EVNT may be followed by a FUSN v2 record (0x118 payload bytes) before TMHM.
+// Match the serialized tail as a unit. Never scan opaque payloads for flags.
+function eventLayout(a,slot){
+ const missing={ev:-1,tm:-1,rg:-1,rv:-1,hv:-1};
+ if(!slot)return missing;
  const start=slot.offset+0x80,end=start+slot.length;
- const match=(o,tag,size)=>o>=start&&o+8+size<=end&&ascii(a,o,4)===tag&&v.getUint16(o+4,true)===1&&v.getUint16(o+6,true)===size;
- const evSize=0x188,tmSize=0x48,rgSize=0x188,rvSize=0x248,hvSize=0x88;
- // Regional section can end immediately after RGNV, or include HVAR.
- // Validate the entire contiguous section in either layout.
- const layouts=[];
- for(const suffix of [0,hvSize]){
-  const r=end-suffix-rgSize-rvSize;
-  if(match(r-evSize-tmSize,'EVNT',0x180)&&match(r-tmSize,'TMHM',0x40)&&
-     match(r,'RGNF',0x180)&&match(r+rgSize,'RGNV',0x240)&&
-     (!suffix||match(r+rgSize+rvSize,'HVAR',0x80))){
-   layouts.push(r);
-  }
+ const v=new DataView(a.buffer,a.byteOffset,a.byteLength);
+ const match=(o,tag,size,version=1)=>o>=start&&o+8+size<=end&&
+  ascii(a,o,4)===tag&&v.getUint16(o+4,true)===version&&v.getUint16(o+6,true)===size;
+ const candidates=[];
+ function prefix(boundary,tail){
+  // The regional blocks require a machine bitmap. Earlier saves may end at EVNT.
+  const tm=boundary-0x48;
+  if(match(tm,'TMHM',0x40))add(tm,{...tail,tm});
+  if(!tail)add(boundary,{});
  }
- const schoolAt=e=>!!(a[e+8+(0x90>>>3)]&(1<<(0x90&7)));
- if(layouts.length===1){
-  const r=layouts[0];
-  let mask=0;
-  for(let i=0;i<8;i++){
-   const bit=0x3f62+i-0x3400;
-   if(a[r+8+(bit>>>3)]&(1<<(bit&7)))mask|=1<<i;
-  }
-  return {johtoBadgeMask:mask,johtoBadges:pop(mask),schoolBattlesComplete:schoolAt(r-evSize-tmSize)};
+ function add(boundary,tail){
+  const direct=boundary-0x188;
+  if(match(direct,'EVNT',0x180))candidates.push({...missing,...tail,ev:direct});
+  const fusion=boundary-0x120,ev=fusion-0x188;
+  if(match(fusion,'FUSN',0x118,2)&&match(ev,'EVNT',0x180))
+   candidates.push({...missing,...tail,ev});
  }
- // Before the regional blocks are serialized, badges are absent.
- for(const suffix of [0,tmSize]){
-  const e=end-evSize-suffix;
-  if(match(e,'EVNT',0x180)&&(!suffix||match(e+evSize,'TMHM',0x40)))
-   return {johtoBadgeMask:0,johtoBadges:0,schoolBattlesComplete:schoolAt(e)};
+ for(const suffix of [0,0x88]){
+  const hv=end-suffix,rv=hv-0x248,rg=rv-0x188;
+  if(match(rg,'RGNF',0x180)&&match(rv,'RGNV',0x240)&&(!suffix||match(hv,'HVAR',0x80)))
+   prefix(rg,{rg,rv,hv:suffix?hv:-1});
  }
- return {johtoBadgeMask:null,johtoBadges:null,schoolBattlesComplete:null};
+ if(!candidates.length)prefix(end,null);
+ return candidates.length===1?candidates[0]:missing;
+}
+
+function readJohto(a,{ev,rg}){
+ if(ev<0)return {johtoBadgeMask:null,johtoBadges:null,schoolBattlesComplete:null};
+ const schoolBattlesComplete=!!(a[ev+8+(0x90>>>3)]&1);
+ // Johto gym scripts set flags 0x3F62..0x3F69. Earlier slots lack RGNF.
+ let mask=0;
+ if(rg>=0)for(let i=0;i<8;i++){
+  const bit=0x3f62+i-0x3400;
+  if(a[rg+8+(bit>>>3)]&(1<<(bit&7)))mask|=1<<i;
+ }
+ return {johtoBadgeMask:mask,johtoBadges:pop(mask),schoolBattlesComplete};
 }
 
 // Scripts 272 and 280/282/284/286 reset the four rooms on entry and
@@ -199,7 +206,7 @@ function readTower(a,v){
  if(active===undefined)return null;
  return towerProgress(a.subarray(active+4,active+24),a[active+29],a[active+31],a[active+32]);
 }
-function readTrainerWins(a,v,slot){
+function readTrainerWins(a,v,slot,layout=eventLayout(a,slot)){
  const u16=o=>v.getUint16(o,true);
  const wins=(offset,length,delta)=>{
   const result=[];
@@ -231,32 +238,8 @@ function readTrainerWins(a,v,slot){
   trainerWinsUnys=wins(active+0x2025e,0x180,1520);
  }
 
- // Regional data must belong to the same active extension
- // already selected by the existing extended Pokedex reader.
- const start=slot.offset+0x80;
- const end=start+slot.length;
-
- const match=(o,tag,size)=>
-  o>=start&&o+8+size<=end&&
-  ascii(a,o,4)===tag&&
-  u16(o+4)===1&&u16(o+6)===size;
-
- const regional=[];
-
- for(let p=start;p+0x248<=end;p++){
-  if(a[p]!==0x52)continue;
-
-  if(match(p,'RGNV',0x240)&&
-     match(p-0x188,'RGNF',0x180)&&
-     match(p-0x188-0x48,'TMHM',0x40)&&
-     match(p-0x188-0x48-0x188,'EVNT',0x180)){
-   regional.push(p+8);
-  }
- }
-
- const trainerWinsJohto=regional.length===1
-  ?wins(regional[0],0x240,3096)
-  :null;
+ const {ev,tm,rg,rv,hv}=layout;
+ const trainerWinsJohto=rv>=0?wins(rv+8,0x240,3096):null;
 
  // Story flags and variables belong to the same checked EventWork block.
  // 0x4000..0x41AE: 431 words, followed by 3064 packed flags.
@@ -283,17 +266,6 @@ function readTrainerWins(a,v,slot){
  // Standard EventWork is CRC checked; extension sections are matched by tag,
  // version, size and active-slot boundaries (not by a global byte search).
  const trainerEventFlags={},trainerEventVars={};
- let ev=-1,rg=-1;
- if(regional.length===1){
-  const r=regional[0]-8;
-  rg=r-0x188;
-  ev=rg-0x48-0x188;
- }else{
-  for(const suffix of [0,0x48]){
-   const x=end-0x188-suffix;
-   if(match(x,'EVNT',0x180)&&(!suffix||match(x+0x188,'TMHM',0x40))){ev=x;break;}
-  }
- }
  const eventBit=(offset,index)=>!!(a[offset+(index>>>3)]&(1<<(index&7)));
  // Sprout Tower Li (Jehan), script 1501: reward completion flag 0x3476.
  for(const id of [0x3476,210, 307, 308, 309, 362, 377, 378, 406, 428, 438, 715, 757, 764, 849, 925, 926, 927, 2407, 2408, 2409, 2410, 2739, 2745, 2762, 2779, 2793, 2810, 12465, 12468, 12498, 12518, 12531, 12647, 12648, 12649, 12651, 12755, 12756, 12757, 13611, 13760, 13841, 13842, 13843, 13844, 16310, 16335]){
@@ -309,10 +281,10 @@ function readTrainerWins(a,v,slot){
    trainerEventVars[id]=u16(active+0x1ff00+2*(id-0x4000));
   else if(id>=0x5000&&id<0x5080&&ev>=0)
    trainerEventVars[id]=u16(ev+8+0x80+2*(id-0x5000));
-  else if(id>=0x5080&&id<0x50c0&&regional.length===1&&match(regional[0]-8+0x248,'HVAR',0x80))
-   trainerEventVars[id]=u16(regional[0]-8+0x248+8+2*(id-0x5080));
-  else if(id>=0x5100&&id<0x5200&&regional.length===1)
-   trainerEventVars[id]=u16(regional[0]+2*(id-0x5100));
+  else if(id>=0x5080&&id<0x50c0&&hv>=0)
+   trainerEventVars[id]=u16(hv+8+2*(id-0x5080));
+  else if(id>=0x5100&&id<0x5200&&rv>=0)
+   trainerEventVars[id]=u16(rv+8+2*(id-0x5100));
  }
  // Hall of Fame is shared by Unova and Johto. The persistent Johto
  // victory flag is set by the post-Peter Hall of Fame exit script (1693).
@@ -353,12 +325,11 @@ function readTrainerWins(a,v,slot){
  for(const id of [20483,20533,20546,20572,20888]){
   if(id>=0x4000&&id<0x41af&&active!==undefined)itemEventVars[id]=u16(active+0x1ff00+2*(id-0x4000));
   else if(id>=0x5000&&id<0x5080&&ev>=0)itemEventVars[id]=u16(ev+8+0x80+2*(id-0x5000));
-  else if(id>=0x5100&&id<0x5200&&regional.length===1)itemEventVars[id]=u16(regional[0]+2*(id-0x5100));
+  else if(id>=0x5100&&id<0x5200&&rv>=0)itemEventVars[id]=u16(rv+8+2*(id-0x5100));
  }
  // BB2 extended permanent TMs CT96–194: contiguous item IDs starting at 1024.
  // New IDs follow the same bitmap mapping; real v1.1.0 saves still required for validation.
- const tm=ev>=0?ev+0x188:-1;
- if(match(tm,'TMHM',0x40))for(let id=1024;id<=1122;id++)
+ if(tm>=0)for(let id=1024;id<=1122;id++)
   if(eventBit(tm+8,id-1024))extraTmIds.push(id);
  return {tower:readTower(a,v),trainerWinsUnys,trainerWinsJohto,storyEvents,trainerEventFlags,trainerEventVars,hallCount,trainerReadRevision:'20261213-v110-preview1',itemEventFlags,itemEventVars,extraTmIds,itemReadRevision:'20261220-items2'};
 }
@@ -472,7 +443,9 @@ function read(input,known){
  if(!slots.length)throw Error('Pokédex étendu absent ou incompatible. Cette version prend en charge BB2 au format B2DEXEXT v1.');
  let slot=slots[0];for(const x of slots.slice(1)){if(((x.sequence-slot.sequence)|0)>0)slot=x;}
  const result={seen:slot.seen,caught:slot.caught,sequence:slot.sequence,slot:slot.offset,trainer:null,trainerId:null,gender:null,money:null,unysBadges:null,unysBadgeMask:null,playTime:null};
- Object.assign(result,readJohto(a,v,slot),readTrainerWins(a,v,slot),readItemBag(a,v));
+ const layout=eventLayout(a,slot);
+ result.extensionReadRevision=2;
+ Object.assign(result,readJohto(a,layout),readTrainerWins(a,v,slot,layout),readItemBag(a,v));
  const boxNames=readBoxNames(a,v,slot.sequence);if(boxNames)result.boxNames=boxNames;
  // Vanilla player block is read only after its local CRC passes.
  const bases=[0,0x26000].filter(b=>crc(a,b+0x19400,0xb0)===u16(b+0x194b2));
@@ -517,5 +490,5 @@ function readLiveMon(raw,party,box,slot){
  const {plain,battle,...decoded}=mon;const d=new DataView(plain.buffer);let nickname='';if(d.getUint32(0x30,true)>>>31)for(let i=0;i<11;i++){const c=d.getUint16(0x40+i*2,true);if(!c||c===65535)break;nickname+=String.fromCharCode(c);}
  return {...decoded,box,slot,nickname:nickname||null,hiddenAbility:!!(plain[0x3a]&1),gender:plain[0x38]&4?null:plain[0x38]&2?1:0};
 }
-root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,towerProgress,version:'20261220-johto1'};
+root.BB2SaveReader={read,readLiveMon,unovaRematch,advanceShadowTracker,towerProgress,version:'20261220-fusn1'};
 })(typeof window==='undefined'?globalThis:window);

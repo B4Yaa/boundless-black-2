@@ -72,7 +72,9 @@ console.log('PASS: eight gift flags without inventory, neighbouring flags, old l
 const saves=process.argv.slice(2).map(path=>{
  const b=fs.readFileSync(path),d=reader.read(b,known);
  const region=b.indexOf('RGNF',d.slot),tm=b.indexOf('TMHM',d.slot),ev=b.indexOf('EVNT',d.slot);
- assert(ev>d.slot&&tm===ev+0x188&&region>tm&&region+0x188<=d.slot+0x20000);
+ const fusn=ev+0x188;
+ const extended=b.toString('ascii',fusn,fusn+4)==='FUSN'&&b.readUInt16LE(fusn+4)===2&&b.readUInt16LE(fusn+6)===0x118;
+ assert(ev>d.slot&&tm===fusn+(extended?0x120:0)&&region===tm+0x48&&region+0x188<=d.slot+0x20000);
  const hex=(start,n)=>b.subarray(start,start+n).toString('hex');
  const x={standard:hex(0x1ff00,0x4de),flags:hex(ev+8,0x80),regional:hex(region+8,0x180),
   tmBagIds:d.tmBagIds,extraTm:hex(tm+8,64)};

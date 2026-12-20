@@ -1049,7 +1049,7 @@ function refresh(announce=false){
  formNumber.textContent=livingTotal===null?'— / '+fmt(livingMax):fmt(livingTotal)+' / '+fmt(livingMax)+' · '+(livingTotal/livingMax*100).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
  formBar.value=livingTotal??0;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
  formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
- if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||window.bb2Profile.trainerDataStatus()==='stale'||imported.itemReadRevision!=='20261220-items2')){
+ if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||window.bb2Profile.trainerDataStatus()==='stale'||imported.itemReadRevision!=='20261220-items2'||(imported.johtoBadgeMask==null&&imported.extensionReadRevision!==2))){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
@@ -1064,7 +1064,7 @@ function refresh(announce=false){
 
 // One shared import path for manual and automatic reads.
 // The profile and reader can be cached independently by the browser.
-const readerVersion='20261220-johto1';
+const readerVersion='20261220-fusn1';
 const readerURL=new URL(document.currentScript?.dataset.readerHref||'profile-save-reader.js?v='+readerVersion,document.currentScript?.src||document.baseURI).href;
 let readerLoading=null;
 async function ensureSaveReader(){

@@ -10,12 +10,45 @@ const mod_story=(()=>{
 const ascii=(b,o,n)=>b.toString('ascii',o,o+n);
 const crc=(b,start,len)=>{let c=0xffff;for(let i=start;i<start+len;i++){c^=b[i]<<8;for(let j=0;j<8;j++)c=((c<<1)^((c&0x8000)?0x1021:0))&65535;}return c;};
 const newer=(a,b,bits)=>bits===16?((a-b)<<16>>16)>0:((a-b)|0)>0;
+// The profile, worker and standalone story guide must agree on the active slot.
+// EVNT may be followed by a FUSN v2 record (0x118 payload bytes) before TMHM.
+// Match the serialized tail as a unit. Never scan opaque payloads for flags.
+function eventLayout(a,slot){
+ const missing={ev:-1,tm:-1,rg:-1,rv:-1,hv:-1};
+ if(!slot)return missing;
+ const start=slot.offset+0x80,end=start+slot.length;
+ const v=new DataView(a.buffer,a.byteOffset,a.byteLength);
+ const match=(o,tag,size,version=1)=>o>=start&&o+8+size<=end&&
+  ascii(a,o,4)===tag&&v.getUint16(o+4,true)===version&&v.getUint16(o+6,true)===size;
+ const candidates=[];
+ function prefix(boundary,tail){
+  // The regional blocks require a machine bitmap. Earlier saves may end at EVNT.
+  const tm=boundary-0x48;
+  if(match(tm,'TMHM',0x40))add(tm,{...tail,tm});
+  if(!tail)add(boundary,{});
+ }
+ function add(boundary,tail){
+  const direct=boundary-0x188;
+  if(match(direct,'EVNT',0x180))candidates.push({...missing,...tail,ev:direct});
+  const fusion=boundary-0x120,ev=fusion-0x188;
+  if(match(fusion,'FUSN',0x118,2)&&match(ev,'EVNT',0x180))
+   candidates.push({...missing,...tail,ev});
+ }
+ for(const suffix of [0,0x88]){
+  const hv=end-suffix,rv=hv-0x248,rg=rv-0x188;
+  if(match(rg,'RGNF',0x180)&&match(rv,'RGNV',0x240)&&(!suffix||match(hv,'HVAR',0x80)))
+   prefix(rg,{rg,rv,hv:suffix?hv:-1});
+ }
+ if(!candidates.length)prefix(end,null);
+ return candidates.length===1?candidates[0]:missing;
+}
 function readStorySave(b){if(!Buffer.isBuffer(b))b=Buffer.from(b);if(b.length!==0x100000&&(b.length!==0x100000+122||ascii(b,b.length-16,16)!=='|-DESMUME SAVE-|'))throw Error('Expected BB2 1 MiB SAV or DeSmuME DSV');const u16=o=>b.readUInt16LE(o),u32=o=>b.readUInt32LE(o);const flags={},variables={},issues=[];const blocks=[0,0x26000].filter(o=>crc(b,o+0x1ff00,0x4e0)===u16(o+0x203e2));let active=blocks[0];for(const o of blocks.slice(1))if(newer(u16(o+0x203e0),u16(active+0x203e0),16))active=o;
  const bits=(offset,start,count)=>{for(let i=0;i<count;i++)flags[start+i]=!!(b[offset+(i>>>3)]&(1<<(i&7)));};const words=(offset,start,count)=>{for(let i=0;i<count;i++)variables[start+i]=u16(offset+2*i);};
  if(active!==undefined){bits(active+0x2025e,0,0xc00);words(active+0x1ff00,0x4000,0x1af);}else issues.push('No CRC-valid standard EventWork block; standard flags/variables omitted.');
  const slots=[];for(const o of [0x80000,0xa0000]){if(ascii(b,o,8)!=='B2DEXEXT'||u16(o+8)!==1||u16(o+10)!==0x80||u32(o+16)!==4096)continue;const length=u32(o+12);if(length<2560||length>0x20000-0x80)continue;let valid=true;for(let i=0;i<512;i++){const p=o+0x80+i;if(b[p]&~(b[p+512]|b[p+1024]|b[p+1536]|b[p+2048])){valid=false;break;}}if(valid)slots.push({offset:o,length,sequence:u32(o+20)});}
  let slot=slots[0];for(const x of slots.slice(1))if(newer(x.sequence,slot.sequence,32))slot=x;
- let ev=-1,rg=-1,rv=-1;if(slot){const start=slot.offset+0x80,end=start+slot.length;const match=(o,tag,size)=>o>=start&&o+8+size<=end&&ascii(b,o,4)===tag&&u16(o+4)===1&&u16(o+6)===size;const regional=[];for(let p=start;p+0x248<=end;p++){if(b[p]===0x52&&match(p,'RGNV',0x240)&&match(p-0x188,'RGNF',0x180)&&match(p-0x188-0x48,'TMHM',0x40)&&match(p-0x188-0x48-0x188,'EVNT',0x180))regional.push(p);}if(regional.length===1){rv=regional[0];rg=rv-0x188;ev=rg-0x48-0x188;}else if(!regional.length){for(const suffix of [0,0x48]){const x=end-0x188-suffix;if(match(x,'EVNT',0x180)&&(!suffix||match(x+0x188,'TMHM',0x40))){ev=x;break;}}}else issues.push('Ambiguous regional extension; omitted.');}else issues.push('No structurally valid B2DEXEXT slot; extension omitted.');
+ const {ev,rg,rv}=eventLayout(b,slot);
+ if(!slot)issues.push('No structurally valid B2DEXEXT slot; extension omitted.');
  if(ev>=0){bits(ev+8,0x3000,0x400);words(ev+8+0x80,0x5000,0x80);}else issues.push('EVNT unavailable.');if(rg>=0){bits(rg+8,0x3400,0xc00);words(rv+8,0x5100,0x100);}else issues.push('Regional RGNF/RGNV unavailable.');
  return {version:'6.0.0',status:'research-snapshot',sha256:null,bytes:b.length,standardBlock:active??null,extensionSlot:slot??null,blocks:{EVNT:ev>=0?ev:null,RGNF:rg>=0?rg:null,RGNV:rv>=0?rv:null},issues,limitations:['Standard EventWork CRC verified. Extension slot uses structural checks and sequence, not a known-species catalog or an independent extension CRC.','Missing data stays unknown; never interpreted as false or zero.'],flags,variables};}
 function snapshotFile(){throw Error("Node-only")}
