@@ -1,5 +1,6 @@
 // Generate a deterministic public-only offline inventory from the checked-out tree.
 import fs from 'node:fs';
+import {checkCatalogueLinks} from './check-catalogue-links.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -23,10 +24,14 @@ for(const line of tracked){
  selected.push({p,oid});
 }
 selected.sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:0);
-const entries=[];
+const entries=[],sources=new Map();
+function add(p,b){
+ entries.push({path:p,bytes:b.length,sha256:hash(b)});
+ if(/^docs\/(data|i18n|fragments)\//.test(p))sources.set(p,b);
+}
 if(process.argv.includes('--preview')){
  // Local HTTP serves working-tree bytes, which may have CRLF on Windows.
- for(const {p} of selected){const b=fs.readFileSync(path.join(root,p));entries.push({path:p,bytes:b.length,sha256:hash(b)});}
+ for(const {p} of selected){add(p,fs.readFileSync(path.join(root,p)));}
 }else for(let i=0;i<selected.length;i+=64){
  const group=selected.slice(i,i+64),input=group.map(x=>x.oid+'\n').join('');
  const out=execFileSync('git',['cat-file','--batch'],{cwd:root,input,maxBuffer:256*1024*1024});
@@ -37,12 +42,18 @@ if(process.argv.includes('--preview')){
   assert(id===oid&&type==='blob'&&/^\d+$/.test(size),'Invalid blob header: '+p);
   const bytes=Number(size),start=lf+1,end=start+bytes;
   assert(end<out.length&&out[end]===10,'Incomplete blob: '+p);
-  entries.push({path:p,bytes,sha256:hash(out.subarray(start,end))});offset=end+1;
+  add(p,out.subarray(start,end));offset=end+1;
  }
  assert.equal(offset,out.length,'Unexpected blob output');
 }
 for(const p of ['docs/index.html','docs/data/manifest.json','docs/js/pwa.js','docs/js/web-mobile.js','docs/css/web-mobile.css','android/icon.png','pwa.webmanifest'])assert(entries.some(f=>f.path===p),'Missing required offline asset '+p);
 assert(entries.length>100,'Incomplete documentation tree');
+// Fail before writing anything, including when a dependency was left unstaged.
+checkCatalogueLinks(p=>{
+ const bytes=sources.get(p);
+ assert(bytes,'Missing offline dependency '+p);
+ return process.argv.includes('--preview')?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes;
+});
 const version=hash(JSON.stringify(entries));
 const manifest={schema:1,version,totalBytes:entries.reduce((n,f)=>n+f.bytes,0),files:entries};
 const output=path.join(root,'pwa-assets.json'),content=JSON.stringify(manifest)+'\n';

@@ -94,7 +94,7 @@ const profileJS=read('profile.js');
 const filterCode=profileJS.slice(profileJS.indexOf('let dexFilterPending=false;'),profileJS.indexOf('const trainerMap='));
 let inputs=0;
 const filterDex={hidden:true};
-const filterContext={dex:filterDex,rememberDexFilters(){},buttons:new Map(),shinyButton:{setAttribute(){}},genSelect:{},formSelect:{},filter:'all',generation:'all',formFilter:'all',shinyFilter:false,q:{dispatchEvent(){inputs++;}},Event:class{}};
+const filterContext={dex:filterDex,rememberDexFilters(){},buttons:new Map(),legendOnly:false,legendButton:{setAttribute(){}},shinyButton:{setAttribute(){}},genSelect:{},formSelect:{},filter:'all',generation:'all',formFilter:'all',shinyFilter:false,q:{dispatchEvent(){inputs++;}},Event:class{}};
 const filter=evalIn(filterCode+'\n({applyFilter,pending:()=>dexFilterPending})',filterContext);
 filter.applyFilter();assert.equal(inputs,0);assert.equal(filter.pending(),true);
 filterDex.hidden=false;filter.applyFilter();assert.equal(inputs,1);assert.equal(filter.pending(),false);

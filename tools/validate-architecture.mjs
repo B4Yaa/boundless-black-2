@@ -22,10 +22,10 @@ for (const [,ref] of html.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.(?:js|css)(?
 }
 const order = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
 const expected = [
-  'js/companion-aliases.js','js/companion-search.js','js/language-init.js','js/items-catalogue.js','js/wild-held-items.js','js/tms.js','js/pokedex.js','js/natures.js','js/shiny-rates.js',
+  'js/companion-aliases.js','js/companion-search.js','js/language-init.js','js/items-catalogue.js','js/wild-held-items.js','js/tms.js','js/pokedex.js','js/natures.js','js/shiny-rates.js','js/missing.js',
   'js/navigation.js','js/stats.js','js/memory-link.js','js/search-and-layout.js','js/pokemon-locations.js','js/evolution-items.js',
   'item-auto.js','explore-zones.js','carte.js','js/badges.js',
-  'profile.js','live-sync-adapter.js','live-sync-client.js','story-guide-loader.js','bb2-ui-extras.js','team.js','shiny-hunt.js','js/calc-navigation.js','js/companion.js','js/companion-plus-labels.js','js/companion-storage.js','js/companion-plus.js','js/core.js','bb2-i18n.js','js/dex-catalogue.js','js/trainer-catalogue.js','js/wild-catalogue.js','data-loader.js','js/footer-credits.js'
+  'profile.js','live-sync-adapter.js','live-sync-client.js','story-guide-loader.js','bb2-ui-extras.js','team.js','shiny-hunt.js','js/calc-navigation.js','js/companion.js','js/companion-plus-labels.js','js/companion-storage.js','js/companion-plus.js','js/core.js','bb2-i18n.js','js/dex-catalogue.js','js/trainer-catalogue.js','js/wild-catalogue.js','data-loader.js','js/footer-credits.js','js/android-release.js'
 ];
 assert.deepEqual(order,expected,'Unexpected boot order');
 console.log('OK: external scripts, CSS, boot order, JavaScript syntax');
@@ -62,10 +62,13 @@ console.log('OK: shared HTML escaping, exact translation, hash versioning, cache
 execFileSync(process.execPath,[path.join(root,'tools/validate-data.mjs')],{stdio:'inherit'});
 execFileSync(process.execPath,[path.join(root,'tools/validate-i18n.mjs')],{stdio:'inherit'});
 
-execFileSync(process.execPath,[path.join(root,'tools/validate-pokedex-v52.mjs')],{stdio:'inherit'});
-
-execFileSync(process.execPath,[path.join(root,'tools/validate-trainers-v53.mjs')],{stdio:'inherit'});
-
-execFileSync(process.execPath,[path.join(root,'tools/validate-wild-v54.mjs')],{stdio:'inherit'});
-
-execFileSync(process.execPath,[path.join(root,'tools/validate-items-v55.mjs')],{stdio:'inherit'});
+// V5.2, V5.3 and V5.5 freeze pre-migration counts and ROM sources.
+// Keep them intact for older snapshots. The 1.1.0 overlay has its own tests.
+const overlay=JSON.parse(fs.readFileSync(path.join(docs,'data/dex-game.json'),'utf8')).source.stagedOverlay;
+if(overlay)assert.equal(overlay.version,'1.1.0','Unreviewed ROM overlay');
+const tests=overlay
+ ? ['test-v110-integration','test-native-trainers','test-calc-integration','test-machine-sync-parity','test-trainer-sync-parity','test-wild-held-items']
+ : ['validate-pokedex-v52','validate-trainers-v53','validate-items-v55'];
+for(const name of ['validate-wild-v54',...tests]){
+ execFileSync(process.execPath,[path.join(root,'tools',name+'.mjs')],{stdio:'inherit'});
+}

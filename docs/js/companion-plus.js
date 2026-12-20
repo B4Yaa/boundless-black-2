@@ -13,7 +13,7 @@ const name=m=>m.egg?t('egg'):BB2Storage.boxName(m,by,t('formIndex'))||t('unknown
 const chip=i=>{const n=el('span','type',D.types[i]);n.style.setProperty('--t',D.colours[i]);return n;};
 function dialog(title,wide=false){const d=el('dialog','cp-dialog plus-dialog'+(wide?' plus-wide':''));d.setAttribute('aria-label',title);const h=el('div','cp-dialog-head'),close=btn('✕',()=>d.close());close.setAttribute('aria-label',t('close'));h.append(el('h2','',title),close);d.append(h);document.body.append(d);d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();d.close();}});d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return d;}
 function download(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-const livingWorkerURL=new URL('living-dex-worker.js?v=0a80c5c010c8baea',document.currentScript?.src||new URL('js/companion-plus.js',document.baseURI)).href;
+const livingWorkerURL=new URL('living-dex-worker.js?v=58dff5e9de8be7ac',document.currentScript?.src||new URL('js/companion-plus.js',document.baseURI)).href;
 const boxStateKey='bb2-box-view-v1';let namesPromise;
 function loadNames(){if(!namesPromise)namesPromise=BB2_DATA.entry(window.BB2_TEAM_NAMES).catch(()=>null);return namesPromise;}
 function boxes(){const d=dialog(t('boxes'),true),bar=el('div','cp-controls plus-box-controls'),select=el('select','cp-input'),q=el('input','cp-input'),shiny=el('input'),label=el('label','plus-check'),info=el('p','cp-muted'),grid=el('div','plus-box-grid'),detail=el('section','plus-mon-detail'),sortNote=el('p','cp-muted');let sorted=false,selected=null,names=null;const saved=read(boxStateKey,{});select.setAttribute('aria-label',t('box'));select.append(new Option(t('all'),'all'),...Array.from({length:40},(_,i)=>new Option(t('box')+' '+(i+1),String(i))));select.value=[...select.options].some(o=>o.value===saved.box)?saved.box:'0';q.type='search';q.placeholder=t('search');q.setAttribute('aria-label',t('search'));q.value=typeof saved.q==='string'?saved.q.slice(0,200):'';shiny.type='checkbox';shiny.checked=saved.shiny===true;label.append(shiny,t('shiny'));const sort=btn(t('sort'),()=>{sorted=!sorted;selected=null;sort.textContent=t(sorted?'original':'sort');render();});sort.setAttribute('aria-pressed','false');bar.append(select,q,label,sort,btn(t('living'),livingDex,'cp-btn plus-living-btn'));d.append(bar,info,sortNote,grid,detail);
@@ -71,15 +71,199 @@ function livingDex(){
  if(available&&!profile.getLiveState?.())snapshot={name:available.file.name,modified:available.file.lastModified,bytes:available.bytes,imported:available};else if(profile.getLiveState?.())status.textContent=t('livingLive');
  showSource();analyze.disabled=true;
 }
-// Backups are opt-in. All accepted snapshots are retained in memory only until another import.
-const backupKey='bb2-backups-enabled-v1';let auto=read(backupKey,false)===true,backupStatus='',queue=Promise.resolve();
-function backup(snapshot){const task=queue.then(()=>BB2Storage.add(snapshot));queue=task.catch(()=>{});return task;}
-async function automatic(snapshot){if(!auto||!snapshot)return;try{const ok=await backup(snapshot);backupStatus=t(ok?'backupOk':'duplicate');}catch{backupStatus=t('backupError');}dispatchEvent(new Event('bb2-backups-updated'));}
-addEventListener('bb2-save-applied',()=>automatic(profile.getLatestSave()));if(auto&&profile.getLatestSave())automatic(profile.getLatestSave());
-function backups(){const d=dialog(t('backups')),label=el('label','plus-check'),toggle=el('input'),status=el('p','cp-muted'),list=el('div','plus-backup-list');toggle.type='checkbox';toggle.checked=auto;label.append(toggle,t('automatic'));const now=btn(t('backupNow'),async()=>{now.disabled=true;try{const ok=await backup(profile.getLatestSave());backupStatus=t(ok?'backupOk':'duplicate');}catch{backupStatus=t('backupError');}await render();});d.append(el('p','cp-muted',t('backupNote')),label,now,status,list,el('p','cp-muted',t('backupWarn')));
- toggle.addEventListener('change',()=>{auto=toggle.checked;if(!write(backupKey,auto)){auto=false;toggle.checked=false;backupStatus=t('backupError');}if(auto)automatic(profile.getLatestSave());render();});
- let token=0;async function render(){const seq=++token;now.disabled=!profile.getLatestSave();status.textContent=backupStatus||(!profile.getLatestSave()?t('fresh'):'');try{const records=await BB2Storage.list();if(!d.open||seq!==token)return;list.replaceChildren();if(!records.length)list.append(el('p','cp-muted',t('noBackup')));for(const r of records){const row=el('div','plus-backup-row'),text=el('div');text.append(el('strong','',r.trainer+' · '+r.name),el('small','cp-muted',new Date(r.created).toLocaleString(BB2_I18N.locale)+' · '+fmt(r.blob.size)+' B'));const dl=btn(t('download'),()=>download(r.blob,r.name.replace(/\.(sav|dsv|srm)$/i,'')+'-backup-'+new Date(r.created).toISOString().replace(/[:.]/g,'-')+'.'+r.name.split('.').pop()));const del=btn(t('delete'),async()=>{if(!confirm(t('confirmDelete')))return;try{await BB2Storage.remove(r.id);await render();}catch{status.textContent=t('backupError');}});row.append(text,dl,del);list.append(row);}}catch{if(d.open&&seq===token)status.textContent=t('backupError');}}
- const update=()=>render();addEventListener('bb2-backups-updated',update);addEventListener('bb2-save-applied',update);d.addEventListener('close',()=>{removeEventListener('bb2-backups-updated',update);removeEventListener('bb2-save-applied',update);},{once:true});render();}
+// Only record transitions from the same trainer. No party data, file contents
+// or raw live payloads are persisted. A new session starts with a baseline.
+const historyCache=new Map();
+let previous=null,historyLocal=true;
+const historyKey=id=>'bb2-sync-log-v1:'+id;
+function logFor(id){
+ if(!historyCache.has(id)){
+  const rows=read(historyKey(id),[]);
+  historyCache.set(id,Array.isArray(rows)?rows.filter(r=>r&&typeof r.key==='string'&&Number.isFinite(r.at)).slice(0,200):[]);
+ }
+ return historyCache.get(id);
+}
+function logChanges(id,source,keys){
+ if(!id||!keys.length)return;
+ const at=Date.now(),rows=[...keys.slice(0,200).map(key=>({at,source,key})),...logFor(id)].slice(0,200);
+ historyCache.set(id,rows);
+ historyLocal=write(historyKey(id),rows);
+ dispatchEvent(new Event('bb2-log-updated'));
+}
+function observeSync(source){
+ const id=profile.syncIdentity(),explore=window.bb2ExploreProgress;
+ if(!id||!explore){previous=null;return;}
+ const keys=explore.syncKeys();
+ for(const n of profile.syncCaught())keys.add('dex:'+n);
+ // A transiently empty live pocket must not turn old items into new
+ // pickups when the disk takes over. This set only deduplicates the log.
+ if(previous?.id!==id){previous={id,keys};return;}
+ const fresh=[];
+ for(const key of keys)if(!previous.keys.has(key)){
+  previous.keys.add(key);fresh.push(key);
+ }
+ if(source)logChanges(id,source,fresh);
+}
+addEventListener('bb2-save-cleared',()=>{previous=null;dispatchEvent(new Event('bb2-log-updated'));});
+addEventListener('bb2-zone-progress',()=>observeSync(null));
+addEventListener('bb2-live-applied',()=>observeSync('live'));
+addEventListener('bb2-save-applied',e=>{
+ // The file watcher can run underneath an unsaved live overlay.
+ if(!profile.getLiveState())observeSync(e.detail?.source||'auto');
+});
+addEventListener('bb2:ready',()=>observeSync(null),{once:true});
+function showHistory(){
+ const d=dialog(t('history')),list=el('div','plus-log'),notice=el('p','cp-muted');
+ const sourceName={live:'Live Sync',auto:'Auto-Sync',manual:t('imported'),copy:t('manualCopy'),automatic:t('autoCopy')};
+ const clear=btn(t('eraseHistory'),()=>{
+  const id=profile.syncIdentity();
+  if(!id||!confirm(t('eraseHistory')+' ?'))return;
+  historyCache.set(id,[]);historyLocal=write(historyKey(id),[]);render();
+ });
+ d.append(notice,list,clear);
+ let loading=false,shownId;
+ function render(){
+  if(!d.open)return;
+  shownId=profile.syncIdentity();
+  const rows=shownId?logFor(shownId):[];
+  notice.textContent=historyLocal?t('historyHint'):t('storageFail');
+  clear.hidden=!rows.length;
+  list.replaceChildren();
+  if(!rows.length)list.append(el('p','cp-muted',t('noHistory')));
+  if(!loading&&rows.some(r=>r.key.startsWith('trainer:'))&&!BB2Lazy.isLoaded('trainers')){
+   loading=true;BB2Lazy.ensure('trainers').then(render).catch(()=>{loading=false;});
+  }
+  for(const {key,at,source} of rows){
+   const kind=key.split(':')[0],row=el('article','plus-log-row');
+   const label={dex:'caughtEvent',zone:'finished',trainer:'won',tm:'got',item:'got'}[kind];
+   const name=kind==='dex'?base.get(Number(key.slice(4)))?.n:kind==='backup'?t('backupOk'):window.bb2ExploreProgress.syncName(key);
+   row.append(el('strong','',label?t(label)+' · '+name:name),
+    el('small','cp-muted',new Date(at).toLocaleString(BB2_I18N.locale)+' · '+(sourceName[source]||'')));
+   list.append(row);
+  }
+ }
+ const identityChange=()=>{if(shownId!==profile.syncIdentity())render();};
+ addEventListener('bb2-log-updated',render);addEventListener('bb2-profile-progress',identityChange);
+ d.addEventListener('close',()=>{removeEventListener('bb2-log-updated',render);removeEventListener('bb2-profile-progress',identityChange);},{once:true});
+ render();
+}
+// Default to local backups of validated files. Preserve explicit opt-outs.
+const backupKey='bb2-backups-enabled-v1';let auto=read(backupKey,true)===true,backupStatus='',queue=Promise.resolve();
+function backup(snapshot,source){
+ const progress=!profile.getLiveState()&&snapshot===profile.getLatestSave()?profile.getRunSummary().overallPercent:null;
+ const task=queue.then(async()=>{
+  try{
+   const added=await BB2Storage.add({...snapshot,progress});
+   backupStatus=t(added?'backupOk':'duplicate');backupAlert.hidden=true;
+   if(added)logChanges(snapshot.decoded?.shadowIdentity,source,['backup']);
+  }catch(e){warn(e);}
+  dispatchEvent(new Event('bb2-backups-updated'));
+ });
+ queue=task.catch(()=>{});return task;
+}
+const backupAlert=el('p','plus-backup-error');
+backupAlert.hidden=true;backupAlert.setAttribute('role','alert');
+function warn(e){
+ backupStatus=t(e?.message==='PIN_LIMIT'?'pinLimit':'backupError');
+ backupAlert.textContent=backupStatus;backupAlert.hidden=false;
+}
+function automatic(snapshot){if(auto&&snapshot)return backup(snapshot,'automatic');}
+addEventListener('bb2-save-applied',()=>automatic(profile.getLatestSave()));
+automatic(profile.getLatestSave());
+function backups(){
+ const d=dialog(t('backups'),true),label=el('label','plus-check'),toggle=el('input');
+ const status=el('p','cp-muted'),list=el('div','plus-backup-list'),controls=el('div','cp-controls plus-copy-controls');
+ const filter=el('select','cp-input');filter.setAttribute('aria-label',t('allTrainers'));
+ status.setAttribute('role','status');
+ toggle.type='checkbox';toggle.checked=auto;label.append(toggle,t('automatic'));
+ let token=0,records=[],selected='',zipping=false,creating=false;
+ const visible=()=>records.filter(r=>!selected||r.identity===selected);
+ const now=btn(t('backupNow'),async()=>{
+  const file=profile.getLatestSave();if(!file)return;
+  creating=true;now.disabled=true;
+  try{await backup(file,'copy');}finally{creating=false;now.disabled=!profile.getLatestSave();}
+ });
+ const zip=btn(t('zip'),async()=>{
+  zipping=true;zip.disabled=true;
+  try{download(await BB2Storage.backupZip(visible()),'BB2-backups.zip');}
+  catch{status.textContent=t('backupError');}
+  finally{zipping=false;zip.disabled=!visible().length;}
+ });
+ controls.append(label,now,filter,zip);
+ d.append(el('p','cp-muted',t('backupNote')),controls,status,list,el('p','cp-muted',t('backupWarn')));
+ toggle.addEventListener('change',()=>{
+  auto=toggle.checked;
+  if(!write(backupKey,auto)){auto=false;toggle.checked=false;warn();}
+  if(auto)automatic(profile.getLatestSave());render();
+ });
+ const oldStats=new Map();
+ function describe(r,s){
+  const parts=[new Date(r.created).toLocaleString(BB2_I18N.locale),fmt(r.blob.size)+' B'];
+  if(s){
+   if(Number.isFinite(r.progress))parts.push(t('progress')+' '+r.progress.toLocaleString(BB2_I18N.locale,{maximumFractionDigits:1})+' %');
+   if(Number.isInteger(s.caught))parts.push('Pokédex '+fmt(s.caught)+' / '+fmt(base.size));
+   const b=n=>Number.isInteger(n)?n+'/8':'—';
+   parts.push(t('badges')+' · '+BB2_T('Unys')+' '+b(s.unova)+' · Johto '+b(s.johto),t('league')+' '+s.leagues+'/2');
+   if(s.playTime)parts.push(t('time')+' '+s.playTime.hours+'h '+String(s.playTime.minutes).padStart(2,'0')+'m');
+  }
+  return parts.join(' · ');
+ }
+ async function paint(){
+  const seq=++token;
+  list.replaceChildren();
+  zip.textContent=t(selected?'zipOne':'zip');zip.disabled=zipping||!visible().length;
+  if(!visible().length)list.append(el('p','cp-muted',t('noBackup')));
+  const legacy=[];
+  for(const r of visible()){
+   const row=el('div','plus-backup-row'),text=el('div'),detail=el('small','cp-muted',describe(r,r.stats||oldStats.get(r.id)));
+   text.append(el('strong','',(r.pinned?'★ ':'')+r.trainer+' · '+r.name),detail);
+   if(!r.stats&&!oldStats.has(r.id))legacy.push([r,detail]);
+   const pin=btn(t(r.pinned?'unpin':'pin'),async()=>{
+    pin.disabled=true;
+    try{await BB2Storage.pin(r.id,!r.pinned);await render();}
+    catch{status.textContent=t('backupError');pin.disabled=false;}
+   });
+   pin.setAttribute('aria-pressed',String(!!r.pinned));
+   const dl=btn(t('download'),()=>download(r.blob,r.name.replace(/\.(sav|dsv|srm)$/i,'')+'-backup-'+new Date(r.created).toISOString().replace(/[:.]/g,'-')+'.'+r.name.split('.').pop()));
+   const del=btn(t('delete'),async()=>{
+    if(!confirm(t('confirmDelete')))return;
+    try{await BB2Storage.remove(r.id);await render();}catch{status.textContent=t('backupError');}
+   });
+   row.append(text,pin,dl,del);list.append(row);
+  }
+  // Existing copies stay byte-identical. Decode older metadata on demand only.
+  for(const [r,detail] of legacy){
+   if(seq!==token||!d.open)return;
+   try{
+    const stats=BB2Storage.backupStats(await profile.readBackup(r.blob));
+    oldStats.set(r.id,stats);detail.textContent=describe(r,stats);
+   }catch{detail.textContent+=' · '+t('unknown');}
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+ }
+ filter.addEventListener('change',()=>{selected=filter.value;paint();});
+ async function render(){
+  const seq=++token;now.disabled=creating||!profile.getLatestSave();zip.disabled=true;
+  status.textContent=backupStatus||(!profile.getLatestSave()?t('fresh'):'');
+  try{
+   const result=await BB2Storage.list();if(!d.open||seq!==token)return;
+   records=result;
+   const people=new Map();
+   for(const r of records)if(!people.has(r.identity))people.set(r.identity,r.trainer+(r.stats?.trainerId!=null?' · #'+r.stats.trainerId:''));
+   if(!people.has(selected))selected='';
+   filter.replaceChildren();
+   for(const [id,title] of [['',t('allTrainers')],...people]){
+    const option=el('option','',title);
+    option.value=id;filter.append(option);
+   }
+   filter.value=selected;
+   paint();
+  }catch{if(d.open&&seq===token){warn();status.textContent=backupStatus;}}
+ }
+ const update=()=>render();addEventListener('bb2-backups-updated',update);addEventListener('bb2-save-applied',update);
+ d.addEventListener('close',()=>{removeEventListener('bb2-backups-updated',update);removeEventListener('bb2-save-applied',update);},{once:true});
+ render();
+}
 // Shareable PNG: drawn locally from a consistent profile snapshot, never trainer ID or save bytes.
 function image(src){return new Promise(resolve=>{if(!src)return resolve(null);const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=src;});}
 async function monImage(m){for(const src of BB2Storage.boxSpritePaths(m,normalSprite,by)){const result=await image(src);if(result)return result;}return null;}
@@ -114,7 +298,7 @@ function share(){const d=dialog(t('share'),true),data=profile.getStorageView();i
  let revision=0;const fixedAssets=Promise.all([Promise.all(team.map(monImage)),Promise.all(['u','j'].map(r=>Promise.all((window.BB2_BADGE_IMAGES?.[r]||[]).map(image))))]);
  function refreshFavorites(){const token=++revision,chosen=selected.map(k=>candidates.find(m=>m.key===k)).filter(Boolean);pick.textContent=t('chooseFavorites')+' ('+chosen.length+'/'+BB2Storage.MAX_FAVORITES+')';assets=null;save.disabled=true;status.textContent=t('loading');Promise.all([fixedAssets,Promise.all(chosen.map(monImage))]).then(([[team,badges],images])=>{if(!d.open||token!==revision)return;shiny=chosen;assets={team,shiny:images,badges:{u:badges[0],j:badges[1]}};paint();}).catch(()=>{if(d.open&&token===revision)status.textContent=t('imageError');});}
  showName.addEventListener('change',paint);refreshFavorites();}
-const tools=document.querySelector('.cp-profile-tools');tools.append(btn(t('boxes'),boxes),btn(t('backups'),backups),btn(t('share'),share));
+const tools=document.querySelector('.cp-profile-tools');tools.append(btn(t('boxes'),boxes),btn(t('backups'),backups),btn(t('share'),share),btn(t('history'),showHistory),backupAlert);
 // Tab ordering: move the original links, never duplicate them or their listeners.
 {
  const nav=document.querySelector('.tabs'),key='bb2-tab-order-v1';

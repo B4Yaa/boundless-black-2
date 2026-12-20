@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {checkCatalogueLinks} from './check-catalogue-links.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -42,3 +43,5 @@ if (manifest.englishSections) {
   }
   console.log('OK: all original English translation slots preserved and available in the correct sections.');
 }
+
+checkCatalogueLinks(p=>fs.readFileSync(path.join(root,'..',p),'utf8').replace(/\r\n/g,'\n'));

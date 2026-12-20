@@ -8,6 +8,21 @@ const docs=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../docs');
 const file=path.join(docs,'index.html');
 const current=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
 const hash=p=>createHash('sha256').update(fs.readFileSync(path.join(docs,p),'utf8').replace(/\r\n/g,'\n')).digest('hex').slice(0,16);
+// Update lazy dependencies before hashing their parent script in the HTML.
+function versionScript(file,transform){
+ const target=path.join(docs,file);
+ const source=fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n');
+ const next=transform(source);
+ if(source===next)return;
+ if(process.argv[2]!=='--write')throw Error('Stale dependencies in '+file+'. Run node tools/update-assets-v6.mjs --write');
+ fs.writeFileSync(target,next);
+}
+versionScript('js/living-dex-worker.js',s=>s
+ .replace(/profile-save-reader\.js\?v=[a-f0-9]+/g,'profile-save-reader.js?v='+hash('profile-save-reader.js'))
+ .replace(/living-dex\.js\?v=[a-f0-9]+/g,'living-dex.js?v='+hash('js/living-dex.js')));
+versionScript('js/companion-plus.js',s=>s.replace(/living-dex-worker\.js\?v=[a-f0-9]+/g,'living-dex-worker.js?v='+hash('js/living-dex-worker.js')));
+versionScript('story-guide-loader.js',s=>s.replace(/name==='story-guide-view.js'\?'[^']+':'[^']+'/,
+ `name==='story-guide-view.js'?'${hash('story-guide-view.js')}':'${hash('story-guide-browser.js')}'`));
 const fingerprint=(text,dir=docs)=>text.replace(/((?:src|href)=")([^"?]+\.(?:js|css))(?:\?[^"]*)?(")/g,(all,pre,ref,post)=>{
   if(/^(?:https?:|\/\/|data:)/i.test(ref))return all;
   const target=path.resolve(dir,ref);

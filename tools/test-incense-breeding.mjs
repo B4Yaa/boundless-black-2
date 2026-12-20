@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
-const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
+// All inputs here are UTF-8 text. Compare LF bytes on Windows as on GitHub Pages.
+const read=p=>Buffer.from(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8').replace(/\r\n/g,'\n'));
 const json=p=>JSON.parse(read(p));
 const sha=p=>crypto.createHash('sha256').update(read(p)).digest('hex');
 const source=read('docs/js/pokemon-locations.js').toString();

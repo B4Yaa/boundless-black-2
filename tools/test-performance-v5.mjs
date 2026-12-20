@@ -18,7 +18,7 @@ function statsFixture(src){
  let mode='normal',pick='0',writes=0,table=null;
  const level={dataset:{lv:'50',dl:'5'}};
  const document={documentElement:{lang:'fr'},querySelector:()=>({dataset:{md:mode}}),createElement:()=>{let html='';return {get innerHTML(){return html;},set innerHTML(value){writes++;html=value;}};}};
- const poke={querySelector:s=>s==='.plv'?level:table,closest:()=>({querySelector:()=>({dataset:{pick}})}),appendChild:node=>{table=node;}};
+ const poke={querySelector:s=>s==='.plv'?level:table,closest:()=>({hasAttribute:()=>false,querySelector:()=>({dataset:{pick}})}),appendChild:node=>{table=node;}};
  const meta={base:[80,100,80,100,80,100],ivs:[31,31,31,31,31,31],evs:[0,252,0,0,0,252],nat:{up:1,down:3},lv:50,dl:5,byVariant:{'1':{ivs:[0,1,2,3,4,5],evs:[4,8,12,16,20,24],natureId:10}}};
  const build=new Function('document','window','localStorage','STAT_RENDERED',pre+functions+'\nreturn buildStatTable;')(document,{BB2_I18N:{t:k=>k}}, {getItem:()=>mode},new WeakMap());
  return {run(m,p,l){mode=m;pick=p;document.documentElement.lang=l;build(document,poke,meta,m);return table.innerHTML;},writes:()=>writes};

@@ -28,8 +28,8 @@ const favoriteTeam=[{key:'445-0',shiny:true,slot:0},{key:'1-0',shiny:false},{key
 const favoriteBoxes=[{key:'445-0',shiny:true,box:4,slot:2},{key:'384-0',shiny:true,box:4,slot:3},{key:'384-1',shiny:true,box:4,slot:4},{key:'201-15',shiny:true,box:4,slot:5},{key:'6-0',shiny:true,egg:true},{key:'25-0',shiny:false},{key:'99999-0',shiny:true}];
 const favorites=B.favoriteCandidates(favoriteTeam,favoriteBoxes,by);assert.deepEqual(plain(favorites.map(m=>m.key)),['445-0','201-14','384-0','384-1','201-15']);assert.equal(favorites[0].source,'team');assert.equal(favorites[2].source,'boxes');assert.deepEqual(plain(B.favoriteSelection(['384-1','445-0','384-1','25-0','201-14'],favorites)),['384-1','445-0','201-14']);assert.deepEqual(plain(B.favoriteSelection(null,favorites)),[]);assert.deepEqual(plain(B.favoriteSelection(['445-0'],B.favoriteCandidates([],favoriteBoxes,by))),['445-0']);assert.deepEqual(plain(B.favoriteSelection(['445-0'],[])),[]);assert.equal(B.favoriteSelection(D.mons.slice(0,20).map(m=>m.k),D.mons.slice(0,20).map(m=>({key:m.k}))).length,12);assert.equal(favoriteTeam[0].source,undefined);
 console.log('OK: favorite shiny candidates, exact forms, deduplication, selection order, 12 limit and moved Pokémon.');
-// A single global limit: one trainer can retain all 20 distinct snapshots.
-assert.equal(B.MAX_ALL,20);
+// Retention is independent per full trainer identity.
+assert.equal(B.MAX_PER_TRAINER,20);
 const records=Array.from({length:5},(_,i)=>({id:String(i),identity:'a',digest:String(i),name:'x.sav',created:i}));
 const next={id:'new',identity:'a',digest:'new',name:'x.sav',created:21};
 assert.deepEqual(plain(B.plan(records,next)),{add:true,remove:[]});
@@ -40,7 +40,7 @@ const all=Array.from({length:20},(_,i)=>({id:String(i),identity:'a',digest:Strin
 assert.deepEqual(plain(B.plan(all.slice(0,19),next)),{add:true,remove:[]});
 assert.deepEqual(plain(B.plan(all,next)),{add:true,remove:['0']});
 assert.deepEqual(plain(B.plan(all,{...next,digest:'19'})),{add:false,remove:[]});
-assert.deepEqual(plain(B.plan(all.map((r,i)=>({...r,identity:'p'+i})),next)),{add:true,remove:['0']});
+assert.deepEqual(plain(B.plan(all.map((r,i)=>({...r,identity:'p'+i})),next)),{add:true,remove:[]});
 assert.deepEqual(plain(B.plan(all,{...next,created:-1})),{add:false,remove:[]});
 assert.deepEqual(plain(B.plan(all,{...next,created:19})),{add:true,remove:['0']});
 
@@ -50,14 +50,57 @@ console.log('OK: four-language aliases, typo ranking, numeric matching, localize
 // Exercise the real asynchronous backup implementation with a deterministic in-memory
 // IndexedDB-shaped test double. Native browser persistence is a separate manual test.
 const {webcrypto}=await import('node:crypto');const stored=new Map();
-const fakeDB={createObjectStore(){},transaction(){const tx={objectStore(){return {getAll(){const req={};queueMicrotask(()=>{req.result=[...stored.values()];req.onsuccess?.();queueMicrotask(()=>tx.oncomplete?.());});return req;},put(r){stored.set(r.id,r);},delete(id){stored.delete(id);queueMicrotask(()=>tx.oncomplete?.());}};}};return tx;}};
-const idb={open(){const req={result:fakeDB};queueMicrotask(()=>req.onsuccess?.());return req;}};const bc={indexedDB:idb,crypto:webcrypto,Blob,Uint8Array,Date};vm.createContext(bc);vm.runInContext(read('js/companion-storage.js'),bc);const bytes=new Uint8Array(1048576);bytes[12]=77;const snapshot={file:{name:'example.sav',lastModified:1},bytes,decoded:{shadowIdentity:'test',trainer:'Test',trainerId:1,boxesRead:40,partyRead:true,unrecognized:0}};assert.equal(await bc.BB2Storage.add(snapshot),true);assert.equal(await bc.BB2Storage.add(snapshot),false);const saved=await bc.BB2Storage.list();assert.equal(saved.length,1);assert.deepEqual(new Uint8Array(await saved[0].blob.arrayBuffer()),bytes);await assert.rejects(bc.BB2Storage.add({...snapshot,decoded:{...snapshot.decoded,boxesRead:39}}));await bc.BB2Storage.remove(saved[0].id);assert.equal((await bc.BB2Storage.list()).length,0);console.log('OK: backup transaction flow with IndexedDB test double, exact byte copy, deduplication, rejection of partial saves and deletion.');
+const fakeDB={createObjectStore(){},transaction(){const tx={objectStore(){return {get(id){const req={};queueMicrotask(()=>{req.result=stored.get(id);req.onsuccess();queueMicrotask(()=>tx.oncomplete?.());});return req;},getAll(){const req={};queueMicrotask(()=>{req.result=[...stored.values()];req.onsuccess?.();queueMicrotask(()=>tx.oncomplete?.());});return req;},put(r){stored.set(r.id,r);},delete(id){stored.delete(id);queueMicrotask(()=>tx.oncomplete?.());}};}};return tx;}};
+const idb={open(){const req={result:fakeDB};queueMicrotask(()=>req.onsuccess?.());return req;}};const bc={indexedDB:idb,crypto:webcrypto,Blob,Uint8Array,Date,TextEncoder};vm.createContext(bc);vm.runInContext(read('js/companion-storage.js'),bc);const bytes=new Uint8Array(1048576);bytes[12]=77;const snapshot={file:{name:'example.sav',lastModified:1},bytes,decoded:{shadowIdentity:'test',trainer:'Test',trainerId:1,boxesRead:40,partyRead:true,unrecognized:0}};assert.equal(await bc.BB2Storage.add(snapshot),true);assert.equal(await bc.BB2Storage.add(snapshot),false);const saved=await bc.BB2Storage.list();assert.equal(saved.length,1);assert.deepEqual(new Uint8Array(await saved[0].blob.arrayBuffer()),bytes);await assert.rejects(bc.BB2Storage.add({...snapshot,decoded:{...snapshot.decoded,boxesRead:39}}));await bc.BB2Storage.remove(saved[0].id);assert.equal((await bc.BB2Storage.list()).length,0);console.log('OK: backup transaction flow with IndexedDB test double, exact byte copy, deduplication, rejection of partial saves and deletion.');
 
-// Exercise the global cap through the actual add/list implementation with a single trainer.
+// Exercise the trainer cap through the actual add/list implementation with a single trainer.
 let clock=1000;bc.Date={now:()=>clock++};
 for(let i=0;i<20;i++){const copy=bytes.slice();copy[13]=i;assert.equal(await bc.BB2Storage.add({...snapshot,bytes:copy}),true);}
 let retained=await bc.BB2Storage.list();assert.equal(retained.length,20);assert(retained.every(r=>r.identity==='test'));const oldest=retained.at(-1).id;
 const extra=bytes.slice();extra[13]=20;assert.equal(await bc.BB2Storage.add({...snapshot,bytes:extra}),true);
 retained=await bc.BB2Storage.list();assert.equal(retained.length,20);assert(!retained.some(r=>r.id===oldest));assert.deepEqual(new Uint8Array(await retained[0].blob.arrayBuffer()),extra);
 assert.equal(await bc.BB2Storage.add({...snapshot,bytes:extra}),false);assert.equal((await bc.BB2Storage.list()).length,20);
-console.log('OK: 20 snapshots for one trainer, global oldest eviction on 21st, no duplicate eviction.');
+console.log('OK: 20 snapshots for one trainer, oldest unpinned eviction on 21st, no duplicate eviction.');
+
+// Run the actual preference reader with fresh and existing browser settings.
+const plus=read('js/companion-plus.js');
+for(const [stored,expected] of [[null,true],['false',false],['true',true]]){
+ const ctx={localStorage:{getItem:key=>{assert.equal(key,'bb2-backups-enabled-v1');return stored;}}};
+ const pref=plus.slice(plus.indexOf('const read='),plus.indexOf('const write='))
+  +plus.slice(plus.indexOf('const backupKey='),plus.indexOf('function backup('));
+ assert.equal(vm.runInNewContext(pref+'\nauto',ctx),expected);
+}
+console.log('OK: local save backups default on and respect explicit preferences.');
+const local=bc.BB2Storage;
+const protectedId=retained.at(-1).id;
+await local.pin(protectedId,true);
+const raw={...snapshot,file:{...snapshot.file,name:'Équipe.srm'}};
+assert(await local.add(raw));
+assert.equal(await local.add(raw),false);
+assert((await local.list()).some(r=>r.id===protectedId&&r.pinned));
+await assert.rejects(local.add({...raw,bytes:new Uint8Array(1048698)}),/Invalid save/);
+await assert.rejects(local.add({...raw,bytes:new Uint8Array(0)}),/Invalid save/);
+for(const r of await local.list())await local.pin(r.id,true);
+await assert.rejects(local.add({...raw,bytes:extra}),/PIN_LIMIT/);
+assert(await local.add({...raw,decoded:{...raw.decoded,shadowIdentity:'another'}}));
+assert.equal((await local.list()).length,21);
+await local.pin(protectedId,false);
+assert(await local.add({...raw,bytes:extra}));
+assert(!(await local.list()).some(r=>r.id===protectedId));
+const entries=(await local.list()).filter(r=>r.name.endsWith('.srm'));
+bc.Date=Date;
+const zip=Buffer.from(await (await local.backupZip(entries)).arrayBuffer());
+let off=0;
+for(const r of entries){
+ assert.equal(zip.readUInt32LE(off),0x04034b50);
+ const n=zip.readUInt16LE(off+26),size=zip.readUInt32LE(off+18);
+ assert(zip.subarray(off+30,off+30+n).toString().endsWith('Équipe.srm'));
+ off+=30+n;
+ assert.deepEqual(zip.subarray(off,off+size),Buffer.from(await r.blob.arrayBuffer()));
+ off+=size;
+}
+assert.equal(zip.readUInt32LE(off),0x02014b50);
+assert.equal(zip.readUInt32LE(zip.length-22),0x06054b50);
+assert.equal(zip.readUInt16LE(zip.length-12),entries.length);
+assert.equal(zip.readUInt32LE(zip.length-6),off);
+console.log('PASS: SRM, pinning, per-trainer isolation and exact ZIP payloads.');

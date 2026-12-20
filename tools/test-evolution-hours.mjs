@@ -23,7 +23,7 @@ for(const lang of ['fr','en','it','es']){
  const row={dataset:{},getAttribute:()=>null,setAttribute(){},after(node){rendered=node.innerHTML;}};
  const tbody={querySelectorAll:()=>[],querySelector:()=>row,addEventListener:(name,fn)=>{if(name==='click')click=fn;}};
  const q={addEventListener(){}};
- const ctx={document:{documentElement:{lang},querySelector:s=>s==='.dextable tbody'?tbody:null,getElementById:()=>q,querySelectorAll:()=>[],createElement:()=>({})},history:{replaceState(){}},addEventListener(){},BB2_T:s=>s,BB2_I18N:{locale:lang,t:k=>k},BB2WildHeld:{renderDex:()=>''},bb2EvoItems:{render:s=>`<em>${s}</em>`}};
+ const ctx={URL,location:{href:'https://example.test/docs/'},matchMedia:()=>({matches:false,addEventListener(){}}),document:{documentElement:{lang},querySelector:s=>s==='.dextable tbody'?tbody:null,getElementById:()=>q,querySelectorAll:()=>[],createElement:()=>({})},history:{replaceState(){}},addEventListener(){},BB2_T:s=>s,BB2_I18N:{locale:lang,t:k=>k},BB2WildHeld:{renderDex:()=>''},bb2EvoItems:{render:s=>`<em>${s}</em>`}};
  ctx.window=ctx;vm.createContext(ctx);vm.runInContext(read('docs/js/dex-catalogue.js'),ctx);
  const dex=ctx.BB2DexCatalogue.create(game,lang==='fr'?fr:en,fr,['it','es'].includes(lang)?json('docs/i18n/'+lang+'/dex.json'):null);
  ctx.BB2Core={getDex:()=>dex,escapeHTML:s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`)};
