@@ -30698,6 +30698,8 @@ var Pokemon = (function () {
         if (this.preserveTransformedStatsOnClone) {
             cloned.rawStats = (0, util_1.extend)(true, {}, this.rawStats);
             cloned.stats = (0, util_1.extend)(true, {}, this.stats);
+            // The constructor clamps HP before the live stat override.
+            cloned.originalCurHP = this.originalCurHP;
             cloned.imposterTarget = this.imposterTarget;
             cloned.preserveTransformedStatsOnClone = true;
         }

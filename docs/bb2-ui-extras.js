@@ -158,6 +158,20 @@ function compactTrainers(){
    const keys=[...new Set(g.entries.map(e=>e.key).filter(Boolean))];
    const complete=keys.filter(k=>states.get(k)?.done).length;
    const label=keys.length?complete+' / '+keys.length:'';
+   if(keys.length===7&&keys.every(k=>k.startsWith('trainer:route-10:'))){
+    if(!g.restore){
+     g.restore=el('button','bb2-tracker-restore');
+     g.restore.type='button';
+     g.restore.textContent=({fr:'Cocher les 7 dresseurs',es:'Marcar los 7 entrenadores',it:'Segna i 7 allenatori',ja:'7人を倒したことにする'})[BB2_I18N.locale.split('-')[0]]||'Mark all 7 defeated';
+     g.restore.addEventListener('click',event=>{
+      event.stopPropagation();
+      for(const key of keys)if(!api.getTrainerState(key)?.done)api.setTrainerManual(key,true);
+      refresh();
+     });
+     g.badge.after(g.restore);
+    }
+    g.restore.hidden=complete===keys.length;
+   }
    if(g.badge.textContent!==label)g.badge.textContent=label;
    group.classList.toggle('bb2-tracker-group-empty',compact&&!g.entries.some(e=>nativeVisible(e)&&!e.card.classList.contains('bb2-tracker-status-hidden')));
   }

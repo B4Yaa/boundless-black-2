@@ -80,3 +80,143 @@ const routes=Object.keys(waterKeys).filter(key=>/^trainer:route-4[01]:/.test(key
 assert.equal(routes.length,14);
 assert(routes.every(t.isTrainerDefeated));
 console.log('PASS: Live off, older/unchanged files ignored, newer save with stale mtime takes both routes to 100%.');
+
+// Exercise the browser protocol without timers, external requests or a real token.
+const clientSource=fs.readFileSync(new URL('../docs/live-sync-client.js',import.meta.url),'utf8');
+for(const lang of ['fr','en','it','es','ja']){
+ const buttons=[],pending=[],applied=[],delays=new Map(),listeners={};
+ let waits=0,ended=0,n=0;
+ function el(tag){
+  const element={dataset:{},setAttribute(){},append(){},after(){},addEventListener(k,f){this[k]=f;}};
+  if(tag==='button')buttons.push(element);
+  return element;
+ }
+ const profile={hasUnknownLiveSpecies:ids=>ids.includes(9999),beginLive:async()=>true,endLive:()=>ended++,waitLive:()=>waits++,applyLive(x,light){applied.push({x,light});return true;}};
+ const response=(data,status=200)=>({ok:status<300,status,json:async()=>data});
+ const c=vm.createContext({
+  window:{bb2Profile:profile,BB2_LANG:lang},document:{baseURI:'https://example.test/',querySelector:el,createElement:el,addEventListener(k,f){listeners[k]=f;}},
+  URL,AbortController,AbortSignal,console,setTimeout(f,ms){delays.set(++n,{f,ms});return n;},clearTimeout(i){delays.delete(i);},
+  async fetch(url,options){
+   if(url.includes('unpair'))return response(null,204);
+   if(url.includes('pair?'))return response({token:'a'.repeat(64)});
+   assert(!url.includes('a'.repeat(64)));
+   assert.equal(options.headers.Authorization,'Bearer '+'a'.repeat(64));
+   return new Promise((resolve,reject)=>pending.push({resolve,reject,options}));
+  }
+ });
+ vm.runInContext(clientSource,c);
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ async function reply(x,status){
+  assert.equal(pending.length,1);
+  pending.shift().resolve(response(x,status));await flush();
+ }
+ await buttons[0].click();await flush();
+ const full={session:'a',status:'live',identity:'trainer1',gender:0,layout:'test',emulator:'DeSmuME',
+  party:[{id:2}],partyComplete:true,partyCount:1,eggs:[],boxes:[{id:1}],boxesRead:40,invalidBoxSlots:0,revision:1,seq:1};
+ await reply({...full});
+ assert.equal(pending[0].options.headers['If-None-Match'],'"1"');
+ await reply(null,204);
+ await reply({session:'a',status:'live',revision:2,seq:2,update:{position:'00'.repeat(168),misc:'00'.repeat(240),money:42,playSeconds:60}});
+ assert(applied[1].light);assert.equal(applied[1].x.money,42);assert.equal(applied[1].x.boxes,full.boxes);
+ await reply({...full,seq:3,revision:3,reuseBoxes:true,boxes:null});
+ assert.equal(applied[2].x.boxes,full.boxes);
+ const session=c.window.BB2LiveSession;
+ const grace=()=>[...delays.entries()].filter(([,t])=>t.ms===3000);
+ const connected=session.current().detail;
+ const living=new Function('livingNational',slice('function livingCount(','const livingTitle=')+';return livingCount;')(new Map([[1,1],[2,2],[3,3]]));
+ function count(){
+  const x=applied.at(-1).x;
+  return living({boxesRead:x.boxesRead,partyRead:x.partyComplete,unrecognized:x.invalidBoxSlots,partyMons:x.party,boxMons:x.boxes});
+ }
+ assert.equal(count(),2);
+ const badParty={...full,party:[],partyComplete:false};
+ const badPC={...full,invalidBoxSlots:1,boxes:[]};
+ let rev=3;
+ const sendPacket=x=>reply({...x,revision:++rev});
+ for(const packet of [badParty,badPC,{...full,boxesRead:24},{...full,species:[9999]},{...full,partyCount:2}]){
+  await sendPacket({...packet,battle:{active:true,hp:79}});
+  assert.equal(grace().length,1);assert.equal(session.current().detail,connected);
+  assert.equal(session.current().snapshot.battle.hp,79);assert.equal(count(),2);
+  assert.equal(session.current().snapshot.party[0].id,2);
+  await sendPacket(full);assert.equal(grace().length,0);assert.equal(count(),2);
+ }
+ await sendPacket(badPC);
+ const [[partialId,partialTimer]]=grace();
+ await sendPacket({...badPC,boxes:null,reuseBoxes:true});
+ assert.equal(grace()[0][0],partialId);
+ await sendPacket({session:'a',status:'live',update:{position:'00'.repeat(168),misc:'00'.repeat(240),money:77,playSeconds:63,battle:{hp:31}}});
+ assert.equal(count(),2);assert.equal(applied.at(-1).x.money,77);assert.equal(session.current().snapshot.battle.hp,31);
+ await reply(null,204);assert.equal(grace().length,1);
+ delays.delete(partialId);partialTimer.f();
+ assert.notEqual(session.current().detail,connected);assert.equal(count(),null);
+ assert.equal(applied.at(-1).x.boxes.length,0);assert.equal(applied.at(-1).x.battle.hp,31);
+ await sendPacket({...full,boxes:[]});assert.equal(count(),1);assert.equal(session.current().detail,connected);
+ await sendPacket(full);await sendPacket(badParty);await sendPacket({...badParty,identity:'other'});
+ assert.equal(grace().length,0);assert.equal(count(),null);
+ await sendPacket(full);await sendPacket({...badPC,session:'other'});assert.equal(count(),null);
+ await sendPacket(full);await sendPacket(badParty);
+ await reply({status:'waiting',revision:4});assert.equal(waits,0);
+ assert.equal(session.current().phase,'active');assert.equal(session.current().snapshot.session,'a');
+ assert.equal(grace().length,1);
+ await reply({...full,revision:5,session:'b',boxes:[]});
+ assert.equal(applied.at(-1).x.session,'b');
+ assert.equal(grace().length,0);assert.equal(waits,0);
+ await reply({status:'waiting',revision:6});
+ const [[id,timer]]=grace();
+ await reply({status:'waiting',revision:7});await reply(null,204);
+ assert.equal(grace().length,1);assert.equal(grace()[0][0],id);assert.equal(waits,0);
+ delays.delete(id);timer.f();assert.equal(waits,1);assert.equal(session.current().phase,'waiting');
+ assert.equal(session.current().snapshot,null);
+ await reply({status:'waiting',revision:8});assert.equal(waits,1);
+ await reply({...full,revision:9});assert.equal(session.current().phase,'active');
+ pending.shift().reject(Error('offline'));await flush();assert.equal(waits,1);
+ assert.equal(session.current().phase,'active');assert.equal(grace().length,1);
+ listeners.visibilitychange();await flush();
+ assert.equal(pending[0].options.headers['If-None-Match'],undefined);
+ await reply({...full,revision:undefined});assert.equal(pending.length,0);
+ assert([...delays.values()].some(t=>t.ms===2000));
+ listeners.visibilitychange();await flush();assert.equal(grace().length,0);
+ await reply({status:'waiting',revision:10});assert.equal(grace().length,1);
+ const inFlight=pending[0];
+ buttons[1].click();assert(inFlight.options.signal.aborted);assert.equal(grace().length,0);
+ const before=applied.length;await reply({...full});assert.equal(applied.length,before);
+ await buttons[0].click();await flush();await reply(null,401);
+ assert.equal(ended,2);assert.equal(pending.length,0);
+}
+console.log('PASS: five languages, one watch, stable Living Dex during partial reads, battle deltas, recovery, legacy helper, cancellation and revocation.');
+
+// The embedded calculator must not create another transport. Direct links
+// use the same local authorization endpoint as the guide.
+for(const lang of ['fr','en','it','es','ja']){
+ const window={},calls=[],states=[];
+ const el=()=>({dataset:{},append(){},setAttribute(){},addEventListener(){}});
+ const document={baseURI:'https://example.test/docs/calc/?lang='+lang,getElementById:el,createElement:el,querySelector:()=>null,addEventListener(){}};
+ const ctx={window,document,URL,AbortController,AbortSignal,console,setTimeout,clearTimeout,fetch:async(url,opts)=>{
+  calls.push(url);
+  if(url.includes('pair?'))return {ok:true,json:async()=>({token:'c'.repeat(64)})};
+  if(url.includes('unpair'))return {ok:true,status:204};
+  assert.equal(opts.headers.Authorization,'Bearer '+'c'.repeat(64));
+  return {ok:true,json:async()=>({session:'s',status:'live',party:[],boxes:[{}],battle:{active:true}})};
+ }};
+ window.parent={BB2CalcNavigation:{owns:w=>w===window}};
+ vm.runInNewContext(clientSource,ctx);assert(!window.BB2LiveSession);
+ window.parent=window;
+ vm.runInNewContext(clientSource,ctx);
+ const session=window.BB2LiveSession,unsubscribe=session.subscribe(info=>states.push(info));
+ await session.connect();await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(calls.length,2);assert(calls[0].endsWith('pair?lang='+lang));
+ assert.equal(session.current().snapshot.battle.active,true);
+ assert.equal(session.current().snapshot.boxes,undefined);
+ assert(!JSON.stringify(states).includes('c'.repeat(64)));
+ assert(String(session.current().download).includes('/docs/downloads/'));
+ unsubscribe();const count=states.length;session.disconnect();
+ assert.equal(states.length,count);assert.equal(session.current().snapshot,null);
+}
+
+const red='trainer:mont-argente-sommet:19-20-dresseur-red:1';
+for(const [id,flag,expected] of [[901,false,false],[901,true,true],[901,false,true],[902,false,false],[901,false,true]]){
+ const snapshot={...make(id),trainerEventFlags:{2810:flag}};
+ t.setState(snapshot);t.rememberBreederWins(snapshot);t.resetCache();
+ assert.equal(t.isTrainerDefeated(red),expected);
+}
+console.log('PASS: first Red victory persists across rematches and reloads for that trainer only.');

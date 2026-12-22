@@ -137,6 +137,51 @@
     }
 
     const T = adapter.T;
+    const locale=['fr','en','it','es','ja'].indexOf(adapter.lang);
+    const L={
+      manual: ["Simulation", "Simulation", "Simulazione", "Simulación", "シミュレーション"][locale],
+      connected: ["Live Sync connecté", "Live Sync connected", "Live Sync connesso", "Live Sync conectado", "Live Sync 接続中"][locale],
+      waiting: ["En attente", "Waiting", "In attesa", "En espera", "待機中"][locale],
+      off: ["Déconnecté", "Disconnected", "Disconnesso", "Desconectado", "未接続"][locale],
+      error: ["Erreur", "Error", "Errore", "Error", "エラー"][locale],
+      cancel: ["Annuler", "Cancel", "Annulla", "Cancelar", "キャンセル"][locale],
+      disconnect: ["Déconnecter", "Disconnect", "Disconnetti", "Desconectar", "切断"][locale],
+      manualNote: ["Suivi suspendu pour tester vos modifications.", "Updates paused while you try changes.", "Aggiornamenti sospesi durante la simulazione.", "Seguimiento en pausa para probar cambios.", "変更を試す間は同期を一時停止します。"][locale],
+      experimental: ["Combat expérimental. ≈ Effet ou durée estimés à partir des PP. Vérifiez les échecs et les changements de tour.", "Experimental. ≈ Effects and durations estimated from PP. Check failed moves and turn changes.", "Sperimentale. ≈ Effetti e durata stimati dai PP. Controlla mosse fallite e cambi di turno.", "Experimental. ≈ Efectos y duración estimados a partir de PP. Comprueba fallos y cambios de turno.", "試験運用中。≈ はPPから推定した効果や残りターンです。技の失敗やターン経過を確認してください。"][locale],
+      party: ["Équipe synchronisée · adversaire et terrain manuels.", "Team synced · manual opponent and field.", "Squadra sincronizzata · avversario e campo manuali.", "Equipo sincronizado · rival y campo manuales.", "手持ちを同期中。相手と場は手動設定です。"][locale],
+      invite: ["Activez Live Sync pour suivre en temps réel votre équipe et, en combat compatible, les PV, les variations de stats et les changements de Pokémon. Lancez le compagnon Windows puis confirmez la connexion.", "Enable Live Sync to follow your team and, in supported battles, HP, stat changes and switches in real time. Run the Windows companion and confirm the connection.", "Attiva Live Sync per seguire in tempo reale la squadra e, nelle lotte compatibili, i PS, le variazioni delle statistiche e le sostituzioni. Avvia il programma per Windows e conferma la connessione.", "Activa Live Sync para seguir en tiempo real a tu equipo y, en combates compatibles, los PS, los cambios de estadísticas y las sustituciones. Inicia la aplicación de Windows y confirma la conexión.", "Live Sync を有効にすると、手持ちや対応バトルでの HP・能力ランク・交代をリアルタイムで確認できます。Windows 版アプリを起動し、接続を許可してください。"][locale],
+      install: ["Télécharger pour Windows", "Download for Windows", "Scarica per Windows", "Descargar para Windows", "Windows 版をダウンロード"][locale],
+      resume: ["Reprendre le suivi", "Resume sync", "Riprendi", "Reanudar", "同期を再開"][locale],
+      partial: ["Données incomplètes · simulation manuelle", "Incomplete data · manual simulation", "Dati incompleti · simulazione manuale", "Datos incompletos · simulación manual", "データ不足・手動シミュレーション"][locale],
+      accuracy:['Précision','Accuracy','Precisione','Precisión','命中率'][locale],
+      evasion:['Esquive','Evasion','Elusione','Evasión','回避率'][locale],
+      title: ["Conseils estimés", "Estimated outlook", "Consigli indicativi", "Consejos orientativos", "戦術の目安"][locale],
+      note: ["PV hors critique si la capacité touche.", "HP on a non-critical hit.", "PS se la mossa va a segno senza brutto colpo.", "PS si el movimiento acierta sin crítico.", "命中時のダメージ（急所を除く）。"][locale],
+      attack: ["Attaque", "Attack", "Attacco", "Ataque", "攻撃"][locale],
+      risk: ["Risque de K.O. en restant", "Risk of fainting if you stay", "Rischio di KO se resti", "Riesgo de caer si te quedas", "居座ると倒される危険"][locale],
+      threat: ["Menace principale", "Main threat", "Minaccia principale", "Amenaza principal", "要注意の技"][locale],
+      first: ["Vous agissez en premier", "You move first", "Agisci per primo", "Actúas primero", "先手"][locale],
+      last: ["L’adversaire agit en premier", "Opponent moves first", "L’avversario agisce per primo", "El rival actúa primero", "後手"][locale],
+      tie: ["Égalité de vitesse", "Speed tie", "Parità di Velocità", "Empate de Velocidad", "同速"][locale],
+      switch: ["Relais possible", "Switch option", "Cambio possibile", "Posible cambio", "交代候補"][locale],
+      hazard: ["Entrée", "Entry", "Ingresso", "Entrada", "登場時"][locale],
+      worst: ["Pire attaque", "Worst hit", "Colpo peggiore", "Peor golpe", "最大被ダメージ"][locale],
+      immune: ["Immunité", "Immune", "Immune", "Inmune", "無効"][locale],
+      resist: ["Résistance", "Resists", "Resiste", "Resiste", "半減以下"][locale],
+      setup: ["Placement possible", "Setup option", "Potenziamento", "Potenciación", "積み技候補"][locale],
+      heal: ["Soin possible", "Recovery option", "Cura possibile", "Curación posible", "回復候補"][locale],
+      revenge: ["Riposte possible après K.O.", "Possible revenge KO", "Possibile risposta dopo il KO", "Posible respuesta tras el KO", "交代後の反撃に注意"][locale],
+      flags: ["Masque IA du dresseur", "Trainer AI flags", "Flag IA Allenatore", "Máscara de IA del Entrenador", "トレーナーの AI フラグ"][locale],
+      pivot: ["Pivot possible", "Possible pivot", "Cambio possibile", "Cambio posible", "交代の可能性"][locale],
+      double: ["Duo · choisissez un actif par camp. Seul ce duel est évalué.", "Doubles · pick one active per side. Only that matchup is evaluated.", "Doppio · scegli un attivo per lato. Si valuta solo quel confronto.", "Doble · elige un activo por bando. Solo se evalúa ese duelo.", "ダブルでは両側から場の1匹ずつを選んでください。その対面のみを計算します。"][locale],
+      out: ["K.O. · en attente du remplacement", "Fainted · waiting for replacement", "KO · in attesa del cambio", "Fuera de combate · esperando relevo", "ひんし・交代待ち"][locale],
+      priority: ["Priorité", "Priority", "Priorità", "Prioridad", "優先度"][locale],
+      other: ["Autres possibilités", "Other options", "Altre opzioni", "Otras opciones", "その他の候補"][locale],
+      uncertain: ["Dégâts indéterminés", "Damage unknown", "Danno incerto", "Daño desconocido", "ダメージ不明"][locale],
+      watch: ["Choix adverse estimé", "Estimated opposing move", "Mossa avversaria stimata", "Movimiento rival estimado", "相手の技の予想"][locale],
+      danger: ["K.O. possible avant votre action ou en riposte", "Possible KO before your move or in response", "Possibile KO prima della mossa o in risposta", "Posible KO antes de actuar o en respuesta", "先制か反撃で倒される可能性"][locale],
+      unknown: ["Les valeurs manquantes sont simulées. Vérifiez la nature, les IV, les EV, la forme, le talent et l’objet.", "Missing data simulated. Check nature, IVs, EVs, form, ability and item.", "Dati mancanti simulati. Verifica natura, IV, EV, forma, abilità e strumento.", "Datos ausentes simulados. Revisa naturaleza, IV, EV, forma, habilidad y objeto.", "不明な値は仮定しています。性格・個体値・努力値・姿・特性・持ち物を確認してください。"][locale],
+    };
     document.title = T('calc.page_title');
     langSel.value = adapter.lang;
     document.documentElement.lang=adapter.lang;
@@ -157,7 +202,6 @@
     document.getElementById('c-back-wiki').textContent = '← ' + T('calc.back_wiki');
     document.getElementById('c-direct-sav-txt').textContent = T('calc.load_sav');
     const liveSyncBtn = document.getElementById('c-live-sync');
-    const liveSyncDot = document.getElementById('c-live-dot');
     const liveSyncTxt = document.getElementById('c-live-sync-txt');
     if (liveSyncTxt) liveSyncTxt.textContent = T('calc.live_sync');
     vizBtn.textContent = '⚙ ' + T('calc.visualization');
@@ -268,13 +312,12 @@
       live: {
         enabled: false,
         status: 'off', // 'off' | 'connecting' | 'live' | 'demo' | 'offline'
-        token: '',
-        timer: null,
+        onField: [],
         buffsOpen: false,
         settingsOpen: true,
-        autoHp: false,
-        autoField: false,
-        autoStats: false,
+        autoHp: true,
+        autoField: true,
+        autoStats: true,
         data: null,
         party: null,
       },
@@ -422,6 +465,7 @@
     topDiffWrap.addEventListener('click', (ev) => {
       const btn = ev.target.closest('[data-top-diff]');
       if (!btn) return;
+      if(opponent&&!paused)return;
       state.oppDiff = btn.dataset.topDiff;
       const curTr = getCurrentTrainer();
       const nextVar = resolveVariantForDiff(curTr, state.oppVariantIdx, state.oppDiff);
@@ -433,6 +477,7 @@
     // Direct .sav / .dsv import fallback right from the calc topbar
     document.getElementById('c-direct-sav').addEventListener('change', async (ev) => {
       const file = ev.target.files && ev.target.files[0];
+      if (state.live.party)pauseLive();
       if (!file || !window.BB2SaveReader) return;
       try {
         const nav = guideNavigation();
@@ -464,6 +509,7 @@
       const boxChanged = JSON.stringify(saveData?.boxes || []) !== JSON.stringify(next?.boxes || []);
       const trainerChanged = saveData?.trainer !== next?.trainer;
       saveData = next;
+      if(state.live.party)return;
       if (force || (state.p1Mode === 'save' && (partyChanged || trainerChanged))) {
         state.myTeam = initMyTeamFromSave(next);
         state.myActiveIdx = 0;
@@ -610,13 +656,11 @@
       }));
     }
 
+    const matchupCache=new Map();
     function computeAllCalcs() {
-      syncActiveMonToTeam('p1');
-      syncActiveMonToTeam('p2');
-
       const p1Calc = adapter.buildCalcPokemon(state.p1);
       const p2Calc = adapter.buildCalcPokemon(state.p2);
-      if (!p2Calc) {
+      if (!p2Calc || state.p1.liveKO || state.p2.liveKO) {
         return { p1Calc, p2Calc, p1Spe: '—', p2Spe: '—', r1: [], r2: [],
           aiRows: unrankedTeam(), oppMoveHints: {} };
       }
@@ -648,6 +692,9 @@
             const crit = adapter.summarizeRolls(resCrit, maxHp);
             const critInfo = adapter.computeCritInfo(att, def, mvNorm, attState, defState, state.field);
             const mhInfo = adapter.computeMultiHitInfo ? adapter.computeMultiHitInfo(att, resNorm.move || mvNorm, attState, state.field) : null;
+            const uncertain=normal.max===0 && ['Beat Up','Bide','Counter','Endeavor','Fissure','Fling','Guillotine',
+              'Horn Drill','Magnitude','Me First','Metal Burst','Mirror Coat','Natural Gift','Present','Psywave',
+              'Ruination','Sheer Cold','Spit Up','Trump Card'].includes(enMv);
             const headline = adapter.formatLocalizedHeadline(resNorm, attState, defState, state.field);
             return {
               idx,
@@ -655,6 +702,12 @@
               empty: false,
               enName: enMv,
               label: adapter.localizeMoveName(enMv),
+              failed:uncertain,
+              priority: resNorm.move?.priority??mvNorm.priority??0,
+              category: mvNorm.category,
+              pp: attState.livePP?.[idx],
+              ko: Array.isArray(resNorm.damage)&&resNorm.damage.length===16&&resNorm.damage.every(Number.isFinite)
+                ? resNorm.damage.filter(v=>v>=def.originalCurHP).length/16 : null,
               normal,
               crit,
               critInfo,
@@ -668,6 +721,7 @@
               empty: false,
               enName: enMv,
               label: adapter.localizeMoveName(enMv),
+              failed:true,
               normal: { min: 0, avg: 0, max: 0, minPct: 0, avgPct: 0, maxPct: 0, koText: '' },
               crit: { min: 0, avg: 0, max: 0, minPct: 0, avgPct: 0, maxPct: 0, koText: '' },
               headline: adapter.localizeMoveName(enMv),
@@ -687,6 +741,8 @@
           playerState: state.p1,
           enemyTeam: state.oppTeam,
           activeEnemyIdx: state.oppActiveIdx,
+          activeSlots:state.live.onField,
+          matchupCache, activeDamage:r2, difficulty:state.oppDiff,
           faintedSet: state.oppFainted,
           fieldState: state.field,
           adapter,
@@ -797,23 +853,14 @@
         );
       }).join('');
 
-      const isLockedMoves = side === 'p2' && state.oppMode === 'trainer';
-      const romSpeciesId = Number(String(monState.key || '').split('-')[0]) || rec.dex;
-      let liveMon = null;
-      if (state.live.enabled && state.live.data) {
-        const partyArr = side === 'p1' ? state.live.data.playerParty : state.live.data.opponentParty;
-        if (Array.isArray(partyArr) && partyArr.length) {
-          liveMon = partyArr.find((m) => m.species === romSpeciesId || m.species === rec.dex) || null;
-        }
-        if (!liveMon) {
-          const fallback = side === 'p1' ? state.live.data.player : state.live.data.opponent;
-          if (fallback && (fallback.species === romSpeciesId || fallback.species === rec.dex)) liveMon = fallback;
-        }
-      }
+      const extraStages=monState.liveExtraStages?.map((v,i)=>v?(i?L.evasion:L.accuracy)+' '+(v>0?'+':'')+v:'').filter(Boolean).join(' · ');
+      const isLockedMoves = side === 'p2' && state.oppMode === 'trainer' && !(opponent&&paused);
+      const liveMon=findLiveMonForState(side,monState);
       const moveInputs = [0, 1, 2, 3].map((i) => {
         const rawMv = monState.moves[i] || '';
         const locMv = rawMv ? adapter.localizeMoveName(rawMv) : '';
-        let ppBadge = '';
+        let ppBadge = Number.isFinite(monState.livePP?.[i]) && locMv
+          ? '<span class="c-mv-pp">'+monState.livePP[i]+'</span>' : '';
         if (locMv && liveMon && Array.isArray(liveMon.moves)) {
           const enMv = adapter.resolveMoveEnName(rawMv);
           const matched = liveMon.moves.find((lm) => {
@@ -915,8 +962,8 @@
           <div class="c-field">
             <label>${esc(view.hpDisplay === 'flat' ? T('calc.hp_flat') : T('calc.hp_pct'))} ${calcPoke ? '(' + calcPoke.originalCurHP + '/' + calcPoke.maxHP() + ')' : '—'}</label>
             ${view.hpDisplay === 'flat' && calcPoke
-              ? `<input class="c-input" type="number" min="1" max="${calcPoke.maxHP()}" value="${calcPoke.originalCurHP}" data-ed="${side}" data-prop="curHpFlat">`
-              : `<input class="c-input" type="number" min="1" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">`}
+              ? `<input class="c-input" type="number" min="${monState.liveKO?0:1}" max="${calcPoke.maxHP()}" value="${calcPoke.originalCurHP}" data-ed="${side}" data-prop="curHpFlat">`
+              : `<input class="c-input" type="number" min="${monState.liveKO?0:1}" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">`}
           </div>
         </div>
         ${assumptions ? `<p class="c-stat-assumption" style="font-size:11px;color:var(--muted);margin:8px 0 2px">${esc(assumptionNote)}</p>` : ''}
@@ -926,6 +973,7 @@
           <tbody>${statRows}</tbody>
         </table>
         <div class="c-moves-grid">${moveInputs}</div>
+        ${monState.liveSlot?'<div class="c-from-live">Live Sync · #'+Number(monState.liveSlot)+(monState.conditions?.taunt?' · '+(monState.conditions.inferred?'≈ ':'')+esc(adapter.localizeMoveName('Taunt')):'')+(extraStages?' · '+esc(extraStages):'')+(monState.liveIncomplete?' <small>'+esc(L.unknown)+'</small>':'')+'</div>':''}
         ${liveRecapHtml}
       `;
     }
@@ -1013,12 +1061,6 @@
         </div>`;
     }
 
-    function updateLiveSyncBtnUi() {
-      if (!liveSyncBtn) return;
-      liveSyncBtn.setAttribute('aria-pressed', String(state.live.enabled));
-      liveSyncBtn.dataset.liveStatus = state.live.status;
-    }
-
     function buildDemoLiveData() {
       const p1Calc = adapter.buildCalcPokemon(state.p1);
       const p2Calc = adapter.buildCalcPokemon(state.p2);
@@ -1055,141 +1097,176 @@
       return Number(String(key || '').split('-')[0]) || 0;
     }
 
-    function findLiveMonForState(side, monState) {
-      const d = state.live.data;
+    function findLiveMonForState(side, mon) {
+      const d=state.live.data;
       if (!d) return null;
-      const romId = romIdOfKey(monState?.key);
-      const rec = adapter.monByKey.get(monState?.key);
-      const dex = rec?.dex;
-      const arr = side === 'p1' ? d.playerParty : d.opponentParty;
-      if ((romId || dex) && Array.isArray(arr)) {
-        const hit = arr.find((m) => m.species === romId || (dex && m.species === dex));
-        if (hit) return hit;
-      }
-      const fb = side === 'p1' ? d.player : d.opponent;
-      return (!romId || (fb && (fb.species === romId || fb.species === dex))) ? fb : null;
+      const list=side==='p1'?d.playerParty:d.opponentParty;
+      if(d.source==='overlay167')return list.find(m=>m.slot===mon.liveSlot);
+      if(state.live.status==='demo')return list[0];
+      return null;
     }
 
     function applyLiveSyncData() {
-      const d = state.live.data;
-      if (!state.live.enabled || !d) return;
-      const p1Live = findLiveMonForState('p1', state.p1);
-      const p2Live = findLiveMonForState('p2', state.p2);
+      const d=state.live.data;
+      if (!d || !state.live.enabled) return;
+      if(state.live.status==='demo'){
+        for(const [mon,m] of [[state.p1,d.player],[state.p2,d.opponent]]){
+          if(state.live.autoHp){mon.curHpFlat=m.hp;mon.curHpPct=Math.round(100*m.hp/m.maxHp);}
+          if(state.live.autoStats)STAT_KEYS.slice(1).forEach((key,i)=>{mon.boosts[key]=m.stages[i];});
+        }
+      }
+      if(!state.live.autoField)return;
+      // Missing means unknown. Only an explicit zero clears a timed effect.
+      const f=state.field, arena=d.field||{};
+      function timed(key,value){
+        if(!Number.isInteger(value)||value<0)return;
+        delete f[key+'Inferred'];
+        f[key]=value>0;
+        f.turns[key]=value;
+      }
+      for(const k of ['weather','terrain']){
+        if(typeof arena[k+'Name']==='string'){
+          f[k]=arena[k+'Name'];delete f[k+'Inferred'];
+        }
+        if(Number.isInteger(arena[k+'Turns'])){
+          f.turns[k]=arena[k+'Turns'];
+          if(!f.turns[k])f[k]='';
+          delete f[k+'Inferred'];
+        }
+      }
+      for(const k of ['TrickRoom','Gravity','MagicRoom'])timed('is'+k,arena[k[0].toLowerCase()+k.slice(1)]);
+      for(const [side,data] of [['p1',d.playerSide],['p2',d.opponentSide]]){
+        if(!data)continue;
+        for(const k of ['Reflect','LightScreen','AuroraVeil','Tailwind'])timed(side+k,data[k[0].toLowerCase()+k.slice(1)]);
+        if(typeof data.stealthRock==='boolean'){
+          f[side+'SR']=data.stealthRock;
+          delete f[side+'SRInferred'];
+        }
+        for(const [prop,key,max] of [['spikes','Spikes',3],['toxicSpikes','ToxicSpikes',2]]){
+          if(!Number.isInteger(data[prop]))continue;
+          f[side+key]=Math.max(0,Math.min(max,data[prop]));
+          delete f[side+key+'Inferred'];
+        }
+        if(typeof data.stickyWeb==='boolean'){
+          f[side+'StickyWeb']=data.stickyWeb;delete f[side+'StickyWebInferred'];
+        }
+      }
+    }
 
-      // Always auto-mark KO on opponent team & Battle Breakdown when live HP reaches 0
-      if (Array.isArray(state.oppTeam) && Array.isArray(d.opponentParty)) {
-        state.oppTeam.forEach((tm, idx) => {
-          const rid = romIdOfKey(tm.key);
-          const rec = adapter.monByKey.get(tm.key);
-          const lm = d.opponentParty.find((m) => m.species === rid || (rec && m.species === rec.dex));
-          if (lm && lm.maxHp > 0 && lm.hp <= 0 && !state.oppFainted.has(idx)) {
-            state.oppFainted.add(idx);
-            syncBreakdownKo(idx, true);
-          }
-        });
-      }
-      if (state.live.autoHp) {
-        // Sync ALL 6 slots of your team and opponent's team when available in live party arrays
-        const syncTeamHp = (teamArr, liveParty, faintSet) => {
-          if (!Array.isArray(teamArr) || !Array.isArray(liveParty)) return;
-          teamArr.forEach((tm, idx) => {
-            const rid = romIdOfKey(tm.key);
-            const rec = adapter.monByKey.get(tm.key);
-            const lm = liveParty.find((m) => m.species === rid || (rec && m.species === rec.dex));
-            if (lm && lm.maxHp > 0) {
-              if (lm.hp <= 0) {
-                tm.curHpFlat = 1;
-                tm.curHpPct = 1;
-                if (faintSet) faintSet.add(idx);
-              } else {
-                tm.curHpFlat = lm.hp;
-                tm.curHpPct = Math.max(1, Math.min(100, Math.round((lm.hp / lm.maxHp) * 100)));
-                if (faintSet) faintSet.delete(idx);
-              }
-            }
-          });
-        };
-        syncTeamHp(state.myTeam, d.playerParty, null);
-        syncTeamHp(state.oppTeam, d.opponentParty, state.oppFainted);
 
-        if (p1Live && p1Live.maxHp > 0) {
-          state.p1.curHpFlat = Math.max(1, p1Live.hp);
-          state.p1.curHpPct = Math.max(1, Math.min(100, Math.round((p1Live.hp / p1Live.maxHp) * 100)));
-        }
-        if (p2Live && p2Live.maxHp > 0) {
-          state.p2.curHpFlat = Math.max(1, p2Live.hp);
-          state.p2.curHpPct = Math.max(1, Math.min(100, Math.round((p2Live.hp / p2Live.maxHp) * 100)));
+    // No reliable turn counter in overlay 167. Only age inferred effects
+    // when an active battler spends PP again. Never age manual or native data.
+    const actors=new Set();
+    const weatherMoves={'Sunny Day':'Sun','Rain Dance':'Rain',Sandstorm:'Sand',Hail:'Hail'};
+    const terrainMoves={'Elec. Terrain':'Electric','Electric Terrain':'Electric','Grassy Terrain':'Grassy',
+      'Misty Terrain':'Misty','Psychic Terrain':'Psychic'};
+    const screens={Reflect:'Reflect','Light Screen':'LightScreen','Aurora Veil':'AuroraVeil',Tailwind:'Tailwind'};
+    const rooms={'Trick Room':'isTrickRoom','Magic Room':'isMagicRoom',Gravity:'isGravity'};
+    function inferField(name,own,user,target){
+      const f=state.field,foe=own==='p1'?'p2':'p1';
+      const ability=id=>adapter.abilById.get(id)?.enName;
+      const item=window.BB2CalcAdapter.HELD_ITEMS?.[String(user.heldItem)];
+      const bounce=ability(target?.ability)==='Magic Bounce'&&!['Mold Breaker','Teravolt','Turboblaze'].includes(ability(user.ability));
+      const place=bounce?own:foe;
+      function put(key,value,turns){
+        if(f[key]===value&&!turns)return;
+        f[key]=value;
+        f[key+'Inferred']=true;
+        if(turns)f.turns[key]=turns;
+      }
+      function clearHazards(side){
+        for(const k of ['SR','Spikes','ToxicSpikes','StickyWeb'])if(f[side+k])put(side+k,k.endsWith('Spikes')?0:false);
+      }
+      function clearScreens(side){
+        for(const k of ['Reflect','LightScreen','AuroraVeil'])if(f[side+k])put(side+k,false);
+      }
+      // Legacy companions have no volatile conditions. In singles only,
+      // infer once per PP spend. An explicit native false always wins.
+      if(name==='Taunt'&&target){
+        const recipient=bounce?user:target;
+        if(!recipient.conditions&&recipient.hp>0&&!['Oblivious','Aroma Veil'].includes(ability(recipient.ability))&&
+          window.BB2CalcAdapter.HELD_ITEMS?.[String(recipient.heldItem)]!=='Mental Herb'&&!f[place+'Taunt']){
+          put(place+'Taunt',true,3);
         }
       }
-      if (state.live.autoStats) {
-        const keys = ['atk', 'def', 'spa', 'spd', 'spe'];
-        if (p1Live && Array.isArray(p1Live.stages)) {
-          keys.forEach((k, idx) => { state.p1.boosts[k] = p1Live.stages[idx] || 0; });
-          if (typeof p1Live.status === 'string') state.p1.status = p1Live.status;
-        }
-        if (p2Live && Array.isArray(p2Live.stages)) {
-          keys.forEach((k, idx) => { state.p2.boosts[k] = p2Live.stages[idx] || 0; });
-          if (typeof p2Live.status === 'string') state.p2.status = p2Live.status;
+      if(name==='Stealth Rock'||name==='Stone Axe')put((name==='Stone Axe'?foe:place)+'SR',true);
+      if(name==='Sticky Web')put(place+'StickyWeb',true);
+      if(['Spikes','Toxic Spikes','Ceaseless Edge'].includes(name)){
+        const toxic=name==='Toxic Spikes',key=(name==='Ceaseless Edge'?foe:place)+(toxic?'ToxicSpikes':'Spikes');
+        put(key,Math.min(toxic?2:3,(f[key]||0)+1));
+      }
+      if(name==='Rapid Spin'||name==='Mortal Spin')clearHazards(own);
+      if(name==='Defog'||name==='Tidy Up'){clearHazards(own);clearHazards(foe);}
+      if(name==='Defog'||name==='Brick Break'||name==='Psychic Fangs')clearScreens(name==='Defog'?place:foe);
+      if((name==='Defog'||name==='Ice Spinner')&&f.terrain)put('terrain','');
+      if(weatherMoves[name]&&!['Harsh Sunshine','Heavy Rain','Strong Winds'].includes(f.weather)){
+        const w=weatherMoves[name],rock={Sun:'Heat Rock',Rain:'Damp Rock',Sand:'Smooth Rock',Hail:'Icy Rock'}[w];
+        if(f.weather!==w)put('weather',w,item===rock?8:5);
+      }
+      if(terrainMoves[name]&&f.terrain!==terrainMoves[name])put('terrain',terrainMoves[name],item==='Terrain Extender'?8:5);
+      if(rooms[name]&&(name!=='Gravity'||!f.isGravity))put(rooms[name],!f[rooms[name]],5);
+      if(screens[name]&&!f[own+screens[name]]){
+        if(name==='Aurora Veil'&&!['Hail','Snow'].includes(f.weather))return;
+        put(own+screens[name],true,name==='Tailwind'?4:item==='Light Clay'?8:5);
+      }
+    }
+    function usedLiveMove(oldM,newM){
+      if(!oldM||!newM||oldM.slot!==newM.slot||oldM.species!==newM.species||oldM.form!==newM.form)return null;
+      const spent=(newM.moves||[]).filter((m,i)=>{
+        const old=oldM.moves?.[i];
+        return m.id&&old?.id===m.id&&Number.isInteger(m.pp)&&m.pp>=0&&old.pp>m.pp&&old.pp-m.pp<=3;
+      });
+      return spent.length===1?adapter.moveById.get(spent[0].id):null;
+    }
+    function observeField(prev,next){
+      for(const [side,key] of [['p1','player'],['p2','opponent']]){
+        const before=prev?.[key],now=next[key],flag=side+'Taunt',f=state.field;
+        if(f[flag+'Inferred']&&(!state.live.autoField||next.format!=='Singles'||now?.conditions||!now?.hp||
+          before?.slot!==now.slot||before?.species!==now.species)){
+          delete f[flag];delete f[flag+'Inferred'];delete f.turns[flag];
         }
       }
-      if (state.live.autoField && d.field) {
-        state.field.weather = d.field.weatherName || '';
-        state.field.terrain = d.field.terrainName || '';
-        state.field.isTrickRoom = !!(d.field.trickRoom > 0);
-        state.field.isGravity = !!(d.field.gravity > 0);
-        state.field.isMagicRoom = !!(d.field.magicRoom > 0);
-        if (d.field.weatherTurns) state.field.turns.weather = d.field.weatherTurns;
-        if (d.field.terrainTurns) state.field.turns.terrain = d.field.terrainTurns;
-        if (d.field.trickRoom) state.field.turns.isTrickRoom = d.field.trickRoom;
-        if (d.field.gravity) state.field.turns.isGravity = d.field.gravity;
-        if (d.field.magicRoom) state.field.turns.isMagicRoom = d.field.magicRoom;
-        const ps = d.playerSide || {};
-        const os = d.opponentSide || {};
-        state.field.p1Reflect = !!(ps.reflect > 0);
-        state.field.p1LightScreen = !!(ps.lightScreen > 0);
-        state.field.p1AuroraVeil = !!(ps.auroraVeil > 0);
-        state.field.p1Tailwind = !!(ps.tailwind > 0);
-        state.field.p1SR = !!ps.stealthRock;
-        state.field.p1Spikes = ps.spikes || 0;
-        if (ps.reflect) state.field.turns.p1Reflect = ps.reflect;
-        if (ps.lightScreen) state.field.turns.p1LightScreen = ps.lightScreen;
-        if (ps.auroraVeil) state.field.turns.p1AuroraVeil = ps.auroraVeil;
-        if (ps.tailwind) state.field.turns.p1Tailwind = ps.tailwind;
-        state.field.p2Reflect = !!(os.reflect > 0);
-        state.field.p2LightScreen = !!(os.lightScreen > 0);
-        state.field.p2AuroraVeil = !!(os.auroraVeil > 0);
-        state.field.p2Tailwind = !!(os.tailwind > 0);
-        state.field.p2SR = !!os.stealthRock;
-        state.field.p2Spikes = os.spikes || 0;
-        if (os.reflect) state.field.turns.p2Reflect = os.reflect;
-        if (os.lightScreen) state.field.turns.p2LightScreen = os.lightScreen;
-        if (os.auroraVeil) state.field.turns.p2AuroraVeil = os.auroraVeil;
-        if (os.tailwind) state.field.turns.p2Tailwind = os.tailwind;
+      if(!prev||prev.format!==next.format||prev.source!==next.source||!state.live.autoField){actors.clear();return;}
+      const used=[];
+      for(const [own,list,target] of [['p1','playerParty',next.opponent],['p2','opponentParty',next.player]]){
+        const count=next.format==='Doubles'?2:1;
+        for(const user of next[list].slice(0,count)){
+          const before=prev[list].slice(0,count).find(m=>m.slot===user.slot);
+          const move=usedLiveMove(before,user);
+          if(move)used.push({move,own,user,target:count===1?target:null});
+        }
+      }
+      if(!used.length)return;
+      if(used.some(e=>actors.has(e.own+e.user.slot))){
+        actors.clear();
+        const f=state.field;
+        for(const key of Object.keys(f.turns)){
+          if(!f[key+'Inferred']||!f[key])continue;
+          if(--f.turns[key]<=0){f[key]=['weather','terrain'].includes(key)?'':false;delete f[key+'Inferred'];}
+        }
+      }
+      for(const {move,own,user,target} of used){
+        actors.add(own+user.slot);
+        inferField(move.enName,own,user,target);
       }
     }
 
     function recordLiveBattleDelta(prev, next) {
-      if (!prev || !next || !next.active) return;
-      const findUsedMove = (oldM, newM) => {
-        if (!oldM || !newM || oldM.species !== newM.species) return '';
-        const om = oldM.moves || [];
-        const nm = newM.moves || [];
-        for (let i = 0; i < Math.min(om.length, nm.length); i++) {
-          if (nm[i].id && om[i].id === nm[i].id && nm[i].pp < om[i].pp) {
-            const mvRec = adapter.moveById.get(nm[i].id);
-            return mvRec ? mvRec.locName : ('#' + nm[i].id);
-          }
+      observeField(prev,next);
+      for(const side of ['p1','p2']){
+        const m=state[side];
+        if(!m.conditions&&state.field[side+'TauntInferred']&&state.field[side+'Taunt']){
+          m.conditions={taunt:true,inferred:true};
         }
-        return '';
-      };
-
-      const myUsed = findUsedMove(prev.player, next.player);
-      const oppUsed = findUsedMove(prev.opponent, next.opponent);
-      const oppHpChanged = prev.opponent && next.opponent && prev.opponent.species === next.opponent.species && prev.opponent.hp !== next.opponent.hp;
-      const oppSwitched = prev.opponent && next.opponent && prev.opponent.species !== next.opponent.species;
+      }
+      if(!prev||prev.format!==next.format||next.format!=='Singles'||prev.source!==next.source)return;
+      const myUsed=usedLiveMove(prev.player,next.player)?.locName||'';
+      const oppUsed=usedLiveMove(prev.opponent,next.opponent)?.locName||'';
+      const oppHpChanged = prev.opponent && next.opponent && prev.opponent.slot===next.opponent.slot && prev.opponent.species === next.opponent.species && prev.opponent.hp !== next.opponent.hp;
+      const oppSwitched = prev.opponent && next.opponent && (prev.opponent.slot!==next.opponent.slot || prev.opponent.species !== next.opponent.species);
 
       if (oppSwitched && prev.opponent.hp === 0) {
-        const prevGrp = state.breakdown.groups.find((g) => !g.ko && g.oppSpecies === prev.opponent.species);
+        const prevGrp = state.breakdown.groups.find((g) => !g.ko && g.liveSlot===prev.opponent.slot && g.oppSpecies === prev.opponent.species);
         if (prevGrp) { prevGrp.ko = true; prevGrp.collapsed = true; }
       }
 
@@ -1197,13 +1274,13 @@
 
       const bd = state.breakdown;
       const oppSp = next.opponent?.species || 0;
-      const oppRec = adapter.monByKey.get(oppSp + '-0') || adapter.speciesList.find((s) => s.dex === oppSp) || adapter.monByKey.get(state.p2.key);
-      let grp = bd.groups.find((g) => !g.ko && (g.oppSpecies === oppSp || (!g.oppSpecies && g.oppKey === state.p2.key)));
+      const oppRec = adapter.monByKey.get(state.p2.key);
+      let grp = bd.groups.find((g) => !g.ko && (g.liveSlot===next.opponent.slot && g.oppSpecies === oppSp || (!g.oppSpecies && g.oppKey === state.p2.key)));
       if (!grp) {
         grp = {
           id: bd.nextGroupId++,
           oppSlot: state.oppMode === 'trainer' ? state.oppActiveIdx : null,
-          oppSpecies: oppSp,
+          liveSlot:next.opponent.slot, oppSpecies: oppSp,
           oppKey: oppRec ? oppRec.k : state.p2.key,
           oppName: oppRec ? oppRec.locName : ('#' + oppSp),
           oppLevel: next.opponent?.level || state.p2.level,
@@ -1215,8 +1292,7 @@
         bd.groups.push(grp);
       }
 
-      const p1Sp = next.player?.species || 0;
-      const p1Rec = adapter.monByKey.get(p1Sp + '-0') || adapter.speciesList.find((s) => s.dex === p1Sp) || adapter.monByKey.get(state.p1.key);
+      const p1Rec = adapter.monByKey.get(state.p1.key);
       const hpStr = next.opponent && next.opponent.maxHp > 0
         ? (view.hpDisplay === 'flat'
             ? String(next.opponent.hp)
@@ -1252,9 +1328,10 @@
 
     function convertLiveMonToCalc(m, idx) {
       const kExact = `${m.id}-${m.form || 0}`;
-      const rec = adapter.monByKey.get(kExact) || adapter.monByKey.get(`${m.id}-0`) || adapter.speciesList.find((s) => s.dex === m.id) || adapter.speciesList[0];
+      const rec = adapter.monByKey.get(kExact) || adapter.monByKey.get(`${m.id}-0`);
+      if(!rec)return null;
       const nat = adapter.NATURES[m.nature] || 'Hardy';
-      const abil = adapter.abilById.get(m.ability)?.enName || (rec.abilities?.[0] ? (adapter.abilById.get(rec.abilities[0])?.enName || '') : '');
+      const abil = adapter.abilById.get(m.ability)?.enName || '';
       const item = (m.heldItem && window.BB2CalcAdapter?.HELD_ITEMS?.[String(m.heldItem)]) || '';
       const mvs = [0, 1, 2, 3].map((mi) => {
         const id = m.moves && m.moves[mi];
@@ -1262,8 +1339,8 @@
       });
       const ivs = Array.isArray(m.ivs) && m.ivs.length === 6 ? m.ivs.slice() : [31, 31, 31, 31, 31, 31];
       const evs = Array.isArray(m.evs) && m.evs.length === 6 ? m.evs.slice() : [0, 0, 0, 0, 0, 0];
-      const hpPct = (m.maxHp > 0 && Number.isFinite(m.hp)) ? Math.max(1, Math.min(100, Math.round((m.hp / m.maxHp) * 100))) : 100;
-      const hpFlat = (m.maxHp > 0 && Number.isFinite(m.hp) && m.hp > 0) ? m.hp : null;
+      const hpFlat=m.maxHp>0 ? (m.hp??0) : null;
+      const hpPct=hpFlat===null?100:hpFlat===0?0:Math.max(1,Math.round(hpFlat*100/m.maxHp));
       return {
         key: rec.k,
         level: Math.max(1, Math.min(100, Number(m.level) || 50)),
@@ -1277,106 +1354,224 @@
         boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
         curHpPct: hpPct,
         curHpFlat: hpFlat,
-        _uid: 'live:' + idx,
+        _uid: 'p1:' + (m.slot??idx+1),
+        liveSlot:m.slot??idx+1, liveKO:hpFlat===0, livePP:m.pp,
+        liveStats:state.live.autoStats&&m.stats?.length===6?m.stats:null,
+        liveIncomplete:rec.k!==kExact||!abil||!!(m.heldItem&&!item)||!adapter.NATURES[m.nature]||
+          !m.ivs||!m.evs||m.moves?.some((id,i)=>id&&!mvs[i]),
       };
     }
 
-    function syncTeamFromLive() {
-      const lp = (Array.isArray(state.live.party) && state.live.party.length)
-        ? state.live.party
-        : (Array.isArray(state.live.data?.playerParty) && state.live.data.playerParty.length
-            ? state.live.data.playerParty.map((bm, i) => ({
-                id: bm.species,
-                form: 0,
-                level: bm.level,
-                hp: bm.hp,
-                maxHp: bm.maxHp,
-                ability: bm.ability,
-                moves: (bm.moves || []).map((mv) => mv.id),
-                slot: i + 1,
-              }))
-            : null);
-      if (!lp || !lp.length) return false;
-      const team = lp.slice(0, 6).map((m, i) => convertLiveMonToCalc(m, i));
-      state.myTeam = team;
-      if (!saveData) saveData = { trainer: 'Live Sync', party: team.map(cloneMon), boxes: [] };
-      else saveData.party = team.map(cloneMon);
-      state.p1Mode = 'save';
-      let actIdx = 0;
-      if (state.live.data?.player?.species) {
-        const pSp = state.live.data.player.species;
-        const hit = team.findIndex((tm) => romIdOfKey(tm.key) === pSp || adapter.monByKey.get(tm.key)?.dex === pSp);
-        if (hit >= 0) actIdx = hit;
+    const connection = guideNavigation() ? window.parent.BB2LiveSession : window.BB2LiveSession;
+    const notice = document.getElementById('c-live-notice');
+    const follow = document.getElementById('c-follow');
+    const install = document.getElementById('c-install');
+    const livePrefs = 'bb2_calc_follow_v1';
+    const preferences = ['autoHp','autoStats','autoField'];
+    try {
+      const prefs = JSON.parse(localStorage.getItem(livePrefs) || '{}');
+      for (const k of preferences) if (typeof prefs[k]==='boolean') state.live[k]=prefs[k];
+    } catch {}
+    let liveKey='', paused=false, manual=null, opponent=null, unsubscribe=null, paint=0;
+    let lastPhase='',demo=null,lastSnapshot=null;
+    function endDemo(){
+      if(demo){Object.assign(state,demo);demo=null;state.live.data=null;state.live.status='connecting';}
+    }
+    function updateNotice(info) {
+      const busy=info.busy||info.paired;
+      const connected=!!info.snapshot;
+      const error=info.phase==='paused'||(!busy&&info.detail&&info.detail!==connection.offText);
+      const mode=error?L.error:connected ? (paused?L.manual:L.connected) : busy ? L.waiting : L.off;
+      notice.hidden=false;
+      notice.dataset.phase=error?'error':connected&&!paused?'active':info.phase;
+      liveSyncTxt.textContent='Live Sync'+(info.busy?' · '+L.cancel:info.paired?' · '+L.disconnect:'');
+      liveSyncBtn.setAttribute('aria-pressed',String(busy));
+      liveSyncBtn.dataset.liveStatus=error?'error':connected?'live':busy?'connecting':'off';
+      document.getElementById('c-live-phase').textContent=mode;
+      const note=connected ? (paused ? L.manualNote : info.snapshot.battle?.source==='overlay167' ? L.experimental : L.party)
+        : !busy&&info.phase==='off'&&(!info.detail||info.detail===connection.offText) ? L.invite : info.detail;
+      document.getElementById('c-live-note').textContent=note;
+      install.href=info.download;
+      install.textContent=L.install;
+      install.hidden=busy;
+      follow.hidden=!connected;
+      follow.textContent=paused?L.resume:L.manual;
+    }
+    function restoreOpponent() {
+      if(!opponent)return;
+      Object.assign(state,opponent);
+      opponent=null;
+    }
+    function restoreManual(){
+      restoreOpponent();
+      if(manual){Object.assign(state,manual);manual=null;}
+      state.live.data=null;state.live.party=null;state.live.onField=[];
+      state.live.session=null;state.live.lastFoes=null;
+    }
+    function realMember(bm,base,side) {
+      const id=bm.species;
+      const mon=convertLiveMonToCalc({...bm,id,form:bm.form??base?.form,
+        nature:bm.nature??base?.nature,ivs:bm.ivs??base?.ivs,evs:bm.evs??base?.evs,
+        heldItem:bm.heldItem??base?.heldItem,moves:(bm.moves||[]).map(m=>m.id)},bm.slot-1);
+      if(!mon)return null;
+      mon.liveSlot=bm.slot;
+      mon._uid=side+':'+bm.slot;
+      mon.livePP=bm.moves.map(m=>m.pp);
+      if(bm.conditions&&typeof bm.conditions.taunt==='boolean')mon.conditions={...bm.conditions};
+      mon.liveIncomplete ||= !bm.types?.length || bm.status==null;
+      mon.liveExtraStages=bm.stages.slice(5);
+      if(state.live.autoStats) {
+        mon.liveStats=[bm.maxHp,...bm.stats];
+        mon.liveTypes=bm.types;
+        mon.boosts=Object.fromEntries(STAT_KEYS.slice(1).map((k,i)=>[k,bm.stages[i]]));
       }
-      state.myActiveIdx = actIdx;
-      state.p1 = cloneMon(team[actIdx]);
-      applyLiveSyncData();
+      return mon;
+    }
+    function applySnapshot(x) {
+      if(x.session!==state.live.session){restoreManual();state.live.session=x.session;}
+      const d=x.battle?.active && x.battle.source==='overlay167' ? x.battle : null;
+      const prev=state.live.data;
+      if(!manual)manual={myTeam:state.myTeam,myActiveIdx:state.myActiveIdx,p1:state.p1,p1Mode:state.p1Mode};
+      const party=(x.party||[]).filter(m=>!m.egg&&m.battleValid===true&&m.maxHp>0);
+      if(!d){restoreOpponent();state.live.lastFoes=null;}
+      let team=d?[]:party.map(convertLiveMonToCalc).filter(Boolean);
+      state.live.onField=[];
+      if(d) {
+        if(!['Singles','Doubles'].includes(d.format)||
+          ![d.playerParty,d.opponentParty].every(list=>Array.isArray(list)&&list.length>=(d.format==='Doubles'?2:1)&&list.length<=6&&
+          new Set(list.map(m=>m.slot)).size===list.length&&
+          list.every(m=>m.slot>=1&&m.slot<=6&&m.hp>=0&&m.hp<=m.maxHp&&m.maxHp>0&&m.stats?.length===5&&
+            m.stages?.length===7&&Array.isArray(m.moves)&&m.moves.length<=4)))return false;
+        const allies=d.playerParty.map(m=>realMember(m,party.find(p=>p.slot===m.slot&&p.id===m.species),'p1'));
+        const foes=d.opponentParty.map(m=>realMember(m,null,'p2'));
+        if(!allies.length||!foes.length||allies.includes(null)||foes.includes(null))return false;
+        const trainer=adapter.matchLiveTrainer(d.opponentParty);
+        // Full PP is only an opening-turn estimate, and only for the lead.
+        const fresh=[...d.playerParty,...d.opponentParty].every(m=>m.moves.every(move=>!move.id||move.pp===move.maxPp));
+        for(const [i,foe] of foes.entries()){
+          if(trainer){foe.trainerId=trainer.id;foe.trainerDifficulty=trainer.difficulty;}
+          foe.openingTurn=i===0&&d.format==='Singles'&&fresh;
+        }
+        if(!opponent)opponent={oppTeam:state.oppTeam,oppActiveIdx:state.oppActiveIdx,oppFainted:state.oppFainted,
+          oppMode:state.oppMode,p2:state.p2,field:state.field,breakdown:state.breakdown,multiHitOverride:state.multiHitOverride};
+        if(!prev){
+          state.field={...state.field,turns:{...state.field.turns}};
+          state.breakdown={...state.breakdown,groups:[],selectedTurnId:null};
+          state.multiHitOverride={};
+        }
+        // The native team order changes on switch. Keep a doubles target
+        // only while that same slot is still on the field.
+        const count=d.format==='Doubles'?2:1;
+        state.live.onField=count===2?[0,1]:[0];
+        team=allies;
+        const pick=(list,old)=>count===2&&!list[1].liveKO&&(list[0].liveKO||list[1].liveSlot===old?.liveSlot)?1:0;
+        state.myActiveIdx=pick(allies,prev&&state.p1);
+        state.oppActiveIdx=pick(foes,prev&&state.p2);
+        state.oppMode='trainer';
+        state.oppTeam=foes;
+        state.oppFainted=new Set(foes.flatMap((m,i)=>m.liveKO?[i]:[]));
+        state.p2=cloneMon(foes[state.oppActiveIdx]);
+        if(state.live.autoField)state.field.gameType=d.format;
+      } else {
+        state.myActiveIdx=Math.max(0,team.findIndex(m=>m.liveSlot===state.p1.liveSlot));
+      }
+      if(!team.length)return false;
+      const pairs=[[team,state.myTeam]];
+      if(d)pairs.push([state.oppTeam,state.live.lastFoes||[]]);
+      for(const [members,old] of pairs){
+        for(const m of members){
+          const prior=old.find(o=>o._uid===m._uid&&o.key===m.key);
+          if(!state.live.autoHp&&prior&&!m.liveKO&&!prior.liveKO){
+            m.curHpFlat=prior.curHpFlat;m.curHpPct=prior.curHpPct;
+          }
+          if(!state.live.autoStats){
+            m.status=prior?.status||'';
+            if(prior)m.boosts={...prior.boosts};
+          }
+        }
+      }
+      state.myTeam=team;state.p1Mode='save';state.p1=cloneMon(team[state.myActiveIdx]);
+      state.live.lastFoes=d?state.oppTeam:null;
+      if(opponent)state.p2=cloneMon(state.oppTeam[state.oppActiveIdx]);
+      state.live.party=party;state.live.data=d;
+      if(d){
+        recordLiveBattleDelta(prev,d);
+        applyLiveSyncData();
+      }
       return true;
     }
-
-    async function pollLiveSyncOnce() {
-      if (!state.live.enabled) return;
-      if (state.live.status === 'demo') return;
-      try {
-        const headers = state.live.token ? { Authorization: 'Bearer ' + state.live.token } : {};
-        let j = null;
-        const urls = state.live.activeUrl
-          ? [state.live.activeUrl]
-          : ['http://127.0.0.1:8765/api/v1/live', 'http://127.0.0.1:8766/api/v1/live'];
-        for (const url of urls) {
-          try {
-            const r = await fetch(url, { headers, cache: 'no-store', signal: AbortSignal.timeout(1800) });
-            if (r.ok) {
-              const cand = await r.json();
-              if (cand && cand.battle && cand.battle.active) { j = cand; state.live.activeUrl = url; break; }
-              if (!j) { j = cand; state.live.activeUrl = url; }
-            }
-          } catch {}
-        }
-        if (!j) { state.live.activeUrl = ''; throw new Error('Offline'); }
-        if (Array.isArray(j.party) && j.party.length) {
-          state.live.party = j.party;
-        }
-        if (j && j.battle && j.battle.active) {
-          const prevData = state.live.data;
-          state.live.status = 'live';
-          state.live.data = j.battle;
-          recordLiveBattleDelta(prevData, j.battle);
-          applyLiveSyncData();
-        } else if (state.live.party && state.live.party.length) {
-          state.live.status = 'live';
-          state.live.data = null;
-        } else {
-          state.live.status = 'connecting';
-          state.live.data = null;
-        }
-      } catch {
-        state.live.status = 'offline';
+    function syncConnection(info) {
+      if(state.live.status==='demo'&&info.paired)return;
+      endDemo();
+      const x=info.snapshot;
+      if(x&&liveKey&&lastSnapshot?.party===x.party&&lastSnapshot.battle===x.battle&&lastSnapshot.session===x.session)return;
+      lastSnapshot=x;
+      const next=x?JSON.stringify([x.session,x.battle?.source==='overlay167'
+        ? x.party?.map(m=>[m.slot,m.id,m.nature,m.ivs,m.evs]) : x.party?.map(({raw,exp,pid,...m})=>m),x.battle]):info.phase+info.detail+info.paired;
+      if(next===liveKey&&lastPhase===info.phase)return;
+      lastPhase=info.phase;
+      updateNotice(info);
+      if(paused&&x&&x.session===state.live.session){liveKey=next;return;}
+      if(paused){paused=false;updateNotice(info);}
+      liveKey=next;
+      const wasEnabled=state.live.enabled;
+      state.live.enabled=info.paired;
+      state.live.status=info.paired?'connecting':'off';
+      if(!x){
+        matchupCache.clear();
+        const changed=!!manual||state.live.enabled!==wasEnabled;
+        restoreManual();paused=false;
+        if(!changed)return;
       }
-      updateLiveSyncBtnUi();
-      renderAll();
-    }
-
-    function setLiveSyncEnabled(on) {
-      state.live.enabled = !!on;
-      if (state.live.timer) { clearInterval(state.live.timer); state.live.timer = null; }
-      if (!state.live.enabled) {
-        state.live.status = 'off';
-        state.live.data = null;
-      } else {
-        state.live.status = 'connecting';
-        state.live.buffsOpen = true;
-        state.live.settingsOpen = true;
-        pollLiveSyncOnce();
-        state.live.timer = setInterval(pollLiveSyncOnce, 1500);
+      else if(applySnapshot(x)){
+        state.live.status='live';
+        if(!state.live.data && x.partyComplete===false)document.getElementById('c-live-note').textContent=L.partial;
       }
-      updateLiveSyncBtnUi();
-      renderAll();
+      else{
+        restoreManual();
+        document.getElementById('c-live-note').textContent=L.partial;
+      }
+      if(!paint)paint=requestAnimationFrame(()=>{paint=0;renderAll(true);});
     }
+    function resumeLive(){
+      paused=false;liveKey='';lastPhase='';
+      if(connection)syncConnection(connection.current());
+    }
+    function pauseLive(){
+      if(!state.live.party||!state.live.enabled||paused||!connection||state.live.status==='demo')return;
+      paused=true;
+      for(const m of [state.p1,state.p2,...state.myTeam,...state.oppTeam]){
+        delete m.liveStats;delete m.liveTypes;delete m.livePP;delete m.liveSlot;delete m.liveKO;delete m.liveIncomplete;delete m.liveExtraStages;
+        delete m.conditions;delete m.openingTurn;
+      }
+      state.live.data=null;state.live.onField=[];
+      updateNotice(connection.current());
+    }
+    // Editing a combatant pauses prediction inputs until explicitly resumed.
+    root.addEventListener('change',ev=>{if(ev.target.dataset.ed)pauseLive();},true);
+    root.addEventListener('input',ev=>{if(ev.target.closest('[data-mv-wrap],[data-sp-wrap],[data-ed]'))pauseLive();},true);
+    root.addEventListener('click',ev=>{
+      if(ev.target.closest('[data-mega],[data-mv-pick],[data-sp-pick],[data-p1-mode],[data-opp-mode],[data-toggle-ko],[data-box-swap]'))pauseLive();
+    },true);
+    function subscribe(){
+      if(!connection){liveSyncBtn.disabled=true;notice.hidden=false;document.getElementById('c-live-note').textContent=L.partial;return;}
+      if(unsubscribe)return;
+      unsubscribe=connection.subscribe(syncConnection);
+      resumeLive();
+    }
+    liveSyncBtn.addEventListener('click',()=>{
+      if(!connection)return;
+      const info=connection.current();
+      if(info.busy||info.paired)connection.disconnect();
+      else connection.connect();
+    });
+    follow.addEventListener('click',()=>{if(paused)resumeLive();else{pauseLive();renderAll();}});
+    window.addEventListener('pagehide',()=>{
+      unsubscribe?.();unsubscribe=null;
+      if(paint)cancelAnimationFrame(paint);paint=0;
+    });
+    window.addEventListener('pageshow',subscribe);
 
-    if (liveSyncBtn) {
-      liveSyncBtn.addEventListener('click', () => setLiveSyncEnabled(!state.live.enabled));
-    }
 
     function getActiveBuffEntries() {
       const f = state.field;
@@ -1393,10 +1588,15 @@
         if (f[pfx + 'AuroraVeil']) entries.push({ id: pfx + 'AuroraVeil', kind: pfx, label: `${tag} · ${T('field.aurora_veil')}`, turns: ft[pfx + 'AuroraVeil'] ?? 5, hasTurns: true });
         if (f[pfx + 'Tailwind']) entries.push({ id: pfx + 'Tailwind', kind: pfx, label: `${tag} · ${T('field.tailwind')}`, turns: ft[pfx + 'Tailwind'] ?? 4, hasTurns: true });
         if (f[pfx + 'SR']) entries.push({ id: pfx + 'SR', kind: pfx, label: `${tag} · ${T('field.stealth_rock')}`, turns: null, hasTurns: false });
+        for(const [key,name] of [['ToxicSpikes','Toxic Spikes'],['StickyWeb','Sticky Web']]){
+          const value=f[pfx+key];
+          if(value)entries.push({id:pfx+key,kind:pfx,label:tag+' · '+adapter.localizeMoveName(name)+(value===true?'':' ×'+value),hasTurns:false});
+        }
         if (f[pfx + 'Spikes'] > 0) entries.push({ id: pfx + 'Spikes', kind: pfx, label: `${tag} · ${T('field.spikes')} ×${f[pfx + 'Spikes']}`, turns: null, hasTurns: false });
       };
       addSide('p1', T('calc.your_side'));
       addSide('p2', T('calc.foe_side'));
+      for(const e of entries)if(f[e.id+'Inferred'])e.label+=' ≈';
       return entries;
     }
 
@@ -1426,7 +1626,7 @@
 
       let liveSettingsAcc = '';
       if (state.live.enabled) {
-        const stLbl = state.live.status === 'live' ? T('calc.live_st_live')
+        const stLbl = paused ? L.manual : state.live.status === 'live' ? T('calc.live_st_live')
           : state.live.status === 'demo' ? T('calc.live_st_demo')
           : state.live.status === 'offline' ? T('calc.live_st_offline')
           : T('calc.live_st_connecting');
@@ -1679,8 +1879,64 @@
         </section>`;
     }
 
-    function renderAll() {
-      const { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows, oppMoveHints } = computeAllCalcs();
+    function adviceHtml(a,rows,r2) {
+      if(!a)return state.p1.liveKO||state.p2.liveKO?'<div class="c-advice">'+esc(L.out)+'</div>':'';
+      const {best,threat,danger,switches,setup,heal,faster}=a;
+      const lines=[];
+      function line(name,text,warning=false){
+        lines.push(`<div class="${warning?'c-risk':''}"><b>${esc(name)}</b> ${esc(text)}</div>`);
+      }
+      function describe(r){
+        const ko=r.ko>0?' · KO '+Number((100*r.ko).toFixed(2))+'%':r.lethal?' · KO ?':'';
+        return r.label+' · '+r.normal.min+'–'+r.normal.max+ko;
+      }
+      if(best)line(L.attack,describe(best));
+      if(a.likely)line(L.watch,a.likely===threat?describe(threat):a.likely.label);
+      else if(a.leaders.length)line(L.watch,a.leaders.map(r=>r.label).join(' / '));
+      if(threat&&a.likely!==threat)line(L.threat,describe(threat));
+      if(danger)line(L.risk,L.danger,true);
+      if(faster!=null && a.likely===threat)line(faster===1?L.first:faster===-1?L.last:L.tie,
+        L.priority+' '+best.priority+' / '+threat.priority+' · '+best.speed+' / '+threat.speed);
+      if(setup)line(L.setup,setup.label);
+      if(heal)line(L.heal,heal.label);
+      const others=a.others;
+      if(others.length)line(L.other,others.map(r=>r.label).join(' · '));
+      for(const s of switches.filter(s=>s.hp>s.hazard+s.hit[1]).slice(0,2)){
+        const name=adapter.monByKey.get(s.key)?.locName;
+        const hit=s.hit[1]===0?L.immune:(s.resists?L.resist+' ':'')+s.hit.join('–');
+        line(L.switch+' · '+name, L.hazard+' '+s.hazard+' + '+threat.label+' '+hit+' · '+L.worst+' '+s.worst,s.margin<=0);
+      }
+      const revenge=rows.find(r=>!r.active&&!r.fainted&&r.faster&&
+        r.maxPct>=state.p1.curHpPct&&!state.live.onField?.includes(r.slot));
+      if(best?.lethal&&revenge)line(L.revenge,adapter.monByKey.get(revenge.monState.key)?.locName+' · '+revenge.bestDmgMoveLocal,true);
+      const mask=window.BB2Gen5AI.trainerMask(state.p2.trainerId,state.p2.trainerDifficulty||state.oppDiff);
+      if(mask!==null)line(L.flags,'0x'+mask.toString(16).toUpperCase());
+      if(!lines.length)return '';
+      return `<aside class="c-advice"><header><strong>${esc(L.title)}</strong> ${esc(L.note)} ${state.field.gameType==='Doubles'?esc(L.double):''}</header><div>${lines.join('')}</div></aside>`;
+    }
+
+    let calcKey='',cached;
+    function currentCalcs(){
+      syncActiveMonToTeam('p1');
+      syncActiveMonToTeam('p2');
+      const key=JSON.stringify([state.p1,state.p2,state.p1Mode,state.oppMode,state.myTeam,state.myActiveIdx,
+        state.oppTeam,state.oppActiveIdx,[...state.oppFainted],state.field,state.multiHitOverride,state.live.onField,state.oppDiff]);
+      if(calcKey!==key){
+        const result=computeAllCalcs();
+        result.advice=window.BB2Gen5AI.advise({adapter,state,matchupCache,...result});
+        cached=result;
+        calcKey=key;
+      }
+      return cached;
+    }
+
+
+    // Do not rebuild either editor or replace a focused field while HP
+    // ticks down. Fall back to the full layout on a switch, KO or new effect.
+    let previousLayout='';
+    function renderAll(fromLive=false) {
+      const { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows, oppMoveHints, advice } = currentCalcs();
+      topDiffWrap.hidden=!!opponent&&!paused;
       const p1Rec = adapter.monByKey.get(state.p1.key) || adapter.speciesList[0];
       const p2Rec = adapter.monByKey.get(state.p2.key) || adapter.speciesList[0];
 
@@ -1700,27 +1956,35 @@
         const maxP = r.normal ? r.normal.maxPct : 0;
         const defCurHp = side === 'p1' ? (p2Calc.originalCurHP || p2Calc.maxHP()) : (p1Calc.originalCurHP || p1Calc.maxHP());
         const hint = side === 'p2' ? (oppMoveHints[r.idx] || {}) : {};
-        const seesKo = !!(r.normal && r.normal.max > 0 && (hint.seesKo || r.normal.max >= defCurHp));
+        const seesKo = !!(r.pp!==0&&r.normal && r.normal.max > 0 && (hint.seesKo || r.normal.max >= defCurHp));
         let dmgTxt = '—';
-        if (!r.empty && r.normal) {
+        if (!r.empty && !r.failed && r.normal) {
           dmgTxt = fmtRange(r.normal);
           if (view.showCrit && r.crit && r.crit.max > 0) {
             dmgTxt += ` / ${fmtRange(r.crit)}`;
           }
         }
-        const forcedBadge = hint.forcedUse
-          ? `<span class="c-forced-badge" title="${esc(T('calc.forced_use_tip'))}">#forced use</span>`
+        const forcedBadge = hint.forcedUse&&r.pp!==0
+          ? `<span class="c-forced-badge">${esc(L.pivot)}</span>`
           : '';
-        return `<button type="button" class="c-mv-btn${sel ? ' selected' : ''}" data-pick-calc="${side}:${r.idx}"><span class="c-mv-lbl">${esc(r.label)}${forcedBadge}</span><span class="pct ${pctClass(maxP, seesKo)}">${dmgTxt}</span></button>`;
+        return `<button type="button" class="c-mv-btn${sel ? ' selected' : ''}" data-pick-calc="${side}:${r.idx}"><span class="c-mv-lbl">${esc(r.label)}${r.failed?' · ?':''}${r.pp===0?' · 0 PP':''}${forcedBadge}</span><span class="pct ${pctClass(maxP, seesKo)}">${dmgTxt}</span></button>`;
       }).join('');
 
       const activeDetail = (state.selectedCalc.side === 'p1' ? r1 : r2)[state.selectedCalc.moveIdx] || r1[0];
       const teamCls = view.teamLayout === 'vertical' ? 'vert' : 'horiz';
 
+      const layout=state.live.data&&state.live.autoHp&&state.live.status==='live'
+        ? JSON.stringify([state.myTeam,state.oppTeam,state.myActiveIdx,state.oppActiveIdx,state.field,view,
+          state.live.onField,state.live.autoStats,state.live.autoField],(key,v)=>key==='curHpFlat'||key==='curHpPct'?undefined:v) : '';
+      const predictionFor=row=>row.fainted?'':row.slot===state.oppActiveIdx?advice?.leaders.map(r=>r.label).join(' / '):row.predictedLocal;
+      const hpOnly=fromLive===true&&layout&&layout===previousLayout;
+      previousLayout=layout;
+
       // LEFT: Editable 6-slot Team + Collapsible Icon Box
       let leftTeamBoxHtml = '';
       if (state.p1Mode === 'save') {
-        if (!saveData || (!saveData.party.length && !saveData.boxes.length)) {
+        const boxData=state.live.party&&!paused?{trainer:'Live Sync',party:state.myTeam,boxes:[]}:saveData;
+        if (!boxData || (!boxData.party.length && !boxData.boxes.length)) {
           leftTeamBoxHtml = `
             <div class="c-team-wrap">
               <div class="c-sublbl">${esc(T('calc.no_save_yet'))}</div>
@@ -1735,29 +1999,29 @@
             const isAct = idx === state.myActiveIdx;
             if (teamCls === 'vert') {
               return `
-                <button type="button" class="c-slot-card${isAct ? ' active' : ''}" data-my-slot="${idx}">
+                <button type="button" class="c-slot-card${state.live.onField.includes(idx)?' c-on-field':''}${isAct ? ' active' : ''}" data-my-slot="${idx}">
                   ${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}
                   <div class="c-slot-info">
-                    <span class="c-slot-name">${esc(rec.locName)}</span>
+                    <span class="c-slot-name">${esc(rec.locName)}${m.liveKO?' · KO':''}</span>
                     <span class="c-slot-sub">Lv${m.level} · ${esc(adapter.localizeAbilityName(m.ability))}</span>
                   </div>
                 </button>`;
             }
             return `
-              <button type="button" class="c-slot-card${isAct ? ' active' : ''}" data-my-slot="${idx}" title="${esc(rec.locName)} Lv${m.level}">
+              <button type="button" class="c-slot-card${state.live.onField.includes(idx)?' c-on-field':''}${isAct ? ' active' : ''}" data-my-slot="${idx}" title="${esc(rec.locName)} Lv${m.level}">
                 ${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}
-                <span class="c-slot-name">${esc(rec.locName)}</span>
+                <span class="c-slot-name">${esc(rec.locName)}${m.liveKO?' · KO':''}</span>
                 <span class="c-slot-sub">Lv${m.level}</span>
               </button>`;
           }).join('');
 
           const inTeamUids = new Set(state.myTeam.map((m) => m._uid).filter(Boolean));
           let boxDrawerHtml = '';
-          if (state.boxOpen) {
+          if (state.boxOpen&&boxData===saveData) {
             const bf = state.boxFilter.trim().toLowerCase();
             const allBoxPool = [
-              ...saveData.party.map((m, i) => ({ m, uid: 'party:' + i })),
-              ...saveData.boxes.map((m, i) => ({ m, uid: 'box:' + i })),
+              ...boxData.party.map((m, i) => ({ m, uid: 'party:' + i })),
+              ...boxData.boxes.map((m, i) => ({ m, uid: 'box:' + i })),
             ];
             const iconsHtml = allBoxPool.map(({ m, uid }) => {
               const rec = adapter.monByKey.get(m.key) || adapter.speciesList[0];
@@ -1780,9 +2044,9 @@
           leftTeamBoxHtml = `
             <div class="c-team-wrap">
               <div class="c-team-bar-head">
-                <span class="c-sublbl">${esc(saveData.trainer || T('calc.party'))} · ${esc(T('calc.party'))} (${state.myTeam.length})</span>
-                <button type="button" class="c-chip" id="c-toggle-box" aria-pressed="${state.boxOpen}">
-                  ${state.boxOpen ? '▾ ' + esc(T('calc.hide_box')) : '▸ ' + esc(T('calc.show_box'))} (${saveData.boxes.length})
+                <span class="c-sublbl">${esc(boxData.trainer || T('calc.party'))} · ${esc(T('calc.party'))} (${state.myTeam.length})</span>
+                <button type="button" class="c-chip" id="c-toggle-box" ${boxData!==saveData?'hidden':''} aria-pressed="${state.boxOpen}">
+                  ${state.boxOpen ? '▾ ' + esc(T('calc.hide_box')) : '▸ ' + esc(T('calc.show_box'))} (${boxData.boxes.length})
                 </button>
               </div>
               <div class="c-team-slots ${teamCls}">${slotsHtml}</div>
@@ -1833,15 +2097,18 @@
               (rec.sprite ? '<img src="' + esc(rec.sprite) + '" alt="">' : '') +
               '<span class="c-slot-name">' + esc(rec.locName) + '</span><button type="button" class="c-ko-btn" data-toggle-ko="' + row.slot + '">KO</button></div>';
           }
+          const predicted=predictionFor(row);
+          const prediction=predicted?`<span class="c-slot-sub" data-prediction="${row.slot}" title="${esc(L.watch+' · '+predicted)}">≈ ${esc(predicted)}</span>`:'';
           const rankTxt = row.fainted ? 'KO' : row.active ? 'ON' : ('#' + row.orderRank);
           const rankCls = row.orderRank === 1 ? 'next1' : row.orderRank === 2 ? 'next2' : '';
           if (teamCls === 'vert') {
             return `
-              <div class="c-slot-card${row.active ? ' active' : ''}${row.fainted ? ' fainted' : ''}" data-opp-slot="${row.slot}">
+              <div class="c-slot-card${state.live.onField.includes(row.slot)?' c-on-field':''}${row.slot===state.oppActiveIdx ? ' active' : ''}${row.fainted ? ' fainted' : ''}" data-opp-slot="${row.slot}">
                 <span class="c-ai-rank ${rankCls}">${rankTxt}</span>
                 ${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}
                 <div class="c-slot-info">
                   <span class="c-slot-name">${esc(rec.locName)} <small style="color:var(--muted)">Lv${row.monState.level}</small></span>
+                  ${prediction}
                   <span class="c-slot-sub">${esc(row.bestMoveLocal)} · ${row.minPct.toFixed(0)}–${row.maxPct.toFixed(0)}%</span>
                 </div>
                 <span class="c-ai-score">${row.score} BP</span>
@@ -1851,7 +2118,7 @@
           // Horizontal single-row card matching Your Team row!
           const tip = `${rec.locName} Lv${row.monState.level} · AI: ${row.score} BP (${row.bestMoveLocal}, ${row.minPct.toFixed(0)}-${row.maxPct.toFixed(0)}%)`;
           return `
-            <div class="c-slot-card${row.active ? ' active' : ''}${row.fainted ? ' fainted' : ''}" data-opp-slot="${row.slot}" title="${esc(tip)}">
+            <div class="c-slot-card${state.live.onField.includes(row.slot)?' c-on-field':''}${row.slot===state.oppActiveIdx ? ' active' : ''}${row.fainted ? ' fainted' : ''}" data-opp-slot="${row.slot}" title="${esc(tip)}">
               <div class="c-slot-top-row">
                 <span class="c-ai-rank ${rankCls}">${rankTxt}</span>
                 <button type="button" class="c-ko-btn${row.fainted ? ' is-ko' : ''}" data-toggle-ko="${row.slot}">KO</button>
@@ -1859,13 +2126,14 @@
               ${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}
               <span class="c-slot-name">${esc(rec.locName)}</span>
               <span class="c-slot-sub">Lv${row.monState.level} · ${row.score}BP</span>
+              ${prediction}
             </div>`;
         }).join('');
 
         let oppTeamSectionHtml = '';
         if (state.oppLoading) {
           oppTeamSectionHtml = `<div class="c-team-wrap"><div class="c-status-msg">${esc(T('calc.loading_region'))}</div></div>`;
-        } else if (curTr && curTr.isPool) {
+        } else if (!opponent && curTr && curTr.isPool) {
           const curVar = curTr.variants[state.oppVariantIdx] || curTr.variants[0];
           const poolList = (curVar && ((curVar.pool && curVar.pool.length) ? curVar.pool : curVar.party)) || [];
           const inOppPoolSet = new Set(state.oppTeam.map((m) => m._poolIdx).filter((x) => x !== undefined));
@@ -1919,6 +2187,7 @@
           </div>
           ${variantBar}
           ${oppTeamSectionHtml}`;
+        if(opponent)oppTopHtml=oppTeamSectionHtml;
       }
 
       // CENTER: Field Panel (Singles / Doubles / Triples + Standard & Primal Weathers + Terrains + Trick Room / Gravity / Magic Room)
@@ -1979,8 +2248,8 @@
         : '';
 
       const bdHtml = renderBreakdownHtml();
-      const calcMainHtml = `
-        ${fmtBannerHtml}
+      const summary = `
+        ${adviceHtml(advice,aiRows,r2)}
         <section class="c-results">
           <div class="c-res-card">
             <div class="c-res-head">
@@ -1999,15 +2268,41 @@
         </section>
 
         <section class="c-detail-bar">
-          <div class="c-detail-main">${esc(p2Calc ? activeDetail?.headline || '—' : pendingLabel)}</div>
+          <div class="c-detail-main">${esc(activeDetail?.failed ? L.uncertain : p2Calc ? activeDetail?.headline || '—' : pendingLabel)}</div>
           <div class="c-detail-grid">
-            ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.normal_hit'), activeDetail.normal, false) : ''}
-            ${activeDetail && !activeDetail.empty ? renderDamageLine(T('calc.crit_hit'), activeDetail.crit, true) : ''}
+            ${activeDetail && !activeDetail.failed && !activeDetail.empty ? renderDamageLine(T('calc.normal_hit'), activeDetail.normal, false) : ''}
+            ${activeDetail && !activeDetail.failed && !activeDetail.empty ? renderDamageLine(T('calc.crit_hit'), activeDetail.crit, true) : ''}
             ${renderCritChanceLine(activeDetail)}
             ${renderMultiHitAvgLine(activeDetail)}
           </div>
         </section>
 
+      `;
+      const previous=hpOnly&&root.querySelector('.c-summary');
+      if(previous){
+        previous.innerHTML=summary;
+        for(const row of aiRows){
+          const label=predictionFor(row),node=root.querySelector('[data-prediction="'+row.slot+'"]');
+          if(node&&!label){node.textContent=node.title='';}
+          else if(node&&label&&node.textContent!=='≈ '+label){
+            node.textContent='≈ '+label;
+            node.title=L.watch+' · '+label;
+          }
+        }
+        for(const [side,poke,member] of [['p1',p1Calc,state.p1],['p2',p2Calc,state.p2]]){
+          const input=root.querySelector(`[data-ed="${side}"][data-prop^="curHp"]`);
+          if(!input||!poke)continue;
+          input.value=view.hpDisplay==='flat'?poke.originalCurHP:member.curHpPct;
+          input.closest('.c-field').querySelector('label').textContent=
+            T(view.hpDisplay==='flat'?'calc.hp_flat':'calc.hp_pct')+' ('+poke.originalCurHP+'/'+poke.maxHP()+')';
+        }
+        const historyPanel=root.querySelector('.c-bd-panel');
+        if(historyPanel&&view.bdOpen&&!historyPanel.contains(document.activeElement))historyPanel.outerHTML=bdHtml;
+        return;
+      }
+      const calcMainHtml=`
+        ${fmtBannerHtml}
+        <div class="c-summary">${summary}</div>
         <section class="c-grid">
           <!-- LEFT: YOUR TEAM + COLLAPSIBLE ICON BOX + EDITOR -->
           <div class="c-panel">
@@ -2035,44 +2330,44 @@
             ${romBadges}
             ${doublesOptsHtml}
             <div class="c-fgroup">
-              <span class="c-sublbl">${esc(T('calc.weather'))}</span>
+              <span class="c-sublbl">${esc(T('calc.weather'))}${state.field.weatherInferred?' ≈':''}</span>
               <div class="c-chips">${weatherBtns}</div>
             </div>
             <div class="c-fgroup">
-              <span class="c-sublbl">${esc(T('calc.terrain'))}</span>
+              <span class="c-sublbl">${esc(T('calc.terrain'))}${state.field.terrainInferred?' ≈':''}</span>
               <div class="c-chips">${terrainBtns}</div>
             </div>
             <div class="c-fgroup">
               <span class="c-sublbl">${esc(T('calc.global_effects'))}</span>
               <div class="c-chips">
-                <button type="button" class="c-chip" data-f-tog="isTrickRoom" aria-pressed="${state.field.isTrickRoom}">${esc(T('field.trick_room'))}</button>
-                <button type="button" class="c-chip" data-f-tog="isGravity" aria-pressed="${state.field.isGravity}">${esc(T('field.gravity'))}</button>
-                <button type="button" class="c-chip" data-f-tog="isMagicRoom" aria-pressed="${state.field.isMagicRoom}">${esc(T('field.magic_room'))}</button>
+                <button type="button" class="c-chip" data-f-tog="isTrickRoom" aria-pressed="${state.field.isTrickRoom}">${esc(T('field.trick_room'))}${state.field.isTrickRoomInferred?' ≈':''}</button>
+                <button type="button" class="c-chip" data-f-tog="isGravity" aria-pressed="${state.field.isGravity}">${esc(T('field.gravity'))}${state.field.isGravityInferred?' ≈':''}</button>
+                <button type="button" class="c-chip" data-f-tog="isMagicRoom" aria-pressed="${state.field.isMagicRoom}">${esc(T('field.magic_room'))}${state.field.isMagicRoomInferred?' ≈':''}</button>
               </div>
             </div>
             <div class="c-fgroup">
               <div class="c-sides">
                 <div class="c-side-box">
                   <span class="c-sublbl">${esc(T('calc.your_side'))}</span>
-                  <label><input type="checkbox"${state.field.p1Reflect ? ' checked' : ''} data-f-chk="p1Reflect"> ${esc(T('field.reflect'))}</label>
-                  <label><input type="checkbox"${state.field.p1LightScreen ? ' checked' : ''} data-f-chk="p1LightScreen"> ${esc(T('field.light_screen'))}</label>
-                  <label><input type="checkbox"${state.field.p1AuroraVeil ? ' checked' : ''} data-f-chk="p1AuroraVeil"> ${esc(T('field.aurora_veil'))}</label>
-                  <label><input type="checkbox"${state.field.p1Tailwind ? ' checked' : ''} data-f-chk="p1Tailwind"> ${esc(T('field.tailwind'))}</label>
-                  <label><input type="checkbox"${state.field.p1SR ? ' checked' : ''} data-f-chk="p1SR"> ${esc(T('field.stealth_rock'))}</label>
+                  <label><input type="checkbox"${state.field.p1Reflect ? ' checked' : ''} data-f-chk="p1Reflect"> ${esc(T('field.reflect'))}${state.field.p1ReflectInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p1LightScreen ? ' checked' : ''} data-f-chk="p1LightScreen"> ${esc(T('field.light_screen'))}${state.field.p1LightScreenInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p1AuroraVeil ? ' checked' : ''} data-f-chk="p1AuroraVeil"> ${esc(T('field.aurora_veil'))}${state.field.p1AuroraVeilInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p1Tailwind ? ' checked' : ''} data-f-chk="p1Tailwind"> ${esc(T('field.tailwind'))}${state.field.p1TailwindInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p1SR ? ' checked' : ''} data-f-chk="p1SR"> ${esc(T('field.stealth_rock'))}${state.field.p1SRInferred?' ≈':''}</label>
                   <label><input type="checkbox"${state.field.p1HelpingHand ? ' checked' : ''} data-f-chk="p1HelpingHand"> ${esc(T('field.helping_hand'))}</label>
                   ${sideExtrasHtml('p1')}
-                  <div class="c-spikes-row"><span>${esc(T('field.spikes'))}</span><div class="c-chips">${spikesBtns('p1Spikes')}</div></div>
+                  <div class="c-spikes-row"><span>${esc(T('field.spikes'))}${state.field.p1SpikesInferred?' ≈':''}</span><div class="c-chips">${spikesBtns('p1Spikes')}</div></div>
                 </div>
                 <div class="c-side-box">
                   <span class="c-sublbl">${esc(T('calc.foe_side'))}</span>
-                  <label><input type="checkbox"${state.field.p2Reflect ? ' checked' : ''} data-f-chk="p2Reflect"> ${esc(T('field.reflect'))}</label>
-                  <label><input type="checkbox"${state.field.p2LightScreen ? ' checked' : ''} data-f-chk="p2LightScreen"> ${esc(T('field.light_screen'))}</label>
-                  <label><input type="checkbox"${state.field.p2AuroraVeil ? ' checked' : ''} data-f-chk="p2AuroraVeil"> ${esc(T('field.aurora_veil'))}</label>
-                  <label><input type="checkbox"${state.field.p2Tailwind ? ' checked' : ''} data-f-chk="p2Tailwind"> ${esc(T('field.tailwind'))}</label>
-                  <label><input type="checkbox"${state.field.p2SR ? ' checked' : ''} data-f-chk="p2SR"> ${esc(T('field.stealth_rock'))}</label>
+                  <label><input type="checkbox"${state.field.p2Reflect ? ' checked' : ''} data-f-chk="p2Reflect"> ${esc(T('field.reflect'))}${state.field.p2ReflectInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p2LightScreen ? ' checked' : ''} data-f-chk="p2LightScreen"> ${esc(T('field.light_screen'))}${state.field.p2LightScreenInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p2AuroraVeil ? ' checked' : ''} data-f-chk="p2AuroraVeil"> ${esc(T('field.aurora_veil'))}${state.field.p2AuroraVeilInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p2Tailwind ? ' checked' : ''} data-f-chk="p2Tailwind"> ${esc(T('field.tailwind'))}${state.field.p2TailwindInferred?' ≈':''}</label>
+                  <label><input type="checkbox"${state.field.p2SR ? ' checked' : ''} data-f-chk="p2SR"> ${esc(T('field.stealth_rock'))}${state.field.p2SRInferred?' ≈':''}</label>
                   <label><input type="checkbox"${state.field.p2HelpingHand ? ' checked' : ''} data-f-chk="p2HelpingHand"> ${esc(T('field.helping_hand'))}</label>
                   ${sideExtrasHtml('p2')}
-                  <div class="c-spikes-row"><span>${esc(T('field.spikes'))}</span><div class="c-chips">${spikesBtns('p2Spikes')}</div></div>
+                  <div class="c-spikes-row"><span>${esc(T('field.spikes'))}${state.field.p2SpikesInferred?' ≈':''}</span><div class="c-chips">${spikesBtns('p2Spikes')}</div></div>
                 </div>
               </div>
             </div>
@@ -2242,7 +2537,7 @@
         } else if (firstOpt) {
           mon.moves[idx] = firstOpt.dataset.mvPick;
         } else {
-          mon.moves[idx] = adapter.resolveMoveEnName(inp.value);
+          mon.moves[idx] = adapter.resolveMoveEnName(inp.value,true);
         }
         syncActiveMonToTeam(side);
         closeAllMoveMenus();
@@ -2361,6 +2656,7 @@
       if (mySlot) {
         const idx = Number(mySlot.dataset.mySlot);
         if (state.myTeam[idx]) {
+          if(opponent&&!state.live.onField.includes(idx))pauseLive();
           syncActiveMonToTeam('p1');
           state.myActiveIdx = idx;
           state.p1 = cloneMon(state.myTeam[idx]);
@@ -2438,6 +2734,7 @@
       if (oppSlot) {
         const slot = Number(oppSlot.dataset.oppSlot);
         if (state.oppTeam[slot]) {
+          if(opponent&&!state.live.onField.includes(slot))pauseLive();
           syncActiveMonToTeam('p2');
           state.oppActiveIdx = slot;
           state.p2 = cloneMon(state.oppTeam[slot]);
@@ -2551,16 +2848,17 @@
       }
 
       const fw = t.closest('[data-f-weather]');
-      if (fw) { state.field.weather = fw.dataset.fWeather; renderAll(); return; }
+      if (fw) { delete state.field.weatherInferred; state.field.weather = fw.dataset.fWeather; renderAll(); return; }
       const ft = t.closest('[data-f-terrain]');
-      if (ft) { state.field.terrain = ft.dataset.fTerrain; renderAll(); return; }
+      if (ft) { delete state.field.terrainInferred; state.field.terrain = ft.dataset.fTerrain; renderAll(); return; }
       const ftype = t.closest('[data-f-type]');
       if (ftype) { state.field.gameType = ftype.dataset.fType; renderAll(); return; }
       const ftog = t.closest('[data-f-tog]');
-      if (ftog) { state.field[ftog.dataset.fTog] = !state.field[ftog.dataset.fTog]; renderAll(); return; }
+      if (ftog) { delete state.field[ftog.dataset.fTog+'Inferred']; state.field[ftog.dataset.fTog] = !state.field[ftog.dataset.fTog]; renderAll(); return; }
       const fsp = t.closest('[data-f-spikes]');
       if (fsp) {
         const [k, n] = fsp.dataset.fSpikes.split(':');
+        delete state.field[k+'Inferred'];
         state.field[k] = Number(n);
         renderAll();
         return;
@@ -2576,42 +2874,31 @@
       const lOpt = t.closest('[data-live-opt]');
       if (lOpt) {
         const k = lOpt.dataset.liveOpt;
-        state.live[k] = !state.live[k];
-        applyLiveSyncData();
-        renderAll();
+        if(!preferences.includes(k))return;
+        state.live[k]=!state.live[k];
+        try{localStorage.setItem(livePrefs,JSON.stringify(Object.fromEntries(preferences.map(k=>[k,state.live[k]]))));}catch{}
+        if(state.live.status==='demo'){applyLiveSyncData();renderAll();}
+        else resumeLive();
         return;
       }
-      if (t.closest('#c-live-sync-team')) {
-        if (syncTeamFromLive()) renderAll();
-        return;
-      }
-      if (t.closest('#c-live-demo')) {
-        if (state.live.status === 'demo') {
-          state.live.status = 'connecting';
-          state.live.data = null;
-          // Clear demo-applied field conditions when leaving Preview
-          state.field.weather = '';
-          state.field.terrain = '';
-          state.field.isTrickRoom = false;
-          state.field.p1AuroraVeil = false;
-          state.field.p1Tailwind = false;
-          state.field.p2SR = false;
-          state.field.p2Spikes = 0;
-          updateLiveSyncBtnUi();
-          renderAll();
-          pollLiveSyncOnce();
-        } else {
-          state.live.status = 'demo';
-          state.live.data = buildDemoLiveData();
-          applyLiveSyncData();
-          updateLiveSyncBtnUi();
-          renderAll();
-        }
-        return;
+      if(t.closest('#c-live-sync-team')){endDemo();resumeLive();return;}
+      if(t.closest('#c-live-demo')){
+        if(demo){endDemo();resumeLive();renderAll();return;}
+        const data=buildDemoLiveData();
+        if(!data)return;
+        demo={field:state.field,p1:state.p1,p2:state.p2,myTeam:state.myTeam,oppTeam:state.oppTeam};
+        state.field={...state.field,turns:{...state.field.turns}};
+        state.p1=cloneMon(state.p1);state.p2=cloneMon(state.p2);
+        state.myTeam=state.myTeam.map(cloneMon);state.oppTeam=state.oppTeam.map(cloneMon);
+        state.live.status='demo';state.live.data=data;
+        document.getElementById('c-live-note').textContent=T('calc.live_st_demo');
+        follow.hidden=true;
+        applyLiveSyncData();renderAll();return;
       }
       const bRm = t.closest('[data-buff-rm]');
       if (bRm) {
         const id = bRm.dataset.buffRm;
+        delete state.field[id+'Inferred'];
         if (id === 'weather') state.field.weather = '';
         else if (id === 'terrain') state.field.terrain = '';
         else if (id.endsWith('Spikes')) state.field[id] = 0;
@@ -2627,6 +2914,7 @@
       if (el.id === 'c-bd-fx-sel') { state.breakdown.fxPick = el.value; return; }
       if (el.id === 'c-bd-fx-turns') { state.breakdown.fxTurns = el.value; return; }
       if (el.dataset.buffTurn) {
+        delete state.field[el.dataset.buffTurn+'Inferred'];
         state.field.turns[el.dataset.buffTurn] = Math.max(1, Math.min(9, Number(el.value) || 1));
         return;
       }
@@ -2688,6 +2976,7 @@
 
       if (el.dataset.fChk) {
         state.field[el.dataset.fChk] = el.checked;
+        delete state.field[el.dataset.fChk+'Inferred'];
         renderAll();
         return;
       }
@@ -2832,7 +3121,8 @@
     });
 
     renderTopDiff();
-    renderAll();
+    subscribe();
+    if(!paint)renderAll();
   }
 
   boot();

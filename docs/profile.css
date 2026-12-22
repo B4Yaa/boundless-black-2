@@ -213,3 +213,5 @@ main#dex:not([hidden]){display:block!important;overflow-x:visible!important;over
  #profile .pf-badge-panel{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
  #profile .pf-badge-panel>:not(.pf-badge-region){grid-column:1/-1}
 }
+
+#profile, .plus-slot, .plus-fields { font-variant-numeric: tabular-nums; }

@@ -59,8 +59,8 @@
   },
   async importSave(child,file){if(!owns(child))return false;return window.bb2Profile.importManualSave(file);}
  });
- // Only the normal top-level Calc link is intercepted. Trainer links already
- // open in a separate tab; Ctrl/middle-click and standalone URLs stay native.
+ // Trainer cards update their parameters on click before this bubbles.
+ // Modified clicks and explicit targets keep native browser navigation.
  document.addEventListener('click',e=>{
   const a=e.target.closest?.('a[href]');
   if(!a||!plain(e)||e.defaultPrevented||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;

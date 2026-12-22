@@ -830,8 +830,6 @@
     if (!btn) {
       btn = card.ownerDocument.createElement('a');
       btn.className = 'tr-calc-btn';
-      btn.target = '_blank';
-      btn.rel = 'noopener';
       btn.title = T('calc.open_in_calc');
       btn.setAttribute('aria-label', T('calc.open_in_calc'));
       btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="8.01" y2="19"/><line x1="12" y1="19" x2="16" y2="19"/></svg>';
@@ -839,13 +837,13 @@
       if (fold) who.insertBefore(btn, fold);
       else who.appendChild(btn);
     }
+    btn.removeAttribute('target');
     btn.href = buildCalcUrl(card);
     if (!CALC_BOUND.has(btn)) {
       CALC_BOUND.add(btn);
-      btn.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        btn.href = buildCalcUrl(card);
-      });
+      const refreshUrl = () => { btn.href = buildCalcUrl(card); };
+      btn.addEventListener('pointerdown', refreshUrl);
+      btn.addEventListener('click', refreshUrl);
     }
   }
 

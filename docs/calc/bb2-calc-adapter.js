@@ -52,6 +52,7 @@
 
   const MOVE_NAME_ALIASES = {
     ViceGrip: 'Vise Grip',
+    'Elec. Terrain': 'Electric Terrain',
     'Hi Jump Kick': 'High Jump Kick',
     'Faint Attack': 'Feint Attack',
     SmellingSalt: 'Smelling Salts',
@@ -436,7 +437,7 @@
 
     // 3. Dynamically patch ALL 919 ROM moves (BP, type, category, priority) into BB2CalcEngine!
     const moveById = new Map();
-    const moveIdByLower = new Map();
+    const moveIdByLower = new Map(), localMoveIds=new Map();
     const moveIdByToId = new Map();
     const moveList = [];
     for (const [idStr, arr] of Object.entries(dexGame.moves)) {
@@ -456,6 +457,7 @@
       let existingMv = null;
       try { existingMv = gen.moves.get(mId); } catch {}
       if (existingMv) {
+        if (bp > 1) existingMv.basePower = bp;
         existingMv.bp = bp;
         existingMv.type = typeEn;
         existingMv.category = catEn;
@@ -475,7 +477,7 @@
       const mRec = { id, enName, locName, typeIdx: arr[0], typeEn, catEn, bp, acc, pp, priority };
       moveById.set(id, mRec);
       moveIdByLower.set(norm(enName).toLowerCase(), id);
-      moveIdByLower.set(norm(locName).toLowerCase(), id);
+      localMoveIds.set(norm(locName).toLowerCase(), id);
       if (mId && !moveIdByToId.has(mId)) moveIdByToId.set(mId, id);
       const locTid = toID(locName);
       if (locTid && !moveIdByToId.has(locTid)) moveIdByToId.set(locTid, id);
@@ -588,6 +590,32 @@
         if (raw) hints.push(raw);
       }
       return hints;
+    }
+
+    // Never use the trainer previously selected in the editor for a live
+    // battle. Match a complete, unambiguous team, independent of send order.
+    let liveTeams;
+    function matchLiveTrainer(party) {
+      const signature=team=>team.sort().join('|');
+      const key=(id,form,level,moves)=>[id,form||0,level,...moves.filter(Boolean)].join(',');
+      if(!liveTeams){
+        liveTeams=new Map();
+        for(const {members} of verified.sections.trainers.grids){
+          // Starter and difficulty variants can share some slots.
+          const ids=new Set(members.flatMap(m=>m[9][0]));
+          for(const id of ids){
+            const team=members.filter(m=>m[9][0].includes(id));
+            if(!id||team.length>6||new Set(team.map(m=>m[9][3])).size!==team.length)continue;
+            for(const [difficulty,factor] of [['normal',0],['easy',-1],['challenge',1]]){
+              const k=signature(team.map(m=>key(m[9][1],m[9][2],Math.max(1,m[2]+factor*Number(m[3])),m[7])));
+              const old=liveTeams.get(k);
+              if(!liveTeams.has(k))liveTeams.set(k,{id,difficulty});
+              else if(old&&(old.id!==id||old.difficulty!==difficulty))liveTeams.set(k,null);
+            }
+          }
+        }
+      }
+      return liveTeams.get(signature(party.map(m=>key(m.species,m.form,m.level,m.moves.map(move=>move.id)))))||null;
     }
 
     function trainerMember(rm, dl = 0) {
@@ -1146,6 +1174,10 @@
     }
 
     function getEffectiveTypes(monState) {
+      const types = monState?.liveTypes;
+      if (Array.isArray(types) && types.length && types.every(i => Number.isInteger(i) && TYPES_EN[i])) {
+        return { typesEn: types.map(i => TYPES_EN[i]), typesIdx: types };
+      }
       const monRec = monByKey.get(monState?.key) || speciesList[0];
       const k = String(monState?.key || '');
       if (k.startsWith('493-')) {
@@ -1190,21 +1222,34 @@
       };
       const poke = new engine.Pokemon(gen, monRec.calcName, opts);
       poke._bb2Key = String(state.key || '');
+      if (state.liveStats?.length===6 && state.liveStats.every(v=>Number.isInteger(v)&&v>0&&v<=2048)) {
+        const keys=['hp','atk','def','spa','spd','spe'];
+        keys.forEach((key,i)=>{poke.stats[key]=poke.rawStats[key]=state.liveStats[i];});
+        poke.preserveTransformedStatsOnClone=true;
+      }
       if (Number.isFinite(state.curHpFlat) && state.curHpFlat > 0) {
         poke.originalCurHP = Math.max(1, Math.min(poke.maxHP(), Math.round(state.curHpFlat)));
       } else if (Number.isFinite(state.curHpPct) && state.curHpPct < 100 && state.curHpPct > 0) {
         poke.originalCurHP = Math.max(1, Math.round((poke.maxHP() * state.curHpPct) / 100));
       }
+      if (state.liveKO) poke.originalCurHP=0;
       return poke;
     }
 
     function buildCalcMove(enName, isCrit, opts) {
       const mvOpts = { isCrit: !!isCrit };
       if (opts && Number.isFinite(opts.hits) && opts.hits > 0) mvOpts.hits = opts.hits;
-      const mv = new engine.Move(gen, enName, mvOpts);
+      const name = MOVE_NAME_ALIASES[enName] || enName;
+      const rec = moveById.get(moveIdByLower.get(norm(enName).toLowerCase()));
+      if (rec) {
+        mvOpts.overrides = {type:rec.typeEn,category:rec.catEn,priority:rec.priority};
+        // Power 1 is a script sentinel (weight, speed, etc.).
+        if (rec.bp > 1) mvOpts.overrides.basePower = rec.bp;
+      }
+      const mv = new engine.Move(gen, name, mvOpts);
       if (mvOpts.hits) mv._userHits = true;
       if (opts && opts.singleTargetSpread && (mv.target === 'allAdjacent' || mv.target === 'allAdjacentFoes')) {
-        const spreadMv = new engine.Move(gen, enName, { ...mvOpts, overrides: { target: 'normal' } });
+        const spreadMv = new engine.Move(gen, name, { ...mvOpts, overrides: { ...mvOpts.overrides, target: 'normal' } });
         if (mvOpts.hits) spreadMv._userHits = true;
         return spreadMv;
       }
@@ -1341,12 +1386,15 @@
 
       if (overrideType || overrideBp !== null || overrideCat || overrideHits !== null || overrideCrit !== null || overrideTarget) {
         const cloned = calcMove.clone ? calcMove.clone() : new engine.Move(gen, mvName, { isCrit: !!calcMove.isCrit });
-        if (overrideType) cloned.type = overrideType;
+        // The engine clones once more before calculation. Carry dynamic
+        // changes through that constructor too (e.g. Revelation Dance).
+        cloned.overrides = {...cloned.overrides};
+        if (overrideType) cloned.overrides.type = cloned.type = overrideType;
         if (overrideBp !== null) cloned.bp = overrideBp;
-        if (overrideCat) cloned.category = overrideCat;
+        if (overrideCat) cloned.overrides.category = cloned.category = overrideCat;
         if (overrideHits !== null) cloned.hits = overrideHits;
         if (overrideCrit !== null) cloned.isCrit = overrideCrit;
-        if (overrideTarget) cloned.target = overrideTarget;
+        if (overrideTarget) cloned.overrides.target = cloned.target = overrideTarget;
         return cloned;
       }
       return calcMove;
@@ -1581,11 +1629,15 @@
       return line;
     }
 
-    function resolveMoveEnName(mv) {
+    function resolveMoveEnName(mv, localizedInput=false) {
       if (typeof mv === 'number') return moveById.get(mv)?.enName || '';
       const s = norm(mv);
       if (!s) return '';
-      const id = moveIdByLower.get(s.toLowerCase()) || moveIdByToId.get(toID(s));
+      // Internal moves are stored in English. A localized name may
+      // designate a different move (French Barrage vs English Barrage).
+      const key=s.toLowerCase();
+      const id = (localizedInput && localMoveIds.get(key)) || moveIdByLower.get(key) ||
+        localMoveIds.get(key) || moveIdByToId.get(toID(s));
       return id ? moveById.get(id).enName : s;
     }
 
@@ -1782,6 +1834,7 @@
       speciesList,
       moveById,
       moveList,
+      matchLiveTrainer,
       abilById,
       abilList,
       itemList,

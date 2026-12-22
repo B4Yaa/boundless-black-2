@@ -64,7 +64,22 @@ for(const z of raw){
   if(t.key.startsWith('tm:'))assert.equal(codes[t.ref],t.key.slice(3));
  }
 }
-assert.equal(goals.size,924);
+assert.equal(goals.size,962);
+const extraPickups=[...goals].filter(k=>k.startsWith('item:unys-')&&k.includes(':flag:'));
+assert.equal(extraPickups.length,38);
+for(const file of ['en-core','en']){
+ const zones=json('docs/i18n/'+file+'.json').zones;
+ assert.deepEqual(zoneKeys(zones),zoneKeys(raw),file);
+}
+for(const key of extraPickups){
+ const [,id,,flag]=key.split(':');
+ const data={itemReadRevision:ctx.BB2ItemAuto.revision,itemBagIds:[+id.slice(5)]};
+ assert(!ctx.BB2ItemAuto.isCollected(data,key));
+ assert(ctx.BB2ItemAuto.isCollected({...data,itemEventFlags:[+flag]},key));
+}
+for(const [zone,flag] of [['reserve-naturelle-1',1373],['route-3-1',1374]]){
+ assert(raw.find(z=>z.id===zone).items.some(t=>t.key==='item:unys-581:flag:'+flag));
+}
 assert.deepEqual(raw.find(z=>z.id==='puits-ramoloss-1').tms.map(t=>t.key),['tm:CT171']);
 for(const {id,runtime} of languages.languages){
  const zones=id==='fr'?raw:json('docs/'+(runtime?.path||'i18n/en-runtime.json')).zones;

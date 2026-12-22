@@ -40,6 +40,11 @@ for(const [key,{id,region}] of trainerMap){
  assert.equal(region,id>=1000?'johto':'unys',key);
 }
 console.log('PASS:',trainerMap.size,'direct trainer mappings checked against the catalogue.');
+// Every objective must have a rule. The two scripted Colress encounters
+// have catalogue IDs but use event evidence instead of regular victory bits.
+const special=vm.runInContext('({towerBosses,eventTrainerCompletion,gymBadgeFallback,storyBadgeFallback})',ctx);
+for(const key of tracked)assert(trainerMap.has(key)||bossRules.has(key)||workerQuestFlags.has(key)||
+ Object.values(special).some(map=>map.has(key)),key);
 const roomKeys=['rematchAnis','rematchPieris','rematchKunz','rematchPercila'];
 const rematch=ctx.BB2SaveReader.unovaRematch;
 const flags={0x352b:true,0x967:true,0x968:true,0x969:true,0x96a:true};
@@ -149,6 +154,81 @@ for(const mask of [0,0x08,0x20,0x30,0x10,0x40,0]){
 console.log('PASS: Mt. Mortar victory before gift, ordinary win, unrelated Tyrogue, inactive slot, neighbors and rollback.');
 const start=profile.indexOf('const rematchKeys=');
 vm.runInContext(profile.slice(start,profile.indexOf('function differentTrainer(',start))+'\nglobalThis.retain=retainRematch;',ctx);
+// Exercise each direct flag in isolation, including the high Unova IDs.
+// Start with a clean EventWork block and recompute its checksum.
+function checksumEvents(buf){
+ let crc=65535;
+ for(const byte of buf.subarray(0x1ff00,0x203e0)){
+  crc^=byte<<8;
+  for(let n=0;n<8;n++)crc=((crc<<1)^((crc&0x8000)?0x1021:0))&65535;
+ }
+ buf.writeUInt16LE(crc,0x203e2);
+}
+const isolated=Buffer.from(raw);
+isolated.fill(0,at,at+64);
+const carry=vm.runInContext('retainLiveWins',ctx);
+let tested=0;
+for(const [key,{region,id}] of trainerMap){
+ if(bossRules.has(key))continue;
+ const flag=region==='johto'?id-1000:id+1520;
+ const index=(region==='johto'?at:0x2025e)+(flag>>3);
+ isolated[index]|=1<<(flag&7);
+ checksumEvents(isolated);
+ const disk=readWins(isolated),live=decode(replay(isolated,{...disk,gender:0}));
+ for(const d of [disk,live]){
+  assert.deepEqual([...d.trainerWinsUnys],region==='unys'?[id]:[],key);
+  assert.deepEqual([...d.trainerWinsJohto],region==='johto'?[id]:[],key);
+  ctx.state.imported=d;assert(isTrainerCompleted(key),key);
+ }
+ const clock=seconds=>({hours:1,minutes:1,seconds});
+ const source={...disk,shadowIdentity:'A',playTime:clock(12)};
+ for(const [identity,time,expected] of [['A',13,true],['B',13,false],['A',11,false],['A',null,false]]){
+  const target={live:true,shadowIdentity:identity,playTime:time&&clock(time),trainerWinsUnys:[],trainerWinsJohto:[]};
+  carry(target,source);carry(target,source);
+  ctx.state.imported=target;assert.equal(isTrainerCompleted(key),expected,key);
+  assert.equal(target.trainerWinsUnys.length+target.trainerWinsJohto.length,Number(expected));
+ }
+ isolated[index]=0;
+ tested++;
+}
+assert.equal(tested,592);
+const keyFor=id=>[...trainerMap].find(([,e])=>e.id===id)[0];
+const route=[1121,1122,1123].map(keyFor);
+const sample=Buffer.from(raw);
+sample.fill(0,at,at+64);
+for(const [stage,n] of [[0,0],[1,2],[2,3],[3,3],[4,0],[65535,0],[0,0]]){
+ sample.writeUInt16LE(3,sample.indexOf('RGNV',starts[0])+8+0xc4);
+ sample.writeUInt16LE(stage,sample.indexOf('RGNV',starts[1])+8+0xc4);
+ const disk=readWins(sample);
+ for(const d of [disk,decode(replay(sample,{...disk,gender:0}))]){
+  assert.equal(d.trainerEventVars[0x5162],stage);
+  assert.deepEqual(results(d).filter(k=>route.includes(k)).sort(),route.slice(0,n).sort());
+ }
+}
+for(const [id,variable,min,max] of [[135,0x408f,3,3],[848,0x5048,8,11],[177,0x40d4,1,1],[493,0x40f9,4,4],[754,0x4147,1,3],[755,0x4147,2,3],[756,0x4147,3,3],[1207,0x5175,1,4],[1254,0x517e,4,6],[1255,0x517e,4,6]]){
+ for(let value=0;value<=max+1;value++){
+  ctx.state.imported={trainerEventVars:{[variable]:value}};
+  assert.equal(isTrainerCompleted(keyFor(id)),value>=min&&value<=max,keyFor(id));
+ }
+}
+ctx.state.imported={trainerEventFlags:{0x363:true}};
+assert(isTrainerCompleted(keyFor(580)));
+ctx.state.imported={trainerEventFlags:{0x2f8:true}};
+assert(isTrainerCompleted(keyFor(339)));
+// Isolate all additional pickups in each decoder. Never infer location from bag contents.
+vm.runInContext(read('item-auto.js'),ctx);
+const pickups=[...ctx.BB2ItemAuto.keys].filter(k=>k.startsWith('item:unys-'));
+assert.equal(pickups.length,38);
+for(const key of pickups){
+ const f=Number(key.split(':').at(-1)),buf=Buffer.from(raw);
+ const offset=f<0x3000?0x2025e:buf.indexOf('EVNT',starts[1])+8;
+ buf[offset+((f%0x3000)>>3)]|=1<<(f&7);
+ checksumEvents(buf);
+ const disk=readWins(buf),live=decode(replay(buf,{...disk,gender:0}));
+ for(const d of [disk,live])assert.deepEqual(pickups.filter(k=>ctx.BB2ItemAuto.isCollected(d,k)),[key]);
+}
+console.log('PASS: 38 independent ground and hidden pickups, file and live.');
+console.log('PASS:',tested,'isolated victories, identity and playtime guards.');
 for(const path of process.argv.slice(2)){
  const b=fs.readFileSync(path),d=readWins(b),x=replay(b,d),l=decode(x);
  assert.equal(l.shadowIdentity,d.shadowIdentity);

@@ -451,18 +451,21 @@ const workerQuestFlags=new Map([
 // Only repeatable Pokémon Breeders reset their battle flag on map reload.
 bossRules.set("trainer:doc:meanville:champion-mashynn:1",{flag:12468});
 const breederKeys=new Set([...trainerMap.keys()].filter(k=>/:eleve(?:ur|use)-pokemon-/.test(k)));
+const redKey='trainer:mont-argente-sommet:19-20-dresseur-red:1';
 const breederPrefix='bb2-repeatable-trainer-wins-v1:';
 const breederCache=new Map();
 function breederIdentity(decoded){return typeof decoded?.shadowIdentity==='string'&&decoded.shadowIdentity?decoded.shadowIdentity:null;}
 function breederWins(decoded){
  const id=breederIdentity(decoded);if(!id)return new Set();
  const wins=breederCache.get(id)||new Set();
- try{const saved=JSON.parse(localStorage.getItem(breederPrefix+id)||'[]');if(Array.isArray(saved))for(const k of saved)if(breederKeys.has(k))wins.add(k);}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(breederPrefix+id)||'[]');if(Array.isArray(saved))for(const k of saved)if(breederKeys.has(k)||k===redKey)wins.add(k);}catch{}
  breederCache.set(id,wins);return wins;
 }
 function rememberBreederWins(decoded){
  const id=breederIdentity(decoded);if(!id)return;
  const wins=breederWins(decoded);let changed=false;
+ // Mt. Silver script 1293 sets this flag on the victory branch only.
+ if(decoded.trainerEventFlags?.[0xafa]===true&&!wins.has(redKey)){wins.add(redKey);changed=true;}
  for(const k of breederKeys){const e=trainerMap.get(k),ids=e.region==='johto'?decoded.trainerWinsJohto:decoded.trainerWinsUnys;
   if(Array.isArray(ids)&&ids.includes(e.id)&&!wins.has(k)){wins.add(k);changed=true;}}
  if(changed)try{localStorage.setItem(breederPrefix+id,JSON.stringify([...wins]));}catch{}
@@ -490,6 +493,7 @@ const towerBosses=new Map([
  ['trainer:doc:ailleurs:dresseur-boss-harry:1',['white',10]],
 ]);
 function isTrainerDefeated(key){
+ if(key===redKey&&(state.imported?.trainerEventFlags?.[0xafa]===true||breederWins(state.imported).has(key)))return true;
  const boss=towerBosses.get(key);
  if(boss)return state.imported?.tower?.[boss[0]]>=boss[1];
  // Celestial Tower (scripts 676/678/680/682): the quest advances only after each scripted win.
@@ -511,6 +515,24 @@ function isTrainerDefeated(key){
  }
  // Li/Jehan uses a scripted reward flag even when the regular victory bit is absent.
  if(key==='trainer:tour-chetiflor:ancien-jehan:1'&&state.imported?.trainerEventFlags?.[0x3476]===true)return true;
+ // Scripted battles with a separate post-victory step. Keep the
+ // ordinary flag fallback for versions that also record the battle.
+ const id=trainerMap.get(key)?.id;
+ const vars=state.imported?.trainerEventVars;
+ // Route 34, script 1361. The last step is the reward, not another fight.
+ const stage=vars?.[0x5162];
+ if(Number.isInteger(stage)&&stage>=1&&stage<=3&&
+    (id===1121||id===1122||(id===1123&&stage>=2)))return true;
+ // P2 Lab script 478 and Route 5 script 658 (both battle variants).
+ if(id===135&&vars?.[0x408f]===3)return true;
+ if(id===848&&[8,9,10,11].includes(vars?.[0x5048]))return true;
+ if(id===339&&state.imported?.trainerEventFlags?.[0x2f8]===true)return true;
+ if(id===177&&vars?.[0x40d4]===1)return true; // Village Bridge, 510
+ if(id===493&&vars?.[0x40f9]===4)return true; // Striaton, 30
+ if(id===580&&state.imported?.trainerEventFlags?.[0x363]===true)return true; // Seaside Cave, 1030
+ if(id>=754&&id<=756&&[1,2,3].includes(vars?.[0x4147])&&vars[0x4147]>=id-753)return true; // Castelia, 1002
+ if(id===1207&&[1,2,3,4].includes(vars?.[0x5175]))return true; // Dragon's Den, 1649
+ if((id===1254||id===1255)&&[4,5,6].includes(vars?.[0x517e]))return true; // Bell Tower, 1715
  const workerFlag=workerQuestFlags.get(key);
  if(workerFlag!==undefined&&state.imported?.trainerEventFlags?.[workerFlag]===true)return true;
  const requiredBadge=storyBadgeFallback.get(key);
@@ -650,6 +672,7 @@ function getMissingProfile(){
  };
 }
 window.bb2Profile={
+ hasUnknownLiveSpecies:ids=>ids.some(id=>!known.has(id)),
  getPlanInventory(){
   const d=state.imported;
   return d?{eggs:d.planEggs||[],complete:d.boxesRead===40&&d.partyRead===true&&!d.unrecognized,
@@ -661,10 +684,10 @@ window.bb2Profile={
  getTowerProgress:()=>state.imported?.tower,
  syncIdentity:()=>state.imported?.shadowIdentity,
  syncCaught:()=>state.imported?.caught||[],
- getMissingProfile,getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'&&'tower' in state.imported?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
+ getMissingProfile,getLivingCatalogue:()=>livingCatalogue.map(m=>({...m})),getV110EventState:()=>({starter:state.imported?.trainerEventFlags?.[16335]??null,eggMoveCheat:[0,1].includes(state.imported?.trainerEventVars?.[20618])?state.imported.trainerEventVars[20618]===1:null}),getLatestSave:()=>latestSave&&(!liveSession?.snapshot||sameTrainerIdentity(latestSave.decoded,state.imported))?latestSave:null,getLiveState:()=>liveSession?.snapshot?{active:liveSession.active,waiting:liveSession.waiting,snapshot:liveSession.snapshot,pending:!liveSession.active}:null,getNormalSprite:k=>normalSprites.get(k)||'',getStorageView:()=>state.imported?{trainer:state.imported.trainer,identity:state.imported.shadowIdentity||huntIdentity(state.imported),file:state.imported.file,modified:state.imported.fileModifiedAt,boxesRead:state.imported.boxesRead,boxNames:state.imported.boxNames||null,boxMons:state.imported.boxMons||[],boxEggs:state.imported.boxEggs||[],unrecognized:state.imported.unrecognized||0,shinyForms:state.imported.shinyFormsConfirmed||state.imported.shinyForms||[]}:null,trainerDataStatus:()=>!state.imported?'none':state.imported.trainerReadRevision==='20261213-v110-preview1'&&'tower' in state.imported&&0x5162 in (state.imported.trainerEventVars||{})?'ready':'stale',getTrainerIdentity:()=>state.imported?{name:state.imported.trainer,gender:state.imported.gender}:null,getTeam:()=>Array.isArray(state.imported?.partyMons)?state.imported.partyMons:null,
  getCompanionSnapshot:()=>({identity:huntIdentity(state.imported),modified:state.imported?.fileModifiedAt??null,caught:[...(state.imported?importCaught:speciesOwned)],seen:[...(state.imported?importSeen:speciesSeen)],confirmedShiny:validSpecies(state.imported?.shinyConfirmed??state.imported?.shinySpecies),exact:[...exactOwned],summary:getRunSummary(),badgeMasks:Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)]))}),getBadgeMasks:()=>Object.fromEntries(['u','j'].map(r=>[r,[0,1,2,3,4,5,6,7].reduce((m,i)=>badgeValue(r+i,state.imported)?m|1<<i:m,0)])),isTrainerDefeated:isTrainerCompleted,isItemCollected:key=>!!window.BB2ItemAuto?.isCollected(state.imported,key),matches,resetFilter:()=>{if(filter!=='all'||generation!=='all'||formFilter!=='all'||shinyFilter||legendOnly){filter='all';generation='all';formFilter='all';shinyFilter=false;legendOnly=false;applyFilter();}},zoneStatus:status,isLegendCaught,isWildCaught:k=>owned(k)||(isRotomForm(k)&&rotomCompleted()),linkedCaptureForm,getRunSummary,declareHuntShiny,getHuntShinyStatus:id=>Object.prototype.hasOwnProperty.call(state.huntClaims,id)?state.huntClaims[id].status:null,syncNow:()=>{if(syncTimer)scheduleSync(0);}};
 const overallRunFallbackTotals=Object.freeze({
- caught:1025,trainers:769,items:924,badges:16,zones:160,legend:107,forms:292,leagues:2
+ caught:1025,trainers:769,items:962,badges:16,zones:160,legend:107,forms:292,leagues:2
 });
 function runBadgeCount(imported=state.imported){
  let count=0;
@@ -882,6 +905,7 @@ for(const [region,regionName] of [['u',BB2_T("Unys")],['j',BB2_I18N.t("trainers.
 }
 const badgeNote=el('p','pf-muted');
 badgePanel.append(badgeSummary,badgeNote);root.append(badgePanel);
+function setText(node,value){if(node.textContent!==value)node.textContent=value;}
 function renderBadges(imported){
  let count=0;
  for(const region of ['u','j']){
@@ -890,16 +914,16 @@ function renderBadges(imported){
    const id=region+i,{b,statusEl,name,leader}=badgeRows.get(id),v=badgeValue(id,imported),auto=badgeAuto(id,imported);
    if(v)obtained++;
    b.dataset.state=v?'owned':'missing';b.disabled=auto;
-   statusEl.textContent=v?BB2_T("Obtenu"):BB2_T("Non obtenu");
+   setText(statusEl,v?BB2_T("Obtenu"):BB2_T("Non obtenu"));
    b.setAttribute('aria-label','Badge '+name+' · '+leader+' · '+statusEl.textContent+(auto?BB2_T(" · sauvegarde"):BB2_T(" · suivi manuel")));
    b.title=auto?BB2_T("Lu depuis la sauvegarde"):BB2_T("Cliquer pour modifier le statut");
   });
-  badgeRows.get(region).total.textContent=obtained+' / 8';
+  setText(badgeRows.get(region).total,obtained+' / 8');
   count+=obtained;
  }
- stats.badges.n.textContent=count+' / 16';stats.badges.sub.textContent=BB2_T("Unys + Johto");
- badgeSummary.textContent=count+BB2_T(" / 16 badges obtenus");
- tcBadgeCount.textContent=count+BB2_T(" / 16 badges obtenus");
+ setText(stats.badges.n,count+' / 16');setText(stats.badges.sub,BB2_T("Unys + Johto"));
+ setText(badgeSummary,count+BB2_T(" / 16 badges obtenus"));
+ setText(tcBadgeCount,count+BB2_T(" / 16 badges obtenus"));
  badgeNote.hidden=!imported||(badgeAuto('u0',imported)&&badgeAuto('j0',imported));
  badgeNote.textContent=badgeNote.hidden?'':BB2_T("Réimportez la sauvegarde pour synchroniser les badges manquants.");
 }
@@ -945,7 +969,7 @@ const reset=button(BB2_T("Effacer les ajustements manuels du Pokédex"));reset.a
  if(!confirm(BB2_T("Effacer les ajustements manuels du Pokédex ? Les données importées et les objectifs des zones seront conservés.")))return;
  state.manual={};state.legacySpecies={};persist();refresh(true);
 });note.append(reset);const storage=el('p','pf-muted');note.append(storage);root.append(note);
-function updateRow(x,ownedSpecies,count=(ids,owned)=>ids.filter(id=>owned.has(id)).length){const n=count(x.ids,ownedSpecies);x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';}
+function updateRow(x,ownedSpecies,count=(ids,owned)=>ids.filter(id=>owned.has(id)).length){const n=count(x.ids,ownedSpecies);if(x.p.value!==n)x.p.value=n;setText(x.v,fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %');}
 function refreshDexChecks(){
  if(!dexChecksDirty)return;
  dexChecksDirty=false;
@@ -992,50 +1016,51 @@ function activateDexChecks(){
 window.addEventListener('bb2:ready',()=>{if(!dex.hidden)activateDexChecks();});
 window.addEventListener('bb2:tab-active',e=>{if(e.detail.id==='dex')activateDexChecks();});
 function refresh(announce=false){
+
  build();refreshProfileRows();
  const imported=state.imported;
  // Profile national statistics mirror the game when a save is loaded.
  // The combined checklist remains separate and retains exact-form confirmations.
  const profileCaught=imported?importCaught:speciesOwned;
  const profileSeen=imported?importSeen:speciesSeen;
- title.textContent=BB2_T("Mon profil");
+ setText(title,BB2_T("Mon profil"));
  clear.hidden=!imported;uploadIntro.hidden=!!imported;trainerCard.hidden=!imported;upload.classList.toggle('pf-has-card',!!imported);
  trainerCard.classList.toggle('pf-tc-female',imported?.gender===1);
- pick.textContent=imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde");
+ setText(pick,imported?BB2_T("Actualiser la sauvegarde"):BB2_T("Choisir une sauvegarde"));
  if(imported){
-  tcName.textContent=imported.trainer||BB2_T("Dresseur inconnu");
-  tcValues.id.textContent=Number.isInteger(imported.trainerId)?String(imported.trainerId).padStart(5,'0'):'—';
-  tcValues.money.textContent=Number.isInteger(imported.money)?fmt(imported.money)+' ₽':'—';
-  tcValues.time.textContent=imported.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—';
-  tcValues.dex.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length);
-  tcSeen.textContent=fmt(profileSeen.size)+BB2_T(" espèces vues");
+  setText(tcName,imported.trainer||BB2_T("Dresseur inconnu"));
+  setText(tcValues.id,Number.isInteger(imported.trainerId)?String(imported.trainerId).padStart(5,'0'):'—');
+  setText(tcValues.money,Number.isInteger(imported.money)?fmt(imported.money)+' ₽':'—');
+  setText(tcValues.time,imported.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—');
+  setText(tcValues.dex,fmt(profileCaught.size)+' / '+fmt(bases.length));
+  setText(tcSeen,fmt(profileSeen.size)+BB2_T(" espèces vues"));
   const sprite=imported.gender===0?'img/8776ba3b37487c22.png':imported.gender===1?'img/56274f41b5e0b89a.png':null;
   tcSprite.hidden=!sprite;tcUnknown.hidden=!!sprite;
-  if(sprite){tcSprite.src=sprite;tcSprite.alt=imported.gender===0?BB2_T("Mélis"):BB2_T("Écho");}else tcSprite.removeAttribute('src');
+  if(sprite){if(tcSprite.getAttribute('src')!==sprite)tcSprite.src=sprite;tcSprite.alt=imported.gender===0?BB2_T("Mélis"):BB2_T("Écho");}else tcSprite.removeAttribute('src');
  }
  result.hidden=!imported;
  const savedAt=imported?.fileModifiedAt;
  const dateKnown=Number.isFinite(savedAt)&&savedAt>0&&Number.isFinite(new Date(savedAt).getTime());
- result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_I18N.locale,{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
+ if(!liveSession?.snapshot||!imported)result.textContent=imported?BB2_T("Dernière sauvegarde : ")+(dateKnown?new Intl.DateTimeFormat(BB2_I18N.locale,{dateStyle:'short',timeStyle:'short'}).format(new Date(savedAt)):BB2_T("date indisponible")):'';
  result.title=imported?(dateKnown?BB2_T("Date et heure de dernière modification du fichier de sauvegarde."):BB2_T("Actualisez la sauvegarde pour récupérer sa date de modification.")):'';
 
- if(liveSession?.snapshot&&imported){const pending=!liveSession.active||liveSession.waiting;result.textContent='Live Sync · '+(pending?BB2_I18N.t('profile.live_pending_save'):liveSession.snapshot.emulator||'')+' · '+new Date(imported.fileModifiedAt).toLocaleTimeString(BB2_I18N.locale);result.title=BB2_I18N.t('profile.live_pending_explanation');}
+ if(liveSession?.snapshot&&imported){const pending=!liveSession.active||liveSession.waiting;setText(result,'Live Sync · '+(pending?BB2_I18N.t('profile.live_pending_save'):liveSession.snapshot.emulator||'')+' · '+new Date(imported.fileModifiedAt).toLocaleTimeString(BB2_I18N.locale));result.title=BB2_I18N.t('profile.live_pending_explanation');}
  const shadowCount=imported?.storyEvents?.shadowItemCollected===true?3:(imported?.shadowTracker?.candidates??0);
  shadowInfo.hidden=!imported||shadowCount===3;
- shadowInfo.textContent=BB2_I18N.t('profile.shadowTriad',{count:shadowCount});
- stats.caught.n.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length);
- stats.caught.sub.textContent='';
- stats.seen.n.textContent=fmt(profileSeen.size)+' / '+fmt(bases.length);
- stats.seen.sub.textContent='';
+ setText(shadowInfo,BB2_I18N.t('profile.shadowTriad',{count:shadowCount}));
+ setText(stats.caught.n,fmt(profileCaught.size)+' / '+fmt(bases.length));
+ setText(stats.caught.sub,'');
+ setText(stats.seen.n,fmt(profileSeen.size)+' / '+fmt(bases.length));
+ setText(stats.seen.sub,'');
  renderBadges(imported);
  const shinyReady=Array.isArray(imported?.shinySpecies);
  const shinyCount=shinyIds.size;
- stats.shiny.n.textContent=(shinyReady||pendingShiny.size)?fmt(shinyCount)+' / '+fmt(bases.length):'— / '+fmt(bases.length);
- stats.shiny.sub.textContent=shinyReady?(imported.boxesRead===40&&imported.partyRead?'':BB2_T("Lecture partielle")):(imported?BB2_T("Réimportez la sauvegarde"):'');
+ setText(stats.shiny.n,(shinyReady||pendingShiny.size)?fmt(shinyCount)+' / '+fmt(bases.length):'— / '+fmt(bases.length));
+ setText(stats.shiny.sub,shinyReady?(imported.boxesRead===40&&imported.partyRead?'':BB2_T("Lecture partielle")):(imported?BB2_T("Réimportez la sauvegarde"):''));
  if(pendingShiny.size)stats.shiny.sub.textContent=[stats.shiny.sub.textContent,fmt(pendingShiny.size)+(BB2_I18N.t("profile.pending_save_verification"))].filter(Boolean).join(' · ');
   stats.shiny.n.parentElement.title=BB2_I18N.t("profile.distinct_shiny_species_including_provisional_hunt_declarations_on");
- stats.time.n.textContent=imported?.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—';
- stats.time.sub.textContent='';
+ setText(stats.time.n,imported?.playTime?imported.playTime.hours+' h '+String(imported.playTime.minutes).padStart(2,'0'):'—');
+ setText(stats.time.sub,'');
  const z=window.bb2ExploreProgress?.getStats()||{complete:0,total:overallRunFallbackTotals.zones};
  stats.zones.n.textContent=z.complete+' / '+z.total;stats.zones.sub.textContent='';
 
@@ -1056,17 +1081,17 @@ function refresh(announce=false){
  overallNumber.textContent=fmt(profileCaught.size)+' / '+fmt(bases.length)+' · '+(profileCaught.size/bases.length*100).toFixed(1).replace('.',',')+' %';
  overallBar.value=profileCaught.size;
  const formTotal=forms.filter(m=>completed(m.k)).length;
- stats.forms.n.textContent=fmt(formTotal)+' / '+fmt(forms.length);
+ setText(stats.forms.n,fmt(formTotal)+' / '+fmt(forms.length));
  stats.forms.n.parentElement.title=BB2_I18N.t("profile.form_checklist_title");
  const livingTotal=livingCount(imported),livingMax=bases.length;
- formNumber.textContent=livingTotal===null?'— / '+fmt(livingMax):fmt(livingTotal)+' / '+fmt(livingMax)+' · '+(livingTotal/livingMax*100).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+ setText(formNumber,livingTotal===null?'— / '+fmt(livingMax):fmt(livingTotal)+' / '+fmt(livingMax)+' · '+(livingTotal/livingMax*100).toLocaleString(BB2_I18N.locale,{minimumFractionDigits:1,maximumFractionDigits:1})+' %');
  formBar.value=livingTotal??0;formCount.textContent=BB2_I18N.t("profile.form_checklist_progress",{forms:fmt(formTotal)+' / '+fmt(forms.length),entries:fmt(data.filter(m=>completed(m.k)).length)+' / '+fmt(data.length)});
- formRows.forEach(x=>{const n=x.keys.filter(completed).length;x.p.value=n;x.v.textContent=fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %';});
+ formRows.forEach(x=>{const n=x.keys.filter(completed).length;if(x.p.value!==n)x.p.value=n;setText(x.v,fmt(n)+' / '+fmt(x.total)+' · '+(x.total?Math.round(n/x.total*100):0)+' %');});
  if(imported&&!liveSession?.snapshot&&(imported.trainerId==null||imported.unysBadgeMask==null||!Array.isArray(imported.shinySpecies)||imported.boxesRead===undefined||!Array.isArray(imported.shinyForms)||!Object.prototype.hasOwnProperty.call(imported,'trainerWinsUnys')||!Object.prototype.hasOwnProperty.call(imported,'schoolBattlesComplete')||window.bb2Profile.trainerDataStatus()==='stale'||imported.itemReadRevision!=='20261220-items2'||(imported.johtoBadgeMask==null&&imported.extensionReadRevision!==2))){
   result.textContent+=BB2_T(" · Actualisez la sauvegarde");
  }
  genRows.forEach(x=>updateRow(x,profileCaught));specialRows.forEach(x=>updateRow(x,specialCaught,countSpecialCaught));
- count.textContent=fmt(speciesOwned.size)+' / '+fmt(bases.length)+BB2_T(" espèces capturées");meter.value=speciesOwned.size;
+ setText(count,fmt(speciesOwned.size)+' / '+fmt(bases.length)+BB2_T(" espèces capturées"));meter.value=speciesOwned.size;
  dexChecksDirty=true;
  if(dexChecksMounted&&!dex.hidden)refreshDexChecks();
  // Only reapply search when an active capture filter could change the visible rows.
@@ -1116,6 +1141,22 @@ function towerFromDisk(session){
  if(!live||session.snapshot?.tower)return;
  live.tower=live.shadowIdentity&&live.shadowIdentity===disk?.shadowIdentity&&
   live.playTime&&disk.playTime&&playSeconds(live.playTime)>=playSeconds(disk.playTime)?disk.tower:null;
+}
+// Live-only evidence, scoped to a single run. Never write these bits back
+// to the save or infer other objectives (boss scripts, badges or facilities).
+const directWins={unys:new Set(),johto:new Set()};
+for(const [key,entry] of trainerMap)if(!bossRules.has(key))directWins[entry.region].add(entry.id);
+function retainLiveWins(target,source){
+ if(!target?.shadowIdentity||target.shadowIdentity!==source?.shadowIdentity||!target.live)return;
+ const now=playSeconds(target.playTime),before=playSeconds(source.playTime);
+ if(!Number.isFinite(now)||!Number.isFinite(before)||now<before)return;
+ for(const [field,region] of [['trainerWinsUnys','unys'],['trainerWinsJohto','johto']]){
+  const old=source[field],current=target[field];
+  if(!Array.isArray(old)||!Array.isArray(current)||old===current)continue;
+  const seen=new Set(current);
+  const missing=old.filter(id=>directWins[region].has(id)&&!seen.has(id));
+  if(missing.length)target[field]=current.concat(missing);
+ }
 }
 function retainRematch(target,source){
  if(!target?.shadowIdentity||target.shadowIdentity!==source?.shadowIdentity||
@@ -1437,20 +1478,42 @@ window.bb2Profile.beginLive=async()=>{
  else liveSession={active:true,waiting:true,disk:state.imported,snapshot:null,decoded:null,observedAt:0};
  updateButtons();refresh(true);return true;
 };
-window.bb2Profile.applyLive=(snapshot)=>{
+window.bb2Profile.applyLive=(snapshot,light=false)=>{
  if(!liveSession?.active)return false;
- const decoded=window.BB2LiveAdapter.profile(snapshot,known,window.BB2SaveReader);
+ // An authenticated incremental update shares the previous progress
+ // and team. Keep the disk handoff timestamp current even on a clock tick.
+ const prior=liveSession.decoded;
+ const quick=light&&prior&&!liveSession.waiting&&liveSession.snapshot?.session===snapshot.session&&
+  liveSession.snapshot.boxes===snapshot.boxes&&liveSession.snapshot.party===snapshot.party;
+ const seconds=snapshot.playSeconds;
+ const decoded=quick?{...prior,storyEvents:{...prior.storyEvents},fileModifiedAt:Date.now(),money:snapshot.moneyValid?snapshot.money:null,
+  playTime:snapshot.playValid?{hours:Math.floor(seconds/3600),minutes:Math.floor(seconds/60)%60,seconds:seconds%60}:null}
+  :window.BB2LiveAdapter.profile(snapshot,known,window.BB2SaveReader);
  // Do not mix two different games within one pairing. A new explicit pairing
  // may start with a different trainer, but the linked file is then paused.
  if(liveSession.pairIdentity&&!sameTrainerIdentity(liveSession.pairIdentity,decoded))return false;
  liveSession.pairIdentity=decoded;
  if(handle&&applied&&liveSession.disk&&!sameTrainerIdentity(liveSession.disk,decoded))pauseSync(BB2_I18N.t('profile.live_other_trainer'));
- rememberBreederWins(decoded);
- if(liveSession.snapshot?.session===snapshot.session)retainRematch(decoded,liveSession.decoded);
+ if(!quick)rememberBreederWins(decoded);
+ if(liveSession.snapshot?.session===snapshot.session){
+  retainRematch(decoded,liveSession.decoded);
+  if(!quick)retainLiveWins(decoded,liveSession.decoded);
+ }
+ if(!quick&&!liveSession.snapshot)retainLiveWins(decoded,liveSession.disk);
  liveSession.diskSequence=sameTrainerIdentity(liveSession.disk,decoded)?liveSession.disk.sequence:null;
  liveSession.snapshot=snapshot;liveSession.decoded=decoded;liveSession.observedAt=Date.now();liveSession.waiting=false;
  towerFromDisk(liveSession);retainRematch(liveSession.decoded,liveSession.disk);
- state.imported=decoded;refresh(true);
+ state.imported=decoded;
+ if(quick&&prior.tower===decoded.tower&&rematchKeys.every(k=>prior.storyEvents[k]===decoded.storyEvents[k])){
+  if(decoded.money!==prior.money)tcValues.money.textContent=Number.isInteger(decoded.money)?fmt(decoded.money)+' ₽':'—';
+  if(prior.playTime?.minutes!==decoded.playTime?.minutes||prior.playTime?.hours!==decoded.playTime?.hours){
+   tcValues.time.textContent=stats.time.n.textContent=decoded.playTime?decoded.playTime.hours+' h '+String(decoded.playTime.minutes).padStart(2,'0'):'—';
+  }
+  if(Math.floor(decoded.fileModifiedAt/1000)!==Math.floor(prior.fileModifiedAt/1000))
+   setText(result,'Live Sync · '+(snapshot.emulator||'')+' · '+new Date(decoded.fileModifiedAt).toLocaleTimeString(BB2_I18N.locale));
+  window.dispatchEvent(new CustomEvent('bb2-live-update',{detail:{}}));return true;
+ }
+ refresh(true);
  window.dispatchEvent(new CustomEvent('bb2-live-applied',{detail:{}}));return true;
 };
 window.bb2Profile.waitLive=()=>{if(liveSession?.active&&!liveSession.waiting){liveSession.waiting=true;useWaitingSave();refresh(true);}};

@@ -1,5 +1,14 @@
 # Documentation rework
 
+## Faster Live Sync and live battle calculator
+
+- Download the updated Windows companion from the Profile to get faster updates and live battle tracking. Brief partial reads now keep the connection label and Living Dex stable.
+- The calculator follows both teams in supported battles, including HP, PP, status, stat changes and switches. It tracks hazards such as Stealth Rock and marks inferred effects.
+- Battle advice covers damage, turn order, switch options and estimated opposing moves. Predictions use trainer settings, speed, HP and setup or status conditions. They exclude status moves during Taunt and show ties.
+- Improved trainer tracking on Route 34 and other scripted battles. Observed wins against Red and all six Pokémon Breeders persist across rematches. Route 10 has a shortcut to mark all seven trainers defeated.
+- Added 38 item objectives, including the Big Nugget in Nature Preserve.
+- Updated calculator labels and translation support across French, English, Italian, Spanish and Japanese.
+
 ## Japanese translation (JA)
 
 - Added Japanese as the fifth documentation language, with the original translation pack contributed by Metamon (めたもん).

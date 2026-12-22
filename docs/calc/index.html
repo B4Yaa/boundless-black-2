@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boundless Black 2 — Damage Calculator &amp; Gen 5 AI</title>
   <link rel="icon" type="image/png" href="../img/ae391b597d2758a3.png">
-  <link rel="stylesheet" href="calc-app.css?v=89fecf373cab6d5d">
+  <link rel="stylesheet" href="calc-app.css?v=17249dceefb76861">
 <meta name="description" content="Calculate Pokémon Boundless Black 2 battle damage with ROM-based trainer teams, IVs, EVs, difficulty settings and Gen 5 AI. Import your save or build a team.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boundless Black 2">
@@ -44,6 +44,11 @@
 
   <div class="c-viz-drawer" id="c-viz-drawer" hidden></div>
 
+  <aside class="c-live-notice" id="c-live-notice" hidden>
+    <div><strong id="c-live-phase" role="status"></strong> <span id="c-live-note"></span></div>
+    <div class="c-live-tools"><button type="button" class="c-chip" id="c-follow" hidden></button>
+    <a class="c-link" id="c-install"></a></div>
+  </aside>
   <main class="c-wrap" id="c-root">
     <div class="c-status-msg" id="c-loading">…</div>
   </main>
@@ -72,11 +77,12 @@
   <datalist id="dl-abilities"></datalist>
   <datalist id="dl-items"></datalist>
 
-  <script src="../profile-save-reader.js?v=1a4777a403a430a2"></script>
-  <script src="bb2-calc-engine.js?v=32c17676682f5ba6"></script>
-  <script src="bb2-calc-adapter.js?v=61636719f0b314be"></script>
-  <script src="bb2-gen5-ai.js?v=bfc5f079b3fbf380"></script>
-  <script src="bb2-calc-app.js?v=f01719c68e8f7534"></script>
+  <script src="../profile-save-reader.js?v=726c25dcb5bbb0f0"></script>
+  <script src="bb2-calc-engine.js?v=4c35ddc570e87795"></script>
+  <script src="bb2-calc-adapter.js?v=e88e8e7c6d0cf0ab"></script>
+  <script src="bb2-gen5-ai.js?v=153e28513404f3ce"></script>
+  <script src="../live-sync-client.js?v=6211ba4a216e522b"></script>
+  <script src="bb2-calc-app.js?v=f2d041baecacb3d8"></script>
   <script src="../js/stats.js?v=a4a12ef8e14ca43f" defer></script>
 <script src="../js/android-release.js?v=c8d175d9af8e919c" defer></script>
 </body>
