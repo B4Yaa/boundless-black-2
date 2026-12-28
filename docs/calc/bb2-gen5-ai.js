@@ -8,6 +8,7 @@
 
   const ABILITY_IMMUNITY = {
     'Levitate': 'Ground',
+    'Eelevate': 'Ground',
     'Earth Eater': 'Ground',
     'Water Absorb': 'Water',
     'Storm Drain': 'Water',
@@ -182,6 +183,17 @@
     // Unidentified opponents use a projection. Never display this as a read flag.
     return trainerMask(mon.trainerId,mode)??(mode==='challenge'?0x107:7);
   }
+  function usable(row,mon,user,field) {
+    if(row.empty||row.failed||row.pp===0)return false;
+    const c=mon.conditions||{};
+    if(c.recharge||c.disabledMove===row.enName)return false;
+    if(c.encoreMove&&c.encoreMove!==row.enName)return false;
+    const itemActive=!field.isMagicRoom&&user.ability!=='Klutz';
+    if(itemActive&&c.choiceMove&&user.item?.startsWith('Choice ')&&c.choiceMove!==row.enName)return false;
+    if(c.healBlock&&(recovery.has(row.enName)||row.enName==='Wish'))return false;
+    if(row.category==='Status'&&(c.taunt||itemActive&&user.item==='Assault Vest'))return false;
+    return true;
+  }
   function viableStatus(name,e,mon,target,user,def,field){
     const c=mon.conditions||{},d=target.conditions||{};
     if(c.taunt||user.item==='Assault Vest'&&!field.isMagicRoom&&user.ability!=='Klutz')return false;
@@ -209,7 +221,7 @@
       if(poison&&(ability==='Immunity'||user.ability!=='Corrosion'&&types.some(t=>t==='Poison'||t==='Steel')))return false;
       if(['Spore','Sleep Powder','Stun Spore','Poison Powder'].includes(name)&&
         (types.includes('Grass')||ability==='Overcoat'||def.item==='Safety Goggles'))return false;
-      const grounded=field.isGravity||(!types.includes('Flying')&&def.ability!=='Levitate'&&def.item!=='Air Balloon');
+      const grounded=field.isGravity||(!types.includes('Flying')&&!['Levitate','Eelevate'].includes(def.ability)&&def.item!=='Air Balloon');
       if(grounded&&(field.terrain==='Misty'||sleep&&field.terrain==='Electric'))return false;
     }
     const stat={10:'atk',50:'atk',11:'def',51:'def',12:'spe',52:'spe',13:'spa',53:'spa',14:'spd',54:'spd'}[e];
@@ -220,7 +232,7 @@
   // sampling a new move on every snapshot. Scores are not probabilities.
   function forecast(adapter,rows,mon,target,user,def,field,slower,difficulty,openingTurn){
     const byName=effectsFor(adapter),mask=maskFor(mon,difficulty);
-    const candidates=rows.filter(r=>!r.empty&&!r.failed&&r.pp!==0&&(r.category==='Status'
+    const candidates=rows.filter(r=>usable(r,mon,user,field)&&(r.category==='Status'
       ?viableStatus(r.enName,byName.get(r.enName),mon,target,user,def,field):r.normal?.max>0));
     const maxMin=Math.max(0,...candidates.map(r=>r.normal?.min||0));
     const hp=p=>Math.floor(100*p.originalCurHP/p.maxHP());
@@ -283,7 +295,7 @@
     const field = adapter.buildCalcField(fs);
     const revField = adapter.buildCalcField(fs, true);
 
-    const pSpe = adapter.effectiveSpeed(pPoke, field, false);
+    const opposingKO = faintedSet?.size || 0;
     const isTR = !!fs.isTrickRoom;
     const singleTargetSpread = !!fs.singleTargetSpread;
 
@@ -293,13 +305,14 @@
       // A single previous result per slot. The selected matchup has
       // already been calculated, including its hit-count overrides.
       const cacheKey='bench:'+slot;
-      const signature=JSON.stringify([monState,playerState,fs,isFainted,isActive,ctx.difficulty]);
+      const signature=JSON.stringify([monState,playerState,fs,isFainted,isActive,opposingKO,ctx.difficulty]);
       const prior=ctx.matchupCache?.get(cacheKey);
       if(!isActive&&prior?.signature===signature)return {...prior.row,monState};
-      const ePoke = adapter.buildCalcPokemon(monState);
-      const eSpe = adapter.effectiveSpeed(ePoke, field, true);
-      const faster = isTR ? (eSpe < pSpe) : (eSpe > pSpe);
-      const speedTie = eSpe === pSpe;
+      const ePoke = adapter.buildCalcPokemon({...monState,teamFainted:monState.teamFainted??opposingKO});
+      const pSpe = adapter.effectiveSpeed(pPoke, field, false, ePoke);
+      const eSpe = adapter.effectiveSpeed(ePoke, field, true, pPoke);
+      const faster = isActive&&fs.p2Order ? fs.p2Order==='first' : isTR ? (eSpe < pSpe) : (eSpe > pSpe);
+      const speedTie = !(isActive&&fs.p2Order) && eSpe === pSpe;
 
       // 1. Pure Gen 5 B2W2 switch-in score: max(moveBP * typeEffectiveness(moveType, playerTypes))
       let bestBp = 0;
@@ -320,22 +333,29 @@
         } catch {
           continue;
         }
-        if (!calcMv) continue;
+        if (!calcMv||!usable({enName:mvName,category:calcMv.category},monState,ePoke,fs)) continue;
         if (calcMv.category === 'Status') {choices.push({enName:mvName,category:'Status'});continue;}
 
         let bp = calcMv.bp || 0;
         // Use a neutral placeholder for script-defined power in the
         // heuristic only. The damage engine still uses the move script.
         if (!bp) bp=60;
-        const eff = typeEffectiveness(typeChart, calcMv.type, pTypes, pAbility);
-        const effBp = Math.round(bp * eff);
+        let effectiveType=calcMv.type;
 
         let range;
         try {
           const active=slot===activeEnemyIdx&&ctx.activeDamage?.find(r=>r.enName===mvName&&!r.failed&&r.pp!==0);
-          range=active?[active.normal.min,active.normal.max]:adapter.calculate(ePoke,pPoke,calcMv,revField).range();
+          if(active){
+            range=[active.normal.min,active.normal.max];effectiveType=active.attackType||effectiveType;
+            bp=active.effectiveBP||bp;
+          }else{
+            const projection=adapter.calculate(ePoke,pPoke,calcMv,revField);
+            range=projection.range();effectiveType=projection.move.type;
+            bp=projection.rawDesc?.moveBP||projection.move.bp||bp;
+          }
         }catch{continue;}
         if(!range[1])continue;
+        const effBp=Math.round(bp*typeEffectiveness(typeChart,effectiveType,pTypes,pAbility));
         choices.push({enName:mvName,category:calcMv.category,normal:{min:range[0],max:range[1]}});
         if (effBp > bestBp) {
           bestBp = effBp;
@@ -418,7 +438,7 @@
       try {
         const mv = adapter.buildCalcMove(r.enName, false);
         if (mv && mv.category !== 'Status') {
-          eff = typeEffectiveness(typeChart, mv.type, p1Types, p1Abil);
+          eff = typeEffectiveness(typeChart, r.attackType||mv.type, p1Types, p1Abil);
           if (eff > 1 && !PIVOT_MOVES.has(r.enName)) {
             hasOtherSuperEffective = true;
           }
@@ -494,7 +514,8 @@
   function advise({adapter,state,r1,r2,p1Calc,p2Calc,p1Spe,p2Spe,matchupCache}) {
     if (!p1Calc || !p2Calc || state.p1.liveKO || state.p2.liveKO) return null;
     const field=state.field;
-    const order=(a,b)=>a.priority-b.priority || (field.isTrickRoom?-1:1)*(a.speed-b.speed);
+    const order=(a,b)=>field.p1Order==='first'?1:field.p1Order==='last'?-1:
+      a.priority-b.priority || (field.isTrickRoom?-1:1)*(a.speed-b.speed);
     function options(rows,def,speed) {
       const hp=def.originalCurHP;
       return rows.filter(r=>!r.empty && !r.failed && r.pp!==0 && r.normal?.max>0).map(r=>{
@@ -502,6 +523,8 @@
         return {...r,ko,speed,priority:r.priority??0,lethal:r.normal.max>=hp};
       });
     }
+    r1=r1.filter(r=>usable(r,state.p1,p1Calc,field));
+    r2=r2.filter(r=>usable(r,state.p2,p2Calc,field));
     const player=options(r1,p2Calc,p1Spe),enemy=options(r2,p1Calc,p2Spe);
     function compare(a,b) {
       return Number(b.ko===1)-Number(a.ko===1) || Number(b.lethal)-Number(a.lethal)
@@ -511,7 +534,7 @@
     player.sort(compare);enemy.sort(compare);
     const threat=enemy[0];
     const {leaders,candidates}=forecast(adapter,[...enemy,...r2.filter(r=>r.category==='Status')],
-      state.p2,state.p1,p2Calc,p1Calc,field,field.isTrickRoom?p2Spe>p1Spe:p2Spe<p1Spe,
+      state.p2,state.p1,p2Calc,p1Calc,field,field.p2Order?field.p2Order==='last':field.isTrickRoom?p2Spe>p1Spe:p2Spe<p1Spe,
       state.oppDiff,state.p2.openingTurn??!state.live?.data);
     const likely=leaders.length===1?leaders[0]:null;
     const others=candidates.filter(r=>!leaders.includes(r));
@@ -524,32 +547,55 @@
     const setup=support.find(r=>setupMoves.has(r.enName));
     const heal=support.find(r=>recovery.has(r.enName));
     const switches=[];
-    if (threat && state.p1Mode==='save') state.myTeam.forEach((m,index)=>{
-      if (index===state.myActiveIdx || m.liveKO || m.curHpFlat===0 || state.live?.onField?.includes(index)) return;
+    const itemOn=!field.isMagicRoom && !p1Calc.hasAbility('Klutz');
+    const onGround=field.isGravity || (itemOn&&p1Calc.hasItem('Iron Ball')) ||
+      (!p1Calc.hasType('Flying')&&!p1Calc.hasAbility('Levitate','Eelevate')&&!(itemOn&&p1Calc.hasItem('Air Balloon')));
+    const trapped=!p1Calc.hasType('Ghost')&&!p1Calc.hasAbility('Neutralizing Gas')&&!(itemOn&&p1Calc.hasItem('Shed Shell'))&&(
+      (onGround && p2Calc.hasAbility('Quicksand','Arena Trap')) ||
+      (p2Calc.hasAbility('Shadow Tag')&&!p1Calc.hasAbility('Shadow Tag')) ||
+      (p2Calc.hasAbility('Magnet Pull')&&p1Calc.hasType('Steel')));
+    if (threat && !trapped && state.p1Mode==='save') state.myTeam.forEach((m,index)=>{
+      if (index===state.myActiveIdx || m.partyKO || m.liveKO || m.curHpFlat===0 || state.live?.onField?.includes(index)) return;
       const cacheKey='switch:'+index;
       const signature=JSON.stringify([m,state.p2,field,state.multiHitOverride,threat.idx,
         r2.map(r=>[r.idx,r.enName,r.failed,r.pp,r.category])]);
       const prior=matchupCache?.get(cacheKey);
       if(prior?.signature===signature){switches.push(prior.row);return;}
-      const wall=adapter.buildCalcPokemon({...m,boosts:{}});
+      const wall=adapter.buildCalcPokemon({...m,boosts:{},liveExtraStages:null,resolvedStages:false,
+        abilityOn:m.abilityOn??['Intimidate','Dauntless Shield','Intrepid Sword','Download','Slow Start'].includes(m.ability)});
       if(!wall)return;
       const hp=wall.originalCurHP,max=wall.maxHP();
-      const boots=m.item==='Heavy-Duty Boots'&&!field.isMagicRoom&&m.ability!=='Klutz';
-      const grounded=field.isGravity || (m.item==='Iron Ball'&&!field.isMagicRoom) ||
-        (!wall.types.includes('Flying') && m.ability!=='Levitate' && (m.item!=='Air Balloon'||field.isMagicRoom));
+      const ability=p2Calc.hasAbility('Neutralizing Gas')?'':m.ability;
+      const item=field.isMagicRoom||ability==='Klutz'?'':m.item;
+      const boots=item==='Heavy-Duty Boots';
+      const grounded=field.isGravity || item==='Iron Ball' ||
+        (!wall.types.includes('Flying') && !['Levitate','Eelevate'].includes(ability) && item!=='Air Balloon');
       let hazard=0;
-      if (!boots&&m.ability!=='Magic Guard') {
+      if (!boots&&ability!=='Magic Guard') {
         if(field.p1SR)hazard+=Math.max(1,Math.floor(max*typeEffectiveness(adapter.engine.TYPE_CHART[8],'Rock',wall.types,'')/8));
         if(grounded&&field.p1Spikes)hazard+=Math.max(1,Math.floor(max/[1,8,6,4][field.p1Spikes]));
       }
       if(hazard>=hp)return;
+      if(grounded&&!boots){
+        if(field.p1StickyWeb&&item!=='Clear Amulet'&&!['Clear Body','White Smoke','Full Metal Body','Mirror Armor'].includes(ability)){
+          wall.boosts.spe=ability==='Contrary'?1:ability==='Simple'?-2:-1;
+          if(ability==='Defiant')wall.boosts.atk=2;
+          if(ability==='Competitive')wall.boosts.spa=2;
+        }
+        if(field.p1ToxicSpikes&&!wall.status&&!wall.types.some(t=>t==='Steel'||t==='Poison')&&
+           field.terrain!=='Misty'&&!['Immunity','Purifying Salt','Comatose','Pastel Veil'].includes(ability))
+          wall.status=field.p1ToxicSpikes===2?'tox':'psn';
+      }
       let worst=0,hit=null;
-      const reverse=adapter.buildCalcField(field,true);
+      // The incoming slot has not acted. Only the outgoing target is hit by Pursuit.
+      const reverse=adapter.buildCalcField({...field,p1Seeded:false,p1Protected:false,
+        p1PowerTrick:false,p1Switching:false,p1Order:'last',p2Order:'first',p1SR:false,p1Spikes:0},true);
       // Hazards have already been applied on entry (Multiscale, etc.).
       wall.originalCurHP=hp-hazard;
       let resists=false;
       for(const row of r2.filter(r=>!r.failed&&!r.empty&&r.pp!==0&&r.category!=='Status')) {
         try {
+          if(row.enName==='Pursuit')continue;
           const move=adapter.buildCalcMove(row.enName,false,{singleTargetSpread:field.singleTargetSpread,hits:state.multiHitOverride['p2:'+row.idx]});
           const result=adapter.calculate(p2Calc,wall,move,reverse);
           const range=result.range();
@@ -562,13 +608,13 @@
         }catch{return;}
       }
       if(hit){
-        const row={index,key:m.key,hazard,hit,worst,hp,resists,margin:(hp-hazard-worst)/max};
+        const row={index,key:m.key,hazard,hit,worst,hp,resists,entryStatus:wall.status,web:wall.boosts.spe,margin:(hp-hazard-worst)/max};
         matchupCache?.set(cacheKey,{signature,row});
         switches.push(row);
       }
     });
     switches.sort((a,b)=>b.margin-a.margin || a.index-b.index);
-    return {best,likely,leaders,others,threat,danger,faster,enemy,switches,
+    return {best,likely,leaders,others,threat,danger,faster,enemy,switches,trapped,
       setup:threat&&!urgent.length&&!best?.lethal&&threat.normal.max*2<p1Calc.originalCurHP?setup:null,
       heal:threat&&p1Calc.originalCurHP*2<=p1Calc.maxHP()&&threat.normal.max<p1Calc.originalCurHP?heal:null};
   }

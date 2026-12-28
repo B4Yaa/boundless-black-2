@@ -8,8 +8,19 @@
 (function (global) {
   'use strict';
 
-  const GROWTH_RATES = "033333333300000033300000000003333334400440033300000000000055333333333333553330000000000000553330000000550000000554000000550000055555000000000055555555533333333330000444405504444003333440333343300000304000000304400353000055400455550000540000054555555553333333333000000000333333330055500225551113332240443455500550012322552200044433333111244002200111111034444543000333111545555555555555555333333333333003333333111100033000000042200434440000004305555335555005115553005000400035050400555555555555355333333333003330000000044333003330000433333300333333000003333300000000000000334433333300555000000000400003335550033355500000033000000555500555555555555555555555555555555555555555555555555555455500350000000003555555533333330000000000000000033300000000055000000003334400113333000004400004000033300000000000333330044003333330004000000330033555333000555000040333330005335500000003300055545500100040000333000033300055400533300000000000033330100555555453555500040011035505555005555555505303333333333333333333333355555555550055555550055405";
+  const GROWTH_RATES = "033333333300000033300000000003333334400440033300000000000055333333333333553330000000000000553330000000550000000554000000550000055555000000000055555555533333333330000444405504444003333440333343300000304000000304400353000055400455550000540000054555555553333333333000000000333333330055500225551113332240443455500550012322552200044433333111244002200111111034444543000333111545555555555555555333333333333003333333111100033000000042200434440000004305555335555005115553005000400035050400555555555555355333333333003330000000044333003330000433333300333333000003333300000000000000334433333300555000000000400003335550033355500000033000000555500555555555555555555555555555555555555555555555555555455500350000000003555555533333330000000000000000033300000000055000000003334400113333000004400004000033300000000000333330044003333330004000000330033555333000555000040333330005335500000003300055545500100040000333000033300055400533300000000000033330100555555453555500040011035505555005555555505303333333333333333333333355555555550055555550055405555550531515555555555550555555555555555550555555555555555555";
   const HELD_ITEMS = {"30":"Fresh Water","34":"EnergyPowder","36":"Heal Powder","37":"Revival Herb","42":"Lava Cookie","43":"Berry Juice","65":"Blue Flute","66":"Yellow Flute","67":"Red Flute","68":"Black Flute","69":"White Flute","80":"Sun Stone","81":"Moon Stone","82":"Fire Stone","83":"Thunderstone","84":"Water Stone","85":"Leaf Stone","89":"Big Pearl","90":"Stardust","93":"Heart Scale","99":"Root Fossil","100":"Claw Fossil","101":"Helix Fossil","102":"Dome Fossil","103":"Old Amber","104":"Armor Fossil","105":"Skull Fossil","106":"Rare Bone","107":"Shiny Stone","108":"Dusk Stone","109":"Dawn Stone","110":"Oval Stone","111":"Odd Keystone","112":"Griseous Orb","116":"Douse Drive","117":"Shock Drive","118":"Burn Drive","119":"Chill Drive","135":"Adamant Orb","136":"Lustrous Orb","149":"Cheri Berry","150":"Chesto Berry","151":"Pecha Berry","152":"Rawst Berry","153":"Aspear Berry","154":"Leppa Berry","155":"Oran Berry","156":"Persim Berry","157":"Lum Berry","158":"Sitrus Berry","159":"Figy Berry","160":"Wiki Berry","161":"Mago Berry","162":"Aguav Berry","163":"Iapapa Berry","164":"Razz Berry","165":"Bluk Berry","166":"Nanab Berry","167":"Wepear Berry","168":"Pinap Berry","169":"Pomeg Berry","170":"Kelpsy Berry","171":"Qualot Berry","172":"Hondew Berry","173":"Grepa Berry","174":"Tamato Berry","175":"Cornn Berry","176":"Magost Berry","177":"Rabuta Berry","178":"Nomel Berry","179":"Spelon Berry","180":"Pamtre Berry","181":"Watmel Berry","182":"Durin Berry","183":"Belue Berry","184":"Occa Berry","185":"Passho Berry","186":"Wacan Berry","187":"Rindo Berry","188":"Yache Berry","189":"Chople Berry","190":"Kebia Berry","191":"Shuca Berry","192":"Coba Berry","193":"Payapa Berry","194":"Tanga Berry","195":"Charti Berry","196":"Kasib Berry","197":"Haban Berry","198":"Colbur Berry","199":"Babiri Berry","200":"Chilan Berry","201":"Liechi Berry","202":"Ganlon Berry","203":"Salac Berry","204":"Petaya Berry","205":"Apicot Berry","206":"Lansat Berry","207":"Starf Berry","208":"Enigma Berry","209":"Micle Berry","210":"Custap Berry","211":"Jaboca Berry","212":"Rowap Berry","213":"BrightPowder","214":"White Herb","215":"Macho Brace","216":"Exp. Share","217":"Quick Claw","218":"Soothe Bell","219":"Mental Herb","220":"Choice Band","221":"King's Rock","222":"SilverPowder","225":"Soul Dew","226":"DeepSeaTooth","227":"DeepSeaScale","229":"Everstone","230":"Focus Band","232":"Scope Lens","233":"Metal Coat","234":"Leftovers","235":"Dragon Scale","237":"Soft Sand","238":"Hard Stone","239":"Miracle Seed","240":"BlackGlasses","241":"Black Belt","242":"Magnet","243":"Mystic Water","244":"Sharp Beak","245":"Poison Barb","247":"Spell Tag","248":"TwistedSpoon","249":"Charcoal","250":"Dragon Fang","251":"Silk Scarf","252":"Up-Grade","253":"Shell Bell","254":"Sea Incense","255":"Lax Incense","256":"Lucky Punch","257":"Metal Powder","258":"Thick Club","259":"Stick","260":"Red Scarf","261":"Blue Scarf","262":"Pink Scarf","263":"Green Scarf","264":"Yellow Scarf","265":"Wide Lens","266":"Muscle Band","267":"Wise Glasses","268":"Expert Belt","269":"Light Clay","270":"Life Orb","271":"Power Herb","272":"Toxic Orb","273":"Flame Orb","274":"Quick Powder","275":"Focus Sash","276":"Zoom Lens","277":"Metronome","279":"Lagging Tail","280":"Destiny Knot","281":"Black Sludge","282":"Icy Rock","283":"Smooth Rock","284":"Heat Rock","285":"Damp Rock","286":"Grip Claw","287":"Choice Scarf","288":"Sticky Barb","289":"Power Bracer","290":"Power Belt","291":"Power Lens","292":"Power Band","293":"Power Anklet","294":"Power Weight","295":"Shed Shell","296":"Big Root","297":"Choice Specs","298":"Flame Plate","299":"Splash Plate","300":"Zap Plate","301":"Meadow Plate","302":"Icicle Plate","303":"Fist Plate","304":"Toxic Plate","305":"Earth Plate","306":"Sky Plate","307":"Mind Plate","308":"Insect Plate","309":"Stone Plate","310":"Spooky Plate","311":"Draco Plate","312":"Dread Plate","313":"Iron Plate","314":"Odd Incense","315":"Rock Incense","316":"Full Incense","317":"Wave Incense","318":"Rose Incense","319":"Luck Incense","320":"Pure Incense","321":"Protector","322":"Electirizer","323":"Magmarizer","324":"Dubious Disc","325":"Reaper Cloth","326":"Razor Claw","327":"Razor Fang","442":"Town Map","450":"Bicycle","458":"Magma Stone","474":"Clear Bell","478":"Red Scale","503":"Tidal Bell","532":"Jade Orb","534":"Red Orb","535":"Blue Orb","536":"Enigma Stone","537":"Prism Scale","538":"Eviolite","539":"Float Stone","540":"Rocky Helmet","541":"Air Balloon","542":"Red Card","543":"Ring Target","544":"Binding Band","545":"Absorb Bulb","546":"Cell Battery","547":"Eject Button","548":"Fire Gem","549":"Water Gem","550":"Electric Gem","551":"Grass Gem","552":"Ice Gem","553":"Fighting Gem","554":"Poison Gem","555":"Ground Gem","556":"Flying Gem","557":"Psychic Gem","558":"Bug Gem","559":"Rock Gem","560":"Ghost Gem","561":"Dragon Gem","562":"Dark Gem","563":"Steel Gem","564":"Normal Gem","572":"Cover Fossil","573":"Plume Fossil","575":"Pass Orb","581":"Big Nugget","582":"Pearl String","588":"Relic Band","616":"Light Stone","617":"Dark Stone","639":"Gengarite","640":"Gardevoirite","641":"Ampharosite","642":"Venusaurite","643":"Charizardite X","644":"Blastoisinite","645":"Mewtwonite X","646":"Mewtwonite Y","647":"Blazikenite","648":"Medichamite","649":"Houndoominite","650":"Aggronite","651":"Banettite","652":"Tyranitarite","653":"Scizorite","654":"Pinsirite","655":"Aerodactylite","656":"Lucarionite","657":"Abomasite","658":"Kangaskhanite","659":"Gyaradosite","660":"Absolite","661":"Charizardite Y","662":"Alakazite","663":"Heracronite","664":"Mawilite","665":"Manectite","666":"Garchompite","667":"Latiasite","668":"Latiosite","669":"Swampertite","670":"Sceptilite","671":"Sablenite","672":"Altarianite","673":"Galladite","674":"Audinite","675":"Metagrossite","676":"Sharpedonite","677":"Slowbronite","678":"Steelixite","679":"Pidgeotite","680":"Glalitite","681":"Diancite","682":"Cameruptite","683":"Lopunnite","684":"Salamencite","685":"Beedrillite","686":"Clefablite","687":"Victreebelite","688":"Starminite","689":"Dragoninite","690":"Meganiumite","691":"Feraligite","692":"Skarmorite","693":"Froslassite","694":"Heatranite","695":"Darkranite","696":"Emboarite","697":"Excadrite","698":"Scolipite","699":"Scraftinite","700":"Eelektrossite","701":"Chandelurite","702":"Chesnaughtite","703":"Delphoxite","704":"Greninjite","705":"Pyroarite","706":"Floettite","707":"Malamarite","708":"Barbaracite","709":"Dragalgite","710":"Hawluchanite","711":"Zygardite","712":"Drampanite","713":"Zeraorite","714":"Falinksite","715":"Raichunite X","716":"Raichunite Y","717":"Chimechite","718":"Absolite Z","719":"Staraptite","720":"Garchompite Z","721":"Lucarionite Z","722":"Golurkite","723":"Meowsticite","724":"Crabominite","725":"Golisopite","726":"Magearnite","727":"Scovillainite","728":"Baxcalibrite","729":"Tatsugirinite","730":"Glimmoranite","732":"Sachet","733":"Whipped Dream","734":"Tart Apple","735":"Sweet Apple","736":"Syrupy Apple","737":"Metal Alloy","738":"Auspicious Armor","739":"Malicious Armor","740":"Ice Stone","742":"Booster Energy","743":"Black Augurite","744":"Cracked Pot","746":"Strawberry Sweet","772":"Adamant Crystal","773":"Lustrous Globe","774":"Rusted Sword","775":"Rusted Shield","776":"Wellspring Mask","777":"Hearthflame Mask","778":"Cornerstone Mask","779":"Teal Mask","781":"Fighting Memory","782":"Flying Memory","783":"Poison Memory","784":"Ground Memory","785":"Rock Memory","786":"Bug Memory","787":"Ghost Memory","788":"Steel Memory","789":"Fire Memory","790":"Water Memory","791":"Grass Memory","792":"Electric Memory","793":"Psychic Memory","794":"Ice Memory","795":"Dragon Memory","796":"Dark Memory","797":"Fairy Memory","798":"Pixie Plate","803":"Terrain Extender","810":"Scroll of Waters","811":"Bottle Cap","812":"Gold Bottle Cap","813":"Assault Vest","814":"Heavy-Duty Boots","815":"Weakness Policy","816":"Safety Goggles","817":"Galarica Cuff","818":"Galarica Wreath","819":"Electric Seed","820":"Psychic Seed","821":"Misty Seed","822":"Grassy Seed","850":"Pikachunite G","851":"Machampite G","852":"Snorlaxite G","853":"Eeveeite G","854":"Charizardite G","855":"Butterfreeite G","856":"Venusaurite G","857":"Blastoisinite G","858":"Meowthite G","859":"Gengarite G","860":"Kinglerite G","861":"Laprasite G","862":"Garbodorite G","863":"Melmetalite G","864":"Rillaboomite G","865":"Cinderacite G","866":"Inteleonite G","867":"Corviknightite G","868":"Orbeetlite G","869":"Drednawite G","870":"Coalossalite G","871":"Sandacondite G","872":"Hatterenite G","873":"Duraludonite G","874":"Centiskorchite G","875":"Grimmsnarlite G","876":"Copperajite G","877":"Toxtricite G","878":"Urshifite G","879":"Alcremite G","880":"Terapagosite","886":"Ultranecrozium Z","1001":"Key Stone"};
+
+  // The reader, trainer labels and the engine use different item spellings.
+  const itemAliases = {
+    NeverMeltIce:'Never-Melt Ice', SilverPowder:'Silver Powder', DeepSeaTooth:'Deep Sea Tooth',
+    DeepSeaScale:'Deep Sea Scale', BlackGlasses:'Black Glasses', TwistedSpoon:'Twisted Spoon',
+    BrightPowder:'Bright Powder', Thunderstone:'Thunder Stone',
+  };
+  const canonicalItem = name => Object.hasOwn(itemAliases,name) ? itemAliases[name] : name;
+  const rawItemNames = Object.values(HELD_ITEMS);
+  Object.assign(HELD_ITEMS, {236:'Light Ball',246:'Never-Melt Ice'});
+  for (const id of Object.keys(HELD_ITEMS)) HELD_ITEMS[id]=canonicalItem(HELD_ITEMS[id]);
 
   const NATURES_INFO = [
     { en: 'Hardy',   fr: 'Hardi',   it: 'Ardita' },
@@ -71,7 +82,19 @@
 
   const norm = (s) => String(s ?? '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 
+  // BB2 stores the current level in one byte. Its extended EXP threshold
+  // grows by the same increment as the last step from 99 to 100.
+  const MAX_LEVEL = 255;
+  function normalizeLevel(value) {
+    const n = Number(value);
+    return value == null || value === '' || !Number.isFinite(n) ? 50 :
+      Math.max(1, Math.min(MAX_LEVEL, Math.trunc(n)));
+  }
   function expForLevel(rate, n) {
+    if (n > 100) {
+      const last = expForLevel(rate,100);
+      return last + (n-100)*(last-expForLevel(rate,99));
+    }
     if (n <= 1) return 0;
     const n3 = n * n * n;
     switch (rate) {
@@ -98,7 +121,7 @@
   function levelFromExp(speciesId, exp) {
     if (!Number.isFinite(exp) || exp <= 0) return 1;
     const rate = speciesId >= 0 && speciesId < GROWTH_RATES.length ? Number(GROWTH_RATES[speciesId]) : 0;
-    let lo = 1, hi = 100;
+    let lo = 1, hi = MAX_LEVEL;
     while (lo < hi) {
       const mid = (lo + hi + 1) >> 1;
       if (expForLevel(rate, mid) <= exp) lo = mid;
@@ -218,6 +241,9 @@
       spriteByKey.set(sm[1], '../' + sm[2]);
     }
 
+    // BB2 form keys, in kg. Applied as overrides so clone() preserves the form.
+    const weightByKey = {"3-2":100,"6-3":90.5,"9-2":85.5,"12-1":32,"25-1":6,"25-7":6,"25-8":6,"25-9":6,"25-10":6,"25-11":6,"25-12":6,"25-13":6,"25-14":6,"25-15":6,"52-3":4.2,"58-1":22.7,"59-1":168,"68-1":130,"83-1":42,"94-2":40.5,"99-1":60,"100-1":13,"101-1":71,"131-1":220,"133-1":6.5,"143-1":460,"157-1":69.8,"215-1":27,"351-1":0.8,"351-2":0.8,"351-3":0.8,"386-1":60.8,"386-2":60.8,"386-3":60.8,"413-1":6.5,"413-2":6.5,"479-1":0.3,"479-2":0.3,"479-3":0.3,"479-4":0.3,"479-5":0.3,"483-1":848.7,"484-1":659,"487-1":650,"492-1":5.2,"493-17":320,"503-1":58.2,"549-1":19.2,"550-1":18,"550-2":18,"555-1":92.9,"569-1":107.3,"571-1":73,"628-1":43.4,"641-1":63,"642-1":61,"645-1":68,"646-1":325,"646-2":325,"648-1":6.5,"712-2":40,"712-3":40,"716-0":0.1,"717-5":0.9,"868-1":8.5,"868-2":10.1,"868-3":10.1,"903-0":53,"903-1":53,"875-1":68.5,"876-1":334.1,"951-1":262.4,"1008-1":33.5,"1008-2":305,"1008-3":33.5,"1008-4":610,"1008-5":610,"975-1":37,"929-1":3.4,"929-2":3.4,"929-3":3.4,"723-1":9.2,"724-1":25,"724-2":25,"939-1":78.6,"970-1":100.5,"970-2":100.5,"970-3":100.5,"970-4":100.5,"970-5":100.5,"970-6":100.5,"970-7":100.5,"970-8":100.5,"970-9":100.5,"970-10":100.5,"970-11":100.5,"970-12":100.5,"970-13":100.5,"970-14":100.5,"970-15":100.5,"970-16":100.5,"970-17":100.5,"928-0":40,"873-1":0.7,"1054-1":460,"1054-2":350,"1046-0":800,"1046-1":800,"987-1":90,"912-1":33,"990-1":45.2,"757-1":75,"889-1":40.8,"744-1":115.5,"786-1":310.5,"795-1":65.5,"865-1":18,"865-2":18,"830-1":40,"830-2":40,"846-1":120,"842-1":5.1,"856-1":61,"914-1":0.5,"945-1":89,"877-1":28,"890-1":3,"828-1":650,"932-1":40,"1003-1":355,"1004-1":785,"962-1":105,"962-2":105,"962-3":105,"1048-1":809.1,"1048-2":53.6,"1011-1":290,"958-1":110,"1030-1":48,"761-1":120,"806-0":2.8,"930-1":2.4,"930-2":2.4,"930-3":2.4,"938-1":97.4,"941-1":8,"941-2":8,"941-3":24,"941-4":24,"941-5":24,"1034-0":9.7,"1081-0":92.2,"1051-1":39.8,"1051-2":39.8,"1051-3":39.8,"1084-1":16,"1084-2":77};
+
     // 2. Build species lookup & dynamically patch BB2CalcEngine species (base stats + types from ROM!)
     const monByKey = new Map();
     const keyBySmogonName = new Map();
@@ -225,7 +251,8 @@
 
     for (const m of dexGame.mons) {
       const enName = dexEn.pokemon[m.k] || m.k;
-      const locName = (localDex.pokemon && localDex.pokemon[m.k]) || enName;
+      let locName = (localDex.pokemon && localDex.pokemon[m.k]) || enName;
+      if(lang==='es' && m.k==='555-3' && locName===localDex.pokemon['555-1'])locName+=' · Galar';
       const calcName = toSmogonSpeciesName(enName);
       const calcId = toID(calcName);
       const typesEn = m.t.map((ti) => TYPES_EN[ti] || 'Normal');
@@ -525,7 +552,7 @@
     abilList.sort((a, b) => a.locName.localeCompare(b.locName));
 
     // Items list (all calc items + ROM held items)
-    const itemNameSet = new Set([...(engine.ITEMS[8] || []), ...Object.values(HELD_ITEMS)]);
+    const itemNameSet = new Set([...(engine.ITEMS[8] || []), ...rawItemNames, ...Object.values(HELD_ITEMS)]);
     const itemList = [...itemNameSet].sort((a, b) => a.localeCompare(b));
 
 
@@ -594,6 +621,15 @@
 
     // Never use the trainer previously selected in the editor for a live
     // battle. Match a complete, unambiguous team, independent of send order.
+    // BB2 v1.1.0 uses the original levels for partners. Records 494–496
+    // are also opponents, so their regular opponent adjustment is retained.
+    const partnerOnly = new Set([360,361,362,363,364,365,368,369,370,371,
+      588,589,590,701,702,703,794,795,796,1113,1180,1244,1251]);
+    function difficultyDelta(id,delta) {
+      if (partnerOnly.has(id)) return 0;
+      if (id===870) return 2; // Iono, zone 64
+      return Number(delta)||0;
+    }
     let liveTeams;
     function matchLiveTrainer(party) {
       const signature=team=>team.sort().join('|');
@@ -607,7 +643,7 @@
             const team=members.filter(m=>m[9][0].includes(id));
             if(!id||team.length>6||new Set(team.map(m=>m[9][3])).size!==team.length)continue;
             for(const [difficulty,factor] of [['normal',0],['easy',-1],['challenge',1]]){
-              const k=signature(team.map(m=>key(m[9][1],m[9][2],Math.max(1,m[2]+factor*Number(m[3])),m[7])));
+              const k=signature(team.map(m=>key(m[9][1],m[9][2],Math.max(1,m[2]+factor*difficultyDelta(id,m[3])),m[7])));
               const old=liveTeams.get(k);
               if(!liveTeams.has(k))liveTeams.set(k,{id,difficulty});
               else if(old&&(old.id!==id||old.difficulty!==difficulty))liveTeams.set(k,null);
@@ -637,8 +673,8 @@
       const item = rm.nativeFacts?.item;
       if (item) registerItemLabel(item);
       return {
-        key, level: rm.rawLevel, dl, trainerId: rm.trainerId ?? null,
-        nature, ability: abilityName, item: item?.[1] || '', moves,
+        key, level: rm.rawLevel, dl:difficultyDelta(rm.trainerId,dl), trainerId: rm.trainerId ?? null,
+        nature, ability: abilityName, item: canonicalItem(item?.[1]) || '', moves,
         ivs, evs, candidates, ivHint: rm.ivHint, setId: rm.setId, bank: rm.bank,
         assumedStats: { ivs: ivs.map(x => x == null), evs: evs.map(x => x == null),
           nature: !nature, ability: !abilityName },
@@ -1041,34 +1077,41 @@
         const parsed = JSON.parse(raw);
         if (!parsed || (!Array.isArray(parsed.partyMons) && !Array.isArray(parsed.boxMons))) return null;
         const mapMon = (m, source) => {
-          const monRec = monByKey.get(m.key) || monByKey.get(m.id + '-0') || speciesList[0];
+          const monRec = monByKey.get(m.key) || monByKey.get(m.id+'-'+(m.form||0)) || monByKey.get(m.id+'-0');
+          if (!monRec) return null;
           const lv = Number.isInteger(m.level) && m.level > 0 ? m.level : levelFromExp(m.id, m.exp);
           const abilEn = abilById.get(m.ability)?.enName || (monRec.abilities[0] ? abilById.get(monRec.abilities[0])?.enName : '') || '';
           const itemEn = (m.heldItem && HELD_ITEMS[m.heldItem]) ? HELD_ITEMS[m.heldItem] : '';
-          const movesEn = (m.moves || []).map((id) => moveById.get(id)?.enName).filter(Boolean).slice(0, 4);
+          const movesEn = (m.moves || []).slice(0,4).map(id => moveById.get(id)?.enName || '');
+          const maxHp = source==='party' ? m.stats?.[0] : null;
+          const hp = source==='party' && Number.isInteger(m.hp) && m.hp>=0 ? m.hp : null;
+          const savedPP = source==='party' && Array.isArray(m.pp) ? m.pp.slice(0,4) : undefined;
           return {
             source,
             box: m.box,
             slot: m.slot,
             key: monRec.k,
-            level: lv,
+            level: normalizeLevel(lv),
             nature: NATURES[m.nature] || 'Hardy',
             ability: abilEn,
             item: itemEn,
+            friendship: m.friendship,
+            partyKO: hp===0, livePP:savedPP,
             ivs: Array.isArray(m.ivs) && m.ivs.length >= 6 ? m.ivs.slice(0, 6) : [31, 31, 31, 31, 31, 31],
             evs: Array.isArray(m.evs) && m.evs.length >= 6 ? m.evs.slice(0, 6) : [0, 0, 0, 0, 0, 0],
             moves: movesEn,
             shiny: !!m.shiny,
             status: '',
             boosts: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-            curHpPct: 100,
+            curHpFlat: hp===maxHp ? null : hp,
+            curHpPct: hp===0?0:hp!=null&&maxHp>0?Math.max(1,Math.min(100,Math.round(hp*100/maxHp))):100,
           };
         };
         return {
           trainer: parsed.trainer || '',
           timestamp: parsed.timestamp || 0,
-          party: (parsed.partyMons || []).map((m) => mapMon(m, 'party')),
-          boxes: (parsed.boxMons || []).map((m) => mapMon(m, 'box')),
+          party: (parsed.partyMons || []).map((m) => mapMon(m, 'party')).filter(Boolean),
+          boxes: (parsed.boxMons || []).map((m) => mapMon(m, 'box')).filter(Boolean),
         };
       } catch {
         return null;
@@ -1190,6 +1233,9 @@
       return { typesEn: monRec.typesEn, typesIdx: monRec.typesIdx };
     }
 
+    function bounded(value,min,max) {
+      return Math.max(min, Math.min(max, Math.trunc(Number(value)||0)));
+    }
     function buildCalcPokemon(state) {
       if (needsTrainerInput(state)) return null;
       const monRec = monByKey.get(state.key) || speciesList[0];
@@ -1197,15 +1243,23 @@
       const ivs = state.ivs || [31, 31, 31, 31, 31, 31];
       const evs = state.evs || [0, 0, 0, 0, 0, 0];
       const boosts = state.boosts || {};
+      const ability = toEngineAbilityName(state.ability, monRec);
+      const paradox = ability==='Protosynthesis'||ability==='Quark Drive';
+      const locked = ['atk','def','spa','spd','spe'].includes(state.boostedStat);
       const opts = {
-        level: Math.max(1, Math.min(100, Number(state.level) || 50)),
+        level: normalizeLevel(state.level),
         nature: NATURES.includes(state.nature) ? state.nature : 'Hardy',
-        ability: toEngineAbilityName(state.ability, monRec),
-        item: state.item || undefined,
+        ability,
+        abilityOn: state.abilityOn ?? (ability==='Slow Start'||(state.plusMinus && ['Plus','Minus'].includes(ability))),
+        alliesFainted: bounded(state.alliesFainted ?? state.teamFainted,0,5),
+        boostedStat: paradox && state.boostedStat!=='off' ? (locked?state.boostedStat:'auto') : undefined,
+        item: canonicalItem(state.item) || undefined,
         status: state.status || undefined,
         ivs: { hp: ivs[0], atk: ivs[1], def: ivs[2], spa: ivs[3], spd: ivs[4], spe: ivs[5] },
         evs: { hp: evs[0], atk: evs[1], def: evs[2], spa: evs[3], spd: evs[4], spe: evs[5] },
         boosts: {
+          accuracy: bounded(state.liveExtraStages?.[0] ?? boosts.accuracy,-6,6),
+          evasion: bounded(state.liveExtraStages?.[1] ?? boosts.evasion,-6,6),
           atk: Number(boosts.atk) || 0,
           def: Number(boosts.def) || 0,
           spa: Number(boosts.spa) || 0,
@@ -1214,6 +1268,14 @@
         },
         overrides: {
           types: effTypes.typesEn,
+          weightkg: weightByKey[monRec.k] || gen.species.get(toID(monRec.calcName))?.weightkg,
+          // These nine alternate records also have actual evolution entries in BB2.
+          nfe: !!gen.species.get(toID(monRec.calcName))?.nfe ||
+            ['25-15','52-3','133-1','550-2','716-0','717-6','723-1','1045-0','932-1'].includes(monRec.k),
+          bb2Taken: bounded(state.taken,0,65535),
+          bb2Bide: bounded(state.bide,0,65535),
+          bb2SkipWind: state.skipWind ?? boosts.atk>0,
+          bb2ResolvedStages: !!state.liveStats || !!state.resolvedStages,
           baseStats: {
             hp: monRec.bs[0], atk: monRec.bs[1], def: monRec.bs[2],
             spa: monRec.bs[3], spd: monRec.bs[4], spe: monRec.bs[5],
@@ -1222,6 +1284,15 @@
       };
       const poke = new engine.Pokemon(gen, monRec.calcName, opts);
       poke._bb2Key = String(state.key || '');
+      poke.bb2 = {
+        timesHit: bounded(state.timesHit,0,6),
+        lastMove:state.lastMove, magnitude:bounded(state.magnitude,0,10),
+        presentBP:bounded(state.presentBP,0,120), trumpPP:state.trumpPP??state.livePP?.[state.moves?.indexOf('Trump Card')],
+        friendship: state.friendship==null?null:bounded(state.friendship,0,255),
+        metronome: bounded(state.metronome,0,5),
+        stockpile:bounded(state.stockpile,0,3), beatUp:state.beatUp,
+        critStage:bounded(state.critStage,0,4)
+      };
       if (state.liveStats?.length===6 && state.liveStats.every(v=>Number.isInteger(v)&&v>0&&v<=2048)) {
         const keys=['hp','atk','def','spa','spd','spe'];
         keys.forEach((key,i)=>{poke.stats[key]=poke.rawStats[key]=state.liveStats[i];});
@@ -1232,7 +1303,7 @@
       } else if (Number.isFinite(state.curHpPct) && state.curHpPct < 100 && state.curHpPct > 0) {
         poke.originalCurHP = Math.max(1, Math.round((poke.maxHP() * state.curHpPct) / 100));
       }
-      if (state.liveKO) poke.originalCurHP=0;
+      if (state.liveKO || state.partyKO) poke.originalCurHP=0;
       return poke;
     }
 
@@ -1247,7 +1318,13 @@
         if (rec.bp > 1) mvOpts.overrides.basePower = rec.bp;
       }
       const mv = new engine.Move(gen, name, mvOpts);
-      if (mvOpts.hits) mv._userHits = true;
+      if (mvOpts.hits) {
+        mv._userHits = true;
+        if(mv.named('Triple Axel','Triple Kick')) {
+          mv.overrides={...mv.overrides,multihit:bounded(mvOpts.hits,1,3)};
+          mv.hits=mv.overrides.multihit;
+        }
+      }
       if (opts && opts.singleTargetSpread && (mv.target === 'allAdjacent' || mv.target === 'allAdjacentFoes')) {
         const spreadMv = new engine.Move(gen, name, { ...mvOpts, overrides: { ...mvOpts.overrides, target: 'normal' } });
         if (mvOpts.hits) spreadMv._userHits = true;
@@ -1259,12 +1336,16 @@
     function buildCalcField(fs, reverseSides) {
       const f = fs || {};
       const aSide = {
+        isSeeded: !!f.p1Seeded,
+        isPowerTrick: !!f.p1PowerTrick,
+        isSwitching: f.p1Switching?'out':undefined,
+        pokeweb: {order:f.p1Order},
         isReflect: !!f.p1Reflect,
         isLightScreen: !!f.p1LightScreen,
         isAuroraVeil: !!f.p1AuroraVeil,
         isTailwind: !!f.p1Tailwind,
-        isSR: !!f.p1SR,
-        spikes: Number(f.p1Spikes) || 0,
+        isSR: !!f.p1SR && !f.p1AlreadyIn,
+        spikes: f.p1AlreadyIn ? 0 : Number(f.p1Spikes) || 0,
         isHelpingHand: !!f.p1HelpingHand,
         isFriendGuard: !!f.p1FriendGuard,
         isBattery: !!f.p1Battery,
@@ -1273,12 +1354,16 @@
         isProtected: !!f.p1Protected,
       };
       const dSide = {
+        isSeeded: !!f.p2Seeded,
+        isPowerTrick: !!f.p2PowerTrick,
+        isSwitching: f.p2Switching?'out':undefined,
+        pokeweb: {order:f.p2Order},
         isReflect: !!f.p2Reflect,
         isLightScreen: !!f.p2LightScreen,
         isAuroraVeil: !!f.p2AuroraVeil,
         isTailwind: !!f.p2Tailwind,
-        isSR: !!f.p2SR,
-        spikes: Number(f.p2Spikes) || 0,
+        isSR: !!f.p2SR && !f.p2AlreadyIn,
+        spikes: f.p2AlreadyIn ? 0 : Number(f.p2Spikes) || 0,
         isHelpingHand: !!f.p2HelpingHand,
         isFriendGuard: !!f.p2FriendGuard,
         isBattery: !!f.p2Battery,
@@ -1292,6 +1377,10 @@
         terrain: f.terrain || undefined,
         isGravity: !!f.isGravity,
         isMagicRoom: !!f.isMagicRoom,
+        pokeweb: {trickroom: !!f.isTrickRoom},
+        isWonderRoom: !!f.isWonderRoom,
+        isBeadsOfRuin: !!f.isBeadsOfRuin, isSwordOfRuin: !!f.isSwordOfRuin,
+        isTabletsOfRuin: !!f.isTabletsOfRuin, isVesselOfRuin: !!f.isVesselOfRuin,
         isAuraBreak: false,
         attackerSide: reverseSides ? dSide : aSide,
         defenderSide: reverseSides ? aSide : dSide,
@@ -1367,28 +1456,59 @@
           overrideType = '???';
           overrideBp = 120; // 100 BP * 1.2x Stellar STAB
         }
-      } else if (mvName === 'Population Bomb') {
-        if (!calcMove._userHits) overrideHits = 10;
-      } else if ((mvName === 'Bolt Beak' || mvName === 'Fishious Rend') && defPoke && field) {
-        const attSpe = effectiveSpeed(attPoke, field, false);
-        const defSpe = effectiveSpeed(defPoke, field, true);
-        if (attSpe > defSpe) overrideBp = 170;
+      } else if (mvName === 'Hidden Power') {
+        const bits=['hp','atk','def','spe','spa','spd'].reduce((v,k,i)=>v+((attPoke.ivs[k]&1)<<i),0);
+        overrideType=['Fighting','Flying','Poison','Ground','Rock','Bug','Ghost','Steel',
+          'Fire','Water','Grass','Electric','Psychic','Ice','Dragon','Dark'][Math.floor(bits*15/63)];
+      } else if(mvName==='Trump Card' && attPoke.bb2?.trumpPP>0){
+        overrideBp=[0,200,80,60,50][attPoke.bb2.trumpPP]??40;
+      } else if(mvName==='Magnitude' && attPoke.bb2?.magnitude>=4){
+        overrideBp=[10,30,50,70,90,110,150][attPoke.bb2.magnitude-4];
+      } else if(mvName==='Present' && [40,80,120].includes(attPoke.bb2?.presentBP)){
+        overrideBp=attPoke.bb2.presentBP;
+      } else if (mvName === 'Rage Fist') {
+        overrideBp=50*(1+(attPoke.bb2?.timesHit||0));
+      } else if (mvName === 'Last Respects') {
+        overrideBp=50*(1+(attPoke.alliesFainted||0));
+      } else if (mvName==='Spit Up' && attPoke.bb2?.stockpile) {
+        overrideBp=100*attPoke.bb2.stockpile;
+      } else if ((mvName==='Return'||mvName==='Frustration') && attPoke.bb2?.friendship!=null) {
+        const happiness=attPoke.bb2.friendship;
+        overrideBp=Math.max(1,Math.floor((mvName==='Return'?happiness:255-happiness)*2/5));
+      }
+
+      // Fishious Rend and Bolt Beak are doubled only inside the engine.
+      const ability = defPoke?.ability==='Neutralizing Gas' ? '' : attPoke.ability;
+      const item = field?.isMagicRoom || ability==='Klutz' ? '' : attPoke.item;
+      const team = mvName==='Beat Up' && attPoke.bb2?.beatUp;
+      const count = item==='Metronome' && (!attPoke.bb2?.lastMove||attPoke.bb2.lastMove===mvName) && attPoke.bb2?.metronome;
+      if (!calcMove._userHits) {
+        if (mvName==='Population Bomb') overrideHits=10;
+        else if(MULTI_HIT_2_5.has(mvName)) {
+          if (ability==='Skill Link') overrideHits=5;
+          else if(item==='Loaded Dice') overrideHits=4;
+        }
       }
 
       // Always-crit moves (Surging Strikes, Wicked Blow, Frost Breath, Storm Throw, Flower Trick)
       if (!calcMove.isCrit && ALWAYS_CRIT_MOVES.has(mvName)) {
-        const attAbil = attPoke.ability || '';
-        const defAbil = defPoke?.ability || '';
+        const attAbil = ability;
+        const defAbil = ability==='Neutralizing Gas' ? '' : (defPoke?.ability || '');
         const ignores = attAbil === 'Mold Breaker' || attAbil === 'Teravolt' || attAbil === 'Turboblaze';
         const blocked = !ignores && (defAbil === 'Battle Armor' || defAbil === 'Shell Armor');
         if (!blocked) overrideCrit = true;
       }
 
-      if (overrideType || overrideBp !== null || overrideCat || overrideHits !== null || overrideCrit !== null || overrideTarget) {
+      if (team?.length || count || overrideType || overrideBp !== null || overrideCat || overrideHits !== null || overrideCrit !== null || overrideTarget) {
         const cloned = calcMove.clone ? calcMove.clone() : new engine.Move(gen, mvName, { isCrit: !!calcMove.isCrit });
         // The engine clones once more before calculation. Carry dynamic
         // changes through that constructor too (e.g. Revelation Dance).
         cloned.overrides = {...cloned.overrides};
+        if (team?.length) {
+          cloned.beatUpParty=team;
+          cloned.listedHits=cloned.hits=team.length;
+        }
+        if(count)cloned.timesUsedWithMetronome=count;
         if (overrideType) cloned.overrides.type = cloned.type = overrideType;
         if (overrideBp !== null) cloned.bp = overrideBp;
         if (overrideCat) cloned.overrides.category = cloned.category = overrideCat;
@@ -1405,27 +1525,8 @@
       return engine.calculate(gen, attPoke, defPoke, effMove, field);
     }
 
-    function effectiveSpeed(calcPoke, field, isEnemy) {
-      let spe = calcPoke.rawStats ? calcPoke.rawStats.spe : (calcPoke.stats ? calcPoke.stats.spe : 100);
-      const stage = (calcPoke.boosts && calcPoke.boosts.spe) || 0;
-      if (stage > 0) spe = Math.floor((spe * (2 + stage)) / 2);
-      else if (stage < 0) spe = Math.floor((spe * 2) / (2 - stage));
-      const ab = calcPoke.ability || '';
-      const w = field.weather || '';
-      const t = field.terrain || '';
-      if ((ab === 'Swift Swim' || ab === 'Swift Flow' || ab === 'Rapid Flow') && (w === 'Rain' || w === 'Heavy Rain')) spe *= 2;
-      if (ab === 'Chlorophyll' && (w === 'Sun' || w === 'Harsh Sunshine')) spe *= 2;
-      if (ab === 'Sand Rush' && w === 'Sand') spe *= 2;
-      if (ab === 'Slush Rush' && (w === 'Hail' || w === 'Snow')) spe *= 2;
-      if (ab === 'Surge Surfer' && t === 'Electric') spe *= 2;
-      if (!field.isMagicRoom) {
-        if (calcPoke.item === 'Choice Scarf') spe = Math.floor(spe * 1.5);
-        if (calcPoke.item === 'Iron Ball') spe = Math.floor(spe * 0.5);
-      }
-      if (calcPoke.status === 'par' && ab !== 'Quick Feet') spe = Math.floor(spe * 0.5);
-      const side = isEnemy ? field.defenderSide : field.attackerSide;
-      if (side && side.isTailwind) spe *= 2;
-      return spe;
+    function effectiveSpeed(calcPoke, field, isEnemy, opponent) {
+      return engine.bb2Speed(gen,calcPoke,field,isEnemy,opponent);
     }
 
     function localizeWeather(w) {
@@ -1547,16 +1648,37 @@
       return result;
     }
 
+    function koOnHit(res, hp) {
+      const raw=res.damage;
+      if(Number.isFinite(raw))return Number(raw>=hp);
+      if(!Array.isArray(raw)||!raw.length)return null;
+      if(raw.length===2&&raw.every(Number.isFinite))return Number(res.range()[0]>=hp);
+      if(raw.every(Number.isFinite))return raw.filter(d=>d>=hp).length/raw.length;
+      const [min,max]=res.range();
+      if(min>=hp||max<hp)return Number(min>=hp);
+      let dist=new Map([[0,1]]);
+      for (const hit of raw) {
+        if(!Array.isArray(hit)||!hit.length||!hit.every(Number.isFinite))return null;
+        const next=new Map();
+        for(const [prev,prob] of dist)for(const d of hit) {
+          const key=Math.min(hp,prev+d);
+          next.set(key,(next.get(key)||0)+prob/hit.length);
+        }
+        dist=next;
+      }
+      return Math.min(1,dist.get(hp)||0);
+    }
+
     function summarizeRolls(res, maxHp) {
       const range = res.range();
       const raw = res.damage;
       let rolls = [];
       if (Array.isArray(raw)) {
         if (Array.isArray(raw[0])) {
-          // multi-hit 2D array: approximate average from range midpoint
-          rolls = [range[0], Math.round((range[0] + range[1]) / 2), range[1]];
+          // The expected sum is the sum of the individual means.
+          rolls = [raw.reduce((sum,h)=>sum+h.reduce((a,b)=>a+b,0)/h.length,0)];
         } else {
-          rolls = raw.filter((x) => typeof x === 'number');
+          rolls = raw.length===2 && range[0]===range[1] ? [range[0]] : raw.filter((x) => typeof x === 'number');
         }
       } else if (typeof raw === 'number') {
         rolls = [raw];
@@ -1667,9 +1789,14 @@
         }
       }
     }
+    for (const [alias,canonical] of Object.entries(itemAliases)) {
+      const label=itemLocalByEnLower.get(alias.toLowerCase());
+      if(label&&!itemLocalByEnLower.has(canonical.toLowerCase()))itemLocalByEnLower.set(canonical.toLowerCase(),label);
+      if(label) itemEnByLocalLower.set(norm(label).toLowerCase(),canonical);
+    }
     const itemEnByLower = new Map(itemList.map((it) => [norm(it).toLowerCase(), it]));
     function registerItemLabel(labels) {
-      const en = labels[1];
+      const en = canonicalItem(labels[1]);
       const label = labels[['fr','en','it','es'].indexOf(lang)];
       if (!label) return;
       itemLocalByEnLower.set(norm(en).toLowerCase(), label);
@@ -1679,13 +1806,17 @@
     function localizeItemName(enName) {
       const s = norm(enName);
       if (!s) return '';
-      return itemLocalByEnLower.get(s.toLowerCase()) || s;
+      const label=itemLocalByEnLower.get(s.toLowerCase()) || s;
+      const back=itemEnByLocalLower.get(norm(label).toLowerCase());
+      return back && back!==s ? label+' ['+s+']' : label;
     }
 
     function resolveItemEnName(val) {
       const s = norm(val);
       if (!s) return '';
       const low = s.toLowerCase();
+      const suffix=s.match(/\[([^\]]+)\]$/);
+      if(suffix&&itemNameSet.has(suffix[1]))return suffix[1];
       return itemEnByLocalLower.get(low) || itemEnByLower.get(low) || s;
     }
 
@@ -1695,7 +1826,7 @@
       'Esper Wing', 'Ivy Cudgel', 'Karate Chop', 'Leaf Blade', 'Night Slash',
       'Poison Tail', 'Psycho Cut', 'Razor Leaf', 'Razor Wind', 'Shadow Claw',
       'Sky Attack', 'Slash', 'Snipe Shot', 'Spacial Rend', 'Stone Edge',
-      'Triple Arrows',
+      'Triple Arrows', 'Stone Axe', 'Ceaseless Edge',
     ]);
     const ALWAYS_CRIT_MOVES = new Set([
       'Frost Breath', 'Storm Throw', 'Wicked Blow', 'Surging Strikes', 'Flower Trick',
@@ -1709,8 +1840,8 @@
     ];
 
     function computeCritInfo(attPoke, defPoke, calcMove, attState, defState, fieldState) {
-      const attAbil = attPoke?.ability || attState?.ability || '';
-      const defAbil = defPoke?.ability || defState?.ability || '';
+      const attAbil = defPoke?.ability==='Neutralizing Gas' ? '' : (attPoke?.ability ?? attState?.ability ?? '');
+      const defAbil = attPoke?.ability==='Neutralizing Gas' ? '' : (defPoke?.ability ?? defState?.ability ?? '');
       const ignoresAbil = attAbil === 'Mold Breaker' || attAbil === 'Teravolt' || attAbil === 'Turboblaze';
       if (!ignoresAbil && (defAbil === 'Battle Armor' || defAbil === 'Shell Armor')) {
         return {
@@ -1733,9 +1864,9 @@
           sources: [localizeMoveName(mvName)],
         };
       }
-      let stage = 0;
-      const sources = [];
-      const item = fieldState?.isMagicRoom ? '' : (attPoke?.item || attState?.item || '');
+      let stage = attPoke?.bb2?.critStage || 0;
+      const sources = stage ? ['+'+stage] : [];
+      const item = fieldState?.isMagicRoom || attAbil==='Klutz' ? '' : (attPoke?.item || attState?.item || '');
       const attRec = monByKey.get(attState?.key);
       const speciesEn = (attRec?.enName || attPoke?.name || '').toLowerCase();
 
@@ -1750,7 +1881,7 @@
         sources.push(`${localizeItemName(item)} (+2)`);
       }
 
-      if (attAbil === 'Super Luck') {
+      if (attAbil === 'Super Luck' || attAbil === 'Deadeye') {
         stage += 1;
         sources.push(`${localizeAbilityName(attAbil)} (+1)`);
       }
@@ -1778,12 +1909,13 @@
       'Rock Blast', 'Scale Shot', 'Spike Cannon', 'Tail Slap', 'Water Shuriken',
     ]);
 
-    function computeMultiHitInfo(attPoke, calcMove, attState, fieldState) {
+    function computeMultiHitInfo(attPoke, calcMove, attState, fieldState, opponent) {
       const mvName = calcMove?.name || '';
-      const abil = attPoke?.ability || attState?.ability || '';
-      const item = fieldState?.isMagicRoom ? '' : (attPoke?.item || attState?.item || '');
+      const abil = opponent?.ability==='Neutralizing Gas' ? '' : (attPoke?.ability ?? attState?.ability ?? '');
+      const item = fieldState?.isMagicRoom || abil==='Klutz' ? '' : (attPoke?.item || attState?.item || '');
 
       if (mvName === 'Population Bomb') {
+        if (abil==='Skill Link')return {isVariable:true,minHits:1,maxHits:10,avgHits:10,curHits:calcMove.hits||10,source:localizeAbilityName(abil)};
         if (item === 'Loaded Dice') {
           return { isVariable: true, minHits: 4, maxHits: 10, avgHits: 7.0, curHits: calcMove.hits || 10, source: localizeItemName('Loaded Dice') };
         }
@@ -1807,6 +1939,7 @@
       }
 
       if (mvName === 'Triple Axel' || mvName === 'Triple Kick') {
+        if(abil==='Skill Link')return {isVariable:true,minHits:1,maxHits:3,avgHits:3,curHits:calcMove.hits||3,source:localizeAbilityName(abil)};
         if (item === 'Wide Lens') {
           return { isVariable: true, minHits: 1, maxHits: 3, avgHits: 2.97, curHits: calcMove.hits || 3, source: localizeItemName('Wide Lens') };
         }
@@ -1862,14 +1995,14 @@
       localizeNature,
       localizeWeather,
       localizeTerrain,
-      summarizeRolls,
+      summarizeRolls, koOnHit, canonicalItem,
       computeCritInfo,
       computeMultiHitInfo,
       formatLocalizedHeadline,
       getMegaInfo,
       getRequiredMegaItem,
       PRIMAL_WEATHER_BY_ABILITY,
-      levelFromExp,
+      levelFromExp, MAX_LEVEL, normalizeLevel,
     };
   }
 

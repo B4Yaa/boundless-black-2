@@ -228,7 +228,7 @@
     document.getElementById('dl-abilities').innerHTML = adapter.abilList.map((a) =>
       `<option value="${esc(a.locName)}">${esc(a.enName)}</option>`
     ).join('');
-    document.getElementById('dl-items').innerHTML = adapter.itemList.map((it) => {
+    document.getElementById('dl-items').innerHTML = adapter.itemList.filter(n=>adapter.canonicalItem(n)===n).map((it) => {
       const loc = adapter.localizeItemName(it);
       return `<option value="${esc(loc)}">${loc !== it ? esc(it) : ''}</option>`;
     }).join('');
@@ -552,7 +552,7 @@
       const d = Number(m.dl || 0);
       if (d) {
         if (state.oppDiff === 'easy') c.level = Math.max(1, m.level - d);
-        else if (state.oppDiff === 'challenge') c.level = m.level + d;
+        else if (state.oppDiff === 'challenge') c.level = adapter.normalizeLevel(m.level + d);
       }
       return c;
     }
@@ -573,6 +573,10 @@
       state.oppVariantIdx = vIdx;
       const v = tr.variants[vIdx];
       state.oppFainted = new Set();
+      for(const k of Object.keys(state.multiHitOverride))if(k.startsWith('p2:'))delete state.multiHitOverride[k];
+      for(const k of ['Seeded','Protected','PowerTrick','Switching','StickyWeb','ToxicSpikes','Order'])delete state.field['p2'+k];
+      delete state.field.p1Order;
+      delete state.field.isWonderRoom;
       state.oppActiveIdx = 0;
       state.breakdown.groups = [];
       state.breakdown.selectedTurnId = null;
@@ -587,7 +591,10 @@
         }
         applyFieldEffectsToState(state.field, v.fieldEffects || tr.fieldEffects || []);
         state.field.gameType = (v.battleFormat === 'Doubles' || v.battleFormat === 'Triples') ? v.battleFormat : 'Singles';
-        if (state.oppTeam.length) state.p2 = cloneMon(state.oppTeam[0]);
+        if (state.oppTeam.length) {
+          state.p2 = cloneMon(state.oppTeam[0]);
+          if(!state.field.weather&&!state.field.terrain)setEntryField(state.p2);
+        }
       }
     }
 
@@ -637,6 +644,8 @@
           state.field.weather = newPrimalW;
         }
       }
+      resetAbility(mon);
+      setEntryField(mon);
       syncActiveMonToTeam(side);
       renderAll();
     }
@@ -657,18 +666,118 @@
     }
 
     const matchupCache=new Map();
-    function computeAllCalcs() {
+    // Build an ephemeral simulation. Never persist derived boosts in a party or save.
+    function battleContext() {
+      const field={...state.field}, combat={...state,field};
+      const doubles=field.gameType!=='Singles';
+      const gas=[state.p1,state.p2,...(doubles ? state.live.onField.flatMap(i=>[state.myTeam[i],state.oppTeam[i]]) : [])]
+        .some(m=>m?.ability==='Neutralizing Gas'&&!m.liveKO);
+      const partnerGas = doubles && [[state.myTeam,state.myActiveIdx],[state.oppTeam,state.oppActiveIdx]]
+        .some(([team,idx])=>state.live.onField.some(i=>i!==idx && team[i]?.ability==='Neutralizing Gas'&&!team[i].liveKO));
+      const auras={'Friend Guard':'FriendGuard','Power Spot':'PowerSpot',Battery:'Battery','Flower Gift':'FlowerGift'};
+      const ruins={'Beads of Ruin':'isBeadsOfRuin','Sword of Ruin':'isSwordOfRuin',
+        'Tablets of Ruin':'isTabletsOfRuin','Vessel of Ruin':'isVesselOfRuin'};
+      for(const side of ['p1','p2']){
+        const own=side==='p1', active=own?state.myActiveIdx:state.oppActiveIdx;
+        const fromTeam=own?state.p1Mode==='save':state.oppMode==='trainer';
+        const team=fromTeam?(own?state.myTeam:state.oppTeam):[state[side]];
+        const idx=fromTeam?active:0;
+        const out=(m,i)=>m.liveKO||m.partyKO||m.curHpFlat===0||(!own&&fromTeam&&state.oppFainted.has(i));
+        const teamFainted=team.filter((m,i)=>i!==idx&&out(m,i)).length;
+        const partners=doubles&&!gas&&fromTeam?team.filter((m,i)=>i!==idx&&state.live.onField.includes(i)&&!out(m,i)):[];
+        for(const m of partners){
+          const tag=auras[m.ability];
+          if(tag && field[side+tag+'Override']!==false)field[side+tag]=true;
+          if(ruins[m.ability])field[ruins[m.ability]]=true;
+        }
+        if(!doubles||gas)for(const tag of Object.values(auras))field[side+tag]=false;
+        const party=team.filter((m,i)=>!out(m,i)&&!m.status).map(m=>{
+          const rec=adapter.monByKey.get(m.key);
+          return rec&&{name:rec.calcName,level:m.level,baseAttack:rec.bs[1]};
+        }).filter(Boolean);
+        const decorate=(m,index)=>{
+          const member={...m,teamFainted};
+          if(m.partyKO || (!own && fromTeam && state.oppFainted.has(index)))member.liveKO=true;
+          if(partnerGas && m.ability!=='Neutralizing Gas')member.ability='No Ability';
+          if(m.moves.includes('Beat Up'))member.beatUp=party;
+          if(index===idx&&partners.some(v=>['Plus','Minus'].includes(v.ability)))member.plusMinus=true;
+          if(m.ability==='Stakeout'&&field[(own?'p2':'p1')+'Switching'])member.abilityOn=true;
+          return member;
+        };
+        combat[side]=decorate(state[side],idx);
+        if(fromTeam)combat[own?'myTeam':'oppTeam']=team.map(decorate);
+        const current=combat[side];
+        if(current.conditions?.leechSeed)field[side+'Seeded']=true;
+        if(current.liveSlot && state.live.data)field[side+'AlreadyIn']=true;
+      }
+      return combat;
+    }
+
+    function setEntryField(m,live=false) {
+      if(!live&&[state.p1,state.p2].some(p=>p?.ability==='Neutralizing Gas'&&!p.liveKO))return;
+      const f=state.field;
+      const climates={'Drizzle':'Rain','Drought':'Sun','Sand Stream':'Sand','Snow Warning':'Hail',
+        'Orichalcum Pulse':'Sun','Quicksand':'Sand',...adapter.PRIMAL_WEATHER_BY_ABILITY};
+      const terrains={'Grassy Surge':'Grassy','Electric Surge':'Electric','Misty Surge':'Misty',
+        'Psychic Surge':'Psychic','Hadron Engine':'Electric','Canopy':'Grassy'};
+      for(const [key,value] of [['weather',climates[m.ability]],['terrain',terrains[m.ability]]]){
+        if(!value)continue;
+        if(key==='weather'&&Object.values(adapter.PRIMAL_WEATHER_BY_ABILITY).includes(f.weather)
+            && !adapter.PRIMAL_WEATHER_BY_ABILITY[m.ability])continue;
+        f[key]=value;
+        const rock={Rain:'Damp Rock',Sun:'Heat Rock',Sand:'Smooth Rock',Hail:'Icy Rock'}[value];
+        f.turns[key]=m.item&&(m.item===rock||key==='terrain'&&m.item==='Terrain Extender')?8:5;
+        f[key+'Inferred']=true;
+      }
+    }
+    function syncVolatile(team,old,party,previous,format,gas) {
+      const n=format==='Doubles'?2:1;
+      for(const [i,m] of team.entries()){
+        if(i>=n||m.liveKO)continue;
+        const before=previous?.slice(0,n).find(v=>v.slot===m.liveSlot && v.species===party[i].species && v.hp>0);
+        const prior=before&&old.find(v=>v.liveSlot===m.liveSlot&&v.key===m.key&&v.ability===m.ability);
+        const now=party[i];
+        if(!prior&&!gas&&state.live.autoField)setEntryField(m,true);
+        if(!state.live.autoStats)continue;
+        if(now.conditions?.abilityOn!=null)m.abilityOn=!!now.conditions.abilityOn;
+        if(Number.isInteger(now.conditions?.timesHit))m.timesHit=now.conditions.timesHit;
+        if(m.ability==='Unburden'&&prior&&!m.item&&(prior.item||prior.abilityOn)){
+          m.abilityOn=true;m.estimated=true;
+        }
+        if(['Protosynthesis','Quark Drive'].includes(m.ability)&&!m.item&&
+            (prior?.item==='Booster Energy'||prior?.consumedBooster)){
+          m.boostedStat=prior.boostedStat||adapter.engine.bb2BestStat(adapter.buildCalcPokemon(m));
+          m.consumedBooster=true;m.estimated=true;
+        }
+        if(before&&prior&&m.item==='Metronome'){
+          const spent=usedLiveMove(before,now);
+          m.lastMove=spent?.enName||prior.lastMove;
+          m.metronome=spent?Math.min(5,prior.lastMove===spent.enName?(prior.metronome||0)+1:1):prior.metronome;
+          m.estimated=!!m.metronome;
+        }
+      }
+    }
+
+    function missingDamage(name){
+      if(['Fissure','Sheer Cold','Horn Drill','Guillotine'].includes(name))
+        return tr('K.O. en un coup · réussite non simulée','One-hit KO · success not simulated','KO in un colpo · esito non simulato','KO de un golpe · éxito sin simular','一撃必殺・成否は計算外');
+      if(['Fling','Natural Gift'].includes(name))return tr('Objet requis ou incompatible','Item missing or incompatible','Strumento mancante o incompatibile','Objeto ausente o incompatible','持ち物を確認');
+      if(['Psywave','Me First'].includes(name))return tr('Effet variable non simulé','Variable effect not simulated','Effetto variabile non simulato','Efecto variable sin simular','変動効果は計算外');
+      if(name==='Beat Up')return tr('Vérifier les alliés disponibles','Check eligible allies','Controlla gli alleati disponibili','Comprueba los aliados aptos','参加可能な味方を確認');
+      return tr('Vérifier les effets de combat et les immunités','Check battle effects and immunities','Verifica effetti e immunità','Comprueba efectos e inmunidades','バトルの効果と無効化を確認');
+    }
+    function computeAllCalcs(state=battleContext()) {
       const p1Calc = adapter.buildCalcPokemon(state.p1);
       const p2Calc = adapter.buildCalcPokemon(state.p2);
-      if (!p2Calc || state.p1.liveKO || state.p2.liveKO) {
+      if (!p1Calc || !p2Calc || state.p1.liveKO || state.p2.liveKO) {
         return { p1Calc, p2Calc, p1Spe: '—', p2Spe: '—', r1: [], r2: [],
           aiRows: unrankedTeam(), oppMoveHints: {} };
       }
       const f1 = adapter.buildCalcField(state.field, false);
       const f2 = adapter.buildCalcField(state.field, true);
 
-      const p1Spe = adapter.effectiveSpeed(p1Calc, f1, false);
-      const p2Spe = adapter.effectiveSpeed(p2Calc, f1, true);
+      const p1Spe = adapter.effectiveSpeed(p1Calc, f1, false, p2Calc);
+      const p2Spe = adapter.effectiveSpeed(p2Calc, f1, true, p1Calc);
 
       const calcSide = (sideKey, att, def, attState, defState, field) =>
         [0, 1, 2, 3].map((idx) => {
@@ -691,10 +800,10 @@
             const normal = adapter.summarizeRolls(resNorm, maxHp);
             const crit = adapter.summarizeRolls(resCrit, maxHp);
             const critInfo = adapter.computeCritInfo(att, def, mvNorm, attState, defState, state.field);
-            const mhInfo = adapter.computeMultiHitInfo ? adapter.computeMultiHitInfo(att, resNorm.move || mvNorm, attState, state.field) : null;
-            const uncertain=normal.max===0 && ['Beat Up','Bide','Counter','Endeavor','Fissure','Fling','Guillotine',
+            const mhInfo = adapter.computeMultiHitInfo ? adapter.computeMultiHitInfo(att, resNorm.move || mvNorm, attState, state.field, def) : null;
+            const uncertain=normal.max===0 && ['Beat Up','Bide','Counter','Fissure','Fling','Guillotine',
               'Horn Drill','Magnitude','Me First','Metal Burst','Mirror Coat','Natural Gift','Present','Psywave',
-              'Ruination','Sheer Cold','Spit Up','Trump Card'].includes(enMv);
+              'Sheer Cold','Spit Up','Trump Card'].includes(enMv);
             const headline = adapter.formatLocalizedHeadline(resNorm, attState, defState, state.field);
             return {
               idx,
@@ -706,8 +815,9 @@
               priority: resNorm.move?.priority??mvNorm.priority??0,
               category: mvNorm.category,
               pp: attState.livePP?.[idx],
-              ko: Array.isArray(resNorm.damage)&&resNorm.damage.length===16&&resNorm.damage.every(Number.isFinite)
-                ? resNorm.damage.filter(v=>v>=def.originalCurHP).length/16 : null,
+              ko: adapter.koOnHit(resNorm,def.originalCurHP),
+              attackType:resNorm.move.type,
+              effectiveBP:resNorm.rawDesc?.moveBP||resNorm.move.bp,
               normal,
               crit,
               critInfo,
@@ -747,7 +857,7 @@
           fieldState: state.field,
           adapter,
         });
-        hasBench = aiRows.some((r) => !r.fainted && !r.active);
+        hasBench = aiRows.some((r) => !r.fainted && !r.active && !state.live.onField.includes(r.slot));
       }
 
       const oppMoveHints = window.BB2Gen5AI.analyzeOpponentMoves
@@ -765,6 +875,128 @@
         : {};
 
       return { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows, oppMoveHints };
+    }
+
+    function resetAbility(m){
+      for(const k of ['abilityOn','boostedStat','estimated','consumedBooster'])delete m[k];
+    }
+    function editMove(mon,idx,name){
+      if(mon.moves[idx]===name)return;
+      if(mon.livePP)mon.livePP=mon.livePP.map((pp,i)=>i===idx?undefined:pp);
+      mon.moves[idx]=name;
+    }
+    function resetSimulation(m){
+      resetAbility(m);
+      for(const k of ['timesHit','alliesFainted','friendship','metronome','lastMove','critStage','stockpile','taken','bide','presentBP','magnitude','trumpPP','resolvedStages','skipWind','partyKO','livePP'])delete m[k];
+    }
+    function tr(...texts){return texts[locale]||texts[1];}
+    // Apply only an event the player explicitly observed. Act on the editable copy.
+    function observedEvent(side){
+      const other=side==='p1'?'p2':'p1', m=state[side], foe=state[other];
+      if([m,foe].some(v=>!v?.key||v.ability==='Neutralizing Gas'))return null;
+      if(['Spicy Spray','Stun Shock'].includes(m.ability)){
+        if(foe.status)return null;
+        const burn=m.ability==='Spicy Spray', status=burn?'brn':'psn';
+        const p=adapter.buildCalcPokemon(foe);
+        if(!p||p.hasAbility('Comatose','Purifying Salt')||
+          (burn?(p.hasType('Fire')||p.hasAbility('Water Veil','Water Bubble')):(p.hasType('Steel','Poison')||p.hasAbility('Immunity'))))return null;
+        return {side:other,status,name:T('calc.status_'+status)+' → '+T(other==='p1'?'calc.your_side':'calc.foe_side')};
+      }
+      if(!['Soul Engine','Boiler','Eelevate'].includes(m.ability))return null;
+      const p=adapter.buildCalcPokemon(m);
+      if(!p)return null;
+      const stat=m.ability==='Soul Engine'?'spa':m.ability==='Boiler'?'spe':adapter.engine.bb2BestStat(p);
+      const n=Math.min(6-(m.boosts[stat]||0),m.ability==='Boiler'?2:1);
+      return n>0?{side,stat,n,name:T('trainers.stat_'+stat)+' +'+n}:null;
+    }
+    root.addEventListener('click',ev=>{
+      const btn=ev.target.closest('[data-observed]');
+      if(!btn)return;
+      const e=observedEvent(btn.dataset.observed);
+      if(!e)return;
+      pauseLive();
+      const m=state[e.side];
+      if(e.status)m.status=e.status;
+      else m.boosts[e.stat]=(m.boosts[e.stat]||0)+e.n;
+      syncActiveMonToTeam(e.side);renderAll();
+    });
+    function simulationPanel(side,m,p){
+      if(!p)return '';
+      const ab=m.ability,has=name=>m.moves.includes(name);
+      const opts=(choices,val)=>choices.map(([v,t])=>'<option value="'+esc(String(v))+'"'+(String(val)===String(v)?' selected':'')+'>'+esc(t)+'</option>').join('');
+      const label=(title,html)=>'<label><span>'+esc(title)+'</span>'+html+'</label>';
+      const attr=k=>' data-ed="'+side+'" data-sim="'+k+'"';
+      const select=(title,k,choices)=>label(title,'<select class="c-select"'+attr(k)+'>'+opts(choices,m[k]??'auto')+'</select>');
+      const num=(title,k,max,fallback=0)=>label(title,'<input class="c-input" type="number" min="0" max="'+max+'" value="'+(m[k]??fallback)+'"'+attr(k)+'>');
+      const toggle=(title,k,checked)=>label(title,'<input type="checkbox"'+attr(k)+(checked?' checked':'')+'>');
+      const rows=[],summary=[];
+      const activation=['Intimidate','Download','Dauntless Shield','Intrepid Sword','Flash Fire','Stakeout','Electromorphosis',
+        'Slow Start','Unburden','Plus','Minus','Molten Core','Teraform Zero'];
+      if(activation.includes(ab)){
+        const active=!!p.abilityOn;
+        rows.push(toggle(adapter.localizeAbilityName(ab)+' · '+tr('effet actif','active effect','effetto attivo','efecto activo','発動中'),'abilityOn',active));
+        summary.push(adapter.localizeAbilityName(ab)+(active?' ✓':' —'));
+      }
+      if(ab==='Supreme Overlord'||has('Last Respects')){
+        rows.push(select(tr('Alliés K.O.','Fainted allies','Alleati KO','Aliados debilitados','ひんしの味方'),'alliesFainted',
+          [['auto','Auto'],...[0,1,2,3,4,5].map(i=>[i,String(i)])]));
+        summary.push('K.O. × '+p.alliesFainted);
+      }
+      if(['Protosynthesis','Quark Drive'].includes(ab)){
+        rows.push(select(adapter.localizeAbilityName(ab),'boostedStat',[['auto','Auto'],['off','—'],
+          ...['atk','def','spa','spd','spe'].map(k=>[k,T('trainers.stat_'+k)])]));
+        summary.push(adapter.localizeAbilityName(ab)+' · '+(m.boostedStat==='off'?'—':m.boostedStat?T('trainers.stat_'+m.boostedStat):'Auto'));
+      }
+      if(has('Rage Fist'))rows.push(num(tr('Coups reçus','Hits taken','Colpi subiti','Golpes recibidos','被弾回数'),'timesHit',6));
+      if(has('Return')||has('Frustration'))rows.push(num(tr('Bonheur','Friendship','Amicizia','Amistad','なつき度'),'friendship',255,''));
+      if(m.item==='Metronome')rows.push(num(tr('Usages consécutifs précédents','Previous consecutive uses','Usi consecutivi precedenti','Usos consecutivos anteriores','連続使用回数'),'metronome',5));
+      if(['Counter','Mirror Coat','Metal Burst'].some(has))rows.push(num(tr('PV perdus sur le coup valable','HP lost to eligible hit','PS persi col colpo valido','PS perdidos por el golpe válido','対象攻撃のダメージ'),'taken',65535));
+      if(has('Spit Up'))rows.push(num(adapter.localizeMoveName('Stockpile'),'stockpile',3));
+      if(has('Trump Card'))rows.push(num(tr('PP avant utilisation','PP before use','PP prima dell’uso','PP antes del uso','使用前のPP'),'trumpPP',8,''));
+      if(has('Magnitude'))rows.push(select(adapter.localizeMoveName('Magnitude'),'magnitude',[['auto','—'],...[4,5,6,7,8,9,10].map(i=>[i,String(i)])]));
+      if(has('Present'))rows.push(select(adapter.localizeMoveName('Present')+' · BP','presentBP',[['auto','—'],[40,'40'],[80,'80'],[120,'120']]));
+      if(has('Bide'))rows.push(num(adapter.localizeMoveName('Bide')+' · HP','bide',65535));
+      if(has('Hidden Power')){
+        const iv=m.ivs,bits=[0,1,2,5,3,4].reduce((v,k,i)=>v+((iv[k]&1)<<i),0);
+        const id=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16][Math.floor(bits*15/63)];
+        summary.push(adapter.localizeMoveName('Hidden Power')+' · '+adapter.typesLocal[id]);
+      }
+      if(['Stored Power','Power Trip'].some(has)||[...state.p1.moves,...state.p2.moves].includes('Punishment')){
+        for(const [k,i] of [['accuracy',0],['evasion',1]]){
+          rows.push(label(L[k],'<input class="c-input" type="number" min="-6" max="6" data-ed="'+side+'" data-stage="'+k+'" value="'+(m.liveExtraStages?.[i]??m.boosts[k]??0)+'">'));
+        }
+      }
+      if(ab==='Wind Rider'&&!m.liveStats&&!m.resolvedStages){
+        rows.push(toggle(adapter.localizeMoveName('Tailwind')+' · '+tr('bonus déjà inclus','boost already included','bonus già incluso','aumento ya incluido','上昇分を含む'),'skipWind',m.skipWind??m.boosts.atk>0));
+      }
+      const event=observedEvent(side);
+      if(event)rows.push('<button type="button" class="c-chip" data-observed="'+side+'">'+esc(tr('Appliquer l’effet observé','Apply observed effect','Applica effetto osservato','Aplicar efecto observado','確認した効果を反映')+' · '+event.name)+'</button>');
+      if(['Spicy Spray','Soul Engine','Boiler','Stun Shock','Eelevate','Quicksand','Endless Nightmare'].includes(ab)){
+        const help=tr('Après déclenchement, vérifiez le statut et les rangs de stats.','After activation, check status and stat stages.','Dopo l’attivazione controlla stato e modifiche alle statistiche.','Tras la activación, comprueba los estados y niveles.','発動後に状態と能力ランクを確認してください。');
+        rows.push('<small>'+esc(help)+'</small>');
+      }
+      const note=rows.length&&m.liveSlot?'<small>'+esc(L.manualNote)+'</small>':'';
+      rows.push(num(tr('Rangs critiques supplémentaires','Extra critical stages','Livelli critici extra','Niveles críticos extra','追加急所ランク'),'critStage',4));
+      if(m.estimated)summary.push('≈');
+      const name=tr('Effets de combat','Battle effects','Effetti di lotta','Efectos de combate','バトルの効果');
+      return '<details class="c-effects" data-panel="'+side+'"><summary>'+esc(name)+(summary.length?' <em>'+esc(summary.join(' · '))+'</em>':'')+'</summary><div>'+rows.join('')+'</div>'+note+'</details>';
+    }
+
+    function advancedField(){
+      const f=state.field,ctx=battleContext();
+      const parts=[],tag=(k,title)=>'<label><input type="checkbox" data-f-chk="'+k+'"'+(ctx.field[k]?' checked':'')+'> '+esc(title)+'</label>';
+      const names={Seeded:'Leech Seed',PowerTrick:'Power Trick',Protected:'Protect',StickyWeb:'Sticky Web'};
+      const order=[['','Auto'],['first',L.first],['last',L.last]].map(([v,t])=>'<option value="'+v+'"'+((f.p1Order||'')===v?' selected':'')+'>'+esc(t)+'</option>').join('');
+      parts.push('<label>'+esc(tr('Ordre des actions','Action order','Ordine delle azioni','Orden de acción','行動順'))+'<select class="c-select" data-order="1">'+order+'</select></label>');
+      parts.push(tag('isWonderRoom',adapter.localizeMoveName('Wonder Room')));
+      for(const side of ['p1','p2']){
+        parts.push('<b>'+esc(T(side==='p1'?'calc.your_side':'calc.foe_side'))+'</b>');
+        parts.push(tag(side+'Switching',tr('Changement sortant','Switching out','Sostituzione','Retirada','交代する')));
+        for(const [k,name] of Object.entries(names))parts.push(tag(side+k,adapter.localizeMoveName(name)));
+        parts.push('<label>'+esc(adapter.localizeMoveName('Toxic Spikes'))+'<select class="c-select" data-toxic="'+side+'">'+[0,1,2].map(n=>'<option'+(n===(f[side+'ToxicSpikes']||0)?' selected':'')+'>'+n+'</option>').join('')+'</select></label>');
+      }
+      if(f.gameType!=='Singles')for(const [k,name] of Object.entries({isBeadsOfRuin:'Beads of Ruin',isSwordOfRuin:'Sword of Ruin',isTabletsOfRuin:'Tablets of Ruin',isVesselOfRuin:'Vessel of Ruin'}))parts.push(tag(k,adapter.localizeAbilityName(name)));
+      return '<details class="c-effects" data-panel="arena"><summary>'+esc(tr('Situations particulières','Battle conditions','Situazioni particolari','Situaciones especiales','場の詳細'))+'</summary><div>'+parts.join('')+'</div></details>';
     }
 
     function renderMonEditor(side, monState, calcPoke) {
@@ -939,7 +1171,7 @@
         <div class="c-form-row">
           <div class="c-field">
             <label>${esc(T('calc.level'))}</label>
-            <input class="c-input" type="number" min="1" max="100" value="${monState.level}" data-ed="${side}" data-prop="level">
+            <input class="c-input" type="number" min="1" max="${adapter.MAX_LEVEL}" value="${monState.level}" data-ed="${side}" data-prop="level">
           </div>
           <div class="c-field">
             <label>${esc(T('calc.nature'))}</label>
@@ -962,8 +1194,8 @@
           <div class="c-field">
             <label>${esc(view.hpDisplay === 'flat' ? T('calc.hp_flat') : T('calc.hp_pct'))} ${calcPoke ? '(' + calcPoke.originalCurHP + '/' + calcPoke.maxHP() + ')' : '—'}</label>
             ${view.hpDisplay === 'flat' && calcPoke
-              ? `<input class="c-input" type="number" min="${monState.liveKO?0:1}" max="${calcPoke.maxHP()}" value="${calcPoke.originalCurHP}" data-ed="${side}" data-prop="curHpFlat">`
-              : `<input class="c-input" type="number" min="${monState.liveKO?0:1}" max="100" value="${monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">`}
+              ? `<input class="c-input" type="number" min="${monState.liveKO||monState.partyKO?0:1}" max="${calcPoke.maxHP()}" value="${calcPoke.originalCurHP}" data-ed="${side}" data-prop="curHpFlat">`
+              : `<input class="c-input" type="number" min="${monState.liveKO||monState.partyKO?0:1}" max="100" value="${calcPoke?Math.round(100*calcPoke.originalCurHP/calcPoke.maxHP()):monState.curHpPct}" data-ed="${side}" data-prop="curHpPct">`}
           </div>
         </div>
         ${assumptions ? `<p class="c-stat-assumption" style="font-size:11px;color:var(--muted);margin:8px 0 2px">${esc(assumptionNote)}</p>` : ''}
@@ -973,6 +1205,7 @@
           <tbody>${statRows}</tbody>
         </table>
         <div class="c-moves-grid">${moveInputs}</div>
+        ${simulationPanel(side,monState,calcPoke)}
         ${monState.liveSlot?'<div class="c-from-live">Live Sync · #'+Number(monState.liveSlot)+(monState.conditions?.taunt?' · '+(monState.conditions.inferred?'≈ ':'')+esc(adapter.localizeMoveName('Taunt')):'')+(extraStages?' · '+esc(extraStages):'')+(monState.liveIncomplete?' <small>'+esc(L.unknown)+'</small>':'')+'</div>':''}
         ${liveRecapHtml}
       `;
@@ -1343,7 +1576,7 @@
       const hpPct=hpFlat===null?100:hpFlat===0?0:Math.max(1,Math.round(hpFlat*100/m.maxHp));
       return {
         key: rec.k,
-        level: Math.max(1, Math.min(100, Number(m.level) || 50)),
+        level: adapter.normalizeLevel(m.level),
         nature: nat,
         ability: abil,
         item,
@@ -1355,7 +1588,7 @@
         curHpPct: hpPct,
         curHpFlat: hpFlat,
         _uid: 'p1:' + (m.slot??idx+1),
-        liveSlot:m.slot??idx+1, liveKO:hpFlat===0, livePP:m.pp,
+        friendship:m.friendship,liveSlot:m.slot??idx+1, liveKO:hpFlat===0, livePP:m.pp,
         liveStats:state.live.autoStats&&m.stats?.length===6?m.stats:null,
         liveIncomplete:rec.k!==kExact||!abil||!!(m.heldItem&&!item)||!adapter.NATURES[m.nature]||
           !m.ivs||!m.evs||m.moves?.some((id,i)=>id&&!mvs[i]),
@@ -1414,22 +1647,34 @@
         nature:bm.nature??base?.nature,ivs:bm.ivs??base?.ivs,evs:bm.evs??base?.evs,
         heldItem:bm.heldItem??base?.heldItem,moves:(bm.moves||[]).map(m=>m.id)},bm.slot-1);
       if(!mon)return null;
-      mon.liveSlot=bm.slot;
+      mon.liveSlot=bm.slot;mon.friendship=bm.friendship??base?.friendship;
       mon._uid=side+':'+bm.slot;
       mon.livePP=bm.moves.map(m=>m.pp);
-      if(bm.conditions&&typeof bm.conditions.taunt==='boolean')mon.conditions={...bm.conditions};
+      if(bm.conditions)mon.conditions={...bm.conditions};
       mon.liveIncomplete ||= !bm.types?.length || bm.status==null;
-      mon.liveExtraStages=bm.stages.slice(5);
       if(state.live.autoStats) {
+        mon.liveExtraStages=bm.stages.slice(5);
         mon.liveStats=[bm.maxHp,...bm.stats];
         mon.liveTypes=bm.types;
         mon.boosts=Object.fromEntries(STAT_KEYS.slice(1).map((k,i)=>[k,bm.stages[i]]));
       }
       return mon;
     }
+    function validBattle(d){
+      const inRange=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi;
+      return ['Singles','Doubles'].includes(d.format) && [d.playerParty,d.opponentParty].every(list=>
+        Array.isArray(list)&&list.length>=(d.format==='Doubles'?2:1)&&list.length<=6&&
+        list.every(m=>m&&inRange(m.slot,1,6)&&inRange(m.level,1,adapter.MAX_LEVEL)&&
+          inRange(m.maxHp,1,2048)&&inRange(m.hp,0,m.maxHp)&&
+          Array.isArray(m.stats)&&m.stats.length===5&&m.stats.every(x=>inRange(x,0,2048))&&
+          Array.isArray(m.stages)&&m.stages.length===7&&m.stages.every(x=>inRange(x,-6,6))&&
+          Array.isArray(m.moves)&&m.moves.length<=4&&m.moves.every(v=>v&&inRange(v.id,0,65535)))&&
+        new Set(list.map(m=>m.slot)).size===list.length);
+    }
     function applySnapshot(x) {
-      if(x.session!==state.live.session){restoreManual();state.live.session=x.session;}
       const d=x.battle?.active && x.battle.source==='overlay167' ? x.battle : null;
+      if(d&&!validBattle(d))return false;
+      if(x.session!==state.live.session){restoreManual();state.live.session=x.session;}
       const prev=state.live.data;
       if(!manual)manual={myTeam:state.myTeam,myActiveIdx:state.myActiveIdx,p1:state.p1,p1Mode:state.p1Mode};
       const party=(x.party||[]).filter(m=>!m.egg&&m.battleValid===true&&m.maxHp>0);
@@ -1437,11 +1682,6 @@
       let team=d?[]:party.map(convertLiveMonToCalc).filter(Boolean);
       state.live.onField=[];
       if(d) {
-        if(!['Singles','Doubles'].includes(d.format)||
-          ![d.playerParty,d.opponentParty].every(list=>Array.isArray(list)&&list.length>=(d.format==='Doubles'?2:1)&&list.length<=6&&
-          new Set(list.map(m=>m.slot)).size===list.length&&
-          list.every(m=>m.slot>=1&&m.slot<=6&&m.hp>=0&&m.hp<=m.maxHp&&m.maxHp>0&&m.stats?.length===5&&
-            m.stages?.length===7&&Array.isArray(m.moves)&&m.moves.length<=4)))return false;
         const allies=d.playerParty.map(m=>realMember(m,party.find(p=>p.slot===m.slot&&p.id===m.species),'p1'));
         const foes=d.opponentParty.map(m=>realMember(m,null,'p2'));
         if(!allies.length||!foes.length||allies.includes(null)||foes.includes(null))return false;
@@ -1456,6 +1696,15 @@
           oppMode:state.oppMode,p2:state.p2,field:state.field,breakdown:state.breakdown,multiHitOverride:state.multiHitOverride};
         if(!prev){
           state.field={...state.field,turns:{...state.field.turns}};
+          if(state.live.autoField){
+            for(const k of Object.keys(state.field)){
+              if(k.endsWith('Inferred')||k.endsWith('Override'))delete state.field[k];
+              else if(k==='weather'||k==='terrain')state.field[k]='';
+              else if(/^p[12]/.test(k)||k.startsWith('is')||k==='singleTargetSpread')
+                state.field[k]=typeof state.field[k]==='number'?0:false;
+            }
+            state.field.activeRomEffects=[];
+          }
           state.breakdown={...state.breakdown,groups:[],selectedTurnId:null};
           state.multiHitOverride={};
         }
@@ -1486,9 +1735,14 @@
           }
           if(!state.live.autoStats){
             m.status=prior?.status||'';
-            if(prior)m.boosts={...prior.boosts};
+            if(prior){m.boosts={...prior.boosts};m.liveExtraStages=prior.liveExtraStages?.slice();}
           }
         }
+      }
+      if(d){
+        const gas=[team,state.oppTeam].some(list=>state.live.onField.some(i=>list[i]?.ability==='Neutralizing Gas'&&!list[i].liveKO));
+        syncVolatile(team,state.myTeam,d.playerParty,prev?.playerParty,d.format,gas);
+        syncVolatile(state.oppTeam,state.live.lastFoes||[],d.opponentParty,prev?.opponentParty,d.format,gas);
       }
       state.myTeam=team;state.p1Mode='save';state.p1=cloneMon(team[state.myActiveIdx]);
       state.live.lastFoes=d?state.oppTeam:null;
@@ -1541,6 +1795,11 @@
       if(!state.live.party||!state.live.enabled||paused||!connection||state.live.status==='demo')return;
       paused=true;
       for(const m of [state.p1,state.p2,...state.myTeam,...state.oppTeam]){
+        if(m.liveStats)m.resolvedStages=true;
+        if(m.liveExtraStages){m.boosts.accuracy=m.liveExtraStages[0];m.boosts.evasion=m.liveExtraStages[1];}
+        if(m.conditions?.leechSeed&&m===state.p1)state.field.p1Seeded=true;
+        if(m.conditions?.leechSeed&&m===state.p2)state.field.p2Seeded=true;
+        if(m.liveKO){m.curHpFlat=0;m.partyKO=true;}
         delete m.liveStats;delete m.liveTypes;delete m.livePP;delete m.liveSlot;delete m.liveKO;delete m.liveIncomplete;delete m.liveExtraStages;
         delete m.conditions;delete m.openingTurn;
       }
@@ -1880,7 +2139,7 @@
     }
 
     function adviceHtml(a,rows,r2) {
-      if(!a)return state.p1.liveKO||state.p2.liveKO?'<div class="c-advice">'+esc(L.out)+'</div>':'';
+      if(!a)return state.p1.liveKO||state.p2.liveKO||state.p1.partyKO||state.p2.partyKO||(state.oppMode==='trainer'&&state.oppFainted.has(state.oppActiveIdx))?'<div class="c-advice">'+esc(L.out)+'</div>':'';
       const {best,threat,danger,switches,setup,heal,faster}=a;
       const lines=[];
       function line(name,text,warning=false){
@@ -1904,7 +2163,7 @@
       for(const s of switches.filter(s=>s.hp>s.hazard+s.hit[1]).slice(0,2)){
         const name=adapter.monByKey.get(s.key)?.locName;
         const hit=s.hit[1]===0?L.immune:(s.resists?L.resist+' ':'')+s.hit.join('–');
-        line(L.switch+' · '+name, L.hazard+' '+s.hazard+' + '+threat.label+' '+hit+' · '+L.worst+' '+s.worst,s.margin<=0);
+        line(L.switch+' · '+name, L.hazard+' '+s.hazard+' + '+threat.label+' '+hit+' · '+L.worst+' '+s.worst+(s.web?' · '+T('trainers.stat_spe')+' '+(s.web>0?'+':'')+s.web:'')+(s.entryStatus?' · '+s.entryStatus.toUpperCase():''),s.margin<=0);
       }
       const revenge=rows.find(r=>!r.active&&!r.fainted&&r.faster&&
         r.maxPct>=state.p1.curHpPct&&!state.live.onField?.includes(r.slot));
@@ -1916,14 +2175,22 @@
     }
 
     let calcKey='',cached;
+    let previousHits={};
     function currentCalcs(){
+      for(const side of ['p1','p2'])for(let i=0;i<4;i++){
+        const key=side+':'+i,m=state[side];
+        const stamp=[m.key,m._uid,m.moves[i],m.ability,m.item,side==='p1'?state.myActiveIdx:state.oppActiveIdx].join('|');
+        if(previousHits[key]!==stamp)delete state.multiHitOverride[key];
+        previousHits[key]=stamp;
+      }
       syncActiveMonToTeam('p1');
       syncActiveMonToTeam('p2');
       const key=JSON.stringify([state.p1,state.p2,state.p1Mode,state.oppMode,state.myTeam,state.myActiveIdx,
         state.oppTeam,state.oppActiveIdx,[...state.oppFainted],state.field,state.multiHitOverride,state.live.onField,state.oppDiff]);
       if(calcKey!==key){
-        const result=computeAllCalcs();
-        result.advice=window.BB2Gen5AI.advise({adapter,state,matchupCache,...result});
+        const context=battleContext();
+        const result=computeAllCalcs(context);
+        result.advice=window.BB2Gen5AI.advise({adapter,state:context,matchupCache,...result});
         cached=result;
         calcKey=key;
       }
@@ -1935,6 +2202,7 @@
     // ticks down. Fall back to the full layout on a switch, KO or new effect.
     let previousLayout='';
     function renderAll(fromLive=false) {
+      const openPanels=[...root.querySelectorAll('details[data-panel][open]')].map(e=>e.dataset.panel);
       const { p1Calc, p2Calc, p1Spe, p2Spe, r1, r2, aiRows, oppMoveHints, advice } = currentCalcs();
       topDiffWrap.hidden=!!opponent&&!paused;
       const p1Rec = adapter.monByKey.get(state.p1.key) || adapter.speciesList[0];
@@ -2002,7 +2270,7 @@
                 <button type="button" class="c-slot-card${state.live.onField.includes(idx)?' c-on-field':''}${isAct ? ' active' : ''}" data-my-slot="${idx}">
                   ${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}
                   <div class="c-slot-info">
-                    <span class="c-slot-name">${esc(rec.locName)}${m.liveKO?' · KO':''}</span>
+                    <span class="c-slot-name">${esc(rec.locName)}${m.liveKO||m.partyKO?' · KO':''}</span>
                     <span class="c-slot-sub">Lv${m.level} · ${esc(adapter.localizeAbilityName(m.ability))}</span>
                   </div>
                 </button>`;
@@ -2010,7 +2278,7 @@
             return `
               <button type="button" class="c-slot-card${state.live.onField.includes(idx)?' c-on-field':''}${isAct ? ' active' : ''}" data-my-slot="${idx}" title="${esc(rec.locName)} Lv${m.level}">
                 ${rec.sprite ? `<img src="${esc(rec.sprite)}" alt="">` : ''}
-                <span class="c-slot-name">${esc(rec.locName)}${m.liveKO?' · KO':''}</span>
+                <span class="c-slot-name">${esc(rec.locName)}${m.liveKO||m.partyKO?' · KO':''}</span>
                 <span class="c-slot-sub">Lv${m.level}</span>
               </button>`;
           }).join('');
@@ -2240,11 +2508,12 @@
           </div>`
         : '';
 
+      const shownField=battleContext().field;
       const sideExtrasHtml = (pfx) => isDoublesOrTriples
-        ? `<label><input type="checkbox"${state.field[pfx + 'FriendGuard'] ? ' checked' : ''} data-f-chk="${pfx}FriendGuard"> ${esc(T('calc.friend_guard'))}</label>` +
-          `<label><input type="checkbox"${state.field[pfx + 'Battery'] ? ' checked' : ''} data-f-chk="${pfx}Battery"> ${esc(T('calc.battery'))}</label>` +
-          `<label><input type="checkbox"${state.field[pfx + 'PowerSpot'] ? ' checked' : ''} data-f-chk="${pfx}PowerSpot"> ${esc(T('calc.power_spot'))}</label>` +
-          `<label><input type="checkbox"${state.field[pfx + 'FlowerGift'] ? ' checked' : ''} data-f-chk="${pfx}FlowerGift"> ${esc(T('calc.flower_gift'))}</label>`
+        ? `<label><input type="checkbox"${shownField[pfx + 'FriendGuard'] ? ' checked' : ''} data-f-chk="${pfx}FriendGuard"> ${esc(T('calc.friend_guard'))}</label>` +
+          `<label><input type="checkbox"${shownField[pfx + 'Battery'] ? ' checked' : ''} data-f-chk="${pfx}Battery"> ${esc(T('calc.battery'))}</label>` +
+          `<label><input type="checkbox"${shownField[pfx + 'PowerSpot'] ? ' checked' : ''} data-f-chk="${pfx}PowerSpot"> ${esc(T('calc.power_spot'))}</label>` +
+          `<label><input type="checkbox"${shownField[pfx + 'FlowerGift'] ? ' checked' : ''} data-f-chk="${pfx}FlowerGift"> ${esc(T('calc.flower_gift'))}</label>`
         : '';
 
       const bdHtml = renderBreakdownHtml();
@@ -2268,7 +2537,7 @@
         </section>
 
         <section class="c-detail-bar">
-          <div class="c-detail-main">${esc(activeDetail?.failed ? L.uncertain : p2Calc ? activeDetail?.headline || '—' : pendingLabel)}</div>
+          <div class="c-detail-main">${esc(activeDetail?.failed ? (activeDetail.enName?missingDamage(activeDetail.enName):L.uncertain) : p2Calc ? activeDetail?.headline || '—' : pendingLabel)}</div>
           <div class="c-detail-grid">
             ${activeDetail && !activeDetail.failed && !activeDetail.empty ? renderDamageLine(T('calc.normal_hit'), activeDetail.normal, false) : ''}
             ${activeDetail && !activeDetail.failed && !activeDetail.empty ? renderDamageLine(T('calc.crit_hit'), activeDetail.crit, true) : ''}
@@ -2329,6 +2598,7 @@
             </div>
             ${romBadges}
             ${doublesOptsHtml}
+            ${advancedField()}
             <div class="c-fgroup">
               <span class="c-sublbl">${esc(T('calc.weather'))}${state.field.weatherInferred?' ≈':''}</span>
               <div class="c-chips">${weatherBtns}</div>
@@ -2398,6 +2668,7 @@
       } else {
         root.innerHTML = `${calcMainHtml}${bdHtml}`;
       }
+      for(const el of root.querySelectorAll('details[data-panel]'))if(openPanels.includes(el.dataset.panel))el.open=true;
     }
 
     function buildMoveMenuHtml(monKey, query) {
@@ -2506,9 +2777,10 @@
             ? adapter.monByKey.get(firstOpt.dataset.spPick)
             : findSpeciesByInput(spInp.value);
           if (found) {
-            mon.key = found.k;
+            mon.key = found.k; resetSimulation(mon);
             delete mon._preMegaAbility;
             if (found.abilities[0]) mon.ability = adapter.abilById.get(found.abilities[0])?.enName || mon.ability;
+          setEntryField(mon);
             const primalW = adapter.PRIMAL_WEATHER_BY_ABILITY[mon.ability];
             if (primalW) state.field.weather = primalW;
             syncActiveMonToTeam(side);
@@ -2533,11 +2805,11 @@
         const wrap = inp.closest('.c-mv-combo');
         const firstOpt = wrap?.querySelector('.c-mv-menu:not([hidden]) .c-mv-opt');
         if (!inp.value.trim()) {
-          mon.moves[idx] = '';
+          editMove(mon,idx,'');
         } else if (firstOpt) {
-          mon.moves[idx] = firstOpt.dataset.mvPick;
+          editMove(mon,idx,firstOpt.dataset.mvPick);
         } else {
-          mon.moves[idx] = adapter.resolveMoveEnName(inp.value,true);
+          editMove(mon,idx,adapter.resolveMoveEnName(inp.value,true));
         }
         syncActiveMonToTeam(side);
         closeAllMoveMenus();
@@ -2557,9 +2829,10 @@
         if (inp && found) {
           const side = inp.dataset.ed;
           const mon = side === 'p1' ? state.p1 : state.p2;
-          mon.key = found.k;
+          mon.key = found.k; resetSimulation(mon);
           delete mon._preMegaAbility;
           if (found.abilities[0]) mon.ability = adapter.abilById.get(found.abilities[0])?.enName || mon.ability;
+          setEntryField(mon);
           const primalW = adapter.PRIMAL_WEATHER_BY_ABILITY[mon.ability];
           if (primalW) state.field.weather = primalW;
           syncActiveMonToTeam(side);
@@ -2585,7 +2858,7 @@
           if (side === 'p2' && state.oppMode === 'trainer') return;
           const idx = Number(inp.dataset.mvCombo);
           const mon = side === 'p1' ? state.p1 : state.p2;
-          mon.moves[idx] = mvOpt.dataset.mvPick;
+          editMove(mon,idx,mvOpt.dataset.mvPick);
           syncActiveMonToTeam(side);
           closeAllMoveMenus();
           renderAll();
@@ -2660,6 +2933,7 @@
           syncActiveMonToTeam('p1');
           state.myActiveIdx = idx;
           state.p1 = cloneMon(state.myTeam[idx]);
+          if(!state.live.data)setEntryField(state.p1);
           renderAll();
         }
         return;
@@ -2707,6 +2981,7 @@
         const picked = poolList[pi];
         if (picked) {
           const fresh = { ...scaleTrainerMon(picked), _poolIdx: pi };
+          state.oppFainted.delete(state.oppActiveIdx);
           state.oppTeam[state.oppActiveIdx] = fresh;
           state.p2 = cloneMon(fresh);
           renderAll();
@@ -2721,6 +2996,9 @@
         let isNowKo = false;
         if (state.oppFainted.has(slot)) {
           state.oppFainted.delete(slot);
+          for(const revived of [state.oppTeam[slot],slot===state.oppActiveIdx?state.p2:null]){
+            if(revived?.partyKO){delete revived.partyKO;revived.curHpFlat=null;revived.curHpPct=100;}
+          }
         } else {
           state.oppFainted.add(slot);
           isNowKo = true;
@@ -2738,6 +3016,7 @@
           syncActiveMonToTeam('p2');
           state.oppActiveIdx = slot;
           state.p2 = cloneMon(state.oppTeam[slot]);
+          if(!state.live.data)setEntryField(state.p2);
           if (view.bdOpen) ensureActiveBreakdownGroup();
           renderAll();
         }
@@ -2974,8 +3253,19 @@
         return;
       }
 
+      if(el.dataset.toxic){
+        const k=el.dataset.toxic+'ToxicSpikes';
+        state.field[k]=Number(el.value);
+        delete state.field[k+'Inferred'];renderAll();return;
+      }
+      if(el.dataset.order){
+        state.field.p1Order=el.value;
+        state.field.p2Order=el.value==='first'?'last':el.value==='last'?'first':'';
+        renderAll();return;
+      }
       if (el.dataset.fChk) {
         state.field[el.dataset.fChk] = el.checked;
+        if(/FriendGuard|PowerSpot|Battery|FlowerGift/.test(el.dataset.fChk))state.field[el.dataset.fChk+'Override']=el.checked;
         delete state.field[el.dataset.fChk+'Inferred'];
         renderAll();
         return;
@@ -2984,6 +3274,27 @@
       const side = el.dataset.ed;
       if (!side) return;
       const mon = side === 'p1' ? state.p1 : state.p2;
+      if(el.dataset.stage){
+        if(mon.liveExtraStages){
+          mon.boosts.accuracy=mon.liveExtraStages[0];mon.boosts.evasion=mon.liveExtraStages[1];
+          delete mon.liveExtraStages;
+        }
+        mon.boosts[el.dataset.stage]=Math.max(-6,Math.min(6,Math.trunc(+el.value||0)));
+        syncActiveMonToTeam(side);renderAll();return;
+      }
+      if(el.dataset.sim){
+        const k=el.dataset.sim;
+        if(el.value==='auto')delete mon[k];
+        else if(el.type==='checkbox')mon[k]=el.checked;
+        else if(el.type==='number'){
+          if(el.value==='')delete mon[k];
+          else mon[k]=Math.max(+el.min,Math.min(+el.max,Math.trunc(+el.value)));
+        }else mon[k]=k==='alliesFainted'?Number(el.value):el.value;
+        if(k==='metronome')delete mon.lastMove;
+        syncActiveMonToTeam(side);
+        renderAll();
+        return;
+      }
       if (el.dataset.candidate && side === 'p2') {
         const id = Number(el.value);
         for (const member of state.oppTeam) {
@@ -3007,9 +3318,10 @@
       if (el.dataset.species) {
         const found = findSpeciesByInput(el.value);
         if (found) {
-          mon.key = found.k;
+          mon.key = found.k; resetSimulation(mon);
           delete mon._preMegaAbility;
           if (found.abilities[0]) mon.ability = adapter.abilById.get(found.abilities[0])?.enName || mon.ability;
+          setEntryField(mon);
           const primalW = adapter.PRIMAL_WEATHER_BY_ABILITY[mon.ability];
           if (primalW) state.field.weather = primalW;
           syncActiveMonToTeam(side);
@@ -3019,6 +3331,8 @@
       }
       if (el.dataset.abil) {
         mon.ability = findAbilByInput(el.value);
+        resetAbility(mon);
+        setEntryField(mon);
         const primalW = adapter.PRIMAL_WEATHER_BY_ABILITY[mon.ability];
         if (primalW) state.field.weather = primalW;
         syncActiveMonToTeam(side);
@@ -3026,7 +3340,7 @@
         return;
       }
       if (el.dataset.item) {
-        mon.item = adapter.resolveItemEnName(el.value);
+        mon.item = adapter.canonicalItem(adapter.resolveItemEnName(el.value));
         if (adapter.syncFormForItem) adapter.syncFormForItem(mon);
         syncActiveMonToTeam(side);
         renderAll();
@@ -3034,6 +3348,10 @@
       }
       if (el.dataset.prop) {
         const p = el.dataset.prop;
+        if (p==='curHpFlat'||p==='curHpPct') {
+          if(mon.partyKO && !(Number(el.value)>0)){renderAll();return;}
+          if(Number(el.value)>0)delete mon.partyKO;
+        }
         if (p === 'curHpFlat') {
           const calcPoke = adapter.buildCalcPokemon(mon);
           if (!calcPoke) return;
@@ -3046,7 +3364,11 @@
           mon.curHpPct = val;
           mon.curHpFlat = null;
         } else {
-          mon[p] = p === 'level' ? Number(el.value) : el.value;
+          if(p==='level'&&!mon.partyKO&&mon.curHpFlat!=null){
+            const before=adapter.buildCalcPokemon(mon);
+            if(before&&before.originalCurHP===before.maxHP()){mon.curHpFlat=null;mon.curHpPct=100;}
+          }
+          mon[p] = p === 'level' ? adapter.normalizeLevel(el.value === '' ? mon.level : el.value) : el.value;
         }
         syncActiveMonToTeam(side);
         renderAll();
@@ -3074,7 +3396,7 @@
         if (side === 'p2' && state.oppMode === 'trainer') return;
         const idx = Number(el.dataset.mvCombo);
         if (!el.value.trim()) {
-          mon.moves[idx] = '';
+          editMove(mon,idx,'');
           syncActiveMonToTeam(side);
           renderAll();
         }

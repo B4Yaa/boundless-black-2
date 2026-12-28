@@ -21770,6 +21770,7 @@ function checkDauntlessShield(source, gen) {
 }
 exports.checkDauntlessShield = checkDauntlessShield;
 function checkWindRider(source, attackingSide) {
+    if (source.species?.bb2ResolvedStages || source.species?.bb2SkipWind) return;
     if (source.hasAbility('Wind Rider') && attackingSide.isTailwind) {
         source.boosts.atk = Math.min(6, source.boosts.atk + 1);
     }
@@ -21803,6 +21804,7 @@ function checkInfiltrator(pokemon, affectedSide) {
 }
 exports.checkInfiltrator = checkInfiltrator;
 function checkSeedBoost(pokemon, field) {
+    if (pokemon.species?.bb2ResolvedStages) return;
     if (!pokemon.item)
         return;
     if (field.terrain && pokemon.item.includes('Seed')) {
@@ -21916,7 +21918,7 @@ function checkMultihitBoost(gen, attacker, defender, move, field, desc, attacker
         defender.boosts.spe = Math.min(defender.boosts.spe + 2, 6);
         defender.stats.spe = getFinalSpeed(gen, defender, field, field.defenderSide);
     }
-    if (move.dropsStats) {
+    if (move.dropsStats && !attacker.hasAbility('Soul Engine')) {
         if (attacker.hasAbility('Unaware')) {
             desc.attackerAbility = attacker.ability;
         }
@@ -22013,7 +22015,7 @@ function getQPBoostedStat(pokemon, gen) {
 }
 exports.getQPBoostedStat = getQPBoostedStat;
 function isQPActive(pokemon, field) {
-    if (!pokemon.boostedStat) {
+    if (!pokemon.boostedStat || !pokemon.hasAbility('Protosynthesis', 'Quark Drive')) {
         return false;
     }
     var weather = field.weather || '';
@@ -22130,7 +22132,7 @@ function getStellarStabMod(pokemon, move, stabMod, turns) {
 exports.getStellarStabMod = getStellarStabMod;
 function countBoosts(gen, boosts) {
     var e_5, _a;
-    var sum = 0;
+    var sum = Math.max(0, boosts.accuracy || 0) + Math.max(0, boosts.evasion || 0);
     var STATS = gen.num === 1
         ? ['atk', 'def', 'spa', 'spe']
         : ['atk', 'def', 'spa', 'spd', 'spe'];
@@ -22394,7 +22396,10 @@ exports.Stats = new ((function () {
                     : mods[1] === stat
                         ? 0.9
                         : 1;
-            return Math.floor((Math.floor(((base * 2 + iv + Math.floor(ev / 4)) * level) / 100) + 5) * n);
+            // BB2 ARM9 0201DB10: neutral stats bypass the nature multiplier.
+            // Non-neutral products are narrowed to 16 bits before division.
+            var raw = Math.floor(((base * 2 + iv + Math.floor(ev / 4)) * level) / 100) + 5;
+            return n === 1 ? raw : Math.floor(((raw * (n > 1 ? 110 : 90)) & 65535) / 100);
         }
     };
     class_1.prototype.calcStatRBY = function (stat, base, iv, level) {
@@ -23442,7 +23447,7 @@ function calculateDPP(gen, attacker, defender, move, field) {
         if (field.defenderSide.isPowerTrick && isPhysical) {
             desc.isPowerTrickDefender = true;
         }
-        if ((defender.hasItem('Soul Dew') && defender.named('Latios', 'Latias') && !isPhysical) || (defender.hasItem('Eviolite') && ((_a = gen.species.get((0, util_1.toID)(defender.name))) === null || _a === void 0 ? void 0 : _a.nfe))) {
+        if ((defender.hasItem('Soul Dew') && defender.named('Latios', 'Latias') && !isPhysical) || (defender.hasItem('Eviolite') && defender.species.nfe)) {
             defense = Math.floor(defense * 1.5);
             desc.defenderItem = defender.item;
         }
@@ -26250,7 +26255,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         }
         if ((!hitsPhysical && defender.hasItem('Soul Dew') &&
             defender.named('Latios', 'Latias', 'Latios-Mega', 'Latias-Mega')) ||
-            (defender.hasItem('Eviolite') && ((_a = gen.species.get((0, util_1.toID)(defender.name))) === null || _a === void 0 ? void 0 : _a.nfe)) ||
+            (defender.hasItem('Eviolite') && defender.species.nfe) ||
             (!hitsPhysical && defender.hasItem('Assault Vest', 'Tera Vest'))) {
             dfMods.push(6144);
             desc.defenderItem = defender.item;
@@ -27710,7 +27715,10 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
     }
     move.type = type;
     ctx.state.abilityTypeChangeAllowed = !move.isZ && !noTypeChange && !isDynamicTypeBugActive;
-    if ((attacker.hasAbility('Triage') && move.drain) ||
+    if (attacker.hasAbility('Triage') && move.drain) {
+        move.priority += 3;
+        desc.attackerAbility = attacker.ability;
+    } else if (
         (attacker.hasAbility('Gale Wings') &&
             move.hasType('Flying') &&
             attacker.curHP() === attacker.maxHP()) ||
@@ -27841,8 +27849,20 @@ function calculateSMSSSV(gen, attacker, defender, move, field) {
         result.damage = attacker.curHP();
         return result;
     }
-    if (move.named('Super Fang')) {
-        result.damage = Math.floor(defender.curHP() / 2);
+    if (move.named('Bide') && attacker.species.bb2Bide) {
+        result.damage = 2 * attacker.species.bb2Bide;
+        return result;
+    }
+    if (move.named('Endeavor')) {
+        result.damage = Math.max(0, defender.curHP() - attacker.curHP());
+        return result;
+    }
+    if (move.named('Counter', 'Mirror Coat', 'Metal Burst') && attacker.species.bb2Taken) {
+        result.damage = Math.floor(attacker.species.bb2Taken * (move.named('Metal Burst') ? 1.5 : 2));
+        return result;
+    }
+    if (move.named('Super Fang', 'Ruination')) {
+        result.damage = Math.max(1, Math.floor(defender.curHP() / 2));
         return result; 
     }
     if (move.named('Guardian of Alola')) {
@@ -28003,6 +28023,8 @@ function getTurnOrderSMSSSV(attacker, defender, profile, ctx) {
     if (ctx.field.pokeweb?.trickroom) {
         turnOrder = attacker.stats.spe < defender.stats.spe ? 'first' : 'last';
     }
+    // Explicit order resolves speed ties and moves with different priorities.
+    if (ctx.field.attackerSide.pokeweb?.order) turnOrder = ctx.field.attackerSide.pokeweb.order;
     ctx.state.turnOrder = turnOrder;
     turnOrder = (0, romhack_helpers_1.applyValueHooks)(profile, "turnOrder", ctx, turnOrder);
     ctx.state.turnOrder = turnOrder;
@@ -28020,7 +28042,7 @@ function calculateBasePowerSMSSSV(gen, attacker, defender, move, field, hasAteAb
             break;
         case 'Bolt Beak':
         case 'Fishious Rend':
-            basePower = move.bp * (turnOrder !== 'last' ? 2 : 1);
+            basePower = move.bp * (turnOrder !== 'last' || field.defenderSide.isSwitching === 'out' ? 2 : 1);
             desc.moveBP = basePower;
             break;
         case 'Pursuit':
@@ -28770,7 +28792,7 @@ function calculateDfModsSMSSSV(gen, attacker, defender, move, field, desc, isCri
             dfMods.push(5324);
         }
     }
-    if ((defender.hasItem('Eviolite') && ((_a = gen.species.get((0, util_1.toID)(defender.name))) === null || _a === void 0 ? void 0 : _a.nfe)) ||
+    if ((defender.hasItem('Eviolite') && defender.species.nfe) ||
         (!hitsPhysical && defender.hasItem('Assault Vest'))) {
         dfMods.push(6144);
         desc.defenderItem = defender.item;
@@ -30759,5 +30781,21 @@ if (typeof global.TITLE === 'undefined') global.TITLE = 'Boundless Black 2';
 if (typeof global.settings === 'undefined') global.settings = {};
 var __eng = __req('', './index');
 if (typeof global.typeChart === 'undefined') global.typeChart = __eng.TYPE_CHART[8];
+// Use the very same modifiers for ordering, the damage roll and switch advice.
+var bb2Util = __req('', './mechanics/util');
+__eng.bb2Speed = function (gen, mon, field, enemy, opponent) {
+    const p = mon.clone(), f = field.clone();
+    if (opponent) {
+        const other = opponent.clone();
+        bb2Util.checkNeutralizingGas(p, other);
+        bb2Util.checkAirLock(other, f);
+        bb2Util.checkTeraformZero(other, f);
+    }
+    bb2Util.checkAirLock(p, f);
+    bb2Util.checkTeraformZero(p, f);
+    bb2Util.checkItem(p, f.isMagicRoom);
+    return bb2Util.getFinalSpeed(gen, p, f, enemy ? f.defenderSide : f.attackerSide);
+};
+__eng.bb2BestStat = p => bb2Util.getQPBoostedStat(p, p.gen);
 global.BB2CalcEngine = __eng;
 })(typeof window !== 'undefined' ? window : globalThis);
