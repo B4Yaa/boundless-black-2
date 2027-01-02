@@ -728,3 +728,9 @@ img:is([src$="/008db9ad19bacbd0.png"],
  [src$="/shiny/962-2.png"],
  [src$="/shiny/962-3.png"]){width:64px;height:64px;object-fit:contain}
 /* End BB2 sprite audit v2. */
+
+.bb2-release-notes{grid-column:1/-1;flex:1 0 100%;min-width:0;width:100%;margin:0 0 12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+.bb2-release-notes summary{padding:10px 15px;color:var(--accent);font-weight:650;cursor:pointer}
+.bb2-release-notes ul{line-height:1.55;padding:0 22px 0 34px;margin:2px 0 16px;max-width:92ch}
+.bb2-release-notes li+li{margin-top:7px}
+.bb2-release-notes li::marker{color:var(--accent)}

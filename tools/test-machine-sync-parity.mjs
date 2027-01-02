@@ -29,7 +29,10 @@ const fixture={
 };
 const live=x=>adapter.profile({...fixture,...x},known,reader);
 const collected=d=>rules.filter(k=>auto.isCollected(d,k));
-const expectOnly=(x,keys)=>assert.deepEqual(collected(live(x)),keys);
+const expectOnly=(x,keys)=>{
+ for(const layout of ['bb2-110-layout-v1','bb2-111-layout-v1'])
+  assert.deepEqual(collected(live({layout,...x})),keys);
+};
 function setBit(bytes,i){
  const b=Buffer.alloc(bytes);
  b[i>>3]|=1<<(i&7);

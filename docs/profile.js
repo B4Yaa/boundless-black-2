@@ -524,7 +524,7 @@ function isTrainerDefeated(key){
  if(Number.isInteger(stage)&&stage>=1&&stage<=3&&
     (id===1121||id===1122||(id===1123&&stage>=2)))return true;
  // P2 Lab script 478 and Route 5 script 658 (both battle variants).
- if(id===135&&vars?.[0x408f]===3)return true;
+ if(id===135&&[3,4].includes(vars?.[0x408f]))return true;
  if(id===848&&[8,9,10,11].includes(vars?.[0x5048]))return true;
  if(id===339&&state.imported?.trainerEventFlags?.[0x2f8]===true)return true;
  if(id===177&&vars?.[0x40d4]===1)return true; // Village Bridge, 510

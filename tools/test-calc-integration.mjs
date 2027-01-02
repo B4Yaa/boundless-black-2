@@ -8,6 +8,9 @@ for(const lang of ['fr','en','it','es','ja']){
  for(const region of ['unova','venues'])await assert.rejects(a.ensureRegionLoaded(region),/DOM fixture boundary/);
  for(const e of [manifest.data.trainerPresentation,manifest.sections.trainers,manifest.sections.venues,manifest.englishSections.trainers,manifest.englishSections.venues])assert(requests.some(([url,cache])=>url==='../'+e.path+'?v='+e.sha256&&cache==='no-store'),'unversioned lazy dataset '+e.path);
  assert.equal(a.moveById.get(261).enName,'Will-O-Wisp');const audited=JSON.parse(fs.readFileSync(path.join(docs,'data/trainers-verified.json'),'utf8'));for(const sec of Object.values(audited.sections))for(const g of sec.grids)for(const m of g.members)for(const id of m[7])assert(a.moveById.has(id),'verified move missing '+id);
+ const celebrate=a.moveById.get(606);
+ assert.equal(celebrate.enName,'Celebrate');
+ assert.equal(celebrate.catEn,'Status');
  const p1=a.buildCalcPokemon({key:'25-0',level:50,nature:'Hardy',ability:'Static'}),p2=a.buildCalcPokemon({key:'4-0',level:50,nature:'Hardy',ability:'Blaze'});const move=a.buildCalcMove('Thunderbolt',false);const result=a.calculate(p1,p2,move,new a.engine.Field());assert(result);assert(result.damage!==undefined);console.log('OK calculator '+lang+': '+a.speciesList.length+' species/forms, '+a.moveList.length+' moves, Thunderbolt damage '+JSON.stringify(result.damage));
  const ai=context.BB2Gen5AI;
  if(lang==='fr'){
@@ -92,7 +95,7 @@ for(const lang of ['fr','en','it','es','ja']){
    const variant=members.filter(m=>m[9][0].includes(id));
    if(variant.length>6)continue;
    for(const [mode,scale] of [['normal',0],['challenge',1],['easy',-1]]){
-    const party=variant.map(m=>({species:m[9][1],form:m[9][2],level:Math.max(1,m[2]+scale*Number(m[3])),moves:m[7].map(id=>({id}))}));
+    const party=variant.map(m=>({species:m[9][1],form:m[9][2],level:Math.max(1,m[2]+scale*(id===870?2:Number(m[3]))),moves:m[7].map(id=>({id}))}));
     const found=a.matchLiveTrainer(party.reverse());total++;
     if(found){identified++;assert.equal(found.id,id);assert.equal(found.difficulty,mode);}
    }
@@ -102,8 +105,11 @@ for(const lang of ['fr','en','it','es','ja']){
  assert.equal(matched.id,333);assert.equal(matched.difficulty,'challenge');
  assert.equal(a.matchLiveTrainer(team.slice(1)),null);
  assert.equal(ai.trainerMask(333,'challenge'),0x107);
+ // Preserve the actual ability, type and item methods used by trapping checks.
  const testStatus=(name,opts={})=>ai.advise({...args,r2:[low[0],{...wish,enName:name}],p1Spe:120,
-  p1Calc:{originalCurHP:354,maxHP:()=>354,types:['Water']},state:{...state,p2:{trainerId:333},oppDiff:'challenge',p1Mode:'custom'},...opts});
+  state:{...state,p2:{trainerId:333},oppDiff:'challenge',p1Mode:'custom'},...opts,
+  p1Calc:Object.assign(p1.clone(),{originalCurHP:354,maxHP:()=>354,types:['Water']},opts.p1Calc),
+  p2Calc:Object.assign(p2.clone(),opts.p2Calc)});
  const briochien=[row('Play Rough',0,15,18),row('Body Slam',0,10,12),wish,row('Crunch',0,9,11)];
  const base=testStatus('Wish',{r2:briochien});
  assert.equal(base.likely,null);assert.equal(base.leaders.map(r=>r.enName).join('/'),'Play Rough/Wish');

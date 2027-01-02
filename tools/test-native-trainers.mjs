@@ -114,6 +114,7 @@ for (const lang of ['fr','en','it','es','ja']) {
   vm.runInContext(source.replace('needsTrainerInput,','needsTrainerInput, trainerMember,'),ctx);
   vm.runInContext(read('js/dex-catalogue.js'),ctx);
   const a = await ctx.BB2CalcAdapter.createAdapter();
+  assert.equal(a.canonicalItem('NeverMeltIce'),'Never-Melt Ice');
   const labels = l => JSON.parse(read('i18n/'+l+'/dex.json'));
   const fr = labels('fr');
   const dex = ctx.BB2DexCatalogue.create(data('dex-game'),lang==='fr'?fr:labels('en'),fr,
@@ -122,7 +123,7 @@ for (const lang of ['fr','en','it','es','ja']) {
   const facts = new Function('T','NATURES','window','BB2_I18N',
     block(read('js/trainer-catalogue.js'),'function renderFacts','function buildStatTable') +
     'return renderFacts;')(k=>messages[k],a.NATURES.map(n=>({key:'trainers.nat_'+n.toLowerCase()})),
-      {BB2_LANG:lang}, {domain:(_,key)=>a.localizeItemName(key)});
+      {BB2_LANG:lang}, {domain:(_,key)=>a.localizeItemName(a.canonicalItem(key))});
   const byKey = new Map(dex.mons.map(m=>[m.k,m]));
   for (const {m} of slots) {
     const mon = a.trainerMember(m);
@@ -130,7 +131,8 @@ for (const lang of ['fr','en','it','es','ja']) {
     const unknown = !!(m.candidates || m.bank);
     assert.equal(calc===null,unknown);
     assert.equal(mon.key,m.pokedexKey);
-    assert.equal(mon.item,m.nativeFacts.item?.[1]||'');
+    const expectedItem=m.nativeFacts.item?.[1]||'';
+    assert.equal(mon.item,a.canonicalItem(expectedItem));
     assert.equal(mon.moves.length,m.moveIds.length);
     if (m.bank) {
       assert(mon.ivs.every(x=>x===null) && !mon.ability);

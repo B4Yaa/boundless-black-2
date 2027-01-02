@@ -2,7 +2,7 @@
 
 [**Ouvrir la documentation / Open the guide**](https://b4yaa.github.io/boundless-black-2/docs/) · [Crédits / Credits](https://b4yaa.github.io/boundless-black-2/credits/)
 
-Guide communautaire de Boundless Black 2 (FR/EN/IT/ES/JA), maintenu par B4Ya, avec la contribution de Dowflamingow et l’assistance de ChatGPT. Documentation mise à jour pour la ROM v1.0.10. Les catalogues de jeu proviennent de la ROM anglaise v1.0.9 ; leur contenu extrait a été comparé à la v1.0.10 et reste inchangé pour les données couvertes. Les informations historiques sont conservées lorsqu’une correspondance reste incertaine.
+Guide communautaire de Boundless Black 2 (FR/EN/IT/ES/JA), maintenu par B4Ya, avec la contribution de Dowflamingow et l’assistance de ChatGPT. Documentation mise à jour pour la ROM v1.1.1. La base anglaise v1.0.9 est complétée par les migrations successives. Les changements de la v1.1.1 ont été comparés aux données anglaises de la v1.1.0. Le compagnon Windows reconnaît un nouveau profil mémoire testé sur un chargement ARM9 reconstitué et des données synthétiques. La validation en jeu reste à faire.
 
 ## Features
 

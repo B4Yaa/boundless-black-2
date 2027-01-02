@@ -360,6 +360,7 @@ function itemPanel(d){
    if(g.image){const img=el('img','ex-shot');img.src=g.image;img.alt=BB2_T("Emplacement : ")+itemLabel;img.loading='lazy';detail.append(img);}
    card.append(detail);
   }
+  if(/^item:module-(aqua|cryo):/.test(r.key))card.append(el('p','ex-muted',BB2_I18N.t('update111.drives')));
   if(r.optional){card.append(el('small','ex-muted',BB2_T("Source facultative · hors progression")));optional.append(card);}
   else{card.append(bindCheck(r.key,BB2_T("Objet récupéré"),card,'items'));grid.append(card);}
  }

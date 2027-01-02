@@ -1,9 +1,9 @@
-/* BB2 1.0.10 and 1.1.0 read-only live adapter. No file synthesis, no persistent union. */
+/* BB2 1.0.10, 1.1.0 and 1.1.1 read-only live adapter. No file synthesis, no persistent union. */
 (function(root){'use strict';
 const bytes=(h,n)=>{if(typeof h!=='string'||h.length!==n*2||!/^[a-f0-9]+$/i.test(h))throw Error('Invalid live layout');const a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=parseInt(h.slice(i*2,i*2+2),16);return a;};
 const word=(a,o)=>a[o]+256*a[o+1],long=(a,o)=>word(a,o)+65536*word(a,o+2),bit=(a,i)=>!!(a[i>>>3]&(1<<(i&7))),pop=n=>n.toString(2).replace(/0/g,'').length;
 function fields(x){
- if(x?.status!=='live'||!['bb2-1010-layout-v1','bb2-110-layout-v1'].includes(x.layout)||typeof x.session!=='string'||!Number.isSafeInteger(x.seq)||x.seq<0)throw Error('Unsupported live snapshot');
+ if(x?.status!=='live'||!['bb2-1010-layout-v1','bb2-110-layout-v1','bb2-111-layout-v1'].includes(x.layout)||typeof x.session!=='string'||!Number.isSafeInteger(x.seq)||x.seq<0)throw Error('Unsupported live snapshot');
  const std=bytes(x.standard,0x4de),rg=bytes(x.regional,0x180),rw=bytes(x.regionalWork,0x240),ext=bytes(x.flags,0x80),ew=bytes(x.extendedWork,0x100),misc=bytes(x.misc,0xf0),pos=bytes(x.position,0xa8),id=bytes(x.identity,20);
  let name='';for(let i=0;i<16;i+=2){const n=word(id,i);if(!n||n===65535)break;name+=String.fromCharCode(n);}if(!name||/[\u0000-\u001f\u007f\ufffd]/.test(name)||![0,1].includes(x.gender))throw Error('Invalid trainer');
  const flags={},variables={};const bits=(a,start,n)=>{for(let i=0;i<n;i++)flags[start+i]=bit(a,i);};const words=(a,start,n)=>{for(let i=0;i<n;i++)variables[start+i]=word(a,i*2);};
@@ -22,7 +22,7 @@ function story(x,G){const f=fields(x),{flags,variables,unovaMask,johtoMask}=f;co
 function liveMachineEvidence(x){
  const ids=a=>Array.isArray(a)?a.filter(id=>Number.isInteger(id)&&id>0&&id<1536):[];
  const liveBagIds=Object.entries(x.bag&&typeof x.bag==='object'&&!Array.isArray(x.bag)?x.bag:{}).filter(([id,qty])=>/^[1-9][0-9]*$/.test(id)&&Number(id)<1536&&Number.isInteger(qty)&&qty>0&&qty<=9999).map(([id])=>Number(id));
- const max=x.layout==='bb2-110-layout-v1'?99:24;
+ const max=['bb2-110-layout-v1','bb2-111-layout-v1'].includes(x.layout)?99:24;
  const extra=new Set(ids(x.extraTmIds).filter(id=>id>=1024&&id<1024+max));
  // Fallback to the actual live bitmap when the bridge's derived list is incomplete.
  if(typeof x.extraTm==='string'&&/^[a-f0-9]{128}$/i.test(x.extraTm)){
@@ -52,7 +52,7 @@ function profile(x,known,R){const f=fields(x),{flags,variables,unovaMask,johtoMa
  // Live RAM has no Hall counter. Use the same room and first-title rules as the save.
  Object.assign(storyEvents,R.unovaRematch(firstLeague,flags,f.map));
  const playTime=x.playValid&&Number.isInteger(x.playSeconds)&&x.playSeconds>=0?{hours:Math.floor(x.playSeconds/3600),minutes:Math.floor(x.playSeconds/60)%60,seconds:x.playSeconds%60}:null;
- const towerBytes=x.layout==='bb2-110-layout-v1'&&typeof x.tower==='string'&&/^[a-f0-9]{46}$/i.test(x.tower)?bytes(x.tower,23):null;
+ const towerBytes=['bb2-110-layout-v1','bb2-111-layout-v1'].includes(x.layout)&&typeof x.tower==='string'&&/^[a-f0-9]{46}$/i.test(x.tower)?bytes(x.tower,23):null;
  const tower=towerBytes?R.towerProgress(towerBytes.subarray(0,20),towerBytes[20],towerBytes[21],towerBytes[22]):null;
  return {live:true,tower,liveLayout:x.layout,trainer:f.name,trainerId:f.trainerId,shadowIdentity:f.identity,gender:x.gender,caught,seen,unysBadgeMask:unovaMask,johtoBadgeMask:johtoMask,unysBadges:pop(unovaMask),johtoBadges:pop(johtoMask),schoolBattlesComplete:flags[12432],money:x.moneyValid?x.money:null,playTime,trainerWinsUnys:f.unys,trainerWinsJohto:f.johto,storyEvents,trainerEventFlags:flags,trainerEventVars:variables,trainerReadRevision:'20261213-v110-preview1',itemEventFlags:Object.keys(flags).filter(k=>flags[k]).map(Number),itemEventVars:variables,itemBagIds:x.itemBagIds,...liveMachineEvidence(x),itemReadRevision:'20261220-items2',itemBagRead:true,heldItemIds:[...heldItemIds],present:[...present],confirmed:[...present],shinySpecies:[...shinySpecies],shinyForms:[...shinyForms],partyMons,boxMons,boxEggs,planEggs,boxesRead:x.boxesRead,partyRead:x.partyComplete,unrecognized,file:'Live Sync',fileModifiedAt:Date.now()};
 }

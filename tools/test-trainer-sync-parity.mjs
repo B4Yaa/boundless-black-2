@@ -82,6 +82,20 @@ for(const [idx,base] of starts.entries()){
 raw.writeUInt16LE(65,0x19404);
 const at=raw.indexOf('RGNV',starts[1])+8+0x200;
 const readWins=b=>ctx.BB2SaveReader.read(b,known);
+// P2 Lab. No ordinary trainer win bit, including after a v1.1.0 migration.
+for(const stage of [0,1,2,3,4,5,4,2]){
+ const snapshot=Buffer.from(raw);
+ snapshot.writeUInt16LE(stage,0x1ff00+2*(0x408f-0x4000));
+ checksumEvents(snapshot);
+ const saved=readWins(snapshot);
+ const payload=replay(snapshot,{...saved,gender:0});
+ for(const imported of [saved,decode(payload),decode({...payload,layout:'bb2-111-layout-v1'})]){
+  assert.equal(imported.trainerEventVars[0x408f],stage);
+  ctx.state.imported=imported;
+  assert.equal(isTrainerCompleted('trainer:labo-p2:scientifique-benoit:1'),stage===3||stage===4);
+ }
+}
+console.log('PASS: P2 Lab, legacy reward, four drives and rollback, file and live.');
 for(const ids of [[1028,1029,1030,1031,1047,1048,1049,1050,1051,1052,1053,1054],
  ...Array.from({length:9},(_,i)=>Array.from({length:272},(_,n)=>n+1000).filter(id=>id%9===i))]){
  raw.fill(0,at,at+64);
@@ -205,7 +219,7 @@ for(const [stage,n] of [[0,0],[1,2],[2,3],[3,3],[4,0],[65535,0],[0,0]]){
   assert.deepEqual(results(d).filter(k=>route.includes(k)).sort(),route.slice(0,n).sort());
  }
 }
-for(const [id,variable,min,max] of [[135,0x408f,3,3],[848,0x5048,8,11],[177,0x40d4,1,1],[493,0x40f9,4,4],[754,0x4147,1,3],[755,0x4147,2,3],[756,0x4147,3,3],[1207,0x5175,1,4],[1254,0x517e,4,6],[1255,0x517e,4,6]]){
+for(const [id,variable,min,max] of [[135,0x408f,3,4],[848,0x5048,8,11],[177,0x40d4,1,1],[493,0x40f9,4,4],[754,0x4147,1,3],[755,0x4147,2,3],[756,0x4147,3,3],[1207,0x5175,1,4],[1254,0x517e,4,6],[1255,0x517e,4,6]]){
  for(let value=0;value<=max+1;value++){
   ctx.state.imported={trainerEventVars:{[variable]:value}};
   assert.equal(isTrainerCompleted(keyFor(id)),value>=min&&value<=max,keyFor(id));

@@ -3323,7 +3323,7 @@ const rules=Object.freeze({
 "tm:CT21":{"t":[348]},
 "tm:CT68":{"t":[395]}
 });
-// v1.1.0 only. Live events can arrive before machine ownership.
+// v1.1.0 and v1.1.1. Live events can arrive before machine ownership.
 // Each gift flag is set immediately after the give-item call, not on
 // entering the map or winning a battle. Never infer shop purchases.
 const liveMachineFlags=Object.freeze({
@@ -3358,7 +3358,7 @@ function evidence(decoded){
 function isCollected(decoded,key){
  if(!decoded||(decoded.itemReadRevision!==revision&&decoded.itemReadRevision!=='20261205-items1')||!Object.prototype.hasOwnProperty.call(rules,key))return false;
  const r=rules[key],e=evidence(decoded);
- return !!((decoded.live===true&&decoded.liveLayout==='bb2-110-layout-v1'&&Object.prototype.hasOwnProperty.call(liveMachineFlags,key)&&e.flags.has(liveMachineFlags[key]))||
+ return !!((decoded.live===true&&['bb2-110-layout-v1','bb2-111-layout-v1'].includes(decoded.liveLayout)&&Object.prototype.hasOwnProperty.call(liveMachineFlags,key)&&e.flags.has(liveMachineFlags[key]))||
   r.f?.some(id=>e.flags.has(id))||
   (r.v&&e.vars[r.v[0]]===r.v[1])||
   r.i?.some(id=>e.items.has(id))||

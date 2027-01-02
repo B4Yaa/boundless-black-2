@@ -281,6 +281,19 @@ function exposeArceusTypes(dex,doc,table=doc.querySelector('.dextable tbody')){
     const startup = Array.from(template.content.querySelectorAll('script'));
     template.remove();
     for (const script of startup) await execute(script);
+    // Keep distribution notes separate from permanent progression objectives.
+    const update=document.createElement('details');
+    update.className='bb2-release-notes';
+    const heading=document.createElement('summary');
+    heading.textContent=BB2_I18N.t('update111.title');
+    const notes=document.createElement('ul');
+    for (const key of ['exp','network','gift','encounters','drives','moves','sync']) {
+      const row=document.createElement('li');
+      row.textContent=BB2_I18N.t('update111.'+key);
+      notes.append(row);
+    }
+    update.append(heading,notes);
+    document.getElementById('story-guide')?.prepend(update);
     resolveBoot();
     window.dispatchEvent(new Event('bb2:ready'));
     document.documentElement.dataset.bb2Ready = 'true';
